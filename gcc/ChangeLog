@@ -1,3 +1,7 @@
+2000-11-01  Geoff Keating  <geoffk@cygnus.com>
+
+	* machmode.def: Add V16QImode.
+
 2000-10-18  Chandrakala Chavva  <cchavva@redhat.com>
 
         * expmed.c (expand_mult): Don't do synth_mult optimization for -ftrapv.
