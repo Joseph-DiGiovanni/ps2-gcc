@@ -1,5 +1,10 @@
 2000-09-15  Bernd Schmidt  <bernds@redhat.co.uk>
 
+	* optabs.c (emit_libcall_block): If target is a user variable,
+	copy to a temporary first.
+
+2000-09-15  Bernd Schmidt  <bernds@redhat.co.uk>
+
 	* config/mips/mips.c (mips_va_arg): Args passed by reference have a
 	rsize of UNITS_PER_WORD.
 
