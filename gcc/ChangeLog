@@ -1,3 +1,158 @@
+2000-08-24  Mark Mitchell  <mark@codesourcery.com>
+
+	* Makefile.in (C_AND_OBJC_OBJS): Remove c-iterate.o.
+	(c-iterate.o): Remove target.
+	* gcc/c-common.h (enum rid): Remove RID_ITERATOR.
+	* gcc/c-decl.c (init_decl_processing): Remove call to init_iterators.
+	(finish_decl): Don't handle iterators.
+	(grokdeclarator): Likewise.
+	* gcc/c-parse.gperf: Remove __iterator and __iterator__ keywords.
+	* gcc/c-gperf.h: Regenerated.
+	* gcc/c-iterate.c: Removed.
+	* gcc/c-lex.c (init_lex): Don't handle iterators.
+	* gcc/c-parse.in (primary): Remove pop_iterator_stack call.
+	(compstmt_primary_start): Remove push_iterator_stack call.
+	(stmt): Don't allow iterator statements.  Replace iterator_expand
+	with expand_expr_stmt.
+	(all_iter_stmt): Remove.
+	(all_iter_stmt_simple): Likewise.
+	(all_iter_stmt_with_decl): Likewise.
+	* gcc/c-tree.h (ITERATOR_P): Remove.
+	(ITERATOR_BOUND_P): Likewise.
+	(init_iterators): Remove declaration.
+	(iterator_expand): Likewise.
+	(iterator_for_loop_start): Likewise.
+	(iterator_for_loop_end): Likewise.
+	(iterator_for_loop_record): Likewise.
+	(push_iterator_stack): Likewise.
+	(pop_iterator_stack): Likewise.
+	* gcc/c-typeck.c (decl_constant_value): Don't check ITERATOR_P.
+	(readonly_warning): Likewise.
+	* gcc/tree.h (ITERATOR_BOUND_P): Don't mention it.
+
+2000-09-06  Zack Weinberg  <zack@wolery.cumb.org>
+
+	Integrated preprocessor.
+
+	* Makefile.in: Remove all references to c-parse.gperf,
+	c-gperf.h, and c-parse.h.  Remove -d from yacc command line
+	generating c-parse.c.  Update dependencies.
+	* c-parse.gperf, c-gperf.h: Delete.
+
+	* c-common.c: Don't define parse_options, cpp_token, yy_cur,
+	yy_lim, or yy_get_token.  Don't define get_directive_line if
+	USE_CPPLIB.
+	* c-common.h: Add multiple include guard.  Define RID values
+	for every keyword in C, C++, and Objective C.  Put all the
+	modifiers first.
+	(struct c_fileinfo, get_fileinfo, dump_time_statistics): New.
+	* c-decl.c (c_decode_option): Handle -lang-objc here.
+	(print_lang_identifier): Handle C_IS_RESERVED_WORD case.
+	(grokdeclarator): Adjust for new RID scheme.
+	(extract_interface_info): New stub.
+	* c-lang.c: Don't declare yy_cur or parse_options.
+	(lang_init_options): Call cpp_init.  Don't call
+	cpp_options_init.
+	(lang_init): Don't call check_newline if USE_CPPLIB.
+
+	* c-lex.c: Don't include c-parse.h.  Do include timevar.h.
+	Elide lots of unnecessary code if USE_CPPLIB.  Delete code
+	rendered unnecessary by new architecture.  Move routines not
+	shared with C++ to c-parse.in.  Maintain a local idea of the
+	line number.    Handle C++ as well as C.
+	[USE_CPPLIB]: Declare and register callbacks for #ident and
+	for entering/leaving files.
+	(init_c_lex, c_lex): Are now the entry points to this file.
+	(check_newline): Break out directive handling to
+	process_directive.
+	(read_ucs, is_extended_char, utf8_extend_token): Moved here
+	from C++ front end.
+	(readescape, parse_float): Overhaul.
+	(lex_number, lex_string, lex_charconst): Break out of c_lex
+	(n'ee yylex).
+	(get_fileinfo, update_header_times, dump_one_header,
+	dump_time_statistics): New and/or moved here from C++.
+	Support per-file data needed by C++ and per-header timing
+	statistics (C++ only, at the moment).
+	* c-lex.h: Update prototypes.  Add multiple include guard.
+	* c-tree.h (struct lang_identifier): Add rid_code field.
+	(C_IS_RESERVED_WORD, C_RID_CODE): New.
+
+	* c-parse.in: Include c-pragma.h. Remove unnecesary calls to
+	reinit_parse_for_function and/or position_after_white_space.
+	(save_filename, save_lineno): Look ahead before saving.
+	(label -> identifier ':'): Save file and line before shifting ':'.
+	(reservedwords): No need to call get_identifier.
+	(init_parse, finish_parse, yyerror, yylex, yyprint,
+	make_pointer_declarator): Are now here for C/ObjC.
+	(rid_to_yy): Conversion table from RID constants to Yacc codes.
+
+	* c-pragma.c: Rewrite parsing logic to fit with cpplib's
+	#pragma registry.  Provide dummy implementation of that
+	interface if !USE_CPPLIB.
+	* c-pragma.h: Update to match.
+
+	* flags.h: Add multiple include guard.
+	(flag_detailed_statistics): Moved here from C++.
+	* toplev.c: Define flag_detailed_statistics.
+
+	* gcc.c (C specs): Use %(trad_capable_cpp) for -E|-M|-MM case
+	#if USE_CPPLIB.
+	* timevar.def (TV_CPP, TV_LEX): New.
+	* timevar.h: Add multiple include guard.
+
+	* objc/lang-specs.h: Use %(trad_capable_cpp) for -E|-M|-MM case
+	#if USE_CPPLIB.
+	* objc/objc-act.c: Don't mention yy_cur or parse_options.
+	Initialize cpplib properly.  Force lineno to 0 after first
+	call to check_newline.  Don't handle -lang-objc here.
+	Move forget_protocol_qualifiers and remember_protocol_qualifiers here.
+
+	* fixinc/fixincl.c (load_file): always read header files
+	with sizes that are a multiple of the page size.
+	* i386.md (pushsi2, pushhi2, pophi2, swapsf, swapdf,
+	* arm.c (final_prescan_insn): If the form of a jump insn isn't
+	(machine_dependent_reorg):
+
+	* dwarf2out.c (stack_adjust_offset): New function.
+	(dwarf2out_stack_adjust): Break out stack adjust logic into
+	new stack_adjust_offset function.  Look inside parallels and
+	sequences for stack adjustments.
+	* arm.c (legitimize_pic_address): Use no_new_pseudos to determine
+	when we can safely allocate new registers.
+	    Masanobu Yuhara <yuhara@flab.fujitsu.co.jp>
+	__func__ visible at file scope.
+	(add_weak): Constify arguments.
+	(final_prescan_insn): Likewise.
+	(dwarf2out_finish): ...here.  Also call add_sibling_attributes for
+
+
+
+
+
+
+	* ggc-page.c (alloc_page): If HAVE_MMAP_ANYWHERE and we're
+	(gr_reg_or_0_operand): Rename from reg_or_0_operand and
+	(fetchadd_acq_di, cmpxchg_acq_si, cmpxchg_acq_di): Likewise.
+	(get_AT_low_pc, get_AT_hi_pc, get_AT_string, get_AT_flag,
+
+
+	and linker_endian_spec to endian_spec.
+	(ASM_SPEC): Likewise.  Use %(endian_spec).
+
+
+
+	* fixinc/mkfixinc.sh: Likewise.
+	(rtx_needs_barrier): Track actual bit manipulation for
+
+	ATTRIBUTE_UNUSED.
+	(process_set): Rewrite to expect complicated bits via
+
+	(rtl_expr_nonnegative_p): New.
+	* (mips_legitimate_address_p): Don't allow register+offset
+	if the offset is large and negative, and we are compiling
+	for 64 bit registers.
+
 2000-09-06  Bernd Schmidt  <bernds@redhat.co.uk>
 
 	* local-alloc.c (local_alloc): Ignore CLASS_LIKELY_SPILLED.

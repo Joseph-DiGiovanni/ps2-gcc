@@ -1,3 +1,239 @@
+2000-09-06  Zack Weinberg  <zack@wolery.cumb.org>
+
+	Integrated preprocessor.
+
+	* Make-lang.in, Makefile.in: Remove all references to input.c,
+	gxx.gperf, and hash.h.  Add ../c-lex.o to C_OBJS.
+	* gxx.gperf, hash.h, input.c: Delete.
+	* lang-specs.h: Pass -lang-c++ to cc1plus so cpplib is
+	initialized properly.
+
+	* class.c (fixup_pending_inline): Take a tree, not a
+	struct pending_inline *.  All callers changed.
+	(init_class_processing): Set RID_PUBLIC, RID_PRIVATE,
+	RID_PROTECTED entries in ridpointers[] array here.
+	* decl.c (duplicate_decls): Do not refer to struct
+	pending_inline.
+	(record_builtin_type, init_decl_processing): Use RID_MAX not
+	CP_RID_MAX.
+	(grokdeclarator): Use C_IS_RESERVED_WORD.
+	* decl2.c (lang_decode_option): Ignore -lang-c++ for sake of
+	cpplib.
+	(grok_x_components): Do not inspect pending_inlines chain.
+
+	* cp-tree.h (struct lang_identifier): Add rid_code entry.
+	(C_IS_RESERVED_WORD, C_RID_CODE, C_RID_YYCODE): New.
+	(flag_no_gnu_keywords, flag_operator_names, rid_to_yy): Declare.
+	(DEFARG_LENGTH, struct pending_inline, TIME_IDENTIFIER_TIME,
+	TIME_IDENTIFIER_FILEINFO): Kill.
+	Update prototypes.
+	* lex.h: Expunge cp_rid.  Rewrite RIDBIT macros to use just a
+	single 32-bit word.
+	* parse.y: Call do_pending_inlines unconditionally.
+	reinit_parse_for_method is now snarf_method.  fn.defpen is no
+	longer necessary.  Remove unnecessary <itype> annotation on
+	SCOPE.  Do not refer to end_of_file or struct pending_inline.
+	* semantics.c (begin_inline_definitions): Call
+	do_pending_inlines unconditionally.
+
+	* lex.c: Remove all code now shared with C front end.
+	Initialize cpplib properly if USE_CPPLIB.  Put reserved words
+	into the get_identifier table.  Rewrite pragma handling to
+	work with the registry.  Move code to save tokens for later
+	processing to spew.c.
+
+	* spew.c: Rewrite everything in terms of token streams instead
+	of text.  Move routines here from lex.c / input.c as
+	appropriate.  GC-mark trees hanging off the pending inlines
+	chain.
+
+	* method.c (build_overload_nested_name): Add
+	(write_class_enum_type): Pass another argument to write_name.
+
+	functions.
+
+	output_printf.
+	(init_error): Initialize print_error_function.
+
+	(push_tinst_level): Call print_instantiation_context.
+
+
+	* friend.c (make_friend_class): Use cp_pedwarn ... %T.
+	TYPE_DECLs.
+
+
+
+	(convert_to_reference): ... here. Use it.
+
+	* cp/inc/cxxabi.h (__dynamic_cast): Likewise.
+	attempting to cast from ambiguous base.
+	* Make-lang.in (cc1plus): Depend on $(BACKEND), not stamp-objlist.
+	* Makefile.in: Add C_OBJS, BACKEND; delete OBJS, OBJDEPS.
+	(cc1plus): Link with $(BACKEND) and $(C_OBJS).
+
+
+	* decl.c (pushdecl): Handle seeing an OVERLOAD in
+
+	* decl.c (compute_array_index_type): Check specifically for
+	* decl.c (duplicate_decls): Don't call duplicate_decls on
+	* repo.c (repo_get_id): Handle the case where a class with virtual
+
+	* Make-lang.in (cc1plus$(exeext)): Added c-semantics.o.
+
+
+	(struct stmt_tree): Added comment.
+	stmts_are_full_exprs_p.
+	stmts_are_full_exprs_p.
+	(lang_expand_stmt): ... this.
+
+
+
+
+
+	* search.c (lookup_member): Fix typo in comment.
+	(warn_extern_redeclared_static): Also bail early if
+	* pt.c (tsubst_decl, case TYPE_DECL): Fix test for TYPE_DECLs
+
+	(finish_for_stmt): Removed first argument and generate rtl
+
+	* parse.y (simple_stmt): Removed first argument from call to
+	finish_for_stmt. Removed first argument from call to
+	* pt.c (tsubst_expr): Removed first argument from call to
+	finish_for_stmt. Removed first argument from call to
+
+	(init_parse): Added call to add_c_tree_codes. Changed
+
+
+
+
+
+
+
+
+	toplevel.
+	destructors with the new ABI.
+
+
+
+
+	replace it with an ordinary implicit declaration.
+	(decl_jump_unsafe, check_previous_goto, check_previous_goto_1,
+	(create_tinfo_types): Adjust.
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+	* decl.c (grokdeclarator): Don't override an anonymous name if no
+
+
+	(__class_type_info::do_find_public_src,
+	__si_class_type_info::do_find_public_src,
+
+
+
+
+	(mark_inline_for_output): Rename to ...
+
+
+
+
+
+
+
+
+
+
+
+	comment.
+
+
+
+
+
+
+	* decl.c (push_overloaded_decl_1, auto_function,
+	(throw_bad_cast, throw_bad_typeid, get_tinfo_decl,
+	* call.c (convert_like_real): Likewise.
+	* search.c (note_debug_info_needed): Walk the bases even if we
+
+	context parameters, for diagnostics. Add recursive flag.  Call
+	out of convert_for_assignment.
+	* search.c (note_debug_info_needed, dfs_debug_mark,
+
+
+	(convert_class_to_reference, build_user_type_conversion_1,
+	* call.c (convert_class_to_reference, build_user_type_conversion_1,
+	(resolve_offset_ref): Don't call enforce_access.
+
+
+	new_type_id, maybe_label_decls, simple_stmt,
+
+	cp_pedwarn.
+	cp_error.
+
+
+	(build_base_field, build_base_fields, is_empty_class):
+
+	(save_type_access_control): Rename from
+	* decl.c (redeclaration_error_message): Allow redeclaration of
+	(build_template_decl): Set DECL_VIRTUAL_CONTEXT, not
+
+	(parse_decl): Add lookups parm.  Call
+	* tree.c (reverse_path): Return a TREE_LIST, not a chain of
+
+
+
+
+
+
+	(override_one_vtable): Use BF_DELTA, BF_VCALL_INDEX, BF_FN.
+
+
+	ANSI string concatenation usage.
+
+	* tinfo2.cc (__dynamic_cast): Remap BOFF parameter.
+
+
+
+	build_ptrmemfunc, check_return_expr): Replace 'ANSI C++' with
+
+
+
+	vtable.
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+	(dfs_modify_vtables_queue_p): New function.
+
 2000-08-21  Nix  <nix@esperi.demon.co.uk>
         
 	* lang-specs.h: Do not process -o or run the assembler if

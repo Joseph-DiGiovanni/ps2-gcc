@@ -464,6 +464,11 @@ int in_system_header = 0;
    times taken by the various passes.  -quiet.  */
 
 int quiet_flag = 0;
+
+/* Non-zero means to collect statistics which might be expensive
+   and to print them when we are done.  */
+int flag_detailed_statistics = 0;
+
 
 /* -f flags.  */
 
