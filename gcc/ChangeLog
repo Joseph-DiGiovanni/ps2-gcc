@@ -1,5 +1,10 @@
 2000-09-15  Bernd Schmidt  <bernds@redhat.co.uk>
 
+	* expr.c (convert_move): When generating a libcall, make a libcall
+	block.
+
+2000-09-15  Bernd Schmidt  <bernds@redhat.co.uk>
+
 	* optabs.c (emit_libcall_block): If target is a user variable,
 	copy to a temporary first.
 
