@@ -1070,7 +1070,6 @@ sched_analyze_insn (deps, x, insn, loop_notes)
 	  reg_last->sets = alloc_INSN_LIST (insn, reg_last->sets);
 	  SET_REGNO_REG_SET (&deps->reg_last_in_use, i);
 	}
-
       flush_pending_lists (deps, insn, true, true);
       reg_pending_barrier = false;
     }

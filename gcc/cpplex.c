@@ -651,7 +651,6 @@ parse_string (pfile, token, terminator)
 	  limit = BUFF_LIMIT (pfile->u_buff);
 	}
 
-      /* Handle trigraphs, escaped newlines etc.  */
       c = *buffer->cur++;
       if (c == '?' || c == '\\')
 	c = skip_escaped_newlines (pfile);

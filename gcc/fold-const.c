@@ -957,7 +957,6 @@ split_tree (in, code, conp, litp, negate_p)
 
   if (negate_p)
     {
-      var = negate_expr (var);
       *conp = negate_expr (*conp);
       *litp = negate_expr (*litp);
     }
