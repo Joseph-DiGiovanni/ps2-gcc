@@ -1,3 +1,21 @@
+2000-09-18  Richard Henderson  <rth@cygnus.com>
+
+	* machmode.def: Add BImode.  Add a column for bitsize.
+	* machmode.h (DEF_MACHMODE): Adjust for extra column.
+	(GET_MODE_BITSIZE): Use it.
+	* rtl.c (DEF_MACHMODE): Adjust for extra column.
+	(mode_bitsize): New.
+	(mode_mask_array): Use bitsize.
+	* combine.c (combine_simplify_rtx): Require inner and outer
+	modes to match on nonzero_bits optimizations.
+
+	* configure: Regenerated.
+	* config.in: Regenerated.
+	* expr.h (emit_library_call, emit_library_call_value): Delete
+	be of type enum libcall_type.
+	blocks of equal form, but only use it for the two new higher
+	* loop.c (note_set_pseudo_multiple_uses): Correct.
+
 2000-09-15  Bernd Schmidt  <bernds@redhat.co.uk>
 
 	* calls.c (emit_library_call_value_1): Don't create a libcall
