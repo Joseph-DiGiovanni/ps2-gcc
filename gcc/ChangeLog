@@ -1,3 +1,7 @@
+2000-09-10  Richard Henderson  <rth@cygnus.com>
+
+	* c-parse.in (asm patterns): Fix volatile check.
+
 2000-09-11  Michael Hayes  <mhayes@cygnus.com>
 
 	* loop.h (struct loop_mem_info): Move from loop.c
