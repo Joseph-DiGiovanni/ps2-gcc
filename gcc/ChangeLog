@@ -1,3 +1,9 @@
+2000-09-04  Jakub Jelinek  <jakub@redhat.com>
+
+	* cpplex.c (ON_REST_ARG): Check VAR_ARGS flag of current context,
+	use posn - 1 to index into tokens array.
+	(maybe_paste_with_next): Adjust caller.
+
 2000-09-01  Alexandre Oliva  <aoliva@redhat.com>
 
 	* rtl.h (ASM_OPERANDS_INPUT_CONSTRAINT_EXP): New macro.
