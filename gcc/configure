@@ -820,9 +820,6 @@ no)	;;
 	;;
 esac
 
-else
-  # Enable some checks by default for development versions of GCC
-ac_checking=1; ac_tree_checking=1; ac_gc_checking=1;
 fi
 
 if test x$ac_checking != x ; then
