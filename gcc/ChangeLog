@@ -1,3 +1,7 @@
+2001-02-13  Alexandre Oliva  <aoliva@redhat.com>
+
+	* explow.c (trunc_int_for_mode): Sign-extend value to mode.
+
 2000-11-09  Hans-Peter Nilsson  <hp@axis.com>
 
 	* c-lex.c [! NO_IMPLICIT_EXTERN_C] (cb_enter_file): Check
