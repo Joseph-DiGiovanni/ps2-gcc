@@ -1,3 +1,8 @@
+2000-09-12  Michael Hayes  <mhayes@cygnus.com>
+
+	* basic-block.h (split_block, update_bb_for_insn): New prototypes.
+	* flow.c (split_block, update_bb_for_insn): New functions.
+
 2000-09-10  Richard Henderson  <rth@cygnus.com>
 
 	* c-parse.in (asm patterns): Fix volatile check.
