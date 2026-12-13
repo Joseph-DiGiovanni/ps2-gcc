@@ -226,6 +226,11 @@ const char *mips_no_mips16_string;
    set this option if such an option is used. */
 const char *mips_explicit_type_size_string;
 
+/* The -mvu0-use-vf0-vf<n> option, and the last VU0 register it lets the
+   compiler allocate (vf1 to vf<n>; none without the option).  */
+const char *mips_vu0_string;
+int mips_vu0_last;
+
 /* Whether we are generating mips16 hard float code.  In mips16 mode
    we always set TARGET_SOFT_FLOAT; this variable is nonzero if
    -msoft-float was not specified by the user, which means that we
@@ -318,7 +323,11 @@ char mips_reg_names[][8] =
  "$f16", "$f17", "$f18", "$f19", "$f20", "$f21", "$f22", "$f23",
  "$f24", "$f25", "$f26", "$f27", "$f28", "$f29", "$f30", "$f31",
  "hi",   "lo",   "accum","$fcc0","$fcc1","$fcc2","$fcc3","$fcc4",
- "$fcc5","$fcc6","$fcc7","$rap"
+ "$fcc5","$fcc6","$fcc7","$rap", "hi1", "lo1", "accum1",
+ "vf0",  "vf1",  "vf2",  "vf3",  "vf4",  "vf5",  "vf6",  "vf7",
+ "vf8",  "vf9",  "vf10", "vf11", "vf12", "vf13", "vf14", "vf15",
+ "vf16", "vf17", "vf18", "vf19", "vf20", "vf21", "vf22", "vf23",
+ "vf24", "vf25", "vf26", "vf27", "vf28", "vf29", "vf30", "vf31"
 };
 
 /* Mips software names for the registers, used to overwrite the
@@ -335,7 +344,11 @@ char mips_sw_reg_names[][8] =
   "$f16", "$f17", "$f18", "$f19", "$f20", "$f21", "$f22", "$f23",
   "$f24", "$f25", "$f26", "$f27", "$f28", "$f29", "$f30", "$f31",
   "hi",   "lo",   "accum","$fcc0","$fcc1","$fcc2","$fcc3","$fcc4",
-  "$fcc5","$fcc6","$fcc7","$rap"
+  "$fcc5","$fcc6","$fcc7","$rap", "hi1", "lo1", "accum1",
+  "vf0",  "vf1",  "vf2",  "vf3",  "vf4",  "vf5",  "vf6",  "vf7",
+  "vf8",  "vf9",  "vf10", "vf11", "vf12", "vf13", "vf14", "vf15",
+  "vf16", "vf17", "vf18", "vf19", "vf20", "vf21", "vf22", "vf23",
+  "vf24", "vf25", "vf26", "vf27", "vf28", "vf29", "vf30", "vf31"
 };
 
 /* Map hard register number to register class */
@@ -359,7 +372,16 @@ enum reg_class mips_regno_to_class[] =
   FP_REGS,	FP_REGS,	FP_REGS,	FP_REGS,
   HI_REG,	LO_REG,		HILO_REG,	ST_REGS,
   ST_REGS,	ST_REGS,	ST_REGS,	ST_REGS,
-  ST_REGS,	ST_REGS,	ST_REGS,	GR_REGS
+  ST_REGS,	ST_REGS,	ST_REGS,	GR_REGS,
+  HI1_REG,	LO1_REG,	HILO1_REG,
+  VU_REGS,	VU_REGS,	VU_REGS,	VU_REGS,
+  VU_REGS,	VU_REGS,	VU_REGS,	VU_REGS,
+  VU_REGS,	VU_REGS,	VU_REGS,	VU_REGS,
+  VU_REGS,	VU_REGS,	VU_REGS,	VU_REGS,
+  VU_REGS,	VU_REGS,	VU_REGS,	VU_REGS,
+  VU_REGS,	VU_REGS,	VU_REGS,	VU_REGS,
+  VU_REGS,	VU_REGS,	VU_REGS,	VU_REGS,
+  VU_REGS,	VU_REGS,	VU_REGS,	VU_REGS
 };
 
 /* Map register constraint character to register class.  */
@@ -2048,6 +2070,74 @@ mips_move_1word (operands, insn, unsignedp)
 }
 
 
+/* Return the instructions for a 128-bit move on the R5900: OPERANDS[0]
+   and OPERANDS[1] are a general register, a VU0 register, memory or (into
+   a general register) a constant.  A constant is at most 64 bits (the
+   host's two words); its upper 64 bits are zero except for a small
+   negative one.  */
+
+const char *
+mips_move_ti (operands, insn)
+     rtx operands[];
+     rtx insn ATTRIBUTE_UNUSED;
+{
+  rtx op0 = operands[0], op1 = operands[1];
+
+  if (GET_CODE (op0) == REG && GP_REG_P (REGNO (op0)))
+    {
+      if (GET_CODE (op1) == REG && GP_REG_P (REGNO (op1)))
+	return "por %0,$0,%1";
+      if (GET_CODE (op1) == REG && VU_REG_P (REGNO (op1)))
+	return "qmfc2 %0, %1";
+      if (GET_CODE (op1) == MEM)
+	return "lq %0,%1";
+      if (op1 == const0_rtx)
+	return "por %0,%.,%.";
+      if (GET_CODE (op1) == CONST_INT)
+	{
+	  HOST_WIDE_INT v = INTVAL (op1);
+
+	  if (v < 0 && v > -0x10000)
+	    return "dli\t%0,%1\n\tpcpyld\t%0,%0,%.\n\tdli\t%0,%1";
+	  if (v >= 0 && v < 0x10000)
+	    return "por\t%0,%.,%.\n\tli\t%0,%1 \t\t\t# ori";
+	  if ((v & 0xffff) == 0
+	      && ((v & ~(HOST_WIDE_INT) 0x7fffffff) == 0
+		  || (v & ~(HOST_WIDE_INT) 0x7fffffff)
+		     == ~(HOST_WIDE_INT) 0x7fffffff))
+	    return "por\t%0,%.,%.\n\tli\t%0,%1 \t\t\t# lui";
+	}
+      if (GET_CODE (op1) == CONST_DOUBLE)
+	{
+	  operands[2] = GEN_INT (CONST_DOUBLE_HIGH (op1));
+	  operands[3] = GEN_INT (CONST_DOUBLE_LOW (op1));
+	  return "dli\t%0,%X2\n\tpcpyld\t%0,%0,%.\n\tdli\t%0,%X3";
+	}
+      return "por\t%0,%.,%.\n\tdli\t%0,%1 \t\t\t# general li macro";
+    }
+
+  if (GET_CODE (op0) == REG && VU_REG_P (REGNO (op0)))
+    {
+      if (GET_CODE (op1) == REG && GP_REG_P (REGNO (op1)))
+	return "qmtc2 %1, %0";
+      if (GET_CODE (op1) == REG && VU_REG_P (REGNO (op1)))
+	return "vmove %0,%1";
+      if (GET_CODE (op1) == MEM)
+	return "lqc2 %0,%1";
+    }
+
+  if (GET_CODE (op0) == MEM && GET_CODE (op1) == REG)
+    {
+      if (GP_REG_P (REGNO (op1)))
+	return "sq %1,%0";
+      if (VU_REG_P (REGNO (op1)))
+	return "sqc2 %1,%0";
+    }
+
+  abort_with_insn (insn, "Bad move");
+  return 0;
+}
+
 /* Return the appropriate instructions to move 2 words */
 
 const char *
@@ -3681,6 +3771,12 @@ function_arg_advance (cum, mode, type, named)
       cum->arg_words += (TARGET_64BIT ? 1 : 2);
       break;
 
+    case TImode:
+      /* An R5900 general register holds 128 bits.  */
+      cum->gp_reg_found = 1;
+      cum->arg_words += (TARGET_MIPS5900 ? 1 : 2);
+      break;
+
     case QImode:
     case HImode:
     case SImode:
@@ -3801,6 +3897,13 @@ function_arg (cum, mode, type, named)
       if (! TARGET_64BIT)
 	cum->arg_words += (cum->arg_words & 1);
       regbase = GP_ARG_FIRST;
+      break;
+
+    case TImode:
+      if (! TARGET_MIPS5900)
+	abort ();
+      regbase = GP_ARG_FIRST;
+      break;
     }
 
   if (*arg_words >= MAX_ARGS_IN_REGISTERS)
@@ -4033,10 +4136,12 @@ override_options ()
   /* If both single-float and soft-float are set, then clear the one that
      was set by TARGET_DEFAULT, leaving the one that was set by the
      user.  We assume here that the specs prevent both being set by the 
-     user. */
+     user.  The 64-bit floating-point registers go with the one cleared,
+     if TARGET_DEFAULT sets them.  */
 #ifdef TARGET_DEFAULT
   if (TARGET_SINGLE_FLOAT && TARGET_SOFT_FLOAT)
-    target_flags &= ~(TARGET_DEFAULT&(MASK_SOFT_FLOAT|MASK_SINGLE_FLOAT));
+    target_flags &= ~(TARGET_DEFAULT & (MASK_SOFT_FLOAT | MASK_SINGLE_FLOAT
+					| MASK_FLOAT64));
 #endif
 
   /* Get the architectural level.  */
@@ -4137,7 +4242,10 @@ override_options ()
 
   /* ??? This doesn't work yet, so don't let people try to use it.  */
   if (mips_abi == ABI_32)
-    error ("The -mabi=32 support does not work yet.");
+    {
+      error ("The -mabi=32 support does not work yet.");
+      error ("The -mabi=32 support does not work yet.");
+    }
 
 #else
   if (mips_abi_string)
@@ -4237,6 +4345,8 @@ override_options ()
 	case '5':
 	  if (!strcmp (p, "5000") || !strcmp (p, "5k") || !strcmp (p, "5K"))
 	    mips_cpu = PROCESSOR_R5000;
+	  else if (!strcmp (p, "5900"))
+	    mips_cpu = PROCESSOR_R5900;
 	  break;
 
 	case '6':
@@ -4340,8 +4450,9 @@ override_options ()
      standard linker for this configuration.  */
   /* ??? This does not work when target addresses are DImode.
      This is because we are missing DImode high/lo_sum patterns.  */
-  if (TARGET_GAS && ! TARGET_MIPS16 && TARGET_SPLIT_ADDRESSES && optimize && ! flag_pic
-      && Pmode == SImode)
+  /* R5900 code is always linked by GNU ld, whatever the assembler.  */
+  if ((TARGET_GAS || TARGET_MIPS5900) && ! TARGET_MIPS16
+      && TARGET_SPLIT_ADDRESSES && optimize && ! flag_pic && Pmode == SImode)
     mips_split_addresses = 1;
   else
     mips_split_addresses = 0;
@@ -4428,6 +4539,21 @@ override_options ()
   mips_char_to_class['b'] = ALL_REGS;
   mips_char_to_class['y'] = GR_REGS;
   mips_char_to_class['z'] = ST_REGS;
+  mips_char_to_class['j'] = VU_REGS;
+  mips_char_to_class['q'] = HI1_REG;
+  mips_char_to_class['u'] = LO1_REG;
+  mips_char_to_class['v'] = HILO1_REG;
+  mips_char_to_class['w'] = MD1_REGS;
+
+  /* -mvu0-use-vf0-vf<n> lets the compiler allocate vf1 to vf<n>.  */
+  if (mips_vu0_string == 0)
+    mips_vu0_last = 0;
+  else if (! strncmp (mips_vu0_string, "vf", 2))
+    mips_vu0_last = atoi (mips_vu0_string + 2);
+  else
+    mips_vu0_last = VU_REG_NUM - 1;
+  if (mips_vu0_last > VU_REG_NUM - 1)
+    mips_vu0_last = VU_REG_NUM - 1;
 
   /* Set up array to map GCC register number to debug register number.
      Ignore the special purpose register numbers.  */
@@ -4442,6 +4568,10 @@ override_options ()
   start = FP_DBX_FIRST - FP_REG_FIRST;
   for (i = FP_REG_FIRST; i <= FP_REG_LAST; i++)
     mips_dbx_regno[i] = i + start;
+
+  /* The VU0 registers have GCC's own numbers.  */
+  for (i = VU_REG_FIRST; i <= VU_REG_LAST; i++)
+    mips_dbx_regno[i] = i;
 
   /* Set up array giving whether a given register can hold a given mode.
      At present, restrict ints from being in FP registers, because reload
@@ -4470,6 +4600,10 @@ override_options ()
 			|| FP_REG_P (regno));
 	    }
 
+	  else if (GP_REG_P (regno) && TARGET_MIPS5900 && class == MODE_INT
+		   && (TARGET_64BIT || mode == TImode))
+	    temp = (size <= 16);
+
 	  else if (GP_REG_P (regno))
 	    temp = ((regno & 1) == 0 || size <= UNITS_PER_WORD);
 
@@ -4486,6 +4620,9 @@ override_options ()
 			|| (regno == MD_REG_FIRST
 			    && size == 2 * UNITS_PER_WORD)));
 
+	  else if (VU_REG_P (regno))
+	    temp = (mode == TImode);
+
 	  else
 	    temp = 0;
 
@@ -4495,7 +4632,8 @@ override_options ()
 
   /* Save GPR registers in word_mode sized hunks.  word_mode hasn't been
      initialized yet, so we can't use that here.  */
-  gpr_mode = TARGET_64BIT ? DImode : SImode;
+  /* The R5900's general registers are 128 bits wide: save them whole.  */
+  gpr_mode = TARGET_MIPS5900 ? TImode : TARGET_64BIT ? DImode : SImode;
 }
 
 /* On the mips16, we want to allocate $24 (T_REG) before other
@@ -4595,6 +4733,7 @@ mips_debugger_offset (addr, offset)
    'M'  print high-order register of double-word register operand.
    'C'  print part of opcode for a branch condition.
    'N'  print part of opcode for a branch condition, inverted.
+   'H'  print '1' for a register of the second multiply unit.
    'S'  X is CODE_LABEL, print with prefix of "LS" (for embedded switch).
    'B'  print 'z' for EQ, 'n' for NE
    'b'  print 'n' for EQ, 'z' for NE
@@ -4792,6 +4931,13 @@ print_operand (file, op, letter)
 	abort_with_insn (op, "PRINT_OPERAND, invalid insn for %%N");
       }
 
+  else if (letter == 'H')
+    {
+      if (code == REG
+	  && (REGNO (op) == HI1_REGNUM || REGNO (op) == LO1_REGNUM))
+	putc ('1', file);
+    }
+
   else if (letter == 'S')
     {
       char buffer[100];
@@ -4851,6 +4997,11 @@ print_operand (file, op, letter)
 
   else if (letter == 'X' && GET_CODE(op) == CONST_INT)
     fprintf (file, HOST_WIDE_INT_PRINT_HEX, INTVAL (op));
+
+  else if (letter == 'X' && GET_CODE (op) == CONST_DOUBLE
+	   && GET_MODE (op) == VOIDmode)
+    fprintf (file, HOST_WIDE_INT_PRINT_DOUBLE_HEX,
+	     CONST_DOUBLE_HIGH (op), CONST_DOUBLE_LOW (op));
 
   else if (letter == 'd' && GET_CODE(op) == CONST_INT)
     fprintf (file, HOST_WIDE_INT_PRINT_DEC,
@@ -7103,6 +7254,10 @@ function_arg_pass_by_reference (cum, mode, type, named)
   if (type == NULL_TREE || mode == DImode || mode == DFmode)
     return 0;
 
+  /* An R5900 general register holds a 128-bit argument.  */
+  if (mode == TImode && TARGET_MIPS5900)
+    return 0;
+
   size = int_size_in_bytes (type);
   return size == -1 || size > UNITS_PER_WORD;
 }
@@ -7156,12 +7311,13 @@ mips_secondary_reload_class (class, mode, x, in_p)
   /* We always require a general register when copying anything to
      HILO_REGNUM, except when copying an SImode value from HILO_REGNUM
      to a general register, or when copying from register 0.  */
-  if (class == HILO_REG && regno != GP_REG_FIRST + 0)
+  if ((class == HILO_REG || class == HILO1_REG || class == HILO01_REG)
+      && regno != GP_REG_FIRST + 0)
     return ((! in_p
 	     && gp_reg_p
 	     && GET_MODE_SIZE (mode) <= GET_MODE_SIZE (SImode))
 	    ? NO_REGS : gr_regs);
-  else if (regno == HILO_REGNUM)
+  else if (regno == HILO_REGNUM || regno == HILO1_REGNUM)
     return ((in_p
 	     && class == gr_regs
 	     && GET_MODE_SIZE (mode) <= GET_MODE_SIZE (SImode))
@@ -7169,7 +7325,9 @@ mips_secondary_reload_class (class, mode, x, in_p)
 
   /* Copying from HI or LO to anywhere other than a general register
      requires a general register.  */
-  if (class == HI_REG || class == LO_REG || class == MD_REGS)
+  if (class == HI_REG || class == LO_REG || class == MD_REGS
+      || class == HI1_REG || class == LO1_REG || class == MD1_REGS
+      || class == HI01_REG || class == LO01_REG)
     {
       if (TARGET_MIPS16 && in_p)
 	{
@@ -7178,7 +7336,7 @@ mips_secondary_reload_class (class, mode, x, in_p)
 	}
       return gp_reg_p ? NO_REGS : gr_regs;
     }
-  if (MD_REG_P (regno))
+  if (MD_REG_P (regno) || MD1_REG_P (regno))
     {
       if (TARGET_MIPS16 && ! in_p)
 	{

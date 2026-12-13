@@ -1,0 +1,124 @@
+/* Definitions of target machine for GNU compiler.
+   The PlayStation 2's Emotion Engine (MIPS R5900), ELF.
+   Copyright (C) 2026 Free Software Foundation, Inc.
+
+This file is part of GNU CC.
+
+GNU CC is free software; you can redistribute it and/or modify
+it under the terms of the GNU General Public License as published by
+the Free Software Foundation; either version 2, or (at your option)
+any later version.
+
+GNU CC is distributed in the hope that it will be useful,
+but WITHOUT ANY WARRANTY; without even the implied warranty of
+MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+GNU General Public License for more details.
+
+You should have received a copy of the GNU General Public License
+along with GNU CC; see the file COPYING.  If not, write to
+the Free Software Foundation, 59 Temple Place - Suite 330,
+Boston, MA 02111-1307, USA.  */
+
+/* What `-version' lists as enabled without options: -mlong64
+   -msplit-addresses -mgas -mfp64 -mgp64 -msingle-float -m5900.  */
+#undef TARGET_DEFAULT
+#define TARGET_DEFAULT (MASK_FLOAT64 | MASK_64BIT | MASK_SINGLE_FLOAT	\
+			| MASK_MIPS5900 | MASK_SPLIT_ADDR | MASK_GAS)
+
+/* long and long long are 64 bits, pointers 32.  */
+#undef Pmode
+#define Pmode SImode
+#undef POINTER_SIZE
+#define POINTER_SIZE 32
+#undef POINTER_BOUNDARY
+#define POINTER_BOUNDARY 32
+
+/* 128-bit values are aligned on 16 bytes, and so is the stack.  */
+#undef BIGGEST_ALIGNMENT
+#define BIGGEST_ALIGNMENT 128
+#undef STACK_BOUNDARY
+#define STACK_BOUNDARY 128
+#undef MIPS_STACK_ALIGN
+#define MIPS_STACK_ALIGN(LOC) (((LOC) + 15) & ~15)
+
+/* Arguments on the stack take doubleword slots also with -mgp32.  */
+#undef PARM_BOUNDARY
+#define PARM_BOUNDARY 64
+
+/* Functions start on 8 bytes (`.align 3').  */
+#undef FUNCTION_BOUNDARY
+#define FUNCTION_BOUNDARY 64
+
+/* A HOST_WIDE_INT printed in decimal in the assembler output and the
+   dumps shows its low 32 bits, signed; in hexadecimal it shows
+   whole.  */
+#undef HOST_WIDE_INT_DEC_VALUE
+#define HOST_WIDE_INT_DEC_VALUE(X) ((HOST_WIDE_INT) (int) (X))
+
+/* Uninitialized statics go to .bss (.sbss within -G), as a label, then
+   the alignment and the size, between .section and .previous.  */
+#define ASM_OUTPUT_ALIGNED_LOCAL(STREAM, NAME, SIZE, ALIGN)		\
+  do {									\
+    fprintf (STREAM, "\t.section\t%s\n",				\
+	     ((SIZE) > 0 && (SIZE) <= mips_section_threshold		\
+	      ? ".sbss" : ".bss"));					\
+    mips_declare_object (STREAM, NAME, "", ":\n", 0);			\
+    ASM_OUTPUT_ALIGN (STREAM, floor_log2 ((ALIGN) / BITS_PER_UNIT));	\
+    ASM_OUTPUT_SKIP (STREAM, (SIZE));					\
+    fputs ("\t.previous\n", STREAM);					\
+  } while (0)
+
+/* Common symbols give their alignment in bytes.  */
+#define ASM_OUTPUT_ALIGNED_COMMON(STREAM, NAME, SIZE, ALIGN)		\
+  do {									\
+    mips_declare_object (STREAM, NAME, "\n\t.comm\t", ",%u,", (SIZE));	\
+    fprintf (STREAM, "%u\n", (ALIGN) / BITS_PER_UNIT);			\
+  } while (0)
+
+/* Loops start on 8 bytes, labels after a barrier on 4.  */
+#define LOOP_ALIGN(LABEL) 3
+#define LABEL_ALIGN_AFTER_BARRIER(LABEL) 2
+#define ASM_OUTPUT_MAX_SKIP_ALIGN(STREAM, LOG, MAX_SKIP)		\
+  fprintf (STREAM, "\t.p2align %d\n", (LOG))
+
+/* Global constructors and destructors are public functions that the
+   linker finds by name (collect2's way): no .ctors or .dtors sections.  */
+#undef ASM_OUTPUT_CONSTRUCTOR
+#undef ASM_OUTPUT_DESTRUCTOR
+
+/* main calls __main, not elf64.h's __gccmain.  */
+#undef NAME__MAIN
+#undef SYMBOL__MAIN
+
+/* Values in BLKmode wider than a word are returned in memory; a 128-bit
+   integer and the complex modes come back in registers.  */
+#undef RETURN_IN_MEMORY
+#define RETURN_IN_MEMORY(TYPE)						\
+  ((TYPE_MODE (TYPE) == BLKmode						\
+    && int_size_in_bytes (TYPE) > UNITS_PER_WORD) \
+   || int_size_in_bytes (TYPE) > 2 * UNITS_PER_WORD)
+
+/* A 128-bit integer is one .octa of its low 64 bits in hex; the
+   assembler extends it with zeros.  With 32-bit registers it is two
+   words, its low 64 bits alone.  */
+#define ASM_OUTPUT_QUADRUPLE_INT(STREAM,VALUE)				\
+  do {									\
+    if (! TARGET_64BIT)							\
+      {									\
+	ASM_OUTPUT_DOUBLE_INT (STREAM, VALUE);				\
+	break;								\
+      }									\
+    fprintf (STREAM, "\t.octa\t");					\
+    if (GET_CODE (VALUE) == CONST_INT)					\
+      print_operand (STREAM, VALUE, 'X');				\
+    else								\
+      output_addr_const (STREAM, VALUE);				\
+    fprintf (STREAM, "\n");						\
+  } while (0)
+
+/* No one-only sections: template instances and vtables are weak
+   symbols in the ordinary sections (.text, .rdata).  With
+   -ffunction-sections and -fdata-sections each function or variable
+   still gets a section of its own, .text.NAME or .data.NAME.  */
+#undef MAKE_DECL_ONE_ONLY
+#undef UNIQUE_SECTION_P
