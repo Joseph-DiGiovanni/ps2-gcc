@@ -1529,12 +1529,14 @@ do {							\
    address reg ($31) was stored.  This is needed for C++ exception
    handling.  */
 
-#define FIRST_PSEUDO_REGISTER 76
+#define FIRST_PSEUDO_REGISTER 79
 
 /* 1 for registers that have pervasive standard uses
    and are not available for the register allocator.
 
-   On the MIPS, see conventions, page D-2  */
+   On the MIPS, see conventions, page D-2.  hi1, lo1 and accum1 are not
+   fixed: loop.c's threshold for moving invariants counts them, and
+   local-alloc may put a second multiplication's clobbers there.  */
 
 #define FIXED_REGISTERS							\
 {									\
@@ -1542,7 +1544,7 @@ do {							\
   0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 1, 1, 1, 0, 1,			\
   0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,			\
   0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,			\
-  0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1					\
+  0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0			\
 }
 
 
@@ -1559,7 +1561,7 @@ do {							\
   0, 0, 0, 0, 0, 0, 0, 0, 1, 1, 1, 1, 1, 1, 0, 1,			\
   1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1,			\
   1, 1, 1, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,			\
-  1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1					\
+  1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1			\
 }
 
 
@@ -1587,10 +1589,18 @@ do {							\
 
 #define RAP_REG_NUM   75
 
+/* The R5900's second multiply/divide pipeline: hi1, lo1 and their pair.  */
+#define MD1_REG_FIRST 76
+#define MD1_REG_LAST  78
+#define MD1_REG_NUM   (MD1_REG_LAST - MD1_REG_FIRST + 1)
+
 #define AT_REGNUM	(GP_REG_FIRST + 1)
 #define HI_REGNUM	(MD_REG_FIRST + 0)
 #define LO_REGNUM	(MD_REG_FIRST + 1)
 #define HILO_REGNUM	(MD_REG_FIRST + 2)
+#define HI1_REGNUM	(MD1_REG_FIRST + 0)
+#define LO1_REGNUM	(MD1_REG_FIRST + 1)
+#define HILO1_REGNUM	(MD1_REG_FIRST + 2)
 
 /* FPSW_REGNUM is the single condition code used if mips_isa < 4.  If
    mips_isa >= 4, it should not be used, and an arbitrary ST_REG
@@ -1603,6 +1613,7 @@ do {							\
 #define FP_REG_P(REGNO) ((unsigned) ((REGNO) - FP_REG_FIRST) < FP_REG_NUM)
 #define MD_REG_P(REGNO) ((unsigned) ((REGNO) - MD_REG_FIRST) < MD_REG_NUM)
 #define ST_REG_P(REGNO) ((unsigned) ((REGNO) - ST_REG_FIRST) < ST_REG_NUM)
+#define MD1_REG_P(REGNO) ((unsigned) ((REGNO) - MD1_REG_FIRST) < MD1_REG_NUM)
 
 /* Return number of consecutive hard regs needed starting at reg REGNO
    to hold something of mode MODE.
@@ -1766,6 +1777,17 @@ enum reg_class
   HI_AND_GR_REGS,		/* union classes */
   LO_AND_GR_REGS,
   HILO_AND_GR_REGS,
+  HI1_REG,			/* R5900 hi1 register */
+  LO1_REG,			/* R5900 lo1 register */
+  HILO1_REG,			/* R5900 hilo1 register */
+  MD1_REGS,			/* R5900 pipeline 1 multiply/divide regs */
+  HI01_REG,			/* hi and hi1 */
+  LO01_REG,			/* lo and lo1 */
+  HILO01_REG,			/* hilo and hilo1 */
+  MD01_REGS,			/* hi, lo, hi1 and lo1 (`x' on the R5900) */
+  HI01_AND_GR_REGS,		/* union classes */
+  LO01_AND_GR_REGS,
+  HILO01_AND_GR_REGS,
   ST_REGS,			/* status registers (fp status) */
   ALL_REGS,			/* all registers */
   LIM_REG_CLASSES		/* max value + 1 */
@@ -1795,6 +1817,17 @@ enum reg_class
   "HI_AND_GR_REGS",							\
   "LO_AND_GR_REGS",							\
   "HILO_AND_GR_REGS",							\
+  "HI1_REG",								\
+  "LO1_REG",								\
+  "HILO1_REG",								\
+  "MD1_REGS",								\
+  "HI01_REG",								\
+  "LO01_REG",								\
+  "HILO01_REG",								\
+  "MD01_REGS",								\
+  "HI01_AND_GR_REGS",							\
+  "LO01_AND_GR_REGS",							\
+  "HILO01_AND_GR_REGS",							\
   "ST_REGS",								\
   "ALL_REGS"								\
 }
@@ -1813,21 +1846,32 @@ enum reg_class
 #define REG_CLASS_CONTENTS						\
 {									\
   { 0x00000000, 0x00000000, 0x00000000 },	/* no registers */	\
-  { 0x0003000c, 0x00000000, 0x00000000 },	/* mips16 nonarg regs */\
-  { 0x000300fc, 0x00000000, 0x00000000 },	/* mips16 registers */	\
-  { 0x01000000, 0x00000000, 0x00000000 },	/* mips16 T register */	\
-  { 0x010300fc, 0x00000000, 0x00000000 },	/* mips16 and T regs */ \
-  { 0xffffffff, 0x00000000, 0x00000000 },	/* integer registers */	\
-  { 0x00000000, 0xffffffff, 0x00000000 },	/* floating registers*/	\
+  { 0x0003000c, 0x00000000, 0x00000000 },	/* mips16 nonarg */	\
+  { 0x000300fc, 0x00000000, 0x00000000 },	/* mips16 regs */	\
+  { 0x01000000, 0x00000000, 0x00000000 },	/* mips16 T reg */	\
+  { 0x010300fc, 0x00000000, 0x00000000 },	/* mips16 and T */	\
+  { 0xffffffff, 0x00000000, 0x00000000 },	/* integer regs */	\
+  { 0x00000000, 0xffffffff, 0x00000000 },	/* floating regs */	\
   { 0x00000000, 0x00000000, 0x00000001 },	/* hi register */	\
   { 0x00000000, 0x00000000, 0x00000002 },	/* lo register */	\
   { 0x00000000, 0x00000000, 0x00000004 },	/* hilo register */	\
-  { 0x00000000, 0x00000000, 0x00000003 },	/* mul/div registers */	\
-  { 0xffffffff, 0x00000000, 0x00000001 },	/* union classes */     \
+  { 0x00000000, 0x00000000, 0x00000003 },	/* mul/div regs */	\
+  { 0xffffffff, 0x00000000, 0x00000001 },	/* union classes */	\
   { 0xffffffff, 0x00000000, 0x00000002 },				\
   { 0xffffffff, 0x00000000, 0x00000004 },				\
-  { 0x00000000, 0x00000000, 0x000007f8 },	/* status registers */	\
-  { 0xffffffff, 0xffffffff, 0x000007ff }	/* all registers */	\
+  { 0x00000000, 0x00000000, 0x00001000 },	/* hi1 register */	\
+  { 0x00000000, 0x00000000, 0x00002000 },	/* lo1 register */	\
+  { 0x00000000, 0x00000000, 0x00004000 },	/* hilo1 register */	\
+  { 0x00000000, 0x00000000, 0x00003000 },	/* mul/div 1 regs */	\
+  { 0x00000000, 0x00000000, 0x00001001 },	/* hi, hi1 */		\
+  { 0x00000000, 0x00000000, 0x00002002 },	/* lo, lo1 */		\
+  { 0x00000000, 0x00000000, 0x00004004 },	/* hilo, hilo1 */	\
+  { 0x00000000, 0x00000000, 0x00003003 },	/* hi, lo, hi1, lo1 */	\
+  { 0xffffffff, 0x00000000, 0x00001001 },	/* union classes */	\
+  { 0xffffffff, 0x00000000, 0x00002002 },				\
+  { 0xffffffff, 0x00000000, 0x00004004 },				\
+  { 0x00000000, 0x00000000, 0x000007f8 },	/* status regs */	\
+  { 0xffffffff, 0xffffffff, 0x00007fff }	/* all registers */	\
 }
 
 
@@ -1876,7 +1920,7 @@ extern enum reg_class mips_regno_to_class[];
   16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31,	\
   32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47,	\
   48, 49, 50, 51, 52, 53, 54, 55, 56, 57, 58, 59, 60, 61, 62, 63,	\
-  64, 65, 66, 67, 68, 69, 70, 71, 72, 73, 74, 75			\
+  64, 65, 66, 67, 68, 69, 70, 71, 72, 73, 74, 75, 76, 77, 78		\
 }
 
 /* ORDER_REGS_FOR_LOCAL_ALLOC is a macro which permits reg_alloc_order
@@ -3654,6 +3698,16 @@ while (0)
    met.  You should do this if the `movM' pattern's constraints do
    not allow such copying.  */
 
+/* The multiply/divide register classes, of either R5900 pipeline.  */
+
+#define MD_REG_CLASS_P(CLASS)						\
+  ((CLASS) == HI_REG || (CLASS) == LO_REG				\
+   || (CLASS) == MD_REGS || (CLASS) == HILO_REG				\
+   || (CLASS) == HI1_REG || (CLASS) == LO1_REG				\
+   || (CLASS) == MD1_REGS || (CLASS) == HILO1_REG			\
+   || (CLASS) == HI01_REG || (CLASS) == LO01_REG			\
+   || (CLASS) == HILO01_REG || (CLASS) == MD01_REGS)
+
 #define REGISTER_MOVE_COST(FROM, TO)	\
   ((FROM) == M16_REGS && GR_REG_CLASS_P (TO) ? 2			\
    : (FROM) == M16_NA_REGS && GR_REG_CLASS_P (TO) ? 2			\
@@ -3663,14 +3717,11 @@ while (0)
    : (FROM) == FP_REGS && (TO) == FP_REGS ? 2				\
    : GR_REG_CLASS_P (FROM) && (TO) == FP_REGS ? 4			\
    : (FROM) == FP_REGS && GR_REG_CLASS_P (TO) ? 4			\
-   : (((FROM) == HI_REG || (FROM) == LO_REG				\
-       || (FROM) == MD_REGS || (FROM) == HILO_REG)			\
+   : (MD_REG_CLASS_P (FROM)						\
       && ((TO) == M16_REGS || (TO) == M16_NA_REGS)) ? 6			\
-   : (((FROM) == HI_REG || (FROM) == LO_REG				\
-       || (FROM) == MD_REGS || (FROM) == HILO_REG)			\
+   : (MD_REG_CLASS_P (FROM)						\
       && GR_REG_CLASS_P (TO)) ? (TARGET_MIPS16 ? 8 : 6)			\
-   : (((TO) == HI_REG || (TO) == LO_REG					\
-       || (TO) == MD_REGS || (TO) == HILO_REG)				\
+   : (MD_REG_CLASS_P (TO)						\
       && GR_REG_CLASS_P (FROM)) ? (TARGET_MIPS16 ? 12 : 6)		\
    : (FROM) == ST_REGS && GR_REG_CLASS_P (TO) ? 4			\
    : (FROM) == FP_REGS && (TO) == ST_REGS ? 8				\
@@ -3894,6 +3945,9 @@ while (0)
   &mips_reg_names[73][0],						\
   &mips_reg_names[74][0],						\
   &mips_reg_names[75][0],						\
+  &mips_reg_names[76][0],						\
+  &mips_reg_names[77][0],						\
+  &mips_reg_names[78][0],						\
 }
 
 /* print-rtl.c can't use REGISTER_NAMES, since it depends on mips.c.
@@ -3909,7 +3963,8 @@ while (0)
   "$f16", "$f17", "$f18", "$f19", "$f20", "$f21", "$f22", "$f23",	\
   "$f24", "$f25", "$f26", "$f27", "$f28", "$f29", "$f30", "$f31",	\
   "hi",   "lo",   "accum","$fcc0","$fcc1","$fcc2","$fcc3","$fcc4",	\
-  "$fcc5","$fcc6","$fcc7","$rap"					\
+  "$fcc5","$fcc6","$fcc7","$rap",					\
+  "hi1", "lo1", "accum1"						\
 }
 
 /* If defined, a C initializer for an array of structures

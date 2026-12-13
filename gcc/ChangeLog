@@ -1,5 +1,30 @@
 2026-12-13  Joseph DiGiovanni  <good.yard7176@jdigi.net>
 
+	* config/mips/mips.h (FIRST_PSEUDO_REGISTER): 79.
+	(FIXED_REGISTERS, CALL_USED_REGISTERS, REG_ALLOC_ORDER)
+	(REGISTER_NAMES, DEBUG_REGISTER_NAMES): Add hi1, lo1 and accum1.
+	(MD1_REG_FIRST, MD1_REG_LAST, MD1_REG_NUM, HI1_REGNUM)
+	(LO1_REGNUM, HILO1_REGNUM, MD1_REG_P, MD_REG_CLASS_P): New.
+	(enum reg_class, REG_CLASS_NAMES, REG_CLASS_CONTENTS): Add the
+	classes of the second pipeline and those of both.
+	(REGISTER_MOVE_COST): Use MD_REG_CLASS_P.
+	* config/mips/mips.c (mips_reg_names, mips_sw_reg_names)
+	(mips_regno_to_class): Add hi1, lo1 and accum1.
+	(mips_fill_delay_slot): hi1 and lo1 are the hazards after a move
+	to or from the second pipeline.
+	(mips_move_1word, mips_move_2words): Move to and from hi1, lo1
+	and accum1.
+	(override_options): `x' is MD01_REGS on the R5900.  Constraint
+	letters q, u, v and w.  hi1, lo1 and accum1 take what hi, lo and
+	accum take.
+	(print_operand): Add %H.
+	(mips_secondary_reload_class): Handle the second pipeline's
+	classes.
+	* config/mips/mips.md (reload_indi, reload_outdi, reload_outsi):
+	Handle HILO1_REGNUM.
+
+2026-12-13  Joseph DiGiovanni  <good.yard7176@jdigi.net>
+
 	* config/mips/mips.c (mips_align_loops_string)
 	(mips_align_jumps_string, mips_align_funcs_string)
 	(mips_max_skip_loops_string, mips_max_skip_jumps_string)

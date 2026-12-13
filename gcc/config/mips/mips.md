@@ -5015,7 +5015,8 @@ move\\t%0,%z4\\n\\
 }")
 
 ;; Handle input reloads in DImode.
-;; This is mainly to handle reloading HILO_REGNUM.  Note that we may
+;; This is mainly to handle reloading HILO_REGNUM (or the R5900's
+;; HILO1_REGNUM, whose hi and lo are 76 and 77).  Note that we may
 ;; see it as the source or the destination, depending upon which way
 ;; reload handles the instruction.
 ;; Making the second operand TImode is a trick.  The compiler may
@@ -5035,8 +5036,12 @@ move\\t%0,%z4\\n\\
 			  ? REGNO (operands[2]) + 1
 			  : REGNO (operands[2])));
 
-  if (GET_CODE (operands[0]) == REG && REGNO (operands[0]) == HILO_REGNUM)
+  if (GET_CODE (operands[0]) == REG
+      && (REGNO (operands[0]) == HILO_REGNUM
+	  || REGNO (operands[0]) == HILO1_REGNUM))
     {
+      int hi = REGNO (operands[0]) - 2, lo = REGNO (operands[0]) - 1;
+
       if (GET_CODE (operands[1]) == MEM)
 	{
 	  rtx memword, offword, hiword, loword;
@@ -5058,28 +5063,32 @@ move\\t%0,%z4\\n\\
 	      loword = memword;
 	    }
 	  emit_move_insn (scratch, hiword);
-	  emit_move_insn (gen_rtx (REG, SImode, 64), scratch);
+	  emit_move_insn (gen_rtx (REG, SImode, hi), scratch);
 	  emit_move_insn (scratch, loword);
-	  emit_move_insn (gen_rtx (REG, SImode, 65), scratch);
+	  emit_move_insn (gen_rtx (REG, SImode, lo), scratch);
           emit_insn (gen_rtx_USE (VOIDmode, operands[0]));
 	}
       else
 	{
 	  emit_insn (gen_ashrdi3 (scratch, operands[1], GEN_INT (32)));
-	  emit_insn (gen_movdi (gen_rtx (REG, DImode, 64), scratch));
+	  emit_insn (gen_movdi (gen_rtx (REG, DImode, hi), scratch));
 	  emit_insn (gen_ashldi3 (scratch, operands[1], GEN_INT (32)));
 	  emit_insn (gen_ashrdi3 (scratch, scratch, GEN_INT (32)));
-	  emit_insn (gen_movdi (gen_rtx (REG, DImode, 65), scratch));
+	  emit_insn (gen_movdi (gen_rtx (REG, DImode, lo), scratch));
           emit_insn (gen_rtx_USE (VOIDmode, operands[0]));
 	}
       DONE;
     }
-  if (GET_CODE (operands[1]) == REG && REGNO (operands[1]) == HILO_REGNUM)
+  if (GET_CODE (operands[1]) == REG
+      && (REGNO (operands[1]) == HILO_REGNUM
+	  || REGNO (operands[1]) == HILO1_REGNUM))
     {
-      emit_insn (gen_movdi (scratch, gen_rtx (REG, DImode, 65)));
+      int hi = REGNO (operands[1]) - 2, lo = REGNO (operands[1]) - 1;
+
+      emit_insn (gen_movdi (scratch, gen_rtx (REG, DImode, lo)));
       emit_insn (gen_ashldi3 (scratch, scratch, GEN_INT (32)));
       emit_insn (gen_lshrdi3 (scratch, scratch, GEN_INT (32)));
-      emit_insn (gen_movdi (operands[0], gen_rtx (REG, DImode, 64)));
+      emit_insn (gen_movdi (operands[0], gen_rtx (REG, DImode, hi)));
       emit_insn (gen_ashldi3 (operands[0], operands[0], GEN_INT (32)));
       emit_insn (gen_iordi3 (operands[0], operands[0], scratch));
       emit_insn (gen_rtx_USE (VOIDmode, operands[1]));
@@ -5105,18 +5114,26 @@ move\\t%0,%z4\\n\\
 {
   rtx scratch = gen_rtx_REG (DImode, REGNO (operands[2]));
 
-  if (GET_CODE (operands[0]) == REG && REGNO (operands[0]) == HILO_REGNUM)
+  if (GET_CODE (operands[0]) == REG
+      && (REGNO (operands[0]) == HILO_REGNUM
+	  || REGNO (operands[0]) == HILO1_REGNUM))
     {
+      int hi = REGNO (operands[0]) - 2, lo = REGNO (operands[0]) - 1;
+
       emit_insn (gen_ashrdi3 (scratch, operands[1], GEN_INT (32)));
-      emit_insn (gen_movdi (gen_rtx (REG, DImode, 64), scratch));
+      emit_insn (gen_movdi (gen_rtx (REG, DImode, hi), scratch));
       emit_insn (gen_ashldi3 (scratch, operands[1], GEN_INT (32)));
       emit_insn (gen_ashrdi3 (scratch, scratch, GEN_INT (32)));
-      emit_insn (gen_movdi (gen_rtx (REG, DImode, 65), scratch));
+      emit_insn (gen_movdi (gen_rtx (REG, DImode, lo), scratch));
       emit_insn (gen_rtx_USE (VOIDmode, operands[0]));
       DONE;
     }
-  if (GET_CODE (operands[1]) == REG && REGNO (operands[1]) == HILO_REGNUM)
+  if (GET_CODE (operands[1]) == REG
+      && (REGNO (operands[1]) == HILO_REGNUM
+	  || REGNO (operands[1]) == HILO1_REGNUM))
     {
+      int hi = REGNO (operands[1]) - 2, lo = REGNO (operands[1]) - 1;
+
       if (GET_CODE (operands[0]) == MEM)
 	{
 	  rtx scratch, memword, offword, hiword, loword;
@@ -5137,9 +5154,9 @@ move\\t%0,%z4\\n\\
 	      hiword = offword;
 	      loword = memword;
 	    }
-	  emit_move_insn (scratch, gen_rtx (REG, SImode, 64));
+	  emit_move_insn (scratch, gen_rtx (REG, SImode, hi));
 	  emit_move_insn (hiword, scratch);
-	  emit_move_insn (scratch, gen_rtx (REG, SImode, 65));
+	  emit_move_insn (scratch, gen_rtx (REG, SImode, lo));
 	  emit_move_insn (loword, scratch);
 	  emit_insn (gen_rtx_USE (VOIDmode, operands[1]));
 	}
@@ -5149,10 +5166,10 @@ move\\t%0,%z4\\n\\
 	     and hence we can not directly move from the HILO register
 	     into it.  */
 	  rtx scratch2 = gen_rtx_REG (DImode, REGNO (operands[2]) + 1);
-	  emit_insn (gen_movdi (scratch, gen_rtx (REG, DImode, 65)));
+	  emit_insn (gen_movdi (scratch, gen_rtx (REG, DImode, lo)));
 	  emit_insn (gen_ashldi3 (scratch, scratch, GEN_INT (32)));
 	  emit_insn (gen_lshrdi3 (scratch, scratch, GEN_INT (32)));
-	  emit_insn (gen_movdi (scratch2, gen_rtx (REG, DImode, 64)));
+	  emit_insn (gen_movdi (scratch2, gen_rtx (REG, DImode, hi)));
 	  emit_insn (gen_ashldi3 (scratch2, scratch2, GEN_INT (32)));
 	  emit_insn (gen_iordi3 (scratch, scratch, scratch2));
 	  emit_insn (gen_movdi (operands[0], scratch));
@@ -5160,10 +5177,10 @@ move\\t%0,%z4\\n\\
 	}
       else
 	{
-	  emit_insn (gen_movdi (scratch, gen_rtx (REG, DImode, 65)));
+	  emit_insn (gen_movdi (scratch, gen_rtx (REG, DImode, lo)));
 	  emit_insn (gen_ashldi3 (scratch, scratch, GEN_INT (32)));
 	  emit_insn (gen_lshrdi3 (scratch, scratch, GEN_INT (32)));
-	  emit_insn (gen_movdi (operands[0], gen_rtx (REG, DImode, 64)));
+	  emit_insn (gen_movdi (operands[0], gen_rtx (REG, DImode, hi)));
 	  emit_insn (gen_ashldi3 (operands[0], operands[0], GEN_INT (32)));
 	  emit_insn (gen_iordi3 (operands[0], operands[0], scratch));
 	  emit_insn (gen_rtx_USE (VOIDmode, operands[1]));
@@ -5485,11 +5502,15 @@ move\\t%0,%z4\\n\\
   "
 {
   if (TARGET_64BIT
-      && GET_CODE (operands[0]) == REG && REGNO (operands[0]) == HILO_REGNUM)
+      && GET_CODE (operands[0]) == REG
+      && (REGNO (operands[0]) == HILO_REGNUM
+	  || REGNO (operands[0]) == HILO1_REGNUM))
     {
-      emit_insn (gen_movsi (gen_rtx (REG, SImode, 65), operands[1]));
+      int hi = REGNO (operands[0]) - 2, lo = REGNO (operands[0]) - 1;
+
+      emit_insn (gen_movsi (gen_rtx (REG, SImode, lo), operands[1]));
       emit_insn (gen_ashrsi3 (operands[2], operands[1], GEN_INT (31)));
-      emit_insn (gen_movsi (gen_rtx (REG, SImode, 64), operands[2]));
+      emit_insn (gen_movsi (gen_rtx (REG, SImode, hi), operands[2]));
       emit_insn (gen_rtx_USE (VOIDmode, operands[0]));
       DONE;
     }

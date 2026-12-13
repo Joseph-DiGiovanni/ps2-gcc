@@ -335,7 +335,7 @@ char mips_reg_names[][8] =
  "$f16", "$f17", "$f18", "$f19", "$f20", "$f21", "$f22", "$f23",
  "$f24", "$f25", "$f26", "$f27", "$f28", "$f29", "$f30", "$f31",
  "hi",   "lo",   "accum","$fcc0","$fcc1","$fcc2","$fcc3","$fcc4",
- "$fcc5","$fcc6","$fcc7","$rap"
+ "$fcc5","$fcc6","$fcc7","$rap", "hi1", "lo1", "accum1"
 };
 
 /* Mips software names for the registers, used to overwrite the
@@ -352,7 +352,7 @@ char mips_sw_reg_names[][8] =
   "$f16", "$f17", "$f18", "$f19", "$f20", "$f21", "$f22", "$f23",
   "$f24", "$f25", "$f26", "$f27", "$f28", "$f29", "$f30", "$f31",
   "hi",   "lo",   "accum","$fcc0","$fcc1","$fcc2","$fcc3","$fcc4",
-  "$fcc5","$fcc6","$fcc7","$rap"
+  "$fcc5","$fcc6","$fcc7","$rap", "hi1", "lo1", "accum1"
 };
 
 /* Map hard register number to register class */
@@ -376,7 +376,8 @@ enum reg_class mips_regno_to_class[] =
   FP_REGS,	FP_REGS,	FP_REGS,	FP_REGS,
   HI_REG,	LO_REG,		HILO_REG,	ST_REGS,
   ST_REGS,	ST_REGS,	ST_REGS,	ST_REGS,
-  ST_REGS,	ST_REGS,	ST_REGS,	GR_REGS
+  ST_REGS,	ST_REGS,	ST_REGS,	GR_REGS,
+  HI1_REG,	LO1_REG,	HILO1_REG
 };
 
 /* Map register constraint character to register class.  */
@@ -1504,8 +1505,15 @@ mips_fill_delay_slot (ret, type, operands, cur_insn)
 
   if (type == DELAY_HILO)
     {
-      mips_load_reg3 = gen_rtx (REG, SImode, MD_REG_FIRST);
-      mips_load_reg4 = gen_rtx (REG, SImode, MD_REG_FIRST+1);
+      /* After mtlo1 (or mflo1) only hi1 and lo1 are hazards: a single
+	 `#nop' separates `mtlo1 $0' from a following `mtlo $0'.  */
+      int md = ((MD1_REG_P (REGNO (set_reg))
+		 || (GET_CODE (operands[1]) == REG
+		     && MD1_REG_P (REGNO (operands[1]))))
+		? MD1_REG_FIRST : MD_REG_FIRST);
+
+      mips_load_reg3 = gen_rtx (REG, SImode, md);
+      mips_load_reg4 = gen_rtx (REG, SImode, md + 1);
     }
   else
     {
@@ -1725,13 +1733,15 @@ mips_move_1word (operands, insn, unsignedp)
 	      if (GP_REG_P (regno1))
 		ret = "move\t%0,%1";
 
-	      else if (MD_REG_P (regno1))
+	      else if (MD_REG_P (regno1) || MD1_REG_P (regno1))
 		{
 		  delay = DELAY_HILO;
-		  if (regno1 != HILO_REGNUM)
-		    ret = "mf%1\t%0";
-		  else
+		  if (regno1 == HILO_REGNUM)
 		    ret = "mflo\t%0";
+		  else if (regno1 == HILO1_REGNUM)
+		    ret = "mflo1\t%0";
+		  else
+		    ret = "mf%1\t%0";
 		}
 
 	      else if (ST_REG_P (regno1) && mips_isa >= 4)
@@ -1760,12 +1770,13 @@ mips_move_1word (operands, insn, unsignedp)
 		ret = "mov.s\t%0,%1";
 	    }
 
-	  else if (MD_REG_P (regno0))
+	  else if (MD_REG_P (regno0) || MD1_REG_P (regno0))
 	    {
 	      if (GP_REG_P (regno1))
 		{
 		  delay = DELAY_HILO;
-		  if (regno0 != HILO_REGNUM && ! TARGET_MIPS16)
+		  if (regno0 != HILO_REGNUM && regno0 != HILO1_REGNUM
+		      && ! TARGET_MIPS16)
 		    ret = "mt%0\t%1";
 		}
 	    }
@@ -1850,7 +1861,7 @@ mips_move_1word (operands, insn, unsignedp)
 		  ret = "mtc1\t%z1,%0";
 		}
 
-	      else if (MD_REG_P (regno0))
+	      else if (MD_REG_P (regno0) || MD1_REG_P (regno0))
 		{
 		  delay = DELAY_HILO;
 		  ret = "mt%0\t%.";
@@ -2169,26 +2180,28 @@ mips_move_2words (operands, insn)
 		ret = "mfc1\t%L0,%1\n\tmfc1\t%M0,%D1";
 	    }
 
-	  else if (MD_REG_P (regno0) && GP_REG_P (regno1) && !TARGET_MIPS16)
+	  else if ((MD_REG_P (regno0) || MD1_REG_P (regno0))
+		   && GP_REG_P (regno1) && !TARGET_MIPS16)
 	    {
 	      delay = DELAY_HILO;
 	      if (TARGET_64BIT)
 		{
-		  if (regno0 != HILO_REGNUM)
+		  if (regno0 != HILO_REGNUM && regno0 != HILO1_REGNUM)
 		    ret = "mt%0\t%1";
 		  else if (regno1 == 0)
-		    ret = "mtlo\t%.\n\tmthi\t%.";
+		    ret = (regno0 == HILO_REGNUM
+			   ? "mtlo\t%.\n\tmthi\t%." : "mtlo1\t%.\n\tmthi1\t%.");
 		}
 	      else
 		ret = "mthi\t%M1\n\tmtlo\t%L1";
 	    }
 
-	  else if (GP_REG_P (regno0) && MD_REG_P (regno1))
+	  else if (GP_REG_P (regno0) && (MD_REG_P (regno1) || MD1_REG_P (regno1)))
 	    {
 	      delay = DELAY_HILO;
 	      if (TARGET_64BIT)
 		{
-		  if (regno1 != HILO_REGNUM)
+		  if (regno1 != HILO_REGNUM && regno1 != HILO1_REGNUM)
 		    ret = "mf%1\t%0";
 		}
 	      else
@@ -2281,11 +2294,13 @@ mips_move_2words (operands, insn)
 			? "li.d\t%0,%1"
 			: "mtc1\t%.,%0\n\tmtc1\t%.,%D0"));
 	    }
-	  else if (MD_REG_P (regno0))
+	  else if (MD_REG_P (regno0) || MD1_REG_P (regno0))
 	    {
 	      delay = DELAY_HILO;
 	      ret =  (regno0 == HILO_REGNUM
 		      ? "mtlo\t%.\n\tmthi\t%."
+		      : regno0 == HILO1_REGNUM
+		      ? "mtlo1\t%.\n\tmthi1\t%."
 		      : "mt%0\t%.\n");
 	    }
 	}
@@ -4504,10 +4519,17 @@ override_options ()
   mips_char_to_class['h'] = HI_REG;
   mips_char_to_class['l'] = LO_REG;
   mips_char_to_class['a'] = HILO_REG;
-  mips_char_to_class['x'] = MD_REGS;
+  /* On the R5900 the moves' `x' alternatives take both pipelines:
+     `mtlo1 $0' and `mflo1 $4' are movsi_internal2's alternatives 11
+     and 12, `mfhi1' is movdi_internal2's 10.  */
+  mips_char_to_class['x'] = TARGET_MIPS5900 ? MD01_REGS : MD_REGS;
   mips_char_to_class['b'] = ALL_REGS;
   mips_char_to_class['y'] = GR_REGS;
   mips_char_to_class['z'] = ST_REGS;
+  mips_char_to_class['q'] = HI1_REG;
+  mips_char_to_class['u'] = LO1_REG;
+  mips_char_to_class['v'] = HILO1_REG;
+  mips_char_to_class['w'] = MD1_REGS;
 
   /* Set up array to map GCC register number to debug register number.
      Ignore the special purpose register numbers.  */
@@ -4560,10 +4582,13 @@ override_options ()
 			|| (TARGET_DEBUG_H_MODE && class == MODE_INT))
 		    && (! TARGET_SINGLE_FLOAT || size <= 4));
 
-	  else if (MD_REG_P (regno))
+	  /* hi1, lo1 and accum1 take what hi, lo and accum take, so that
+	     local-alloc can put the clobbers of a second multiplication
+	     there (`mult1').  */
+	  else if (MD_REG_P (regno) || MD1_REG_P (regno))
 	    temp = (class == MODE_INT
 		    && (size <= UNITS_PER_WORD
-			|| (regno == MD_REG_FIRST
+			|| ((regno == MD_REG_FIRST || regno == MD1_REG_FIRST)
 			    && size == 2 * UNITS_PER_WORD)));
 
 	  else
@@ -4675,6 +4700,7 @@ mips_debugger_offset (addr, offset)
    'M'  print high-order register of double-word register operand.
    'C'  print part of opcode for a branch condition.
    'N'  print part of opcode for a branch condition, inverted.
+   'H'  print '1' for a register of the second multiply unit.
    'S'  X is CODE_LABEL, print with prefix of "LS" (for embedded switch).
    'B'  print 'z' for EQ, 'n' for NE
    'b'  print 'n' for EQ, 'z' for NE
@@ -4871,6 +4897,13 @@ print_operand (file, op, letter)
       default:
 	abort_with_insn (op, "PRINT_OPERAND, invalid insn for %%N");
       }
+
+  else if (letter == 'H')
+    {
+      if (code == REG
+	  && (REGNO (op) == HI1_REGNUM || REGNO (op) == LO1_REGNUM))
+	putc ('1', file);
+    }
 
   else if (letter == 'S')
     {
@@ -7233,12 +7266,13 @@ mips_secondary_reload_class (class, mode, x, in_p)
   /* We always require a general register when copying anything to
      HILO_REGNUM, except when copying an SImode value from HILO_REGNUM
      to a general register, or when copying from register 0.  */
-  if (class == HILO_REG && regno != GP_REG_FIRST + 0)
+  if ((class == HILO_REG || class == HILO1_REG || class == HILO01_REG)
+      && regno != GP_REG_FIRST + 0)
     return ((! in_p
 	     && gp_reg_p
 	     && GET_MODE_SIZE (mode) <= GET_MODE_SIZE (SImode))
 	    ? NO_REGS : gr_regs);
-  else if (regno == HILO_REGNUM)
+  else if (regno == HILO_REGNUM || regno == HILO1_REGNUM)
     return ((in_p
 	     && class == gr_regs
 	     && GET_MODE_SIZE (mode) <= GET_MODE_SIZE (SImode))
@@ -7246,7 +7280,9 @@ mips_secondary_reload_class (class, mode, x, in_p)
 
   /* Copying from HI or LO to anywhere other than a general register
      requires a general register.  */
-  if (class == HI_REG || class == LO_REG || class == MD_REGS)
+  if (class == HI_REG || class == LO_REG || class == MD_REGS
+      || class == HI1_REG || class == LO1_REG || class == MD1_REGS
+      || class == HI01_REG || class == LO01_REG || class == MD01_REGS)
     {
       if (TARGET_MIPS16 && in_p)
 	{
@@ -7255,7 +7291,7 @@ mips_secondary_reload_class (class, mode, x, in_p)
 	}
       return gp_reg_p ? NO_REGS : gr_regs;
     }
-  if (MD_REG_P (regno))
+  if (MD_REG_P (regno) || MD1_REG_P (regno))
     {
       if (TARGET_MIPS16 && ! in_p)
 	{
