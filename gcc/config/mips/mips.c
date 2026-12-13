@@ -221,6 +221,11 @@ int mips16;
    just a way to avoid using up another bit in target_flags.  */
 const char *mips_no_mips16_string;
 
+/* This is only used to determine if an type size setting option was
+   explicitly specified (-mlong64, -mint64, -mlong32).  The specs
+   set this option if such an option is used.  */
+const char *mips_explicit_type_size_string;
+
 /* Whether we are generating mips16 hard float code.  In mips16 mode
    we always set TARGET_SOFT_FLOAT; this variable is nonzero if
    -msoft-float was not specified by the user, which means that we
@@ -4034,6 +4039,11 @@ override_options ()
     target_flags &= ~(TARGET_DEFAULT&(MASK_SOFT_FLOAT|MASK_SINGLE_FLOAT));
 #endif
 
+  /* With soft float the R5900 has no floating point registers to make
+     64 bits wide.  */
+  if (TARGET_SOFT_FLOAT && TARGET_MIPS5900)
+    target_flags &= ~MASK_FLOAT64;
+
   /* Get the architectural level.  */
   if (mips_isa_string == 0)
     mips_isa = MIPS_ISA_DEFAULT;
@@ -4122,10 +4132,12 @@ override_options ()
   if (mips_abi == ABI_32)
     target_flags &= ~ (MASK_FLOAT64|MASK_64BIT);
 
-  /* In the EABI in 64 bit mode, longs and pointers are 64 bits.  Likewise
-   for the SGI Irix6 N64 ABI.  */
-  if ((mips_abi == ABI_EABI && TARGET_64BIT)
-      || mips_abi == ABI_64)
+  /* If no type size setting options (-mlong64,-mint64,-mlong32) were used
+     then set the type sizes.  In the EABI in 64 bit mode, longs and
+     pointers are 64 bits.  Likewise for the SGI Irix6 N64 ABI.  */
+  if (mips_explicit_type_size_string == NULL
+      && ((mips_abi == ABI_EABI && TARGET_64BIT)
+	  || mips_abi == ABI_64))
     target_flags |= MASK_LONG64;
 
   /* ??? This doesn't work yet, so don't let people try to use it.  */
@@ -4230,6 +4242,8 @@ override_options ()
 	case '5':
 	  if (!strcmp (p, "5000") || !strcmp (p, "5k") || !strcmp (p, "5K"))
 	    mips_cpu = PROCESSOR_R5000;
+	  else if (!strcmp (p, "5900"))
+	    mips_cpu = PROCESSOR_R5900;
 	  break;
 
 	case '6':
