@@ -1,5 +1,11 @@
 2026-12-13  Joseph DiGiovanni  <good.yard7176@jdigi.net>
 
+	* function.c (assign_stack_temp_for_type): Round the size of a
+	BLKmode slot to the alignment in bytes, not bits (Jeff Law,
+	1999-09-07).
+
+2026-12-13  Joseph DiGiovanni  <good.yard7176@jdigi.net>
+
 	* function.c (assign_parms): Locate a parameter that arrives on
 	the stack, and make its stack slot, in its promoted mode
 	(Andreas Schwab, 1999-03-27).
