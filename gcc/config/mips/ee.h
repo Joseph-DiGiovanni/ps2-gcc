@@ -83,6 +83,9 @@ Boston, MA 02111-1307, USA.  */
     fprintf (STREAM, "%u\n", (ALIGN) / BITS_PER_UNIT);			\
   } while (0)
 
+/* Unroll loops up to 20 insns only.  */
+#define MAX_UNROLLED_INSNS 20
+
 /* Loops start on 8 bytes, labels after a barrier on 4.  */
 #define LOOP_ALIGN(LABEL) 3
 #define LABEL_ALIGN_AFTER_BARRIER(LABEL) 2

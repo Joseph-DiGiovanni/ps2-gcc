@@ -1,5 +1,9 @@
 2026-12-13  Joseph DiGiovanni  <good.yard7176@jdigi.net>
 
+	* config/mips/ee.h (MAX_UNROLLED_INSNS): Define.
+
+2026-12-13  Joseph DiGiovanni  <good.yard7176@jdigi.net>
+
 	* config/mips/mips.md (leasi, leadi): Remove.
 
 2026-12-13  Joseph DiGiovanni  <good.yard7176@jdigi.net>
