@@ -3567,6 +3567,12 @@ then
   esac
 fi
 
+# Some targets need a HOST_WIDE_INT of 64 bits, even on a 32-bit host.
+if test x$need_64bit_hwint = xyes
+then
+  AC_DEFINE(NEED_64BIT_HOST_WIDE_INT)
+fi
+
 # Handle cpp installation.
 if test x$enable_cpp != xno
 then

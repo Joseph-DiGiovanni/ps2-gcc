@@ -1,5 +1,21 @@
 2026-12-13  Joseph DiGiovanni  <good.yard7176@jdigi.net>
 
+	* configure.in (NEED_64BIT_HOST_WIDE_INT): Define if
+	need_64bit_hwint is set.
+	* acconfig.h (NEED_64BIT_HOST_WIDE_INT): New.
+	* configure, config.in: Regenerate.
+	* hwint.h (HOST_BITS_PER_WIDE_INT, HOST_WIDE_INT): 64 bits, long
+	long, if NEED_64BIT_HOST_WIDE_INT is defined and long is narrower.
+	(HOST_WIDE_INT_DEC_VALUE): New macro.
+	* dbxout.c, dwarf2out.c, final.c, genattrtab.c, genemit.c,
+	genpeep.c, genrecog.c, loop.c, print-rtl.c, sdbout.c, unroll.c,
+	config/mips/mips.c: Print HOST_WIDE_INT_DEC_VALUE of each value
+	printed with HOST_WIDE_INT_PRINT_DEC.
+	* emit-rtl.c (init_emit_once): Clear every word of the floating
+	CONST_DOUBLEs before copying the value in.
+
+2026-12-13  Joseph DiGiovanni  <good.yard7176@jdigi.net>
+
 	* configure.in (BUILD_INFO): New substitution, `info' if makeinfo
 	is installed, else empty.
 	* configure: Regenerate.
