@@ -1,5 +1,11 @@
 2026-12-13  Joseph DiGiovanni  <good.yard7176@jdigi.net>
 
+	* config/mips/mips.c (simple_memory_operand): Accept a small
+	symbol (SYMBOL_REF_FLAG) unless -membedded-pic or -membedded-data;
+	reject a symbol plus an offset.
+
+2026-12-13  Joseph DiGiovanni  <good.yard7176@jdigi.net>
+
 	* config/mips/mips.c (expand_block_move): Keep a 16-byte alignment
 	on the R5900, take any other above a word as a word.
 	(output_block_move): Use lq/sq for 16 aligned bytes on the R5900.
