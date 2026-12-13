@@ -3015,6 +3015,18 @@
    (set_attr "mode"	"SF")
    (set_attr "length"	"1")])
 
+;; The R5900's rsqrt.s divides any register by a square root.
+
+(define_insn ""
+  [(set (match_operand:SF 0 "register_operand" "=f")
+	(div:SF (match_operand:SF 1 "register_operand" "f")
+		(sqrt:SF (match_operand:SF 2 "register_operand" "f"))))]
+  "TARGET_MIPS5900 && TARGET_HARD_FLOAT && flag_fast_math"
+  "rsqrt.s\\t%0,%1,%2"
+  [(set_attr "type"	"fsqrt")
+   (set_attr "mode"	"SF")
+   (set_attr "length"	"1")])
+
 
 ;;
 ;;  ....................
@@ -3084,6 +3096,32 @@
   "TARGET_HARD_FLOAT"
   "abs.s\\t%0,%1"
   [(set_attr "type"	"fabs")
+   (set_attr "mode"	"SF")
+   (set_attr "length"	"1")])
+
+;; The R5900's min.s and max.s.  `a <? b' and `a >? b' expand to these.
+
+(define_insn "minsf3"
+  [(set (match_operand:SF 0 "register_operand" "=f")
+	(if_then_else (lt:SF (match_operand:SF 1 "register_operand" "f")
+			     (match_operand:SF 2 "register_operand" "f"))
+		      (match_dup 1)
+		      (match_dup 2)))]
+  "TARGET_MIPS5900 && TARGET_HARD_FLOAT"
+  "min.s\\t%0,%1,%2"
+  [(set_attr "type"	"move")
+   (set_attr "mode"	"SF")
+   (set_attr "length"	"1")])
+
+(define_insn "maxsf3"
+  [(set (match_operand:SF 0 "register_operand" "=f")
+	(if_then_else (gt:SF (match_operand:SF 1 "register_operand" "f")
+			     (match_operand:SF 2 "register_operand" "f"))
+		      (match_dup 1)
+		      (match_dup 2)))]
+  "TARGET_MIPS5900 && TARGET_HARD_FLOAT"
+  "max.s\\t%0,%1,%2"
+  [(set_attr "type"	"move")
    (set_attr "mode"	"SF")
    (set_attr "length"	"1")])
 
@@ -4339,10 +4377,12 @@ move\\t%0,%z4\\n\\
 {
   rtx xoperands[10];
 
+  /* The R5900 has no trunc.w.s; its cvt.w.s rounds towards zero.  */
   if (which_alternative == 1)
-    return \"trunc.w.s %0,%1,%2\";
+    return TARGET_MIPS5900 ? \"cvt.w.s %0,%1\" : \"trunc.w.s %0,%1,%2\";
 
-  output_asm_insn (\"trunc.w.s %3,%1,%2\", operands);
+  output_asm_insn (TARGET_MIPS5900 ? \"cvt.w.s %3,%1\" : \"trunc.w.s %3,%1,%2\",
+		   operands);
 
   xoperands[0] = operands[0];
   xoperands[1] = operands[3];
@@ -4572,7 +4612,7 @@ move\\t%0,%z4\\n\\
 (define_expand "fixuns_truncsfsi2"
   [(set (match_operand:SI 0 "register_operand" "")
 	(unsigned_fix:SI (match_operand:SF 1 "register_operand" "")))]
-  "TARGET_HARD_FLOAT"
+  "TARGET_HARD_FLOAT && !TARGET_MIPS5900"
   "
 {
   rtx reg1 = gen_reg_rtx (SFmode);
@@ -6301,6 +6341,7 @@ move\\t%0,%z4\\n\\
   [(set (match_operand:DF 0 "nonimmediate_operand" "=d,d,d,R,To")
 	(match_operand:DF 1 "general_operand" "dG,R,ToF,d,d"))]
   "(TARGET_SOFT_FLOAT || TARGET_SINGLE_FLOAT) && !TARGET_MIPS16
+   && !TARGET_64BIT
    && (register_operand (operands[0], DFmode)
        || register_operand (operands[1], DFmode)
        || (GET_CODE (operands[1]) == CONST_INT && INTVAL (operands[1]) == 0)
@@ -6309,6 +6350,22 @@ move\\t%0,%z4\\n\\
   [(set_attr "type"	"move,load,load,store,store")
    (set_attr "mode"	"DF")
    (set_attr "length"	"2,2,4,2,4")])
+
+;; With 64-bit registers a double in general registers moves with one
+;; instruction.
+(define_insn "movdf_internal2a"
+  [(set (match_operand:DF 0 "nonimmediate_operand" "=d,d,d,R,To")
+	(match_operand:DF 1 "general_operand" "dG,R,ToF,d,d"))]
+  "(TARGET_SOFT_FLOAT || TARGET_SINGLE_FLOAT) && !TARGET_MIPS16
+   && TARGET_64BIT
+   && (register_operand (operands[0], DFmode)
+       || register_operand (operands[1], DFmode)
+       || (GET_CODE (operands[1]) == CONST_INT && INTVAL (operands[1]) == 0)
+       || operands[1] == CONST0_RTX (DFmode))"
+  "* return mips_move_2words (operands, insn); "
+  [(set_attr "type"	"move,load,load,store,store")
+   (set_attr "mode"	"DF")
+   (set_attr "length"	"1,1,2,1,2")])
 
 (define_insn ""
   [(set (match_operand:DF 0 "nonimmediate_operand" "=d,y,d,d,d,R,To")
@@ -10243,7 +10300,7 @@ move\\t%0,%z4\\n\\
 			  (const_int 0)])
 	 (match_operand:SI 2 "reg_or_0_operand" "dJ,0")
 	 (match_operand:SI 3 "reg_or_0_operand" "0,dJ")))]
-  "mips_isa >= 4"
+  "mips_isa >= 4 || TARGET_MIPS5900"
   "@
     mov%B4\\t%0,%z2,%1
     mov%b4\\t%0,%z3,%1"
@@ -10258,7 +10315,7 @@ move\\t%0,%z4\\n\\
 			  (const_int 0)])
 	 (match_operand:SI 2 "reg_or_0_operand" "dJ,0")
 	 (match_operand:SI 3 "reg_or_0_operand" "0,dJ")))]
-  "mips_isa >= 4"
+  "mips_isa >= 4 || TARGET_MIPS5900"
   "@
     mov%B4\\t%0,%z2,%1
     mov%b4\\t%0,%z3,%1"
@@ -10289,7 +10346,7 @@ move\\t%0,%z4\\n\\
 			  (const_int 0)])
 	 (match_operand:DI 2 "se_reg_or_0_operand" "dJ,0")
 	 (match_operand:DI 3 "se_reg_or_0_operand" "0,dJ")))]
-  "mips_isa >= 4"
+  "mips_isa >= 4 || TARGET_MIPS5900"
   "@
     mov%B4\\t%0,%z2,%1
     mov%b4\\t%0,%z3,%1"
@@ -10304,7 +10361,7 @@ move\\t%0,%z4\\n\\
 			  (const_int 0)])
 	 (match_operand:DI 2 "se_reg_or_0_operand" "dJ,0")
 	 (match_operand:DI 3 "se_reg_or_0_operand" "0,dJ")))]
-  "mips_isa >= 4"
+  "mips_isa >= 4 || TARGET_MIPS5900"
   "@
     mov%B4\\t%0,%z2,%1
     mov%b4\\t%0,%z3,%1"
@@ -10397,9 +10454,13 @@ move\\t%0,%z4\\n\\
 	(if_then_else:SI (match_dup 5)
 			 (match_operand:SI 2 "reg_or_0_operand" "")
 			 (match_operand:SI 3 "reg_or_0_operand" "")))]
-  "mips_isa >= 4"
+  "mips_isa >= 4 || TARGET_MIPS5900"
   "
 {
+  /* The R5900 has movn and movz but no movt or movf.  */
+  if (TARGET_MIPS5900
+      && GET_MODE_CLASS (GET_MODE (branch_cmp[0])) == MODE_FLOAT)
+    FAIL;
   gen_conditional_move (operands);
   DONE;
 }")
@@ -10410,9 +10471,12 @@ move\\t%0,%z4\\n\\
 	(if_then_else:DI (match_dup 5)
 			 (match_operand:DI 2 "se_reg_or_0_operand" "")
 			 (match_operand:DI 3 "se_reg_or_0_operand" "")))]
-  "mips_isa >= 4"
+  "mips_isa >= 4 || TARGET_MIPS5900"
   "
 {
+  if (TARGET_MIPS5900
+      && GET_MODE_CLASS (GET_MODE (branch_cmp[0])) == MODE_FLOAT)
+    FAIL;
   gen_conditional_move (operands);
   DONE;
 }")
