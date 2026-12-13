@@ -2463,7 +2463,9 @@ find_reloads (insn, replace, ind_levels, live_known, reload_reg_p)
   int goal_alternative_swapped;
   int best;
   int commutative;
+#ifndef RELOAD_SINGLES_SHARE_GROUP_REGS
   int changed;
+#endif
   char operands_match[MAX_RECOG_OPERANDS][MAX_RECOG_OPERANDS];
   rtx substed_operand[MAX_RECOG_OPERANDS];
   rtx body = PATTERN (insn);
@@ -4196,6 +4198,7 @@ find_reloads (insn, replace, ind_levels, live_known, reload_reg_p)
 	    reload_in[j] = 0;
 	  }
 
+#ifndef RELOAD_SINGLES_SHARE_GROUP_REGS
   /* Set which reloads must use registers not used in any group.  Start
      with those that conflict with a group and then include ones that
      conflict with ones that are already known to conflict with a group.  */
@@ -4256,6 +4259,7 @@ find_reloads (insn, replace, ind_levels, live_known, reload_reg_p)
 		}
 	}
     }
+#endif /* ! RELOAD_SINGLES_SHARE_GROUP_REGS */
 
 #else /* no REGISTER_CONSTRAINTS */
   int noperands;
