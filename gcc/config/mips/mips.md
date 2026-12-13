@@ -9748,6 +9748,13 @@ move\\t%0,%z4\\n\\
     }
 }")
 
+;; Reserved insn codes.
+(define_insn ""
+  [(unspec_volatile [(const_int 0)] 109)]
+  "0"
+  ""
+  [(set_attr "length"	"0")])
+
 ;; Trivial return.  Make it look like a normal return insn as that
 ;; allows jump optimizations to work better .
 (define_insn "return"
@@ -9968,6 +9975,28 @@ move\\t%0,%z4\\n\\
   [(set_attr "type"	"call")
    (set_attr "mode"	"none")
    (set_attr "length"	"2")])
+
+;; Reserved insn codes.
+(define_insn ""
+  [(unspec_volatile [(const_int 0)] 110)]
+  "0"
+  ""
+  [(set_attr "length"	"0")])
+
+(define_insn ""
+  [(unspec_volatile [(const_int 0)] 111)]
+  "0"
+  ""
+  [(set_attr "length"	"0")])
+
+(define_insn "sibcall_internal1"
+  [(call (mem (match_operand 0 "call_insn_operand" "i"))
+	 (match_operand 1 "" "i"))]
+  "!TARGET_ABICALLS && !TARGET_LONG_CALLS"
+  "%*j\\t%0"
+  [(set_attr "type"	"call")
+   (set_attr "mode"	"none")
+   (set_attr "length"	"1")])
 
 ;; calls.c now passes a fourth argument, make saber happy
 
@@ -10264,6 +10293,29 @@ move\\t%0,%z4\\n\\
 ;;
 ;;  ....................
 ;;
+
+;; Reserved insn codes.
+(define_insn ""
+  [(unspec_volatile [(const_int 0)] 113)]
+  "0"
+  ""
+  [(set_attr "length"	"0")])
+
+(define_insn ""
+  [(unspec_volatile [(const_int 0)] 114)]
+  "0"
+  ""
+  [(set_attr "length"	"0")])
+
+(define_insn "sibcall_value_internal1"
+  [(set (match_operand 0 "register_operand" "=df")
+        (call (mem (match_operand 1 "call_insn_operand" "i"))
+              (match_operand 2 "" "i")))]
+  "!TARGET_ABICALLS && !TARGET_LONG_CALLS"
+  "%*j\\t%1"
+  [(set_attr "type"	"call")
+   (set_attr "mode"	"none")
+   (set_attr "length"	"1")])
 
 (define_insn "nop"
   [(const_int 0)]

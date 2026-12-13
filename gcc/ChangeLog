@@ -1,5 +1,11 @@
 2026-12-13  Joseph DiGiovanni  <good.yard7176@jdigi.net>
 
+	* config/mips/mips.md (sibcall_internal1, sibcall_value_internal1):
+	New patterns.
+	Reserve insn codes near the calls.
+
+2026-12-13  Joseph DiGiovanni  <good.yard7176@jdigi.net>
+
 	* config/mips/mips.md (minsf3, maxsf3, R5900 rsqrt.s): New R5900
 	patterns.
 	(movsicc, movdicc): Also on the R5900, failing there for floating
