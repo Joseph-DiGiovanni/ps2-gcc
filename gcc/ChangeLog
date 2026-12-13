@@ -1,5 +1,15 @@
 2026-12-13  Joseph DiGiovanni  <good.yard7176@jdigi.net>
 
+	* expr.c (check_max_integer_computation_mode): Allow every integer
+	conversion.  Strip the NOPs first, from Jason Merrill's change of
+	1999-06-23.
+	(expand_expr): Check only a mode different from the expression's, from
+	the same change; allow RTL_EXPRs, from Gavin Romig-Koch's change of
+	1999-06-25.
+	* config/mips/ee.h (MAX_INTEGER_COMPUTATION_MODE): Define.
+
+2026-12-13  Joseph DiGiovanni  <good.yard7176@jdigi.net>
+
 	* config/mips/ee.h (MAX_UNROLLED_INSNS): Define.
 
 2026-12-13  Joseph DiGiovanni  <good.yard7176@jdigi.net>

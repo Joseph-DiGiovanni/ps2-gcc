@@ -25,7 +25,10 @@ Boston, MA 02111-1307, USA.  */
 #define TARGET_DEFAULT (MASK_FLOAT64 | MASK_64BIT | MASK_SINGLE_FLOAT	\
 			| MASK_MIPS5900 | MASK_SPLIT_ADDR | MASK_GAS)
 
-/* long and long long are 64 bits, pointers 32.  */
+/* long and long long are 64 bits, pointers 32.  Integers of 128 bits
+   (TImode, mode (TI)) can be moved; arithmetic on them is an error.  */
+#define MAX_INTEGER_COMPUTATION_MODE DImode
+
 #undef Pmode
 #define Pmode SImode
 #undef POINTER_SIZE
