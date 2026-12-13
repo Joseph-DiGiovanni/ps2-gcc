@@ -1,5 +1,14 @@
 2026-12-13  Joseph DiGiovanni  <good.yard7176@jdigi.net>
 
+	* config/mips/mips.h (enum processor_type): Add PROCESSOR_R5400.
+	* config/mips/mips.c (override_options): Accept -mcpu=r5400.
+	* config/mips/mips.md (cpu): Add r5400.
+	(memory, imuldiv, adder, mult, divide): Handle the r5400.
+	(alu_5400): New function unit.
+	* invoke.texi: Document -mcpu=r5400.
+
+2026-12-13  Joseph DiGiovanni  <good.yard7176@jdigi.net>
+
 	* config/mips/mips.md (memory, imuldiv, adder, mult, divide): Not
 	for the R5900, but loads, which take 2 cycles, and double-precision
 	multiplies, divides and square roots.
