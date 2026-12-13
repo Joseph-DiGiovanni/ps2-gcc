@@ -1,5 +1,10 @@
 2026-12-13  Joseph DiGiovanni  <good.yard7176@jdigi.net>
 
+	* config/mips/mips.h (GO_IF_LEGITIMATE_ADDRESS): Accept a SUBREG of
+	a base register, and of an offset.
+
+2026-12-13  Joseph DiGiovanni  <good.yard7176@jdigi.net>
+
 	* config/mips/mips.c (simple_memory_operand): Accept a small
 	symbol (SYMBOL_REF_FLAG) unless -membedded-pic or -membedded-data;
 	reject a symbol plus an offset.
