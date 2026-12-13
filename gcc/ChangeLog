@@ -1,5 +1,24 @@
 2026-12-13  Joseph DiGiovanni  <good.yard7176@jdigi.net>
 
+	* config/mips/mips.c (mips_align_loops_string)
+	(mips_align_jumps_string, mips_align_funcs_string)
+	(mips_max_skip_loops_string, mips_max_skip_jumps_string)
+	(mips_max_skip_funcs_string, mips_align_loops, mips_align_jumps)
+	(mips_align_funcs, mips_max_skip_loops, mips_max_skip_jumps)
+	(mips_max_skip_funcs): New.
+	(override_options): Check them.
+	* config/mips/mips.h: Declare them.
+	(TARGET_OPTIONS): Add -malign-* and -mmax-skip-*.
+	* config/mips/r5900.h (FUNCTION_BOUNDARY)
+	(FUNCTION_ALIGN_MAX_SKIP, LOOP_ALIGN, LOOP_ALIGN_MAX_SKIP)
+	(LABEL_ALIGN_AFTER_BARRIER, LABEL_ALIGN_AFTER_BARRIER_MAX_SKIP)
+	(ASM_OUTPUT_MAX_SKIP_ALIGN): Define.
+	* varasm.c (assemble_start_function): Align with
+	ASM_OUTPUT_MAX_SKIP_ALIGN if FUNCTION_ALIGN_MAX_SKIP is defined.
+	* invoke.texi: Document -malign-* and -mmax-skip-*.
+
+2026-12-13  Joseph DiGiovanni  <good.yard7176@jdigi.net>
+
 	* configure.in (mips64r5900el-*-elf*): New target.  Build C, C++
 	and Objective C unless --enable-languages is given; GNU as unless
 	--without-gnu-as.  Use collect2.
