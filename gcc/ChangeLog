@@ -1,5 +1,9 @@
 2026-12-13  Joseph DiGiovanni  <good.yard7176@jdigi.net>
 
+	* haifa-sched.c (schedule_insns): Clear insn_orig_block.
+
+2026-12-13  Joseph DiGiovanni  <good.yard7176@jdigi.net>
+
 	* expr.c (check_max_integer_computation_mode): Allow every integer
 	conversion.  Strip the NOPs first, from Jason Merrill's change of
 	1999-06-23.

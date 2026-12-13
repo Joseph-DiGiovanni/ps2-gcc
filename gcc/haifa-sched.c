@@ -8535,6 +8535,7 @@ schedule_insns (dump_file)
   bzero ((char *) is_load_insn, max_uid * sizeof (char));
 
   insn_orig_block = (int *) xmalloc (max_uid * sizeof (int));
+  bzero ((char *) insn_orig_block, max_uid * sizeof (int));
   insn_luid = (int *) xmalloc (max_uid * sizeof (int));
 
   luid = 0;
