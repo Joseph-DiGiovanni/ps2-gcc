@@ -1,5 +1,19 @@
 2026-12-13  Joseph DiGiovanni  <good.yard7176@jdigi.net>
 
+	* config/mips/mips.md (memory, imuldiv, adder, mult, divide): Not
+	for the R5900, but loads, which take 2 cycles, and double-precision
+	multiplies, divides and square roots.
+	(memory, alu, r5900imuldiv, fmac, fdiv, flop, vu0_alu, vu0): New
+	function units for the R5900.
+	* config/mips/mips.h (MD_SCHED_REORDER): Define for the R5900 before
+	reload.
+	(mips_sched_reorder): Declare.
+	* config/mips/mips.c (mips_imuldiv_insn_p, mips_sched_reorder):
+	New functions.
+	* config/mips/ee.h (ISSUE_RATE): Define as 2.
+
+2026-12-13  Joseph DiGiovanni  <good.yard7176@jdigi.net>
+
 	* config/gofast.h (GOFAST_RENAME_LIBCALLS): Copy the names of the
 	comparison functions.
 
