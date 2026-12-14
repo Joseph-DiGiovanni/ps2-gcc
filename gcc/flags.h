@@ -296,6 +296,10 @@ extern int flag_error_catch;
 
 extern int flag_default_single_float;
 
+/* -fcompiler-id.  */
+
+extern int flag_compiler_id;
+
 /* -fdevstudio.  */
 
 extern int flag_devstudio;
