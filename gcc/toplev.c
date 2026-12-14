@@ -588,6 +588,11 @@ int flag_volatile_static;
 
 int flag_default_single_float;
 
+/* Nonzero means messages are written as Microsoft Developer Studio
+   reads them: `FILE(LINE) : ' (-fdevstudio).  */
+
+int flag_devstudio;
+
 /* Nonzero means just do syntax checking; don't output anything.  */
 
 int flag_syntax_only = 0;
@@ -861,6 +866,8 @@ lang_independent_options f_options[] =
    "Perform a number of minor, expensive optimisations" },
   {"thread-jumps", &flag_thread_jumps, 1,
    "Perform jump threading optimisations"},
+  {"devstudio", &flag_devstudio, 1,
+   "Produce errors and warnings in devstudio format" },
   {"strength-reduce", &flag_strength_reduce, 1,
    "Perform strength reduction optimisations" },
   {"unroll-loops", &flag_unroll_loops, 1,
@@ -1597,8 +1604,10 @@ report_error_function (file)
     {
       for (p = input_file_stack->next; p; p = p->next)
 	notice ((p == input_file_stack->next
-		 ?    "In file included from %s:%d"
-		 : ",\n                 from %s:%d"),
+		 ?    (flag_devstudio ? "In file included from %s(%d)"
+		       : "In file included from %s:%d")
+		 : (flag_devstudio ? ",\n                 from %s(%d) "
+		    : ",\n                 from %s:%d")),
 		p->name, p->line);
       fprintf (stderr, ":\n");
       last_error_tick = input_file_stack_tick;
@@ -1664,10 +1673,29 @@ report_file_and_line (file, line, warn)
      int line;
      int warn;
 {
-  if (file)
+  /* With -fdevstudio, where the last error was: an error at the same
+     line gets no `error: ', as it continues that one.  */
+  static char *error_file;
+  static int error_line;
+
+  if (file == 0)
+    fprintf (stderr, flag_devstudio ? "%s : " : "%s: ", progname);
+  else if (! flag_devstudio)
     fprintf (stderr, "%s:%d: ", file, line);
   else
-    fprintf (stderr, "%s: ", progname);
+    {
+      fprintf (stderr, "%s(%d) : ", file, line);
+      if (! warn
+	  && (error_file == 0 || line != error_line
+	      || strcmp (file, error_file) != 0))
+	{
+	  notice ("error: ");
+	  if (error_file)
+	    free (error_file);
+	  error_file = xstrdup (file);
+	  error_line = line;
+	}
+    }
 
   if (warn)
     notice ("warning: ");
@@ -2232,9 +2260,10 @@ vsorry (msgid, ap)
 {
   sorrycount++;
   if (input_filename)
-    fprintf (stderr, "%s:%d: ", input_filename, lineno);
+    fprintf (stderr, flag_devstudio ? "%s(%d) : " : "%s:%d: ",
+	     input_filename, lineno);
   else
-    fprintf (stderr, "%s: ", progname);
+    fprintf (stderr, flag_devstudio ? "%s : " : "%s: ", progname);
   notice ("sorry, not implemented: ");
   vnotice (stderr, msgid, ap);
   fputc ('\n', stderr);

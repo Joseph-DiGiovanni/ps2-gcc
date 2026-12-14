@@ -1,5 +1,20 @@
 2026-12-14  Joseph DiGiovanni  <good.yard7176@jdigi.net>
 
+	* toplev.c (flag_devstudio): New variable.
+	(f_options): Add -fdevstudio.
+	(report_error_function): With -fdevstudio, write the places of the
+	include stack as `FILE(LINE)'.
+	(report_file_and_line): With -fdevstudio, write `FILE(LINE) : ' and
+	`error: ' before an error not at the place of the previous one.
+	(vsorry): With -fdevstudio, write `FILE(LINE) : '.
+	* flags.h (flag_devstudio): Declare.
+	* cpplib.h (struct cpp_options): Add devstudio.
+	* cpplib.c (cpp_handle_option): Set it for -fdevstudio.
+	* cpperror.c (cpp_file_line_for_message): With it, write
+	`FILE(LINE):COLUMN: ' or `FILE(LINE) : '.
+
+2026-12-14  Joseph DiGiovanni  <good.yard7176@jdigi.net>
+
 	* toplev.c (flag_default_single_float, warn_promote_doubles): New
 	variables.
 	(f_options): Add -fdefault-single-float.
