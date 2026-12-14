@@ -1,5 +1,12 @@
 2026-12-14  Joseph DiGiovanni  <good.yard7176@jdigi.net>
 
+	* call.c (joust): Warn about the choice of a conversion only if
+	pedantic.
+	* decl2.c (delete_sanity): Warn about the deletion of a pointer to
+	void only if pedantic.
+
+2026-12-14  Joseph DiGiovanni  <good.yard7176@jdigi.net>
+
 	* lex.c (lang_init_options): Do not set flag_exceptions.
 	* decl2.c (flag_rtti): 0 by default.
 

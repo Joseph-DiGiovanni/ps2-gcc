@@ -1225,7 +1225,7 @@ delete_sanity (exp, size, doing_vec, use_global_delete)
     }
 
   /* Deleting ptr to void is undefined behaviour [expr.delete/3].  */
-  if (TREE_CODE (TREE_TYPE (type)) == VOID_TYPE)
+  if (pedantic && TREE_CODE (TREE_TYPE (type)) == VOID_TYPE)
     cp_warning ("`%T' is not a pointer-to-object type", type);
   
   /* An array can't have been allocated by new, so complain.  */

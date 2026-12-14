@@ -4327,7 +4327,7 @@ joust (cand1, cand2, warn)
   /* warn about confusing overload resolution for user-defined conversions,
      either between a constructor and a conversion op, or between two
      conversion ops.  */
-  if (winner && cand1->second_conv
+  if (pedantic && winner && cand1->second_conv
       && ((DECL_CONSTRUCTOR_P (cand1->fn)
 	   != DECL_CONSTRUCTOR_P (cand2->fn))
 	  /* Don't warn if the two conv ops convert to the same type...  */
