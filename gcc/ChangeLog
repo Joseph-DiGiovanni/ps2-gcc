@@ -1,5 +1,10 @@
 2026-12-13  Joseph DiGiovanni  <good.yard7176@jdigi.net>
 
+	* config/mips/mips.c (mips_output_filename): Print `#@stabs' with
+	stabs debugging also for gas.
+
+2026-12-13  Joseph DiGiovanni  <good.yard7176@jdigi.net>
+
 	* config/mips/mips.h (DBX_REGISTER_NUMBER): Give 0 for a pseudo
 	register.
 
