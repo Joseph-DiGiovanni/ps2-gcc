@@ -1,5 +1,16 @@
 2026-12-14  Joseph DiGiovanni  <good.yard7176@jdigi.net>
 
+	Backport from the mainline (Jeff Law, 1999-04-08):
+	* loop.c (strength_reduce): Re-enable Joern's loop improvements.
+
+	Backport from the mainline (Nick Clifton, 1999-03-18):
+	* loop.c (strength_reduce): No loop improvements with volatile
+	memory references.
+
+	* loop.c (strength_reduce): Initialize LOCATION.
+
+2026-12-14  Joseph DiGiovanni  <good.yard7176@jdigi.net>
+
 	Backport from the mainline (Jeff Law, 1999-05-31):
 	* alias.c (find_base_term): Improve handling of addresses
 	constructed from binary operations.
