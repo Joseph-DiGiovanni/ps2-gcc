@@ -397,7 +397,7 @@ int flag_default_inline = 1;
 
 /* Controls whether compiler generates 'type descriptor' that give
    run-time type information.  */
-int flag_rtti = 1;
+int flag_rtti = 0;
 
 /* Nonzero if we wish to output cross-referencing information
    for the GNU class browser.  */

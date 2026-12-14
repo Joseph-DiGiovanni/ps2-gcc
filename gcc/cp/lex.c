@@ -395,9 +395,6 @@ lang_init_options ()
   parse_in.opts = &parse_options;
   cpp_options_init (&parse_options);
 #endif
-
-  /* Default exceptions on.  */
-  flag_exceptions = 1;
 }
 
 void
