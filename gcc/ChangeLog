@@ -1,5 +1,10 @@
 2026-12-13  Joseph DiGiovanni  <good.yard7176@jdigi.net>
 
+	* config/mips/mips.h (DBX_REGISTER_NUMBER): Give 0 for a pseudo
+	register.
+
+2026-12-13  Joseph DiGiovanni  <good.yard7176@jdigi.net>
+
 	* dbxout.c (print_int_cst_octal): Print the high part in full, in
 	as many digits as the low part.
 

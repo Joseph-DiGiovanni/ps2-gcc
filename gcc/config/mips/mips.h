@@ -1144,7 +1144,8 @@ while (0)
 #define DBX_CONTIN_LENGTH 1500
 
 /* How to renumber registers for dbx and gdb. */
-#define DBX_REGISTER_NUMBER(REGNO) mips_dbx_regno[ (REGNO) ]
+#define DBX_REGISTER_NUMBER(REGNO)					\
+  ((REGNO) < FIRST_PSEUDO_REGISTER ? mips_dbx_regno[ (REGNO) ] : 0)
 
 /* The mapping from gcc register number to DWARF 2 CFA column number.
    This mapping does not allow for tracking register 0, since SGI's broken
