@@ -89,6 +89,10 @@ Boston, MA 02111-1307, USA.  */
 /* Unroll loops up to 20 insns only.  */
 #define MAX_UNROLLED_INSNS 20
 
+/* FUNCTION_PROLOGUE outputs the line note that starts a function, between
+   .ent and the function's label.  */
+#define FUNCTION_PROLOGUE_LINE_NOTE
+
 /* Loops start on 8 bytes, labels after a barrier on 4.  */
 #define LOOP_ALIGN(LABEL) 3
 #define LABEL_ALIGN_AFTER_BARRIER(LABEL) 2

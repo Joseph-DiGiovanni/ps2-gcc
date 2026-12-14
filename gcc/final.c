@@ -1631,9 +1631,13 @@ final_start_function (first, file, optimize)
     else
 #endif	  
       /* But only output line number for other debug info types if -g2
-	 or better.  */
+	 or better, and unless FUNCTION_PROLOGUE does.  */
+#ifndef FUNCTION_PROLOGUE_LINE_NOTE
       if (NOTE_LINE_NUMBER (first) != NOTE_INSN_DELETED)
 	output_source_line (file, first);
+#else
+      ;
+#endif
 
 #ifdef LEAF_REG_REMAP
   if (current_function_uses_only_leaf_regs)

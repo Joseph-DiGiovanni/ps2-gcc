@@ -1,5 +1,14 @@
 2026-12-13  Joseph DiGiovanni  <good.yard7176@jdigi.net>
 
+	* final.c (final_start_function): Do not output the first line note if
+	FUNCTION_PROLOGUE_LINE_NOTE is defined.
+	* config/mips/ee.h (FUNCTION_PROLOGUE_LINE_NOTE): Define.
+	* config/mips/mips.c (function_prologue): With stabs or COFF debugging
+	information, output the first line note between .ent and the label.
+	Output the COFF note for the function's line after the label.
+
+2026-12-13  Joseph DiGiovanni  <good.yard7176@jdigi.net>
+
 	* config/mips/mips.c (mips_output_filename): Print `#@stabs' with
 	stabs debugging also for gas.
 

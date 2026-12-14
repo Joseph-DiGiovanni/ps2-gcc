@@ -6338,11 +6338,6 @@ function_prologue (file, size)
 
   ASM_OUTPUT_SOURCE_FILENAME (file, DECL_SOURCE_FILE (current_function_decl));
 
-#ifdef SDB_DEBUGGING_INFO
-  if (debug_info_level != DINFO_LEVEL_TERSE && write_symbols == SDB_DEBUG)
-    ASM_OUTPUT_SOURCE_LINE (file, DECL_SOURCE_LINE (current_function_decl));
-#endif
-
   /* In mips16 mode, we may need to generate a 32 bit to handle
      floating point arguments.  The linker will arrange for any 32 bit
      functions to call this stub, which will then jump to the 16 bit
@@ -6366,8 +6361,17 @@ function_prologue (file, size)
       fputs ("\n", file);
     }
 
+  /* The line note that starts the function, before its label.  */
+  if (write_symbols == DBX_DEBUG || write_symbols == SDB_DEBUG)
+    ASM_OUTPUT_SOURCE_LINE (file, NOTE_LINE_NUMBER (get_insns ()));
+
   assemble_name (file, fnname);
   fputs (":\n", file);
+#endif
+
+#ifdef SDB_DEBUGGING_INFO
+  if (debug_info_level != DINFO_LEVEL_TERSE && write_symbols == SDB_DEBUG)
+    ASM_OUTPUT_SOURCE_LINE (file, DECL_SOURCE_LINE (current_function_decl));
 #endif
 
   if (!flag_inhibit_size_directive)
