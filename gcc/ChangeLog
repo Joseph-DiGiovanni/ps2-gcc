@@ -1,5 +1,11 @@
 2026-12-14  Joseph DiGiovanni  <good.yard7176@jdigi.net>
 
+	* jump.c (LOOP_EXIT_TEST_MAX_INSNS): New, default 20.
+	(duplicate_loop_exit_test): Use it.
+	* config/mips/r5900.h (LOOP_EXIT_TEST_MAX_INSNS): Define as 30.
+
+2026-12-14  Joseph DiGiovanni  <good.yard7176@jdigi.net>
+
 	* unroll.c (loop_iterations): Do not require that the last insn is
 	the only jump to the top of the loop.
 

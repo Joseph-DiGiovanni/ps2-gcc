@@ -174,3 +174,6 @@ Boston, MA 02111-1307, USA.  */
 /* Regroup chains of associative operations into balanced trees, whose
    independent operations the R5900 issues together.  */
 #define FOLD_REGROUP_CHAINS 1
+
+/* Copy loop exit tests of up to 30 insns to the loop entry.  */
+#define LOOP_EXIT_TEST_MAX_INSNS 30
