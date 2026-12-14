@@ -56,6 +56,9 @@ Boston, MA 02111-1307, USA.  */
    conflicts with.  */
 #define RELOAD_SINGLES_SHARE_GROUP_REGS
 
+/* cpp has no include directories of its own.  */
+#define INCLUDE_DEFAULTS { { 0, 0, 0, 0, 0 } }
+
 /* Functions start on 8 bytes (`.align 3').  */
 #undef FUNCTION_BOUNDARY
 #define FUNCTION_BOUNDARY 64

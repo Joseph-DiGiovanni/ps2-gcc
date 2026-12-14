@@ -1,5 +1,34 @@
 2026-12-14  Joseph DiGiovanni  <good.yard7176@jdigi.net>
 
+	* cpplib.c, cpplib.h, cpphash.c, cpphash.h, cppalloc.c, cpperror.c,
+	cppexp.c, cppfiles.c, cppmain.c: Go back to the versions of
+	1999-01-25, before Zack Weinberg's change to cppexp.c of that day.
+	* cpplib.c (cpp_handle_option): No C++ comments for -lang-chill.
+	(macroexpand): Restore the line count of the output after the only
+	argument of a call.
+	(skip_if_group): Give an error at the end of the input.
+	(print_help): List -fgenobscured and -fuseobscured, which are
+	ignored like the other unknown -f options.
+	* cppexp.c (parse_number, left_shift, right_shift, COMPARE)
+	(cpp_parse_expr): Compute in HOST_WIDEST_INT.
+	(cpp_lex): Do not sign-extend a character constant.  Give a wide one
+	the low byte of its value.
+	* cppfiles.c (deps_output): Do not add the line break to the size of
+	the string.
+	* cppmain.c (fatal): Take a format and arguments, as abort needs.
+	(fancy_abort): Remove.
+	* c-common.c (yy_get_token): Do not call cpp_get_token again once it
+	has returned CPP_EOF.
+	* cppinit.c: Remove.
+	* Makefile.in (LIBCPP_OBJS): Remove cppinit.o.
+	(cpplib.o): Give it the include directories.
+	(cppinit.o): Remove.
+	* configure.in (mips64r5900el-*-elf*): Set cpp_main to cppmain.
+	* configure: Regenerate.
+	* config/mips/ee.h (INCLUDE_DEFAULTS): Define.
+
+2026-12-14  Joseph DiGiovanni  <good.yard7176@jdigi.net>
+
 	* tree.c (type_hash_lookup): Check for equal TYPE_ALIGN fields
 	when comparing types.
 
