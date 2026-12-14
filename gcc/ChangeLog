@@ -1,5 +1,11 @@
 2026-12-14  Joseph DiGiovanni  <good.yard7176@jdigi.net>
 
+	Backport from the mainline (Jeff Law, 1999-05-31):
+	* alias.c (find_base_term): Improve handling of addresses
+	constructed from binary operations.
+
+2026-12-14  Joseph DiGiovanni  <good.yard7176@jdigi.net>
+
 	Backport from the mainline (Andrew MacLeod, 1999-08-25; Jeff Law,
 	1999-03-21 and 1999-09-20):
 	* basic-block.h (pre_lcm, pre_rev_lcm, compute_flow_dominators):
