@@ -7020,7 +7020,8 @@ void
 fixup_anonymous_aggr (t)
      tree t;
 {
-  tree *q;
+  tree fn;
+  int complained = 0;
 
   /* Wipe out memory of synthesized methods */
   TYPE_HAS_CONSTRUCTOR (t) = 0;
@@ -7030,21 +7031,17 @@ fixup_anonymous_aggr (t)
   TYPE_HAS_ASSIGN_REF (t) = 0;
   TYPE_HAS_CONST_ASSIGN_REF (t) = 0;
 
-  /* Splice the implicitly generated functions out of the TYPE_METHODS
-     list.  */
-  q = &TYPE_METHODS (t);
-  while (*q)
-    {
-      if (DECL_ARTIFICIAL (*q))
-	*q = TREE_CHAIN (*q);
-      else
-	q = &TREE_CHAIN (*q);
-    }
-
   /* ANSI C++ June 5 1992 WP 9.5.3.  Anonymous unions may not have
-     function members.  */
-  if (TYPE_METHODS (t))
-    error ("an anonymous union cannot have function members");
+     function members.  The implicitly generated functions stay in the
+     TYPE_METHODS list.  */
+  for (fn = TYPE_METHODS (t); fn; fn = TREE_CHAIN (fn))
+    if (! DECL_ARTIFICIAL (fn))
+      {
+	if (! complained)
+	  error ("an anonymous union cannot have function members");
+	complained = 1;
+	cp_error_at ("  %#D", fn);
+      }
 }
 
 /* Make sure that a declaration with no declarator is well-formed, i.e.

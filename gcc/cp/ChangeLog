@@ -1,5 +1,11 @@
 2026-12-14  Joseph DiGiovanni  <good.yard7176@jdigi.net>
 
+	* decl.c (fixup_anonymous_aggr): Do not remove the implicitly
+	generated functions from TYPE_METHODS.  Name each function that the
+	user declared.
+
+2026-12-14  Joseph DiGiovanni  <good.yard7176@jdigi.net>
+
 	Port from the mainline:
 	1999-05-19  Jason Merrill  <jason@yorick.cygnus.com>
 
