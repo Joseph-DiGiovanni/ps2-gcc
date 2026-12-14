@@ -2135,6 +2135,40 @@ mips_move_ti (operands, insn)
   return 0;
 }
 
+/* Return nonzero if INSN may become the R5900 multiply-accumulate whose
+   OPERANDS are those of *mul_acc_si_r5900.  The accumulator (operand 3)
+   must not be set by an insn that INSN's LOG_LINKS point to, that is by
+   an insn of the same basic block that feeds INSN: combine then leaves
+   the multiplication and the addition apart, and so it does when the
+   accumulator is a narrower register.  INSN itself must be the sum that
+   combine has put the multiplication into, not another insn whose place
+   the multiply-accumulate would take.  */
+
+int
+mips_mul_acc_ok (operands, insn)
+     rtx operands[];
+     rtx insn;
+{
+  rtx link, set;
+
+  if (GET_CODE (operands[3]) == SUBREG)
+    return 0;
+
+  if (insn == 0 || GET_RTX_CLASS (GET_CODE (insn)) != 'i')
+    return 1;
+
+  set = single_set (insn);
+  if (set && (GET_CODE (SET_SRC (set)) != PLUS
+	      || GET_CODE (XEXP (SET_SRC (set), 0)) != MULT))
+    return 0;
+
+  for (link = LOG_LINKS (insn); link; link = XEXP (link, 1))
+    if (reg_set_p (operands[3], XEXP (link, 0)))
+      return 0;
+
+  return 1;
+}
+
 /* Return the appropriate instructions to move 2 words */
 
 const char *

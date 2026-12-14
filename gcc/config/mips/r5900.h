@@ -150,5 +150,9 @@ Boston, MA 02111-1307, USA.  */
     fprintf (STREAM, "\n");						\
   } while (0)
 
+/* Two instructions issue each cycle, as on the R5900, for every
+   -mcpu.  */
+#define ISSUE_RATE 2
+
 /* The extended profile header counts ten words.  */
 #define PROFILE_EXTENDED_WORDS 10
