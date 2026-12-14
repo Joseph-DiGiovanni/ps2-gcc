@@ -3481,6 +3481,14 @@ then
       enable_c_cpplib=yes;;
   esac
 fi
+# Multibyte characters too are the default for the EE target.
+if test x$enable_c_mbchar = x
+then
+  case $target in
+    mips64r5900*-*)
+      extra_c_flags="${extra_c_flags} -DMULTIBYTE_CHARS=1";;
+  esac
+fi
 if test x$enable_c_cpplib != x && test x$enable_c_cpplib != xno; then
   extra_c_objs="${extra_c_objs} libcpp.a"
   extra_cxx_objs="${extra_cxx_objs} ../libcpp.a"
