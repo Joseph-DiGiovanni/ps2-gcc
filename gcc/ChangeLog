@@ -1,5 +1,15 @@
 2026-12-14  Joseph DiGiovanni  <good.yard7176@jdigi.net>
 
+	* toplev.c (flag_error_catch): New variable.
+	(f_options): Add -ferror-catch.
+	(MESSAGE_FILE): New macro.
+	(default_print_error_function, report_error_function, vnotice, notice)
+	(report_file_and_line, vmessage, v_message_with_file_and_line)
+	(v_message_with_decl, vsorry): Use it.
+	* flags.h (flag_error_catch): Declare.
+
+2026-12-14  Joseph DiGiovanni  <good.yard7176@jdigi.net>
+
 	* toplev.c (flag_devstudio): New variable.
 	(f_options): Add -fdevstudio.
 	(report_error_function): With -fdevstudio, write the places of the

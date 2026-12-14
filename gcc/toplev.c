@@ -583,6 +583,11 @@ int flag_volatile_global;
 
 int flag_volatile_static;
 
+/* Nonzero means error messages and warnings go to the standard output
+   (-ferror-catch).  */
+
+int flag_error_catch;
+
 /* Nonzero means floating constants without a suffix have type float
    (-fdefault-single-float).  */
 
@@ -932,6 +937,8 @@ lang_independent_options f_options[] =
 #endif  /* HAIFA */
   {"default-single-float", &flag_default_single_float, 1,
    "Any integer will default to type float rather than double" },
+  {"error-catch", &flag_error_catch, 1,
+   "Errors & warnings piped to stdout rather than stderr" },
   {"branch-count-reg",&flag_branch_on_count_reg, 1,
    "Replace add,compare,branch with branch on count reg"},
   {"pic", &flag_pic, 1,
@@ -1526,6 +1533,9 @@ decl_name (decl, verbosity)
 
 static int need_error_newline;
 
+/* Where messages go: with -ferror-catch, to the standard output.  */
+#define MESSAGE_FILE (flag_error_catch ? stdout : stderr)
+
 /* Function of last error message;
    more generally, function such that if next error message is in it
    then we don't have to mention the function name.  */
@@ -1563,7 +1573,7 @@ default_print_error_function (file)
   if (last_error_function != current_function_decl)
     {
       if (file)
-	fprintf (stderr, "%s: ", file);
+	fprintf (MESSAGE_FILE, "%s: ", file);
 
       if (current_function_decl == NULL)
 	notice ("At top level:\n");
@@ -1595,7 +1605,7 @@ report_error_function (file)
 
   if (need_error_newline)
     {
-      fprintf (stderr, "\n");
+      fprintf (MESSAGE_FILE, "\n");
       need_error_newline = 0;
     }
 
@@ -1609,7 +1619,7 @@ report_error_function (file)
 		 : (flag_devstudio ? ",\n                 from %s(%d) "
 		    : ",\n                 from %s:%d")),
 		p->name, p->line);
-      fprintf (stderr, ":\n");
+      fprintf (MESSAGE_FILE, ":\n");
       last_error_tick = input_file_stack_tick;
     }
 
@@ -1624,6 +1634,8 @@ vnotice (file, msgid, ap)
      char *msgid;
      va_list ap;
 {
+  if (file == stderr)
+    file = MESSAGE_FILE;
   vfprintf (file, _(msgid), ap);
 }
 
@@ -1641,7 +1653,7 @@ notice VPROTO((const char *msgid, ...))
   msgid = va_arg (ap, char *);
 #endif
 
-  vnotice (stderr, msgid, ap);
+  vnotice (MESSAGE_FILE, msgid, ap);
   va_end (ap);
 }
 
@@ -1679,12 +1691,12 @@ report_file_and_line (file, line, warn)
   static int error_line;
 
   if (file == 0)
-    fprintf (stderr, flag_devstudio ? "%s : " : "%s: ", progname);
+    fprintf (MESSAGE_FILE, flag_devstudio ? "%s : " : "%s: ", progname);
   else if (! flag_devstudio)
-    fprintf (stderr, "%s:%d: ", file, line);
+    fprintf (MESSAGE_FILE, "%s:%d: ", file, line);
   else
     {
-      fprintf (stderr, "%s(%d) : ", file, line);
+      fprintf (MESSAGE_FILE, "%s(%d) : ", file, line);
       if (! warn
 	  && (error_file == 0 || line != error_line
 	      || strcmp (file, error_file) != 0))
@@ -1710,9 +1722,9 @@ vmessage (prefix, msgid, ap)
      va_list ap;
 {
   if (prefix)
-    fprintf (stderr, "%s: ", prefix);
+    fprintf (MESSAGE_FILE, "%s: ", prefix);
 
-  vfprintf (stderr, msgid, ap);
+  vfprintf (MESSAGE_FILE, msgid, ap);
 }
 
 /* Print a message relevant to line LINE of file FILE.  */
@@ -1726,8 +1738,8 @@ v_message_with_file_and_line (file, line, warn, msgid, ap)
      va_list ap;
 {
   report_file_and_line (file, line, warn);
-  vnotice (stderr, msgid, ap);
-  fputc ('\n', stderr);
+  vnotice (MESSAGE_FILE, msgid, ap);
+  fputc ('\n', MESSAGE_FILE);
 }
 
 /* Print a message relevant to the given DECL.  */
@@ -1768,7 +1780,7 @@ v_message_with_decl (decl, warn, msgid, ap)
              
       if (width > 255L) width = 255L;	/* arbitrary */
       sprintf (fmt, "%%.%lds", width);
-      fprintf (stderr, fmt, _(msgid));
+      fprintf (MESSAGE_FILE, fmt, _(msgid));
     }
 
   if (*p == '%')		/* Print the name.  */
@@ -1776,7 +1788,7 @@ v_message_with_decl (decl, warn, msgid, ap)
       const char *n = (DECL_NAME (decl)
 		 ? (*decl_printable_name) (decl, 2)
 		 : "((anonymous))");
-      fputs (n, stderr);
+      fputs (n, MESSAGE_FILE);
       while (*p)
 	{
 	  ++p;
@@ -1788,7 +1800,7 @@ v_message_with_decl (decl, warn, msgid, ap)
   if (*p)			/* Print the rest of the message.  */
     vmessage ((char *)NULL, p, ap);
 
-  fputc ('\n', stderr);
+  fputc ('\n', MESSAGE_FILE);
 }
 
 /* Figure file and line of the given INSN.  */
@@ -2260,13 +2272,13 @@ vsorry (msgid, ap)
 {
   sorrycount++;
   if (input_filename)
-    fprintf (stderr, flag_devstudio ? "%s(%d) : " : "%s:%d: ",
+    fprintf (MESSAGE_FILE, flag_devstudio ? "%s(%d) : " : "%s:%d: ",
 	     input_filename, lineno);
   else
-    fprintf (stderr, flag_devstudio ? "%s : " : "%s: ", progname);
+    fprintf (MESSAGE_FILE, flag_devstudio ? "%s : " : "%s: ", progname);
   notice ("sorry, not implemented: ");
-  vnotice (stderr, msgid, ap);
-  fputc ('\n', stderr);
+  vnotice (MESSAGE_FILE, msgid, ap);
+  fputc ('\n', MESSAGE_FILE);
 }
 
 void

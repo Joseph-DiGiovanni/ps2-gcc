@@ -288,6 +288,10 @@ extern int flag_volatile_global;
 
 extern int flag_volatile_static;
 
+/* -ferror-catch.  */
+
+extern int flag_error_catch;
+
 /* -fdefault-single-float.  */
 
 extern int flag_default_single_float;
