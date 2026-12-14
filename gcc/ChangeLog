@@ -1,5 +1,10 @@
 2026-12-14  Joseph DiGiovanni  <good.yard7176@jdigi.net>
 
+	* sdbout.c (sdbout_symbol): Call build_pointer_type for the type of a
+	variable-sized object.
+
+2026-12-14  Joseph DiGiovanni  <good.yard7176@jdigi.net>
+
 	* sdbout.c (sdbout_one_type): Give nameless fields a fake name instead
 	of omitting them.
 
