@@ -1,5 +1,10 @@
 2026-12-13  Joseph DiGiovanni  <good.yard7176@jdigi.net>
 
+	* except.c (remove_handler): Match handlers by label number, not by
+	the label's rtx, which may have been freed and reused.
+
+2026-12-13  Joseph DiGiovanni  <good.yard7176@jdigi.net>
+
 	* haifa-sched.c (schedule_insns): Clear insn_orig_block.
 
 2026-12-13  Joseph DiGiovanni  <good.yard7176@jdigi.net>
