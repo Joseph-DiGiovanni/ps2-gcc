@@ -1,5 +1,29 @@
 2026-12-13  Joseph DiGiovanni  <good.yard7176@jdigi.net>
 
+	* config/mips/mips.h (HARD_REGNO_NREGS, CLASS_MAX_NREGS): Handle
+	TImode on the R5900.
+	(TI_REG_CLASS_P, MIPS_TI_ADDRESS_MODE_P): New.
+	(GO_IF_LEGITIMATE_ADDRESS): Take a register or a register plus an
+	offset in TImode, any constant offset if addresses are not split.
+	(mips_move_ti): Declare.
+	* config/mips/mips.c (mips_move_ti): New.
+	(function_arg_advance, function_arg)
+	(function_arg_pass_by_reference): Pass a TImode value in one
+	register.
+	(override_options): Let general registers hold TImode on the
+	R5900.
+	(print_operand): Handle %X of a VOIDmode CONST_DOUBLE.
+	* config/mips/mips.md (mode): Add TI.
+	(movti, movti_internal): New.
+	* config/mips/r5900.h (MAX_INTEGER_COMPUTATION_MODE)
+	(ASM_OUTPUT_QUADRUPLE_INT): Define.
+	* expr.c (check_max_integer_computation_mode): Allow conversions
+	that keep the mode.
+	(expand_expr): Check only the operation, not the mode of the
+	target.
+
+2026-12-13  Joseph DiGiovanni  <good.yard7176@jdigi.net>
+
 	* config/mips/mips.h (FIRST_PSEUDO_REGISTER): 79.
 	(FIXED_REGISTERS, CALL_USED_REGISTERS, REG_ALLOC_ORDER)
 	(REGISTER_NAMES, DEBUG_REGISTER_NAMES): Add hi1, lo1 and accum1.

@@ -223,6 +223,7 @@ extern int		mips_check_split ();
 extern char	       *mips_fill_delay_slot ();
 extern const char       *mips_move_1word ();
 extern const char       *mips_move_2words ();
+extern const char       *mips_move_ti ();
 extern void		mips_output_double ();
 extern int		mips_output_external ();
 extern void		mips_output_float ();
@@ -1625,9 +1626,11 @@ do {							\
    pairs, with the second register not being allocable.  */
 
 #define HARD_REGNO_NREGS(REGNO, MODE)					\
-  (! FP_REG_P (REGNO)							\
-	? ((GET_MODE_SIZE (MODE) + UNITS_PER_WORD - 1) / UNITS_PER_WORD) \
-	: ((GET_MODE_SIZE (MODE) + UNITS_PER_FPREG - 1) / UNITS_PER_FPREG))
+  (FP_REG_P (REGNO)							\
+	? ((GET_MODE_SIZE (MODE) + UNITS_PER_FPREG - 1) / UNITS_PER_FPREG) \
+   : (TARGET_MIPS5900 && GP_REG_P (REGNO) && (MODE) == TImode)	\
+	? ((GET_MODE_SIZE (MODE) + 15) / 16)				\
+	: ((GET_MODE_SIZE (MODE) + UNITS_PER_WORD - 1) / UNITS_PER_WORD))
 
 /* Value is 1 if hard register REGNO can hold a value of machine-mode
    MODE.  In 32 bit mode, require that DImode and DFmode be in even
@@ -2088,16 +2091,25 @@ extern enum reg_class mips_char_to_class[];
 extern enum reg_class	mips_secondary_reload_class ();
 
 /* Return the maximum number of consecutive registers
-   needed to represent mode MODE in a register of class CLASS.  */
+   needed to represent mode MODE in a register of class CLASS.
+
+   A TImode value in general registers counts as two words (the reload
+   of `(long long) a * b' from accum spills the pair $6, $7 for
+   reload_outdi's TImode scratch), though it takes one register (`sq
+   $5' for the second argument).  */
 
 #define CLASS_UNITS(mode, size)						\
   ((GET_MODE_SIZE (mode) + (size) - 1) / (size))
+
+#define TI_REG_CLASS_P(CLASS) 0
 
 #define CLASS_MAX_NREGS(CLASS, MODE)					\
   ((CLASS) == FP_REGS							\
    ? (TARGET_FLOAT64							\
       ? CLASS_UNITS (MODE, 8)						\
       : 2 * CLASS_UNITS (MODE, 8))					\
+   : TARGET_MIPS5900 && TI_REG_CLASS_P (CLASS) && (MODE) == TImode	\
+   ? CLASS_UNITS (MODE, 16)						\
    : CLASS_UNITS (MODE, UNITS_PER_WORD))
 
 /* If defined, this is a C expression whose value should be
@@ -2860,6 +2872,9 @@ typedef struct mips_args {
 #define GO_DEBUG_RTX(x)
 #endif
 
+/* Nonzero if a MODE memory reference must be a register plus offset.  */
+#define MIPS_TI_ADDRESS_MODE_P(MODE) (TARGET_MIPS5900 && (MODE) == TImode)
+
 #define GO_IF_LEGITIMATE_ADDRESS(MODE, X, ADDR)				\
 {									\
   register rtx xinsn = (X);						\
@@ -2876,12 +2891,15 @@ typedef struct mips_args {
   if (GET_CODE (xinsn) == REG && REG_MODE_OK_FOR_BASE_P (xinsn, MODE))	\
     goto ADDR;								\
 									\
+  /* lq, sq, lqc2 and sqc2 take only a register and an offset.  */	\
   if (CONSTANT_ADDRESS_P (xinsn)					\
+      && ! MIPS_TI_ADDRESS_MODE_P (MODE)				\
       && ! (mips_split_addresses && mips_check_split (xinsn, MODE))	\
       && (! TARGET_MIPS16 || mips16_constant (xinsn, MODE, 1, 0)))	\
     goto ADDR;								\
 									\
-  if (GET_CODE (xinsn) == LO_SUM && mips_split_addresses)		\
+  if (GET_CODE (xinsn) == LO_SUM && mips_split_addresses		\
+      && ! MIPS_TI_ADDRESS_MODE_P (MODE))				\
     {									\
       register rtx xlow0 = XEXP (xinsn, 0);				\
       register rtx xlow1 = XEXP (xinsn, 1);				\

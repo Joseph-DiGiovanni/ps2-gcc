@@ -118,6 +118,11 @@ Boston, MA 02111-1307, USA.  */
     fputs ("\t.previous\n", STREAM);					\
   } while (0)
 
+/* Integer arithmetic is done in at most 64 bits: an operation on a
+   128-bit integer other than a move is an error (`unsupported wide
+   integer operation').  */
+#define MAX_INTEGER_COMPUTATION_MODE DImode
+
 /* Global constructors and destructors are public functions that the
    linker finds by name (collect2's way): no .ctors or .dtors sections.  */
 #undef ASM_OUTPUT_CONSTRUCTOR
@@ -127,6 +132,23 @@ Boston, MA 02111-1307, USA.  */
    symbols in the ordinary sections (.text, .rdata).  */
 #undef MAKE_DECL_ONE_ONLY
 #undef UNIQUE_SECTION_P
+
+/* 128-bit integers are one .octa holding the low 64 bits in hex; the
+   assembler extends them with zeros (-1 is .octa 0xffffffffffffffff).  */
+#define ASM_OUTPUT_QUADRUPLE_INT(STREAM,VALUE)				\
+  do {									\
+    if (! TARGET_64BIT)							\
+      {									\
+	ASM_OUTPUT_DOUBLE_INT (STREAM, VALUE);				\
+	break;								\
+      }									\
+    fprintf (STREAM, "\t.octa\t");					\
+    if (GET_CODE (VALUE) == CONST_INT)					\
+      print_operand (STREAM, VALUE, 'X');				\
+    else								\
+      output_addr_const (STREAM, VALUE);				\
+    fprintf (STREAM, "\n");						\
+  } while (0)
 
 /* The extended profile header counts ten words.  */
 #define PROFILE_EXTENDED_WORDS 10
