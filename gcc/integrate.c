@@ -210,6 +210,12 @@ function_cannot_inline_p (fndecl)
   if (result && GET_CODE (result) == PARALLEL)
     return N_("inline functions not supported for this return value type");
 
+  /* The sibling calls of a function end it; inline, they would not
+     return to the code after the inlined body.  */
+  for (insn = get_insns (); insn; insn = NEXT_INSN (insn))
+    if (GET_CODE (insn) == CALL_INSN && SIBLING_CALL_P (insn))
+      return N_("function with sibling calls cannot be inlined at this time");
+
   return 0;
 }
 
@@ -652,8 +658,11 @@ save_for_inline_copying (fndecl)
       switch (GET_CODE (insn))
 	{
 	case NOTE:
-	  /* No need to keep these.  */
-	  if (NOTE_LINE_NUMBER (insn) == NOTE_INSN_DELETED)
+	  /* No need to keep these.  The sibling call pass's block notes
+	     go too, as in save_for_inline_nocopy: the copy compiled now
+	     gets new ones, numbered after its other insns.  */
+	  if (NOTE_LINE_NUMBER (insn) == NOTE_INSN_DELETED
+	      || NOTE_LINE_NUMBER (insn) == NOTE_INSN_BASIC_BLOCK)
 	    continue;
 
 	  copy = rtx_alloc (NOTE);
@@ -926,6 +935,14 @@ save_for_inline_nocopy (fndecl)
 	  /* Record what interesting things happen to our parameters.  */
 	  note_stores (PATTERN (insn), note_modified_parmregs);
 	}
+      else if (GET_CODE (insn) == NOTE
+	       && NOTE_LINE_NUMBER (insn) == NOTE_INSN_BASIC_BLOCK)
+	/* The sibling call pass's block notes go (their structures
+	   live on the function's obstacks, which may be freed before the
+	   function is output): the function output later gets new
+	   notes, numbered after its other insns.  remove_insn leaves
+	   the note's own links, so the scan goes on.  */
+	remove_insn (insn);
     }
 
   /* Also scan all decls, and replace any constant pool references with the
@@ -2045,16 +2062,25 @@ expand_inline_function (fndecl, parms, target, ignore, type,
 	  break;
 
 	case NOTE:
-	  /* It is important to discard function-end and function-beg notes,
-	     so we have only one of each in the current function.
-	     Also, NOTE_INSN_DELETED notes aren't useful (save_for_inline
+	  /* NOTE_INSN_FUNCTION_END and NOTE_INSN_FUNCTION_BEG are
+	     discarded because it is important to have only one of
+	     each in the current function.
+
+	     NOTE_INSN_DELETED notes aren't useful (save_for_inline
 	     deleted these in the copy used for continuing compilation,
-	     not the copy used for inlining).  */
+	     not the copy used for inlining).
+
+	     The copy of a NOTE_INSN_BASIC_BLOCK gets no block: the saved
+	     bb pointer will soon be dangling.  The next find_basic_blocks
+	     deletes the copy.  */
+
 	  if (NOTE_LINE_NUMBER (insn) != NOTE_INSN_FUNCTION_END
 	      && NOTE_LINE_NUMBER (insn) != NOTE_INSN_FUNCTION_BEG
 	      && NOTE_LINE_NUMBER (insn) != NOTE_INSN_DELETED)
 	    {
-	      copy = emit_note (NOTE_SOURCE_FILE (insn),
+	      copy = emit_note ((NOTE_LINE_NUMBER (insn)
+				 == NOTE_INSN_BASIC_BLOCK
+				 ? NULL_PTR : NOTE_SOURCE_FILE (insn)),
 				NOTE_LINE_NUMBER (insn));
 	      if (copy
 		  && (NOTE_LINE_NUMBER (copy) == NOTE_INSN_EH_REGION_BEG
@@ -2245,9 +2271,12 @@ integrate_decl_tree (let, level, map)
 	  /* Fully instantiate the address with the equivalent form so that the
 	     debugging information contains the actual register, instead of the
 	     virtual register.   Do this by not passing an insn to
-	     subst_constants.  */
-	  subst_constants (&DECL_RTL (d), NULL_RTX, map);
-	  apply_change_group ();
+	     subst_constants.  A deleted label has nothing to instantiate.  */
+	  if (GET_CODE (DECL_RTL (d)) != NOTE)
+	    {
+	      subst_constants (&DECL_RTL (d), NULL_RTX, map);
+	      apply_change_group ();
+	    }
 	}
       /* These args would always appear unused, if not for this.  */
       TREE_USED (d) = 1;
@@ -2500,6 +2529,14 @@ copy_rtx_and_substitute (orig, map)
       LABEL_PRESERVE_P (get_label_from_map (map, CODE_LABEL_NUMBER (orig)))
 	= LABEL_PRESERVE_P (orig);
       return get_label_from_map (map, CODE_LABEL_NUMBER (orig));
+
+    /* The DECL_RTL of a LABEL_DECL is a deleted label note once the
+       label went before the function was saved; its copy is the copy
+       of the note.  */
+    case NOTE:
+      if (NOTE_LINE_NUMBER (orig) == NOTE_INSN_DELETED_LABEL)
+	return map->insn_map[INSN_UID (orig)];
+      break;
 
     case LABEL_REF:
       copy = gen_rtx_LABEL_REF (mode,

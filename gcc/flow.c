@@ -959,6 +959,14 @@ make_edges (label_value_list, bb_eh_end)
 	    }
 	}
 
+      /* If this is a sibling call insn, then this is in effect a 
+	 combined call and return, and so we need an edge to the
+	 exit block.  No need to worry about EH edges, since we
+	 wouldn't have created the sibling call in the first place.  */
+
+      else if (code == CALL_INSN && SIBLING_CALL_P (insn))
+	make_edge (bb, EXIT_BLOCK_PTR, 0);
+
       /* If this is a CALL_INSN, then mark it as reaching the active EH
 	 handler for this CALL_INSN.  If we're handling asynchronous
 	 exceptions then any insn can reach any of the active handlers.
