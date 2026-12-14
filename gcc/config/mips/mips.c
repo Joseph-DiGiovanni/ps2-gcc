@@ -271,6 +271,11 @@ REAL_VALUE_TYPE dfhigh, dflow, sfhigh, sflow;
 /* Mode used for saving/restoring general purpose registers.  */
 static enum machine_mode gpr_mode;
 
+/* The stack slot of each saved general register.  The R5900's registers
+   are 128 bits wide: each gets 16 bytes, of which sd and ld use the low 8.  */
+#define GP_SAVE_SLOT_SIZE \
+  (TARGET_MIPS5900 ? 16 : GET_MODE_SIZE (gpr_mode))
+
 /* Array giving truth value on whether or not a given hard register
    can support a given mode.  */
 char mips_hard_regno_mode_ok[(int)MAX_MACHINE_MODE][FIRST_PSEUDO_REGISTER];
@@ -5827,7 +5832,7 @@ compute_frame_size (size)
 		  || (GET_MODE_SIZE (DECL_MODE (DECL_RESULT (current_function_decl)))
 		      <= 4))))
 	{
-	  gp_reg_size += GET_MODE_SIZE (gpr_mode);
+	  gp_reg_size += GP_SAVE_SLOT_SIZE;
 	  mask |= 1L << (regno - GP_REG_FIRST);
 
 	  /* The entry and exit pseudo instructions can not save $17
@@ -5919,9 +5924,9 @@ compute_frame_size (size)
          top of the stack.  */
       if (! mips_entry)
 	offset = (args_size + extra_size + var_size
-		  + gp_reg_size - GET_MODE_SIZE (gpr_mode));
+		  + gp_reg_size - GP_SAVE_SLOT_SIZE);
       else
-	offset = total_size - GET_MODE_SIZE (gpr_mode);
+	offset = total_size - GP_SAVE_SLOT_SIZE;
 
       current_frame_info.gp_sp_offset = offset;
       current_frame_info.gp_save_offset = offset - total_size;
@@ -5999,7 +6004,7 @@ save_restore_insns (store_p, large_reg, large_offset, file)
       gp_offset = current_frame_info.gp_sp_offset;
       end_offset
 	= gp_offset - (current_frame_info.gp_reg_size
-		       - GET_MODE_SIZE (gpr_mode));
+		       - GP_SAVE_SLOT_SIZE);
 
       if (gp_offset < 0 || end_offset < 0)
 	fatal ("gp_offset (%ld) or end_offset (%ld) is less than zero.",
@@ -6202,7 +6207,7 @@ save_restore_insns (store_p, large_reg, large_offset, file)
 		  }
 
 	      }
-	    gp_offset -= GET_MODE_SIZE (gpr_mode);
+	    gp_offset -= GP_SAVE_SLOT_SIZE;
 	  }
     }
   else
@@ -6698,7 +6703,7 @@ mips_expand_prologue ()
 	  emit_move_insn (gen_rtx (MEM, gpr_mode, ptr),
 			  gen_rtx (REG, gpr_mode, regno));
 
-	  offset += GET_MODE_SIZE (gpr_mode);
+	  offset += GP_SAVE_SLOT_SIZE;
 	}
     }
 

@@ -118,6 +118,20 @@ Boston, MA 02111-1307, USA.  */
     fputs ("\t.previous\n", STREAM);					\
   } while (0)
 
+/* The stack is aligned on 16 bytes, frames and alloca, but for the 32
+   and o64 ABIs, which keep their 8.  A local array or structure is
+   aligned on 16 bytes (__alignof__ of a local `int p[2]' is 16).  */
+#undef BIGGEST_ALIGNMENT
+#define BIGGEST_ALIGNMENT 128
+#undef STACK_BOUNDARY
+#define STACK_BOUNDARY \
+  ((mips_abi == ABI_32 || mips_abi == ABI_O64) ? 64 : 128)
+#undef MIPS_STACK_ALIGN
+#define MIPS_STACK_ALIGN(LOC)						\
+  ((mips_abi == ABI_32 || mips_abi == ABI_O64)				\
+   ? ((LOC) + 7) & ~7							\
+   : ((LOC) + 15) & ~15)
+
 /* Integer arithmetic is done in at most 64 bits: an operation on a
    128-bit integer other than a move is an error (`unsupported wide
    integer operation').  */
