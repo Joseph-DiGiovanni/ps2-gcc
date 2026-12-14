@@ -1,5 +1,10 @@
 2026-12-14  Joseph DiGiovanni  <good.yard7176@jdigi.net>
 
+	* init.c (init_init_processing): Align the array cookie like a
+	TImode integer (16 bytes).
+
+2026-12-14  Joseph DiGiovanni  <good.yard7176@jdigi.net>
+
 	* call.c (joust): Warn about the choice of a conversion only if
 	pedantic.
 	* decl2.c (delete_sanity): Warn about the deletion of a pointer to
