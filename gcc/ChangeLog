@@ -1,3 +1,11 @@
+2026-12-14  Joseph DiGiovanni  <good.yard7176@jdigi.net>
+
+	* config/mips/mips.c (simple_memory_operand): On the R5900,
+	accept a small symbol but with -membedded-data and
+	-membedded-pic; reject a symbol plus an offset.
+	* config/mips/mips.h (ENCODE_SECTION_INFO): A variable in a
+	named section other than .sdata and .sbss is not small data.
+
 2026-12-13  Joseph DiGiovanni  <good.yard7176@jdigi.net>
 
 	* config/mips/mips.c (GP_SAVE_SLOT_SIZE): New.
