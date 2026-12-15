@@ -1,5 +1,10 @@
 2026-12-15  Joseph DiGiovanni  <good.yard7176@jdigi.net>
 
+	* c-common.c (decl_attributes): Give an error for an unrecognized
+	format function type.
+
+2026-12-15  Joseph DiGiovanni  <good.yard7176@jdigi.net>
+
 	* c-decl.c (duplicate_decls): Do not warn when a non-static
 	function declaration follows a static one.
 	* invoke.texi (-Wtraditional): Remove the description of that
