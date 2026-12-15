@@ -1,3 +1,11 @@
+2026-12-15  Joseph DiGiovanni  <good.yard7176@jdigi.net>
+
+	* config/mips/mips.md (leasi, leadi): New patterns.
+	* testsuite/ee/cc1/gp32-subreg-base-2.out: Update.
+	* testsuite/ee/cc1/gp32-subreg-offset.c,
+	testsuite/ee/cc1/gp32-subreg-offset.log,
+	testsuite/ee/cc1/gp32-subreg-offset.out: New files.
+
 2026-12-14  Joseph DiGiovanni  <good.yard7176@jdigi.net>
 
 	* testsuite/ee: New directory.
