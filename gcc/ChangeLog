@@ -1,5 +1,13 @@
 2026-12-14  Joseph DiGiovanni  <good.yard7176@jdigi.net>
 
+	* version.c (version_string): 2.95.2 SN BUILD v2.73a for Playstation2.
+	* toplev.c (print_version): Always say "compiled by CC".
+	* cpplib.c (cpp_version_string): New variable, the preprocessor's own
+	version.
+	(special_symbol, cpp_handle_option): Use it.
+
+2026-12-14  Joseph DiGiovanni  <good.yard7176@jdigi.net>
+
 	* configure.in (ac_exeext): .exe for a Win32 host.
 	* configure: Regenerate.
 	* build-make (ALL): Set to all.build.
