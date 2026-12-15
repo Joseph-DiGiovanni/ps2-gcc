@@ -1,5 +1,20 @@
 2026-12-14  Joseph DiGiovanni  <good.yard7176@jdigi.net>
 
+	* gcse.c (struct expr): New fields libcall, libcall_address,
+	libcall_keep_high, libcall_keep_const and libcall_keep_address.
+	(insert_expr_in_table): Set them.
+	(libcall_reg_set, libcall_split_mem, libcall_address_reg)
+	(libcall_address, libcall_operand_p, libcall_expr): New.
+	(hash_scan_set): Use them.
+	(libcall_load_deleted_p, libcall_movable_p, copy_libcall)
+	(delete_libcall): New.
+	(process_insert_insn): Copy the library call, if any.
+	(pre_insert_copies): Insert a library call at the end of the
+	block.
+	(pre_delete): Delete a library call as a whole.
+
+2026-12-14  Joseph DiGiovanni  <good.yard7176@jdigi.net>
+
 	* gcse.c (invalidate_nonnull_info, delete_null_pointer_checks):
 	New functions, from the mainline (Jeff Law, 1999-09-20), on the
 	blocks the caller found.
