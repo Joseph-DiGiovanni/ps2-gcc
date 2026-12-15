@@ -175,5 +175,11 @@ Boston, MA 02111-1307, USA.  */
    independent operations the R5900 issues together.  */
 #define FOLD_REGROUP_CHAINS 1
 
+/* Temporary stack slots are reused, split and combined whatever their
+   alias sets, and copy_rtx copies the mode and the in_struct, volatil,
+   unchanging, integrated, jump and call flags only.  */
+#define TEMP_SLOT_ALIAS_SETS 0
+#define COPY_RTX_FEW_FLAGS
+
 /* Copy loop exit tests of up to 30 insns to the loop entry.  */
 #define LOOP_EXIT_TEST_MAX_INSNS 30
