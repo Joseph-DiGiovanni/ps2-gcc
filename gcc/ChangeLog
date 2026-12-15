@@ -1,5 +1,15 @@
 2026-12-15  Joseph DiGiovanni  <good.yard7176@jdigi.net>
 
+	Backport from the mainline (Vladimir Makarov, 1999-05-05):
+	* function.c (purge_addressof_replacements): Rename into
+	purge_bitfield_addressof_replacements.
+	(purge_addressof_replacements): New variable.
+	(purge_addressof_1): Add code for changing addressof in notes for
+	field values which are extracted by usage MEM with narrower mode.
+	(purge_addressof): Initialize purge_bitfield_addressof_replacements.
+
+2026-12-15  Joseph DiGiovanni  <good.yard7176@jdigi.net>
+
 	* except.c (remove_handler): Match the handler's label number as
 	well as its label.
 
