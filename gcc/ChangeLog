@@ -1,5 +1,17 @@
 2026-12-14  Joseph DiGiovanni  <good.yard7176@jdigi.net>
 
+	* gcse.c (invalidate_nonnull_info, delete_null_pointer_checks):
+	New functions, from the mainline (Jeff Law, 1999-09-20), on the
+	blocks the caller found.
+	* rtl.h (delete_null_pointer_checks, get_condition): Declare.
+	* toplev.c (rest_of_compilation): At -O2, call
+	delete_null_pointer_checks after the CFG rebuilds that follow
+	the first jump pass and cse's jump pass.  Do not move blocks in
+	these, but in another one after it, unless flag_exceptions.
+	* Makefile.in (gcse.o): Depend on insn-flags.h.
+
+2026-12-14  Joseph DiGiovanni  <good.yard7176@jdigi.net>
+
 	* toplev.c (rest_of_compilation): When optimizing, rebuild the
 	basic blocks, with block moves, after the first jump pass and
 	after the jump passes that follow cse and, with -O2 but not with

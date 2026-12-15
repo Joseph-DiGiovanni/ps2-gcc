@@ -3798,15 +3798,25 @@ rest_of_compilation (decl)
      of -O2's -f options) the sibling call pass's notes stay, before
      their labels and with empty blocks, and no blocks move.  */
   if (optimize > 1)
-    {
-      move_basic_blocks = 1;
-      TIMEVAR (jump_time, find_basic_blocks (insns, max_reg_num (), NULL));
-      move_basic_blocks = 0;
-    }
+    TIMEVAR (jump_time, find_basic_blocks (insns, max_reg_num (), NULL));
 
   /* Now is when we stop if -fsyntax-only and -Wreturn-type.  */
   if (rtl_dump_and_exit || flag_syntax_only || DECL_DEFER_OUTPUT (decl))
     goto exit_rest_of_compilation;
+
+  /* Try to identify useless null pointer tests and delete them.  Then
+     find the blocks again, moving them, but not with -fexceptions: the
+     code only a deleted jump reached goes.  */
+  if (optimize > 1)
+    {
+      TIMEVAR (jump_time, delete_null_pointer_checks (insns));
+      if (! flag_exceptions)
+	{
+	  move_basic_blocks = 1;
+	  TIMEVAR (jump_time, find_basic_blocks (insns, max_reg_num (), NULL));
+	  move_basic_blocks = 0;
+	}
+    }
 
   /* Dump rtl code after jump, if we are doing that.  */
 
@@ -3840,11 +3850,20 @@ rest_of_compilation (decl)
 
       /* Rebuild the basic blocks, as after the first jump pass.  */
       if (optimize > 1)
+	TIMEVAR (jump_time, find_basic_blocks (insns, max_reg_num (), NULL));
+
+      /* Try to identify useless null pointer tests and delete them,
+	 as after the first jump pass.  */
+      if (optimize > 1)
 	{
-	  move_basic_blocks = 1;
-	  TIMEVAR (jump_time, find_basic_blocks (insns, max_reg_num (),
-						 NULL));
-	  move_basic_blocks = 0;
+	  TIMEVAR (jump_time, delete_null_pointer_checks (insns));
+	  if (! flag_exceptions)
+	    {
+	      move_basic_blocks = 1;
+	      TIMEVAR (jump_time, find_basic_blocks (insns, max_reg_num (),
+						     NULL));
+	      move_basic_blocks = 0;
+	    }
 	}
 
       /* Dump rtl code after cse, if we are doing that.  */
