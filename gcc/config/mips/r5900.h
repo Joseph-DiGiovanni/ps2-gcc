@@ -183,3 +183,6 @@ Boston, MA 02111-1307, USA.  */
 
 /* Copy loop exit tests of up to 30 insns to the loop entry.  */
 #define LOOP_EXIT_TEST_MAX_INSNS 30
+
+/* range_binop takes two unbounded range ends as never equal.  */
+#define RANGE_ENDS_NEVER_EQUAL
