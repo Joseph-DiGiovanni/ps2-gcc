@@ -1,5 +1,12 @@
 2026-12-15  Joseph DiGiovanni  <good.yard7176@jdigi.net>
 
+	Backport from the mainline (J"orn Rennecke, 1999-07-14):
+	* c-typeck.c (output_init_element, process_init_element):
+	When advancing constructor_unfilled_fields for a RECORD_TYPE,
+	check for nameless bit fields.
+
+2026-12-15  Joseph DiGiovanni  <good.yard7176@jdigi.net>
+
 	Backport from the mainline (Vladimir Makarov, 1999-05-05):
 	* function.c (purge_addressof_replacements): Rename into
 	purge_bitfield_addressof_replacements.
