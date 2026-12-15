@@ -1,5 +1,22 @@
 2026-12-15  Joseph DiGiovanni  <good.yard7176@jdigi.net>
 
+	* c-typeck.c (init_component_length, init_component): New.
+	(error_init, pedwarn_init, warning_init): Take a format and the
+	text naming the component.  All callers changed.
+	(warn_for_assignment): Name the argument by number.
+	* c-tree.h (error_init, pedwarn_init): Update prototypes.
+	* fold-const.c (fold_truthop, optimize_bit_field_compare): Say
+	`comparison is always zero/one'.
+	* c-decl.c (parmlist_tags_warning): Warn of a tag's scope in two
+	warnings.
+	(duplicate_decls): Reword the errors on prototypes that do not
+	match.
+	(finish_struct): Say `structure has no members'.
+	* real.c (mtherr): Word the warning `singularity during real
+	division'.
+
+2026-12-15  Joseph DiGiovanni  <good.yard7176@jdigi.net>
+
 	Backport from the mainline (Gavin Romig-Koch, 1999-03-16 and
 	1999-07-02):
 	* c-lex.c (yylex): Remove the warning for integer literals larger
