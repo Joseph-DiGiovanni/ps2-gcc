@@ -1,5 +1,19 @@
 2026-12-14  Joseph DiGiovanni  <good.yard7176@jdigi.net>
 
+	* textio.c (struct decimal_scale, powers_of_10, powers_of_tenth)
+	(one_tenth, scale_multiply, text_digits, text_format_g): New.
+	* textio.h (text_format_g): Declare.
+	* config/mips/mips.c: Include textio.h.
+	(mips_output_double, mips_output_float): Format the comment with
+	text_format_g.
+	* print-rtl.c (print_rtx): Print floating constants with
+	text_format_g.
+	* Makefile.in (HOST_PRINT): Add textio.o.
+	($(HOST_PREFIX_1)textio.o): New rule.
+	(print-rtl.o): Depend on textio.h.
+
+2026-12-14  Joseph DiGiovanni  <good.yard7176@jdigi.net>
+
 	* cppobsc.c: New file.
 	* Makefile.in (LIBCPP_OBJS): Add cppobsc.o.
 	(cppobsc.o): New rule.
