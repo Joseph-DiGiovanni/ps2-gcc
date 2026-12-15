@@ -1,5 +1,13 @@
 2026-12-14  Joseph DiGiovanni  <good.yard7176@jdigi.net>
 
+	* unroll.c (unroll_loop): Grow a const_equiv_varray that the copies
+	for preconditioning have used to the size the copies of the loop
+	need.
+	* integrate.c (try_constants): Do not grow const_equiv_varray for
+	a register past its end.
+
+2026-12-14  Joseph DiGiovanni  <good.yard7176@jdigi.net>
+
 	* gcse.c (struct expr): New fields libcall, libcall_address,
 	libcall_keep_high, libcall_keep_const and libcall_keep_address.
 	(insert_expr_in_table): Set them.

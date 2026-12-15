@@ -2846,8 +2846,11 @@ try_constants (insn, map)
 	{
 	  int regno = REGNO (map->equiv_sets[i].dest);
 
-	  MAYBE_EXTEND_CONST_EQUIV_VARRAY (map, regno);
-	  if (VARRAY_CONST_EQUIV (map->const_equiv_varray, regno).rtx == 0
+	  /* Nothing is recorded of registers past the end of the map, which
+	     only copies of many insns make.  */
+	  if ((unsigned) regno >= VARRAY_SIZE (map->const_equiv_varray))
+	    ;
+	  else if (VARRAY_CONST_EQUIV (map->const_equiv_varray, regno).rtx == 0
 	      /* Following clause is a hack to make case work where GNU C++
 		 reassigns a variable to make cse work right.  */
 	      || ! rtx_equal_p (VARRAY_CONST_EQUIV (map->const_equiv_varray,

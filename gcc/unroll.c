@@ -1154,6 +1154,9 @@ unroll_loop (loop_end, insn_count, loop_start, end_insert_before,
     VARRAY_CONST_EQUIV_INIT (map->const_equiv_varray,
 			     maxregnum + temp * unroll_number * 2,
 			     "unroll_loop");
+  else
+    VARRAY_GROW (map->const_equiv_varray,
+		 maxregnum + temp * unroll_number * 2);
   global_const_equiv_varray = map->const_equiv_varray;
 
   /* Search the list of bivs and givs to find ones which need to be remapped
