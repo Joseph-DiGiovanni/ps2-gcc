@@ -188,6 +188,9 @@ function_cannot_inline_p (fndecl)
   if (current_function_has_computed_jump)
     return N_("function with computed jump cannot inline");
 
+  if (forced_labels)
+    return N_("function with label addresses used in initializers cannot inline");
+
   /* We cannot inline a nested function that jumps to a nonlocal label.  */
   if (current_function_has_nonlocal_goto)
     return N_("function with nonlocal goto cannot be inline");

@@ -1,5 +1,11 @@
 2026-12-15  Joseph DiGiovanni  <good.yard7176@jdigi.net>
 
+	Backport from the mainline (Richard Henderson, 1999-09-05):
+	* integrate.c (function_cannot_inline_p): Do not inline
+	functions with forced labels.
+
+2026-12-15  Joseph DiGiovanni  <good.yard7176@jdigi.net>
+
 	* c-common.c (shorten_compare): Take the minimum and maximum of an
 	enumeration, not of its integer type.
 
