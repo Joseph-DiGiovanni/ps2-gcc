@@ -1197,8 +1197,10 @@ process_modifiers (parmtype)
   if (TREE_CODE (parmtype) == INTEGER_TYPE
       && parmtype != char_type_node
       && parmtype != wchar_type_node
-      && (TYPE_MAIN_VARIANT (parmtype)
-	  == unsigned_type (TYPE_MAIN_VARIANT (parmtype)))
+      && (TYPE_MODE (parmtype) == TImode
+	  ? TREE_UNSIGNED (parmtype)
+	  : (TYPE_MAIN_VARIANT (parmtype)
+	     == unsigned_type (TYPE_MAIN_VARIANT (parmtype))))
       && ! TYPE_FOR_JAVA (parmtype))
     OB_PUTC ('U');
   if (TYPE_VOLATILE (parmtype))
@@ -1398,8 +1400,7 @@ process_overload_item (parmtype, extra_Gcode)
       else if (parmtype == java_boolean_type_node)
 	OB_PUTC ('b');
 #if HOST_BITS_PER_WIDE_INT >= 64
-      else if (parmtype == intTI_type_node 
-	       || parmtype == unsigned_intTI_type_node)
+      else if (TYPE_MODE (parmtype) == TImode)
 	{
 	  /* Should just check a flag here instead of specific
 	   *_type_nodes, because all C9x types could use this. */

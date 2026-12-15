@@ -1,3 +1,10 @@
+2026-12-15  Joseph DiGiovanni  <good.yard7176@jdigi.net>
+
+	* decl.c (init_decl_processing): Make new types for __int128_t and
+	__uint128_t.
+	* method.c (process_modifiers, process_overload_item): Know a
+	128-bit integer and its sign by its mode.
+
 1999-03-15  Mark Mitchell  <mark@markmitchell.com>
 
 	* decl.c (xref_basetypes): Set CLASSTYPE_VBASECLASSES here.
