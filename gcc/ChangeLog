@@ -1,5 +1,12 @@
 2026-12-15  Joseph DiGiovanni  <good.yard7176@jdigi.net>
 
+	* c-decl.c (duplicate_decls): Do not warn when a non-static
+	function declaration follows a static one.
+	* invoke.texi (-Wtraditional): Remove the description of that
+	check.
+
+2026-12-15  Joseph DiGiovanni  <good.yard7176@jdigi.net>
+
 	* c-typeck.c (init_component_length, init_component): New.
 	(error_init, pedwarn_init, warning_init): Take a format and the
 	text naming the component.  All callers changed.
