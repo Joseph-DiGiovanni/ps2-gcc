@@ -1,0 +1,3 @@
+type-sizes.c: In function `add':
+type-sizes.c:18: unsupported wide integer operation
+exit 33

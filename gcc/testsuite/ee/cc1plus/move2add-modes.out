@@ -1,0 +1,58 @@
+	.file	1 "move2add-modes.c"
+gcc2_compiled.:
+__gnu_compiled_cplusplus:
+	.text
+	.align	3
+	.globl	f__FP1S
+	.ent	f__FP1S
+f__FP1S:
+	.frame	$sp,32,$31		# vars= 0, regs= 4/0, args= 0, extra= 0
+	.mask	0x80010000,-16
+	.fmask	0x00000000,0
+	subu	$sp,$sp,32
+	sq $16,0($sp)
+	sq $31,16($sp)
+	.set	noreorder
+	.set	nomacro
+	jal	g__FP1S
+	move	$16,$4
+	.set	macro
+	.set	reorder
+
+	ld	$3,760($16)
+	dli	$2,0xffffffffffffffff		# -1
+	bne	$3,$2,$L4
+	lw	$4,772($16)
+	#nop
+	bne	$4,$2,$L4
+	lw	$3,780($16)
+	#nop
+	bne	$3,$4,$L4
+	lw	$2,768($16)
+	#nop
+	.set	noreorder
+	.set	nomacro
+	beq	$2,$3,$L6
+	lq $31,16($sp)
+	.set	macro
+	.set	reorder
+
+$L4:
+	.set	noreorder
+	.set	nomacro
+	jal	h__FP1S
+	move	$4,$16
+	.set	macro
+	.set	reorder
+
+	lq $31,16($sp)
+$L6:
+	lq $16,0($sp)
+	.set	noreorder
+	.set	nomacro
+	j	$31
+	addu	$sp,$sp,32
+	.set	macro
+	.set	reorder
+
+	.end	f__FP1S

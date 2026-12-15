@@ -1,0 +1,3 @@
+no-promote-doubles.c: In function `float f(float)':
+no-promote-doubles.c:7: warning: constant promoted to double
+exit 0

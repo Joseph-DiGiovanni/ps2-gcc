@@ -1,0 +1,45 @@
+	.file	1 "unnamed-fields-coff.c"
+gcc2_compiled.:
+__gnu_compiled_c:
+	.text
+	.def	.0fake;	.scl	12;	.etype	0x9;	.esize	4;	.endef
+	.def	i;	.val	0;	.scl	11;	.etype	0x4;	.endef
+	.def	f;	.val	0;	.scl	11;	.etype	0x6;	.endef
+	.def	.eos;	.val	4;	.scl	102;	.tag	.0fake;	.esize	4;	.endef
+	.def	s;	.scl	10;	.etype	0x8;	.esize	8;	.endef
+	.def	.1fake;	.val	0;	.scl	8;	.tag	.0fake;	.esize	4;	.etype	0x9;	.endef
+	.def	low;	.val	32;	.scl	18;	.etype	0x4;	.esize	5;	.endef
+	.def	.2fake;	.val	37;	.scl	18;	.etype	0x4;	.esize	3;	.endef
+	.def	high;	.val	40;	.scl	18;	.etype	0x4;	.esize	8;	.endef
+	.def	.eos;	.val	8;	.scl	102;	.tag	s;	.esize	8;	.endef
+	.align	3
+	.def	get;	.val	get;	.scl	2;	.etype	0x24;	.endef
+	.globl	get
+	.ent	get
+
+	.loc	1 15
+get:
+
+	.loc	1 15
+	.frame	$sp,0,$31		# vars= 0, regs= 0/0, args= 0, extra= 0
+	.mask	0x00000000,0
+	.fmask	0x00000000,0
+
+	.loc	1 16
+	lui	$2,%hi(s) # high
+	lw	$4,%lo(s)($2)
+	addiu	$3,$2,%lo(s) # low
+	lb	$2,5($3)
+	.set	noreorder
+	.set	nomacro
+	j	$31
+	addu	$2,$4,$2
+	.set	macro
+	.set	reorder
+
+
+	.loc	1 16
+	.end	get
+	.def	s;	.val	s;	.scl	2;	.tag	s;	.esize	8;	.etype	0x8;	.endef
+
+	.comm	s,8,8

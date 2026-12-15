@@ -1,0 +1,9 @@
+typeid-null.c: In function `const char * f(A *)':
+typeid-null.c:13: cannot use typeid with -fno-rtti
+typeid-null.c: In method `const char * A::w() const':
+typeid-null.c:14: cannot use typeid with -fno-rtti
+typeid-null.c: In function `const char * g(A &)':
+typeid-null.c:15: cannot use typeid with -fno-rtti
+typeid-null.c: In function `const char * k()':
+typeid-null.c:16: cannot use typeid with -fno-rtti
+exit 33

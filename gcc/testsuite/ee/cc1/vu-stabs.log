@@ -1,0 +1,14 @@
+vu-stabs.c: In function `copy':
+vu-stabs.c:13: impossible register constraint in `asm'
+vu-stabs.c:13: impossible register constraint in `asm'
+vu-stabs.c:13: impossible register constraint in `asm'
+vu-stabs.c:15: internal error--unrecognizable insn:
+(insn 12 27 30 (set (reg:TI 2 v0)
+        (asm_operands/v ("vmul.xyzw %0,%0,%0") ("=f") 0[ 
+                (reg:TI 2 v0)
+            ] 
+            [ 
+                (asm_input:TI ("0"))
+            ]  ("vu-stabs.c") 13)) -1 (insn_list 4 (insn_list 10 (nil)))
+    (nil))
+exit 33

@@ -1,0 +1,2 @@
+cc1.exe: warning: -G and -membedded-pic are incompatible
+exit 0

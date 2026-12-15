@@ -1,0 +1,110 @@
+	.file	1 "r5400.c"
+gcc2_compiled.:
+__gnu_compiled_c:
+	.text
+	.align	3
+	.globl	f1
+	.ent	f1
+f1:
+	.frame	$sp,0,$31		# vars= 0, regs= 0/0, args= 0, extra= 0
+	.mask	0x00000000,0
+	.fmask	0x00000000,0
+	lw	$2,4($6)
+	mult	$4,$4,$5
+	lw	$3,0($6)
+	.set	noreorder
+	beql	$2,$0,1f
+	break	7
+1:
+	.set	reorder
+	div	$0,$3,$2
+	lw	$2,8($6)
+	mflo	$3
+	#nop
+	#nop
+	addu	$4,$4,$3
+	.set	noreorder
+	.set	nomacro
+	j	$31
+	addu	$2,$4,$2
+	.set	macro
+	.set	reorder
+
+	.end	f1
+	.align	3
+	.globl	f2
+	.ent	f2
+f2:
+	.frame	$sp,0,$31		# vars= 0, regs= 0/0, args= 0, extra= 0
+	.mask	0x00000000,0
+	.fmask	0x00000000,0
+	div.s	$f3,$f12,$f13
+	mul.s	$f2,$f12,$f13
+	l.s	$f1,4($4)
+	l.s	$f0,16($4)
+	sub.s	$f13,$f13,$f12
+	add.s	$f1,$f2,$f1
+	s.s	$f13,12($4)
+	mul.s	$f0,$f2,$f0
+	s.s	$f1,0($4)
+	.set	noreorder
+	.set	nomacro
+	j	$31
+	s.s	$f3,8($4)
+	.set	macro
+	.set	reorder
+
+	.end	f2
+	.align	3
+	.globl	f3
+	.ent	f3
+f3:
+	.frame	$sp,0,$31		# vars= 0, regs= 0/0, args= 0, extra= 0
+	.mask	0x00000000,0
+	.fmask	0x00000000,0
+	mtlo	$0
+	#nop
+	blez	$6,$L6
+	.p2align 3
+$L8:
+	lw	$3,0($4)
+	addu	$6,$6,-1
+	lw	$2,0($5)
+	addu	$4,$4,4
+	addu	$5,$5,4
+	.set	noreorder
+	.set	nomacro
+	bne	$6,$0,$L8
+	madd	$3,$2
+	.set	macro
+	.set	reorder
+
+$L6:
+	mflo	$2
+	#nop
+	j	$31
+	.end	f3
+	.align	3
+	.globl	f4
+	.ent	f4
+f4:
+	.frame	$sp,0,$31		# vars= 0, regs= 0/0, args= 0, extra= 0
+	.mask	0x00000000,0
+	.fmask	0x00000000,0
+	cvt.w.s $f1,$f12
+	mfc1	$3,$f1
+	li.s	$f0,1.00000000000000000000e0
+	#nop
+	c.lt.s	$f12,$f0
+	#nop
+	.set	noreorder
+	.set	nomacro
+	bc1f	$L13
+	subu	$2,$3,$4
+	.set	macro
+	.set	reorder
+
+	addu	$2,$3,$4
+$L13:
+	j	$31
+	.end	f4

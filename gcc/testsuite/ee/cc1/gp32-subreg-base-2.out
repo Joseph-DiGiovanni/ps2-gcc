@@ -1,0 +1,32 @@
+	.file	1 "gp32-subreg-base-2.c"
+gcc2_compiled.:
+__gnu_compiled_c:
+	.text
+	.align	3
+	.globl	g
+	.ent	g
+g:
+	.frame	$sp,64,$31		# vars= 0, regs= 16/0, args= 0, extra= 0
+	.mask	0x80070000,-16
+	.fmask	0x00000000,0
+	subu	$sp,$sp,64
+	addu	$2,$2,32
+	sq $18,32($sp)
+	sq $17,16($sp)
+	li	$18,32			# 0x20
+	sq $16,0($sp)
+	li	$17,2			# 0x2
+	sq $31,48($sp)
+	sll	$16,$2,16
+	.p2align 3
+$L5:
+	.set	noreorder
+	.set	nomacro
+	bne	$18,$17,$L5
+	sra	$4,$16,16
+	.set	macro
+	.set	reorder
+
+	jal	f
+	b	$L5
+	.end	g

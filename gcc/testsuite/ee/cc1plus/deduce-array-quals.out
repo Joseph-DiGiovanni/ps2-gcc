@@ -1,0 +1,223 @@
+	.file	1 "deduce-array-quals.c"
+gcc2_compiled.:
+__gnu_compiled_cplusplus:
+	.rdata
+	.align	3
+$LC0:
+	.ascii	"abc\000"
+	.text
+	.align	3
+	.globl	g__Fv
+	.ent	g__Fv
+g__Fv:
+	.frame	$sp,48,$31		# vars= 0, regs= 6/0, args= 0, extra= 0
+	.mask	0x80030000,-16
+	.fmask	0x00000000,0
+	subu	$sp,$sp,48
+	lui	$4,%hi($LC0) # high
+	sq $31,32($sp)
+	addiu	$4,$4,%lo($LC0) # low
+	sq $17,16($sp)
+	.set	noreorder
+	.set	nomacro
+	jal	f__H1ZA3_Cc_RCX01_v
+	sq $16,0($sp)
+	.set	macro
+	.set	reorder
+
+	lui	$16,%hi(ci) # high
+	addiu	$16,$16,%lo(ci) # low
+	.set	noreorder
+	.set	nomacro
+	jal	f__H1Zi_RCX01_v
+	move	$4,$16
+	.set	macro
+	.set	reorder
+
+	lui	$4,%hi(vi) # high
+	.set	noreorder
+	.set	nomacro
+	jal	f__H1ZVi_RCX01_v
+	addiu	$4,$4,%lo(vi) # low
+	.set	macro
+	.set	reorder
+
+	.set	noreorder
+	.set	nomacro
+	jal	v__H1Zi_RCVX01_v
+	move	$4,$16
+	.set	macro
+	.set	reorder
+
+	lui	$17,%hi(cs) # high
+	addiu	$17,$17,%lo(cs) # low
+	.set	noreorder
+	.set	nomacro
+	jal	v__H1ZA3_Cc_RCVX01_v
+	move	$4,$17
+	.set	macro
+	.set	reorder
+
+	.set	noreorder
+	.set	nomacro
+	jal	f__H1ZA3_Cc_RCX01_v
+	move	$4,$17
+	.set	macro
+	.set	reorder
+
+	lui	$16,%hi(vs) # high
+	addiu	$16,$16,%lo(vs) # low
+	.set	noreorder
+	.set	nomacro
+	jal	f__H1ZA3_Vc_RCX01_v
+	move	$4,$16
+	.set	macro
+	.set	reorder
+
+	.set	noreorder
+	.set	nomacro
+	jal	v__H1ZA3_Vc_RCVX01_v
+	move	$4,$16
+	.set	macro
+	.set	reorder
+
+	lui	$16,%hi(ns) # high
+	addiu	$16,$16,%lo(ns) # low
+	.set	noreorder
+	.set	nomacro
+	jal	f__H1ZA3_c_RCX01_v
+	move	$4,$16
+	.set	macro
+	.set	reorder
+
+	.set	noreorder
+	.set	nomacro
+	jal	h__H1ZA3_Cc_RX01_v
+	move	$4,$17
+	.set	macro
+	.set	reorder
+
+	.set	noreorder
+	.set	nomacro
+	jal	h__H1ZA3_c_RX01_v
+	move	$4,$16
+	.set	macro
+	.set	reorder
+
+	.set	noreorder
+	.set	nomacro
+	jal	p__H1Zc_PCX01_v
+	move	$4,$17
+	.set	macro
+	.set	reorder
+
+	lq $31,32($sp)
+	lq $17,16($sp)
+	lq $16,0($sp)
+	.set	noreorder
+	.set	nomacro
+	j	$31
+	addu	$sp,$sp,48
+	.set	macro
+	.set	reorder
+
+	.end	g__Fv
+	.align	3
+	.weak	f__H1ZA3_Cc_RCX01_v
+	.ent	f__H1ZA3_Cc_RCX01_v
+f__H1ZA3_Cc_RCX01_v:
+	.frame	$sp,0,$31		# vars= 0, regs= 0/0, args= 0, extra= 0
+	.mask	0x00000000,0
+	.fmask	0x00000000,0
+	j	$31
+	.end	f__H1ZA3_Cc_RCX01_v
+	.align	3
+	.weak	f__H1Zi_RCX01_v
+	.ent	f__H1Zi_RCX01_v
+f__H1Zi_RCX01_v:
+	.frame	$sp,0,$31		# vars= 0, regs= 0/0, args= 0, extra= 0
+	.mask	0x00000000,0
+	.fmask	0x00000000,0
+	j	$31
+	.end	f__H1Zi_RCX01_v
+	.align	3
+	.weak	f__H1ZVi_RCX01_v
+	.ent	f__H1ZVi_RCX01_v
+f__H1ZVi_RCX01_v:
+	.frame	$sp,0,$31		# vars= 0, regs= 0/0, args= 0, extra= 0
+	.mask	0x00000000,0
+	.fmask	0x00000000,0
+	j	$31
+	.end	f__H1ZVi_RCX01_v
+	.align	3
+	.weak	v__H1Zi_RCVX01_v
+	.ent	v__H1Zi_RCVX01_v
+v__H1Zi_RCVX01_v:
+	.frame	$sp,0,$31		# vars= 0, regs= 0/0, args= 0, extra= 0
+	.mask	0x00000000,0
+	.fmask	0x00000000,0
+	j	$31
+	.end	v__H1Zi_RCVX01_v
+	.align	3
+	.weak	v__H1ZA3_Cc_RCVX01_v
+	.ent	v__H1ZA3_Cc_RCVX01_v
+v__H1ZA3_Cc_RCVX01_v:
+	.frame	$sp,0,$31		# vars= 0, regs= 0/0, args= 0, extra= 0
+	.mask	0x00000000,0
+	.fmask	0x00000000,0
+	j	$31
+	.end	v__H1ZA3_Cc_RCVX01_v
+	.align	3
+	.weak	f__H1ZA3_Vc_RCX01_v
+	.ent	f__H1ZA3_Vc_RCX01_v
+f__H1ZA3_Vc_RCX01_v:
+	.frame	$sp,0,$31		# vars= 0, regs= 0/0, args= 0, extra= 0
+	.mask	0x00000000,0
+	.fmask	0x00000000,0
+	j	$31
+	.end	f__H1ZA3_Vc_RCX01_v
+	.align	3
+	.weak	v__H1ZA3_Vc_RCVX01_v
+	.ent	v__H1ZA3_Vc_RCVX01_v
+v__H1ZA3_Vc_RCVX01_v:
+	.frame	$sp,0,$31		# vars= 0, regs= 0/0, args= 0, extra= 0
+	.mask	0x00000000,0
+	.fmask	0x00000000,0
+	j	$31
+	.end	v__H1ZA3_Vc_RCVX01_v
+	.align	3
+	.weak	f__H1ZA3_c_RCX01_v
+	.ent	f__H1ZA3_c_RCX01_v
+f__H1ZA3_c_RCX01_v:
+	.frame	$sp,0,$31		# vars= 0, regs= 0/0, args= 0, extra= 0
+	.mask	0x00000000,0
+	.fmask	0x00000000,0
+	j	$31
+	.end	f__H1ZA3_c_RCX01_v
+	.align	3
+	.weak	h__H1ZA3_Cc_RX01_v
+	.ent	h__H1ZA3_Cc_RX01_v
+h__H1ZA3_Cc_RX01_v:
+	.frame	$sp,0,$31		# vars= 0, regs= 0/0, args= 0, extra= 0
+	.mask	0x00000000,0
+	.fmask	0x00000000,0
+	j	$31
+	.end	h__H1ZA3_Cc_RX01_v
+	.align	3
+	.weak	h__H1ZA3_c_RX01_v
+	.ent	h__H1ZA3_c_RX01_v
+h__H1ZA3_c_RX01_v:
+	.frame	$sp,0,$31		# vars= 0, regs= 0/0, args= 0, extra= 0
+	.mask	0x00000000,0
+	.fmask	0x00000000,0
+	j	$31
+	.end	h__H1ZA3_c_RX01_v
+	.align	3
+	.weak	p__H1Zc_PCX01_v
+	.ent	p__H1Zc_PCX01_v
+p__H1Zc_PCX01_v:
+	.frame	$sp,0,$31		# vars= 0, regs= 0/0, args= 0, extra= 0
+	.mask	0x00000000,0
+	.fmask	0x00000000,0
+	j	$31
+	.end	p__H1Zc_PCX01_v

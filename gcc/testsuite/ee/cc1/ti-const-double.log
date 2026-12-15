@@ -1,0 +1,4 @@
+cc1.exe: Invalid option `-frelax-128'
+ti-const-double.c: In function `c9':
+ti-const-double.c:9: warning: integer overflow in expression
+exit 33

@@ -1,0 +1,47 @@
+	.file	1 "pedantic-warnings.c"
+gcc2_compiled.:
+__gnu_compiled_cplusplus:
+	.text
+	.align	3
+	.globl	g__FPvG1B
+	.ent	g__FPvG1B
+g__FPvG1B:
+	.frame	$sp,48,$31		# vars= 16, regs= 4/0, args= 0, extra= 0
+	.mask	0x80010000,-16
+	.fmask	0x00000000,0
+	subu	$sp,$sp,48
+	sq $16,16($sp)
+	move	$16,$4
+	sq $31,32($sp)
+	move	$4,$sp
+	.set	noreorder
+	.set	nomacro
+	jal	__opPc__1B
+	sb	$5,0($sp)
+	.set	macro
+	.set	reorder
+
+	.set	noreorder
+	.set	nomacro
+	jal	f__FPCc
+	move	$4,$2
+	.set	macro
+	.set	reorder
+
+	.set	noreorder
+	.set	nomacro
+	jal	__builtin_delete
+	move	$4,$16
+	.set	macro
+	.set	reorder
+
+	lq $31,32($sp)
+	lq $16,16($sp)
+	.set	noreorder
+	.set	nomacro
+	j	$31
+	addu	$sp,$sp,48
+	.set	macro
+	.set	reorder
+
+	.end	g__FPvG1B

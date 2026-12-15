@@ -1,0 +1,49 @@
+	.file	1 "subreg-reload-class.c"
+gcc2_compiled.:
+__gnu_compiled_c:
+	.text
+	.align	3
+	.globl	f
+	.ent	f
+f:
+	.frame	$fp,32,$31		# vars= 16, regs= 2/0, args= 0, extra= 0
+	.mask	0x40000000,-16
+	.fmask	0x00000000,0
+	subu	$sp,$sp,32
+	sq $fp,16($sp)
+	move	$fp,$sp
+	sw	$4,0($fp)
+	lw	$3,0($fp)
+	move	$2,$3
+	b	$L2
+	.p2align 2
+$L2:
+	move	$sp,$fp
+	lq $fp,16($sp)
+	addu	$sp,$sp,32
+	j	$31
+	.end	f
+	.align	3
+	.globl	g
+	.ent	g
+g:
+	.frame	$fp,48,$31		# vars= 32, regs= 2/0, args= 0, extra= 0
+	.mask	0x40000000,-16
+	.fmask	0x00000000,0
+	subu	$sp,$sp,48
+	sq $fp,32($sp)
+	move	$fp,$sp
+	lw	$2,8($fp)
+	move	$3,$2
+	sd	$3,0($fp)
+	sd	$3,16($fp)
+	ld	$3,16($fp)
+	move	$2,$3
+	b	$L3
+	.p2align 2
+$L3:
+	move	$sp,$fp
+	lq $fp,32($sp)
+	addu	$sp,$sp,48
+	j	$31
+	.end	g

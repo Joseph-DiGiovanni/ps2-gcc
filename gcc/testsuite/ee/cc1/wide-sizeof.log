@@ -1,0 +1,3 @@
+wide-sizeof.c: In function `f':
+wide-sizeof.c:9: unsupported wide integer operation
+exit 33

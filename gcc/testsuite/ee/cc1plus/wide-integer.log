@@ -1,0 +1,2 @@
+wide-integer.c:12: warning: left shift count >= width of type
+exit 0

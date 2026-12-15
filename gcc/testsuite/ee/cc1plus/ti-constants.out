@@ -1,0 +1,193 @@
+	.file	1 "ti-constants.c"
+gcc2_compiled.:
+__gnu_compiled_cplusplus:
+	.text
+	.align	3
+	.globl	c0__FPI80
+	.ent	c0__FPI80
+c0__FPI80:
+	.frame	$sp,0,$31		# vars= 0, regs= 0/0, args= 0, extra= 0
+	.mask	0x00000000,0
+	.fmask	0x00000000,0
+	dli	$2,-5
+	pcpyld	$2,$2,$0
+	dli	$2,-5
+	.set	noreorder
+	.set	nomacro
+	j	$31
+	sq $2,0($4)
+	.set	macro
+	.set	reorder
+
+	.end	c0__FPI80
+	.align	3
+	.globl	c1__FPI80
+	.ent	c1__FPI80
+c1__FPI80:
+	.frame	$sp,0,$31		# vars= 0, regs= 0/0, args= 0, extra= 0
+	.mask	0x00000000,0
+	.fmask	0x00000000,0
+	por	$2,$0,$0
+	li	$2,32768 			# ori
+	.set	noreorder
+	.set	nomacro
+	j	$31
+	sq $2,0($4)
+	.set	macro
+	.set	reorder
+
+	.end	c1__FPI80
+	.align	3
+	.globl	c2__FPI80
+	.ent	c2__FPI80
+c2__FPI80:
+	.frame	$sp,0,$31		# vars= 0, regs= 0/0, args= 0, extra= 0
+	.mask	0x00000000,0
+	.fmask	0x00000000,0
+	por	$2,$0,$0
+	li	$2,65535 			# ori
+	.set	noreorder
+	.set	nomacro
+	j	$31
+	sq $2,0($4)
+	.set	macro
+	.set	reorder
+
+	.end	c2__FPI80
+	.align	3
+	.globl	c3__FPI80
+	.ent	c3__FPI80
+c3__FPI80:
+	.frame	$sp,0,$31		# vars= 0, regs= 0/0, args= 0, extra= 0
+	.mask	0x00000000,0
+	.fmask	0x00000000,0
+	por	$2,$0,$0
+	li	$2,65536 			# lui
+	.set	noreorder
+	.set	nomacro
+	j	$31
+	sq $2,0($4)
+	.set	macro
+	.set	reorder
+
+	.end	c3__FPI80
+	.align	3
+	.globl	c4__FPI80
+	.ent	c4__FPI80
+c4__FPI80:
+	.frame	$sp,0,$31		# vars= 0, regs= 0/0, args= 0, extra= 0
+	.mask	0x00000000,0
+	.fmask	0x00000000,0
+	por	$2,$0,$0
+	dli	$2,2147483647 			# general li macro
+	.set	noreorder
+	.set	nomacro
+	j	$31
+	sq $2,0($4)
+	.set	macro
+	.set	reorder
+
+	.end	c4__FPI80
+	.align	3
+	.globl	c5__FPI80
+	.ent	c5__FPI80
+c5__FPI80:
+	.frame	$sp,0,$31		# vars= 0, regs= 0/0, args= 0, extra= 0
+	.mask	0x00000000,0
+	.fmask	0x00000000,0
+	por	$2,$0,$0
+	li	$2,-2147483648 			# lui
+	.set	noreorder
+	.set	nomacro
+	j	$31
+	sq $2,0($4)
+	.set	macro
+	.set	reorder
+
+	.end	c5__FPI80
+	.align	3
+	.globl	c6__FPI80
+	.ent	c6__FPI80
+c6__FPI80:
+	.frame	$sp,0,$31		# vars= 0, regs= 0/0, args= 0, extra= 0
+	.mask	0x00000000,0
+	.fmask	0x00000000,0
+	por	$2,$0,$0
+	dli	$2,0 			# general li macro
+	.set	noreorder
+	.set	nomacro
+	j	$31
+	sq $2,0($4)
+	.set	macro
+	.set	reorder
+
+	.end	c6__FPI80
+	.align	3
+	.globl	c7__FPI80
+	.ent	c7__FPI80
+c7__FPI80:
+	.frame	$sp,0,$31		# vars= 0, regs= 0/0, args= 0, extra= 0
+	.mask	0x00000000,0
+	.fmask	0x00000000,0
+	dli	$2,-32768
+	pcpyld	$2,$2,$0
+	dli	$2,-32768
+	.set	noreorder
+	.set	nomacro
+	j	$31
+	sq $2,0($4)
+	.set	macro
+	.set	reorder
+
+	.end	c7__FPI80
+	.align	3
+	.globl	c8__FPI80
+	.ent	c8__FPI80
+c8__FPI80:
+	.frame	$sp,0,$31		# vars= 0, regs= 0/0, args= 0, extra= 0
+	.mask	0x00000000,0
+	.fmask	0x00000000,0
+	por	$2,$0,$0
+	li	$2,32767 			# ori
+	.set	noreorder
+	.set	nomacro
+	j	$31
+	sq $2,0($4)
+	.set	macro
+	.set	reorder
+
+	.end	c8__FPI80
+	.align	3
+	.globl	c9__FPI80
+	.ent	c9__FPI80
+c9__FPI80:
+	.frame	$sp,0,$31		# vars= 0, regs= 0/0, args= 0, extra= 0
+	.mask	0x00000000,0
+	.fmask	0x00000000,0
+	por	$2,$0,$0
+	dli	$2,65535 			# general li macro
+	.set	noreorder
+	.set	nomacro
+	j	$31
+	sq $2,0($4)
+	.set	macro
+	.set	reorder
+
+	.end	c9__FPI80
+	.align	3
+	.globl	c10__FPI80
+	.ent	c10__FPI80
+c10__FPI80:
+	.frame	$sp,0,$31		# vars= 0, regs= 0/0, args= 0, extra= 0
+	.mask	0x00000000,0
+	.fmask	0x00000000,0
+	por	$2,$0,$0
+	dli	$2,0 			# general li macro
+	.set	noreorder
+	.set	nomacro
+	j	$31
+	sq $2,0($4)
+	.set	macro
+	.set	reorder
+
+	.end	c10__FPI80

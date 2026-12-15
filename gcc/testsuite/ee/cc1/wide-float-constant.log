@@ -1,0 +1,3 @@
+wide-float-constant.c: In function `f':
+wide-float-constant.c:11: unsupported wide integer operation
+exit 33

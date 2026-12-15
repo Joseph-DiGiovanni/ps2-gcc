@@ -1,0 +1,16 @@
+# 1 "char-constants.c"
+ 
+
+
+
+int positive;
+
+
+int two;
+
+
+int wide;
+
+
+int wider_than_32_bits;
+

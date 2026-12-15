@@ -1,0 +1,40 @@
+	.file	1 "wide-decimal.c"
+gcc2_compiled.:
+__gnu_compiled_cplusplus:
+	.text
+	.align	3
+	.globl	f__Fv
+	.ent	f__Fv
+f__Fv:
+	.frame	$sp,0,$31		# vars= 0, regs= 0/0, args= 0, extra= 0
+	.mask	0x00000000,0
+	.fmask	0x00000000,0
+	dli	$2,0x100000001		# 1
+	j	$31
+	.end	f__Fv
+	.align	3
+	.globl	g__Fv
+	.ent	g__Fv
+g__Fv:
+	.frame	$sp,0,$31		# vars= 0, regs= 0/0, args= 0, extra= 0
+	.mask	0x00000000,0
+	.fmask	0x00000000,0
+	li	$2,-2147483648			# 0x80000000
+	j	$31
+	.end	g__Fv
+	.align	3
+	.globl	h__Fl
+	.ent	h__Fl
+h__Fl:
+	.frame	$sp,0,$31		# vars= 0, regs= 0/0, args= 0, extra= 0
+	.mask	0x00000000,0
+	.fmask	0x00000000,0
+	dli	$2,0xffffffe7ffffffff		# -1
+	.set	noreorder
+	.set	nomacro
+	j	$31
+	and	$2,$4,$2
+	.set	macro
+	.set	reorder
+
+	.end	h__Fl

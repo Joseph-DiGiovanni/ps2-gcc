@@ -1,0 +1,44 @@
+	.file	1 "typeid-null.c"
+gcc2_compiled.:
+__gnu_compiled_cplusplus:
+	.text
+	.align	3
+	.globl	f__FP1A
+	.text
+	.ent	f__FP1A
+f__FP1A:
+	.frame	$sp,0,$31		# vars= 0, regs= 0/0, args= 0, extra= 0
+	.mask	0x00000000,0
+	.fmask	0x00000000,0
+	j	$31
+	.end	f__FP1A
+	.align	3
+	.globl	w__C1A
+	.text
+	.ent	w__C1A
+w__C1A:
+	.frame	$sp,0,$31		# vars= 0, regs= 0/0, args= 0, extra= 0
+	.mask	0x00000000,0
+	.fmask	0x00000000,0
+	j	$31
+	.end	w__C1A
+	.align	3
+	.globl	g__FR1A
+	.text
+	.ent	g__FR1A
+g__FR1A:
+	.frame	$sp,0,$31		# vars= 0, regs= 0/0, args= 0, extra= 0
+	.mask	0x00000000,0
+	.fmask	0x00000000,0
+	j	$31
+	.end	g__FR1A
+	.align	3
+	.globl	k__Fv
+	.text
+	.ent	k__Fv
+k__Fv:
+	.frame	$sp,0,$31		# vars= 0, regs= 0/0, args= 0, extra= 0
+	.mask	0x00000000,0
+	.fmask	0x00000000,0
+	j	$31
+	.end	k__Fv

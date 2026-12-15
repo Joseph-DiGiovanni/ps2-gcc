@@ -1,0 +1,101 @@
+	.file	1 "double-move.c"
+gcc2_compiled.:
+__gnu_compiled_cplusplus:
+	.text
+	.align	3
+	.globl	d__FPd
+	.ent	d__FPd
+d__FPd:
+	.frame	$sp,0,$31		# vars= 0, regs= 0/0, args= 0, extra= 0
+	.mask	0x00000000,0
+	.fmask	0x00000000,0
+	.set	noreorder
+	.set	nomacro
+	j	$31
+	ld	$2,0($4)
+	.set	macro
+	.set	reorder
+
+	.end	d__FPd
+	.align	3
+	.globl	s__FPdd
+	.ent	s__FPdd
+s__FPdd:
+	.frame	$sp,0,$31		# vars= 0, regs= 0/0, args= 0, extra= 0
+	.mask	0x00000000,0
+	.fmask	0x00000000,0
+	.set	noreorder
+	.set	nomacro
+	j	$31
+	sd	$5,0($4)
+	.set	macro
+	.set	reorder
+
+	.end	s__FPdd
+	.align	3
+	.globl	c__Fv
+	.ent	c__Fv
+c__Fv:
+	.frame	$sp,0,$31		# vars= 0, regs= 0/0, args= 0, extra= 0
+	.mask	0x00000000,0
+	.fmask	0x00000000,0
+	li.d	$2,1.50000000000000000000e0
+	j	$31
+	.end	c__Fv
+	.align	3
+	.globl	l__Fv
+	.ent	l__Fv
+l__Fv:
+	.frame	$sp,0,$31		# vars= 0, regs= 0/0, args= 0, extra= 0
+	.mask	0x00000000,0
+	.fmask	0x00000000,0
+	lui	$3,%hi(g) # high
+	.set	noreorder
+	.set	nomacro
+	j	$31
+	ld	$2,%lo(g)($3)
+	.set	macro
+	.set	reorder
+
+	.end	l__Fv
+	.align	3
+	.globl	k__Fd
+	.ent	k__Fd
+k__Fd:
+	.frame	$sp,0,$31		# vars= 0, regs= 0/0, args= 0, extra= 0
+	.mask	0x00000000,0
+	.fmask	0x00000000,0
+	lui	$2,%hi(g) # high
+	.set	noreorder
+	.set	nomacro
+	j	$31
+	sd	$4,%lo(g)($2)
+	.set	macro
+	.set	reorder
+
+	.end	k__Fd
+	.align	3
+	.globl	m__Fddi
+	.ent	m__Fddi
+m__Fddi:
+	.frame	$sp,0,$31		# vars= 0, regs= 0/0, args= 0, extra= 0
+	.mask	0x00000000,0
+	.fmask	0x00000000,0
+	.set	noreorder
+	.set	nomacro
+	beq	$6,$0,$L13
+	move	$2,$5
+	.set	macro
+	.set	reorder
+
+	move	$2,$4
+$L13:
+	j	$31
+	.end	m__Fddi
+	.globl	g
+	.data
+	.align	3
+	.type	 g,@object
+	.size	 g,8
+g:
+	.space	8

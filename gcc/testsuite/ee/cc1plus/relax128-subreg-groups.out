@@ -1,0 +1,64 @@
+	.file	1 "relax128-subreg-groups.c"
+gcc2_compiled.:
+__gnu_compiled_cplusplus:
+	.text
+	.align	3
+	.globl	shr__Fx
+	.ent	shr__Fx
+shr__Fx:
+	.frame	$sp,0,$31		# vars= 0, regs= 0/0, args= 0, extra= 0
+	.mask	0x00000000,0
+	.fmask	0x00000000,0
+	.set	noreorder
+	.set	nomacro
+	j	$31
+	dsra	$2,$4,3
+	.set	macro
+	.set	reorder
+
+	.end	shr__Fx
+	.align	3
+	.globl	shl__Fxi
+	.ent	shl__Fxi
+shl__Fxi:
+	.frame	$sp,0,$31		# vars= 0, regs= 0/0, args= 0, extra= 0
+	.mask	0x00000000,0
+	.fmask	0x00000000,0
+	.set	noreorder
+	.set	nomacro
+	j	$31
+	dsll	$2,$4,$5
+	.set	macro
+	.set	reorder
+
+	.end	shl__Fxi
+	.align	3
+	.globl	an__Fxx
+	.ent	an__Fxx
+an__Fxx:
+	.frame	$sp,0,$31		# vars= 0, regs= 0/0, args= 0, extra= 0
+	.mask	0x00000000,0
+	.fmask	0x00000000,0
+	.set	noreorder
+	.set	nomacro
+	j	$31
+	and	$2,$4,$5
+	.set	macro
+	.set	reorder
+
+	.end	an__Fxx
+	.align	3
+	.globl	lt__Fxx
+	.ent	lt__Fxx
+lt__Fxx:
+	.frame	$sp,0,$31		# vars= 0, regs= 0/0, args= 0, extra= 0
+	.mask	0x00000000,0
+	.fmask	0x00000000,0
+	.set	noreorder
+	.set	nomacro
+	j	$31
+	slt	$2,$4,$5
+	.set	macro
+	.set	reorder
+
+	.end	lt__Fxx

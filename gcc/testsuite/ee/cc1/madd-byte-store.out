@@ -1,0 +1,56 @@
+	.file	1 "madd-byte-store.c"
+gcc2_compiled.:
+__gnu_compiled_c:
+	.text
+	.align	3
+	.globl	f
+	.ent	f
+f:
+	.frame	$sp,0,$31		# vars= 0, regs= 0/0, args= 0, extra= 0
+	.mask	0x00000000,0
+	.fmask	0x00000000,0
+	lui	$2,%hi(gu) # high
+	lui	$3,%hi(ga) # high
+	lw	$8,%lo(gu)($2)
+	addiu	$3,$3,%lo(ga) # low
+	sll	$4,$4,2
+	li	$7,48			# 0x30
+	addu	$4,$4,$3
+	lui	$2,%hi(sn) # high
+	mult	$3,$8,$7
+	addiu	$2,$2,%lo(sn) # low
+	addu	$6,$6,$2
+	addu	$8,$3,$5
+	lbu	$3,0($4)
+	li	$4,3			# 0x3
+	sw	$4,8($2)
+	sb	$3,0($6)
+	.set	noreorder
+	.set	nomacro
+	j	$31
+	sw	$3,8($8)
+	.set	macro
+	.set	reorder
+
+	.end	f
+	.align	3
+	.globl	g
+	.ent	g
+g:
+	.frame	$sp,0,$31		# vars= 0, regs= 0/0, args= 0, extra= 0
+	.mask	0x00000000,0
+	.fmask	0x00000000,0
+	mult	$4,$4,$5
+	li	$3,48			# 0x30
+	addu	$7,$7,$8
+	lbu	$2,0($7)
+	mult	$5,$4,$3
+	addu	$4,$5,$6
+	.set	noreorder
+	.set	nomacro
+	j	$31
+	sw	$2,8($4)
+	.set	macro
+	.set	reorder
+
+	.end	g

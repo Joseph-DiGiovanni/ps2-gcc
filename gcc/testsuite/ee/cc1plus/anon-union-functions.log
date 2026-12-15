@@ -1,0 +1,4 @@
+anon-union-functions.c:11: an anonymous union cannot have function members
+anon-union-functions.c:9:   int S::{anonymous union}::get()
+anon-union-functions.c:10:   void S::{anonymous union}::set(int)
+exit 33

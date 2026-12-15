@@ -1,0 +1,6 @@
+GNU CPP version 2.95.2 v2 [AL 1.1, MM 40] BSD Mips
+#include "..." search starts here:
+#include <...> search starts here:
+ .
+End of search list.
+exit 0
