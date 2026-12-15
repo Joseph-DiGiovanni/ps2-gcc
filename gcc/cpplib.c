@@ -168,9 +168,7 @@ enum file_change_code {same_file, enter_file, leave_file};
 /* External declarations.  */
 
 extern HOST_WIDE_INT cpp_parse_expr PARAMS ((cpp_reader *));
-/* The preprocessor's own version, for -v and __VERSION__.  */
-
-static char *cpp_version_string = "2.95.2 v2";
+extern char *version_string;
 
 /* #include "file" looks in source file dir, then stack.  */
 /* #include <file> just looks in the stack.  */
@@ -2115,8 +2113,8 @@ special_symbol (hp, pfile)
       break;
 
   case T_VERSION:
-      wbuf = (char *) alloca (3 + strlen (cpp_version_string));
-      sprintf (wbuf, "\"%s\"", cpp_version_string);
+      wbuf = (char *) alloca (3 + strlen (version_string));
+      sprintf (wbuf, "\"%s\"", version_string);
       buf = wbuf;
       break;
 
@@ -5695,7 +5693,7 @@ cpp_handle_option (pfile, argc, argv)
       break;
 	
     case 'v':
-      fprintf (stderr, "GNU CPP version %s", cpp_version_string);
+      fprintf (stderr, "GNU CPP version %s", version_string);
 #ifdef TARGET_VERSION
       TARGET_VERSION;
 #endif

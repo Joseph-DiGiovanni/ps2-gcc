@@ -1,5 +1,15 @@
 2026-12-15  Joseph DiGiovanni  <good.yard7176@jdigi.net>
 
+	* version.c (version_string): 2.95.2 SN BUILD v2.74 for Playstation2.
+	* cpplib.c (cpp_version_string): Remove.
+	(special_symbol, cpp_handle_option): Use version_string.
+	* testsuite/ee/cpp/builtins-c.out, testsuite/ee/cpp/builtins-trad.out,
+	testsuite/ee/cpp/builtins.out, testsuite/ee/cpp/verbose-cxx.log,
+	testsuite/ee/cpp/verbose-nostdinc.log, testsuite/ee/cpp/verbose.log:
+	Update.
+
+2026-12-15  Joseph DiGiovanni  <good.yard7176@jdigi.net>
+
 	* config/mips/mips.md (leasi, leadi): New patterns.
 	* testsuite/ee/cc1/gp32-subreg-base-2.out: Update.
 	* testsuite/ee/cc1/gp32-subreg-offset.c,
