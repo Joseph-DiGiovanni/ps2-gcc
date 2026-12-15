@@ -1,5 +1,10 @@
 2026-12-15  Joseph DiGiovanni  <good.yard7176@jdigi.net>
 
+	* c-common.c (shorten_compare): Take the minimum and maximum of an
+	enumeration, not of its integer type.
+
+2026-12-15  Joseph DiGiovanni  <good.yard7176@jdigi.net>
+
 	* fold-const.c (fold): When optimizing, look through conversions
 	that keep the mode for (1 << foo) in (1 << foo) & bar compared
 	with zero.
