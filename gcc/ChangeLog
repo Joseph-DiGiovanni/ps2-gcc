@@ -1,5 +1,10 @@
 2026-12-15  Joseph DiGiovanni  <good.yard7176@jdigi.net>
 
+	* except.c (remove_handler): Match the handler's label number as
+	well as its label.
+
+2026-12-15  Joseph DiGiovanni  <good.yard7176@jdigi.net>
+
 	Backport from the mainline (Richard Henderson, 1999-09-05):
 	* integrate.c (function_cannot_inline_p): Do not inline
 	functions with forced labels.
