@@ -1,5 +1,44 @@
 2026-12-14  Joseph DiGiovanni  <good.yard7176@jdigi.net>
 
+	* toplev.c (rest_of_compilation): When optimizing, rebuild the
+	basic blocks, with block moves, after the first jump pass and
+	after the jump passes that follow cse and, with -O2 but not with
+	-fexceptions, gcse and cse2.  Find and clean up the basic blocks
+	of a function output from its saved insns before its first jump
+	pass.
+	(clean_sibcall_blocks): New.
+
+	Backport from the mainline (Jeff Law, 1999-09-20; Richard
+	Henderson, 1999-08-07):
+	* flow.c (merge_blocks): Move the blocks when they are not
+	adjacent.
+	(delete_unreachable_blocks): Do not merge across EH edges or
+	jumps with side effects.
+	* jump.c (onlyjump_p): New.
+	* rtl.h (onlyjump_p): Declare.
+
+	* flow.c (reuse_basic_block_notes, move_basic_blocks)
+	(clean_basic_blocks): New.
+	(find_basic_blocks): Delete unreachable blocks only if
+	clean_basic_blocks is set.
+	(create_basic_block): Reuse a note only if
+	reuse_basic_block_notes is set.
+	(last_block_p, last_moved_block, only_jump_block_p): New.
+	(merge_blocks_move_successor_nojumps)
+	(merge_blocks_move_successor_jumps)
+	(merge_blocks_move_predecessor_jumps): New.
+	(merge_blocks): Use them, only if move_basic_blocks is set and
+	not with -fexceptions.  Merge a block with a successor that only
+	it reaches before moving it.  Delete the notes between two blocks
+	that a label keeps apart.
+	(delete_unreachable_blocks): Do not tidy an edge that already
+	falls through.
+	(delete_insn_chain): Keep labels that cannot be deleted.
+	* basic-block.h (reuse_basic_block_notes, move_basic_blocks)
+	(clean_basic_blocks): Declare.
+
+2026-12-14  Joseph DiGiovanni  <good.yard7176@jdigi.net>
+
 	* jump.c (LOOP_EXIT_TEST_MAX_INSNS): New, default 20.
 	(duplicate_loop_exit_test): Use it.
 	* config/mips/r5900.h (LOOP_EXIT_TEST_MAX_INSNS): Define as 30.
