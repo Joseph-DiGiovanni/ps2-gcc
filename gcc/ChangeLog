@@ -1,5 +1,17 @@
 2026-12-14  Joseph DiGiovanni  <good.yard7176@jdigi.net>
 
+	* configure.in (ac_exeext): .exe for a Win32 host.
+	* configure: Regenerate.
+	* build-make (ALL): Set to all.build.
+	* Makefile.in (all.build): Depend on $(GCC_PASSES) instead of
+	xgcc$(exeext).
+	(underscore.c, s-under): Remove.
+	(underscore.o): New rule.
+	(STAGESTUFF): Remove s-under and underscore.c.
+	* underscore.c: New file.
+
+2026-12-14  Joseph DiGiovanni  <good.yard7176@jdigi.net>
+
 	* textio.c (struct decimal_scale, powers_of_10, powers_of_tenth)
 	(one_tenth, scale_multiply, text_digits, text_format_g): New.
 	* textio.h (text_format_g): Declare.
