@@ -1,5 +1,48 @@
 2026-12-14  Joseph DiGiovanni  <good.yard7176@jdigi.net>
 
+	* configure.in (--enable-win32-compat): New option, to define
+	WIN32_COMPAT.
+	* configure: Regenerate.
+	* textio.c, textio.h: New files.
+	* Makefile.in (OBJS, LIBCPP_OBJS): Add textio.o.
+	(textio.o): New rule.
+	* cppmain.c: Include textio.h.
+	(main): Call text_stdio and text_progname.  Open the output with
+	text_reopen_stdout.
+	* cpplib.c: Include textio.h.
+	(DIR_SEPARATOR): On _WIN32 and with WIN32_COMPAT, a backslash.
+	(cpp_start_read): Open the files with text_open.
+	(cpp_finish): Open the dependency file with text_fopen.
+	* cpplib.c (PATH_SEPARATOR): On _WIN32 and with WIN32_COMPAT, a
+	semicolon.
+	(do_line): Read the number with text_atoi.
+	(cpp_start_read): Do not look at CPATH on Win32.
+	* cppexp.c (cpp_lex): Give an operator that starts with a percent sign
+	without it with WIN32_COMPAT.
+	* cppfiles.c: Include textio.h.
+	(INO_T_EQ): Always false with WIN32_COMPAT too.
+	(append_include_chain): On _WIN32 and with WIN32_COMPAT, do not
+	find a directory whose name ends in a slash.
+	(open_include_file, find_include_file): Open the file with text_open.
+	(finclude): Convert the file with text_convert_input.
+	(simplify_pathname): Also with WIN32_COMPAT, turn backslashes into
+	slashes and allow for a drive letter.
+	* toplev.c: Include textio.h.
+	(main): Call text_stdio and text_progname.  With WIN32_COMPAT, -dm
+	prints no memory statistics.
+	(open_dump_file, clean_dump_file, compile_file): Open the dump,
+	aux-info and assembler files with text_fopen.
+	* c-lex.c: Include textio.h.
+	(init_parse): Open the input file with text_fopen.
+	(yyprint): On _WIN32 and with WIN32_COMPAT, write the two halves of
+	the high word of a constant.
+	* profile.c (init_branch_prob): Open the .bb, .bbg and .da files in
+	binary mode.
+	* system.h (abort): Use the form for other compilers than GCC on
+	_WIN32 and with WIN32_COMPAT.
+
+2026-12-14  Joseph DiGiovanni  <good.yard7176@jdigi.net>
+
 	* toplev.c (flag_compiler_id): New variable.
 	(f_options): Add -fcompiler-id.
 	* flags.h (flag_compiler_id): Declare.

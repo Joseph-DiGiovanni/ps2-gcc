@@ -32,6 +32,7 @@ Boston, MA 02111-1307, USA.  */
 #include "c-pragma.h"
 #include "toplev.h"
 #include "intl.h"
+#include "textio.h"
 
 /* MULTIBYTE_CHARS support only works for native compilers.
    ??? Ideally what we want is to model widechar support after
@@ -190,7 +191,7 @@ init_parse (filename)
       filename = "stdin";
     }
   else
-    finput = fopen (filename, "r");
+    finput = text_fopen (filename, "r");
   if (finput == 0)
     pfatal_with_name (filename);
 
@@ -333,6 +334,14 @@ yyprint (file, yychar, yylval)
 
     case CONSTANT:
       t = yylval.ttype;
+#if (defined (_WIN32) || defined (WIN32_COMPAT)) && HOST_BITS_PER_WIDE_INT == 64 && HOST_BITS_PER_LONG == 32
+      /* Print the two halves of the high word of the constant.  */
+      if (TREE_CODE (t) == INTEGER_CST)
+	fprintf (file, " 0x%lx%016lx",
+		 (unsigned long) TREE_INT_CST_HIGH (t),
+		 (unsigned long) ((unsigned HOST_WIDE_INT) TREE_INT_CST_HIGH (t)
+				  >> 32));
+#else
       if (TREE_CODE (t) == INTEGER_CST)
 	fprintf (file,
 #if HOST_BITS_PER_WIDE_INT == 64
@@ -353,6 +362,7 @@ yyprint (file, yychar, yylval)
 #endif
 #endif
 		 TREE_INT_CST_HIGH (t), TREE_INT_CST_LOW (t));
+#endif
       break;
     }
 }

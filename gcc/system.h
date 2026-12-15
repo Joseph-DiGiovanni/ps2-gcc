@@ -393,7 +393,9 @@ extern void abort ();
 #endif
 extern void fatal PVPROTO((const char *, ...)) ATTRIBUTE_PRINTF_1 ATTRIBUTE_NORETURN;
 
-#if __GNUC__ < 2 || (__GNUC__ == 2 && __GNUC_MINOR__ < 7)
+/* Say the short form in programs for Win32.  */
+#if defined (_WIN32) || defined (WIN32_COMPAT) \
+    || __GNUC__ < 2 || (__GNUC__ == 2 && __GNUC_MINOR__ < 7)
 #define abort() fatal ("Internal compiler error at %s:%d\n", \
 		       trim_filename (__FILE__), __LINE__)
 #else

@@ -30,6 +30,7 @@ extern char *getenv ();
 #endif /* not EMACS */
 
 #include "cpplib.h"
+#include "textio.h"
 
 char *progname;
 
@@ -71,7 +72,9 @@ main (argc, argv)
 
   p = argv[0] + strlen (argv[0]);
   while (p != argv[0] && p[-1] != '/') --p;
-  progname = p;
+  progname = text_progname (p);
+
+  text_stdio ();
 
   cpp_reader_init (&parse_in);
   parse_in.opts = opts;
@@ -93,7 +96,7 @@ main (argc, argv)
 
   if (!opts->out_fname || !strcmp (opts->out_fname, ""))
     opts->out_fname = "stdout";
-  else if (! freopen (opts->out_fname, "w", stdout))
+  else if (! text_reopen_stdout (opts->out_fname))
     cpp_pfatal_with_name (&parse_in, opts->out_fname);
 
   for (;;)
