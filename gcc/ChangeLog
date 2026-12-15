@@ -1,5 +1,20 @@
 2026-12-15  Joseph DiGiovanni  <good.yard7176@jdigi.net>
 
+	Backport from the mainline (Gavin Romig-Koch, 1999-03-16 and
+	1999-07-02):
+	* c-lex.c (yylex): Remove the warning for integer literals larger
+	than the largest target int.  Warn of a literal larger than its
+	chosen type.  Handle the widest literal types.
+	* c-decl.c (widest_integer_literal_type_node)
+	(widest_unsigned_literal_type_node): New.
+	(init_decl_processing): Create them.
+	* c-common.c (type_for_size, type_for_mode): Handle them.
+	* c-typeck.c (unsigned_type, signed_type)
+	(signed_or_unsigned_type): Likewise.
+	* c-tree.h: Declare them.
+
+2026-12-15  Joseph DiGiovanni  <good.yard7176@jdigi.net>
+
 	Backport from the mainline (J"orn Rennecke, 1999-07-14):
 	* c-typeck.c (output_init_element, process_init_element):
 	When advancing constructor_unfilled_fields for a RECORD_TYPE,

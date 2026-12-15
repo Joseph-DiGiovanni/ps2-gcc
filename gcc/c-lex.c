@@ -1573,6 +1573,7 @@ yylex ()
 		    c = GETC();
 		  }
 
+
 		/* The second argument, machine_mode, of REAL_VALUE_ATOF
 		   tells the desired precision of the binary result
 		   of decimal-to-binary conversion.  */
@@ -1691,20 +1692,10 @@ yylex ()
 		c = GETC();
 	      }
 
-	    /* If the constant won't fit in the targets widest int,
-	       or it won't fit in the host's representation for ints, 
-	       then warn that the constant is out of range. */
-
-#if HOST_BITS_PER_WIDE_INT >= 64
-	    bytes = TYPE_PRECISION (intTI_type_node) / HOST_BITS_PER_CHAR;
-#else
-	    bytes = TYPE_PRECISION (intDI_type_node) / HOST_BITS_PER_CHAR;
-#endif
+	    /* If it won't fit in the host's representation for integers,
+	       then pedwarn. */
 
 	    warn = overflow;
-	    for (i = bytes; i < TOTAL_PARTS; i++)
-	      if (parts[i])
-		warn = 1;
 	    if (warn)
 	      pedwarn ("integer constant out of range");
 
@@ -1749,10 +1740,17 @@ yylex ()
 		else if (! spec_long_long)
 		  traditional_type = (spec_unsigned ? long_unsigned_type_node
 				      : long_integer_type_node);
-		else
+		else if (int_fits_type_p (yylval.ttype,
+					  spec_unsigned 
+					  ? long_long_unsigned_type_node
+					  : long_long_integer_type_node)) 
 		  traditional_type = (spec_unsigned
 				      ? long_long_unsigned_type_node
 				      : long_long_integer_type_node);
+		else
+		  traditional_type = (spec_unsigned
+				      ? widest_unsigned_literal_type_node
+				      : widest_integer_literal_type_node);
 	      }
 	    if (warn_traditional || ! flag_traditional)
 	      {
@@ -1774,8 +1772,15 @@ yylex ()
 			 && int_fits_type_p (yylval.ttype,
 					     long_long_integer_type_node))
 		  ansi_type = long_long_integer_type_node;
-		else
+		else if (int_fits_type_p (yylval.ttype,
+					  long_long_unsigned_type_node))
 		  ansi_type = long_long_unsigned_type_node;
+		else if (! spec_unsigned
+			 && int_fits_type_p (yylval.ttype,
+					     widest_integer_literal_type_node))
+		  ansi_type = widest_integer_literal_type_node;
+		else
+		  ansi_type = widest_unsigned_literal_type_node;
 	      }
 
 	    type = flag_traditional ? traditional_type : ansi_type;
@@ -1795,7 +1800,10 @@ yylex ()
 	    if (pedantic && !flag_traditional && !spec_long_long && !warn
 		&& (TYPE_PRECISION (long_integer_type_node)
 		    < TYPE_PRECISION (type)))
-	      pedwarn ("integer constant out of range");
+	      {
+		warn = 1;
+		pedwarn ("integer constant out of range");
+	      }
 
 	    if (base == 10 && ! spec_unsigned && TREE_UNSIGNED (type))
 	      warning ("decimal constant is so large that it is unsigned");
@@ -1823,6 +1831,15 @@ yylex ()
 	      }
 	    else
 	      TREE_TYPE (yylval.ttype) = type;
+
+
+	    /* If it's still an integer (not a complex), and it doesn't
+	       fit in the type we choose for it, then pedwarn. */
+
+	    if (! warn
+		&& TREE_CODE (TREE_TYPE (yylval.ttype)) == INTEGER_TYPE
+		&& ! int_fits_type_p (yylval.ttype, TREE_TYPE (yylval.ttype)))
+	      pedwarn ("integer constant out of range");
 	  }
 
 	UNGETC (c);
