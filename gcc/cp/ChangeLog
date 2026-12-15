@@ -1,5 +1,10 @@
 2026-12-15  Joseph DiGiovanni  <good.yard7176@jdigi.net>
 
+	* typeck2.c (my_friendly_abort, compiler_error): Ask for a
+	problem report with send-pr.
+
+2026-12-15  Joseph DiGiovanni  <good.yard7176@jdigi.net>
+
 	Backport from the mainline (Gavin Romig-Koch, 1999-07-02):
 	* cp-tree.h (widest_integer_literal_type_node)
 	(widest_unsigned_literal_type_node): Declare.

@@ -393,8 +393,7 @@ extern void abort ();
 #define abort()								\
 (fprintf (stderr,							\
 	  "%s:%d: Internal compiler error in function %s\n"             \
-	  "Please submit a full bug report to `egcs-bugs@egcs.cygnus.com'.\n"  \
-	  "See <URL:http://egcs.cygnus.com/faq.html#bugreport> for details.\n", \
+	  "Please submit a Problem Report to Cygnus Solutions with send-pr.\n",	\
 	  __FILE__, __LINE__, __PRETTY_FUNCTION__),			\
  exit (FATAL_EXIT_CODE))
 
