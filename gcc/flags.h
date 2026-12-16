@@ -450,6 +450,9 @@ extern int flag_strict_aliasing;
 /* Accepted, without an effect on the code; see toplev.c.  */
 extern int flag_peephole2;
 
+/* Nonzero means combine comparisons.  */
+extern int flag_optimize_comparisons;
+
 /* Nonzero means access bit-fields in the narrowest mode that holds
    them.  */
 extern int flag_unaligned_struct_hack;

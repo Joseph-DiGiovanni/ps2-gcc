@@ -81,6 +81,7 @@ static tree decode_field_reference PROTO((tree, int *, int *,
 					  int *, tree *, tree *));
 static int all_ones_mask_p	PROTO((tree, int));
 static int simple_operand_p	PROTO((tree));
+static int cheap_operand_p	PROTO((tree));
 static tree range_binop		PROTO((enum tree_code, tree, tree, int,
 				       tree, int));
 static tree make_range		PROTO((tree, int *, tree *, tree *));
@@ -3167,6 +3168,44 @@ simple_operand_p (exp)
 		 registers aren't expensive.  */
 	      && (! TREE_STATIC (exp) || DECL_REGISTER (exp))));
 }
+
+/* Subroutine for fold_truthop: return nonzero if EXP is simple, or one
+   operation other than a multiplication or division on simple operands,
+   or a field of a simple structure.  Evaluating it needs no branch and
+   cannot trap.  */
+
+static int
+cheap_operand_p (exp)
+     tree exp;
+{
+  /* Strip any conversions that don't change the machine mode.  */
+  while ((TREE_CODE (exp) == NOP_EXPR
+	  || TREE_CODE (exp) == CONVERT_EXPR)
+	 && (TYPE_MODE (TREE_TYPE (exp))
+	     == TYPE_MODE (TREE_TYPE (TREE_OPERAND (exp, 0)))))
+    exp = TREE_OPERAND (exp, 0);
+
+  switch (TREE_CODE (exp))
+    {
+    case PLUS_EXPR:
+    case MINUS_EXPR:
+    case LSHIFT_EXPR:
+    case RSHIFT_EXPR:
+    case BIT_IOR_EXPR:
+    case BIT_XOR_EXPR:
+    case BIT_AND_EXPR:
+      return (simple_operand_p (TREE_OPERAND (exp, 0))
+	      && simple_operand_p (TREE_OPERAND (exp, 1)));
+
+    case NEGATE_EXPR:
+    case BIT_NOT_EXPR:
+    case COMPONENT_REF:
+      return simple_operand_p (TREE_OPERAND (exp, 0));
+
+    default:
+      return simple_operand_p (exp);
+    }
+}
 
 /* The following functions are subroutines to fold_range_test and allow it to
    try to change a logical combination of comparisons into a range test.
@@ -3897,6 +3936,7 @@ fold_truthop (code, truth_type, lhs, rhs)
   tree type, result;
   int first_bit, end_bit;
   int volatilep;
+  int size;
 
   /* Start by getting the comparison codes.  Fail if anything is volatile.
      If one operand is a BIT_AND_EXPR with the constant one, treat it as if
@@ -3924,7 +3964,62 @@ fold_truthop (code, truth_type, lhs, rhs)
   lr_arg = TREE_OPERAND (lhs, 1);
   rl_arg = TREE_OPERAND (rhs, 0);
   rr_arg = TREE_OPERAND (rhs, 1);
-  
+
+  /* If asked to, turn (a == b && c == d) into ((a ^ b) | (c ^ d)) == 0,
+     and (a != b || c != d) into ((a ^ b) | (c ^ d)) != 0, if the RHS is
+     cheap.  */
+
+  if (flag_optimize_comparisons
+      && lcode == rcode
+      && lcode == (code == TRUTH_AND_EXPR ? EQ_EXPR : NE_EXPR)
+      && INTEGRAL_TYPE_P (TREE_TYPE (ll_arg))
+      && INTEGRAL_TYPE_P (TREE_TYPE (rl_arg))
+      && ((size = MAX (TYPE_PRECISION (TREE_TYPE (ll_arg)),
+		       TYPE_PRECISION (TREE_TYPE (lr_arg))))
+	  == MAX (TYPE_PRECISION (TREE_TYPE (rl_arg)),
+		  TYPE_PRECISION (TREE_TYPE (rr_arg))))
+      && cheap_operand_p (rl_arg)
+      && cheap_operand_p (rr_arg))
+    {
+      tree type = type_for_size (size, (TREE_UNSIGNED (ll_arg)
+					|| TREE_UNSIGNED (lr_arg)));
+
+      /* The operands may be narrower than TYPE; expand_binop extends
+	 them.  */
+      lhs = (integer_zerop (lr_arg) ? ll_arg
+	     : build (BIT_XOR_EXPR, type, ll_arg, lr_arg));
+      rhs = (integer_zerop (rr_arg) ? rl_arg
+	     : build (BIT_XOR_EXPR, type, rl_arg, rr_arg));
+
+      return build (lcode, truth_type,
+		    build (BIT_IOR_EXPR, type, lhs, rhs),
+		    integer_zero_node);
+    }
+
+  /* Likewise, test the signs of two values at once.  */
+
+  if (flag_optimize_comparisons
+      && lcode == rcode
+      && (lcode == LT_EXPR || lcode == GE_EXPR)
+      && INTEGRAL_TYPE_P (TREE_TYPE (ll_arg))
+      && INTEGRAL_TYPE_P (TREE_TYPE (rl_arg))
+      && ((size = MAX (TYPE_PRECISION (TREE_TYPE (ll_arg)),
+		       TYPE_PRECISION (TREE_TYPE (lr_arg))))
+	  == MAX (TYPE_PRECISION (TREE_TYPE (rl_arg)),
+		  TYPE_PRECISION (TREE_TYPE (rr_arg))))
+      && integer_zerop (lr_arg)
+      && integer_zerop (rr_arg)
+      && cheap_operand_p (rl_arg))
+    {
+      tree type = type_for_size (size, 0);
+      enum tree_code bcode = ((code == TRUTH_AND_EXPR) == (lcode == LT_EXPR)
+			      ? BIT_AND_EXPR : BIT_IOR_EXPR);
+
+      return build (lcode, truth_type,
+		    build (bcode, type, ll_arg, rl_arg),
+		    integer_zero_node);
+    }
+
   /* If the RHS can be evaluated unconditionally and its operands are
      simple, it wins to evaluate the RHS unconditionally on machines
      with expensive branches.  In this case, this isn't a comparison

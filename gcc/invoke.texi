@@ -2368,6 +2368,12 @@ does not change the code.  It is on at @samp{-O2} and above.
 Access a bit-field in the narrowest mode that holds it instead of the
 widest that its alignment allows.
 
+@item -foptimize-comparisons
+Turn @samp{a == b && c == d} into one comparison of
+@samp{(a ^ b) | (c ^ d)} with zero, and @samp{a != b || c != d} likewise,
+and test the signs of two integers at once, if the operands of the second
+comparison are cheap to evaluate.
+
 @item -fgcse
 Perform a global common subexpression elimination pass.
 This pass also performs global constant and copy propagation.

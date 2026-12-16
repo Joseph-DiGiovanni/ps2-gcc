@@ -582,6 +582,11 @@ static int flag_gcse;
 
 int flag_peephole2;
 
+/* Nonzero means combine two comparisons into one of the exclusive or of
+   their operands, or into one test of a sign (-foptimize-comparisons).  */
+
+int flag_optimize_comparisons;
+
 /* Nonzero means access bit-fields in the narrowest mode that holds them
    (-funaligned-struct-hack).  */
 
@@ -918,6 +923,8 @@ lang_independent_options f_options[] =
 #endif  /* HAIFA */
   {"branch-count-reg",&flag_branch_on_count_reg, 1,
    "Replace add,compare,branch with branch on count reg"},
+  {"optimize-comparisons", &flag_optimize_comparisons, 1,
+   "Make some comparison operations sequence optimizations" },
   {"pic", &flag_pic, 1,
    "Generate position independent code, if possible"},
   {"PIC", &flag_pic, 2, ""},

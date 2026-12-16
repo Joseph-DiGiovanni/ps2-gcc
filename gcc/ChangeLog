@@ -1,5 +1,15 @@
 2026-12-16  Joseph DiGiovanni  <good.yard7176@jdigi.net>
 
+	* toplev.c (flag_optimize_comparisons): New.
+	(f_options): Add optimize-comparisons.
+	* flags.h (flag_optimize_comparisons): Declare.
+	* fold-const.c (cheap_operand_p): New function.
+	(fold_truthop): Combine two comparisons for equality, or two tests
+	of a sign, with -foptimize-comparisons.
+	* invoke.texi: Document -foptimize-comparisons.
+
+2026-12-16  Joseph DiGiovanni  <good.yard7176@jdigi.net>
+
 	* toplev.c (flag_unaligned_struct_hack): New.
 	(f_options): Add unaligned-struct-hack.
 	* flags.h (flag_unaligned_struct_hack): Declare.
