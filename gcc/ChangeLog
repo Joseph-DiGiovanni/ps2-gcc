@@ -1,5 +1,9 @@
 2026-12-16  Joseph DiGiovanni  <good.yard7176@jdigi.net>
 
+	* invoke.texi: Document -fembedded-cxx.
+
+2026-12-16  Joseph DiGiovanni  <good.yard7176@jdigi.net>
+
 	* rtl.h (MEM_UNALIGNED_P): New.
 	(MEM_COPY_ATTRIBUTES): Copy it.
 	* expr.c (PACK_STRUCT_POINTERS_UNALIGNED): New, default 0.
