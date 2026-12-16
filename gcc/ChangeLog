@@ -1,5 +1,10 @@
 2026-12-16  Joseph DiGiovanni  <good.yard7176@jdigi.net>
 
+	* config/gofast.h (GOFAST_RENAME_LIBCALLS): Copy the names of the
+	comparison functions.
+
+2026-12-16  Joseph DiGiovanni  <good.yard7176@jdigi.net>
+
 	* config/mips/mips.md (sibcall_internal1, sibcall_value_internal1):
 	New patterns.
 	Reserve insn codes near the calls.

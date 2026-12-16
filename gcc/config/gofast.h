@@ -58,19 +58,19 @@ Boston, MA 02111-1307, USA.  */
   extendsfdf2_libfunc = gen_rtx (SYMBOL_REF, Pmode, "fptodp"); \
   truncdfsf2_libfunc = gen_rtx (SYMBOL_REF, Pmode, "dptofp"); \
 \
-  eqsf2_libfunc = gen_rtx (SYMBOL_REF, Pmode, "fpcmp"); \
-  nesf2_libfunc = gen_rtx (SYMBOL_REF, Pmode, "fpcmp"); \
-  gtsf2_libfunc = gen_rtx (SYMBOL_REF, Pmode, "fpcmp"); \
-  gesf2_libfunc = gen_rtx (SYMBOL_REF, Pmode, "fpcmp"); \
-  ltsf2_libfunc = gen_rtx (SYMBOL_REF, Pmode, "fpcmp"); \
-  lesf2_libfunc = gen_rtx (SYMBOL_REF, Pmode, "fpcmp"); \
+  eqsf2_libfunc = gen_rtx (SYMBOL_REF, Pmode, xstrdup ("fpcmp")); \
+  nesf2_libfunc = gen_rtx (SYMBOL_REF, Pmode, xstrdup ("fpcmp")); \
+  gtsf2_libfunc = gen_rtx (SYMBOL_REF, Pmode, xstrdup ("fpcmp")); \
+  gesf2_libfunc = gen_rtx (SYMBOL_REF, Pmode, xstrdup ("fpcmp")); \
+  ltsf2_libfunc = gen_rtx (SYMBOL_REF, Pmode, xstrdup ("fpcmp")); \
+  lesf2_libfunc = gen_rtx (SYMBOL_REF, Pmode, xstrdup ("fpcmp")); \
 \
-  eqdf2_libfunc = gen_rtx (SYMBOL_REF, Pmode, "dpcmp"); \
-  nedf2_libfunc = gen_rtx (SYMBOL_REF, Pmode, "dpcmp"); \
-  gtdf2_libfunc = gen_rtx (SYMBOL_REF, Pmode, "dpcmp"); \
-  gedf2_libfunc = gen_rtx (SYMBOL_REF, Pmode, "dpcmp"); \
-  ltdf2_libfunc = gen_rtx (SYMBOL_REF, Pmode, "dpcmp"); \
-  ledf2_libfunc = gen_rtx (SYMBOL_REF, Pmode, "dpcmp"); \
+  eqdf2_libfunc = gen_rtx (SYMBOL_REF, Pmode, xstrdup ("dpcmp")); \
+  nedf2_libfunc = gen_rtx (SYMBOL_REF, Pmode, xstrdup ("dpcmp")); \
+  gtdf2_libfunc = gen_rtx (SYMBOL_REF, Pmode, xstrdup ("dpcmp")); \
+  gedf2_libfunc = gen_rtx (SYMBOL_REF, Pmode, xstrdup ("dpcmp")); \
+  ltdf2_libfunc = gen_rtx (SYMBOL_REF, Pmode, xstrdup ("dpcmp")); \
+  ledf2_libfunc = gen_rtx (SYMBOL_REF, Pmode, xstrdup ("dpcmp")); \
 \
   eqxf2_libfunc = NULL_RTX; \
   nexf2_libfunc = NULL_RTX; \
