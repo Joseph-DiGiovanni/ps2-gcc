@@ -28,6 +28,10 @@ Boston, MA 02111-1307, USA.  */
 /* long is 64 bits, long long 128 (a TImode register), pointers 32.  */
 #undef LONG_LONG_TYPE_SIZE
 #define LONG_LONG_TYPE_SIZE 128
+
+/* Arithmetic on long long is an error unless -frelax-128.  */
+#define MAX_INTEGER_COMPUTATION_MODE DImode
+
 #undef Pmode
 #define Pmode SImode
 #undef POINTER_SIZE

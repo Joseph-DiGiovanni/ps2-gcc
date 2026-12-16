@@ -584,6 +584,11 @@ int flag_volatile_global;
 
 int flag_volatile_static;
 
+/* Nonzero means arithmetic on integers wider than
+   MAX_INTEGER_COMPUTATION_MODE is allowed (-frelax-128).  */
+
+int flag_relax_128;
+
 /* Nonzero means just do syntax checking; don't output anything.  */
 
 int flag_syntax_only = 0;
@@ -919,6 +924,8 @@ lang_independent_options f_options[] =
   {"sched-spec-load-dangerous",&flag_schedule_speculative_load_dangerous, 1,
    "Allow speculative motion of more loads" },
 #endif  /* HAIFA */
+  {"relax-128", &flag_relax_128, 1,
+   "128 bit maths will be allowed.  This will not work when the upper 64 bits are used" },
   {"branch-count-reg",&flag_branch_on_count_reg, 1,
    "Replace add,compare,branch with branch on count reg"},
   {"pic", &flag_pic, 1,
