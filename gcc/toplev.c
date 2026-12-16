@@ -847,7 +847,11 @@ lang_independent_options f_options[] =
   {"strength-reduce", &flag_strength_reduce, 1,
    "Perform strength reduction optimisations" },
   {"unroll-loops", &flag_unroll_loops, 1,
+#ifdef COMPAT_OPTION_TEXT
+   "Perform loop unrolling when interation count is known" },
+#else
    "Perform loop unrolling when iteration count is known" },
+#endif
   {"unroll-all-loops", &flag_unroll_all_loops, 1,
    "Perform loop unrolling for all loops" },
   {"move-all-movables", &flag_move_all_movables, 1,
@@ -924,7 +928,11 @@ lang_independent_options f_options[] =
   {"test-coverage", &flag_test_coverage, 1,
    "Create data files needed by gcov" },
   {"branch-probabilities", &flag_branch_probabilities, 1,
+#ifdef COMPAT_OPTION_TEXT
+   "Use profiling information for branch porbabilities" },
+#else
    "Use profiling information for branch probabilities" },
+#endif
   {"fast-math", &flag_fast_math, 1,
    "Improve FP speed by violating ANSI & IEEE rules" },
   {"common", &flag_no_common, 0,
@@ -965,8 +973,10 @@ lang_independent_options f_options[] =
    "Instrument function entry/exit with profiling calls"},
   {"leading-underscore", &flag_leading_underscore, 1,
    "External symbols have a leading underscore" },
+#ifndef COMPAT_OPTION_TEXT
   {"ident", &flag_no_ident, 0,
    "Process #ident directives"}
+#endif
 };
 
 #define NUM_ELEM(a)  (sizeof (a) / sizeof ((a)[0]))
@@ -1014,8 +1024,16 @@ documented_lang_options[] =
   { "-fno-freestanding", "" },
   { "-fcond-mismatch", "Allow different types as args of ? operator"},
   { "-fno-cond-mismatch", "" },
+#ifdef COMPAT_OPTION_TEXT
+  { "-fdollars-in-identifiers", "Allow the use of $ inside indentifiers" },
+#else
   { "-fdollars-in-identifiers", "Allow the use of $ inside identifiers" },
+#endif
   { "-fno-dollars-in-identifiers", "" },
+#ifdef COMPAT_OPTION_TEXT
+  { "-fident", "" },
+  { "-fno-ident", "Ignore #ident directives" },
+#endif
   { "-fshort-double", "Use the same size for double as for float" },
   { "-fno-short-double", "" },
   { "-fshort-enums", "Use the smallest fitting integer to hold enums"},
@@ -1123,7 +1141,11 @@ documented_lang_options[] =
   
   { "-lang-objc", "" },
   { "-gen-decls", "Dump decls to a .decl file" },
+#ifdef COMPAT_OPTION_TEXT
+  { "-fgnu-runtime", "Generate code for GNU runtime envrionment" },
+#else
   { "-fgnu-runtime", "Generate code for GNU runtime environment" },
+#endif
   { "-fno-gnu-runtime", "" },
   { "-fnext-runtime", "Generate code for NeXT runtime environment" },
   { "-fno-next-runtime", "" },

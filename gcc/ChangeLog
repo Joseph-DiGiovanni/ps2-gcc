@@ -1,3 +1,14 @@
+2026-12-16  Joseph DiGiovanni  <good.yard7176@jdigi.net>
+
+	* c-decl.c (c_decode_option): Take -fident and -fno-ident.
+	* toplev.c (f_options): If COMPAT_OPTION_TEXT, remove ident and use
+	the target's help text of unroll-loops and branch-probabilities.
+	(documented_lang_options): If COMPAT_OPTION_TEXT, add -fident and
+	-fno-ident and use the target's help text of
+	-fdollars-in-identifiers and -fgnu-runtime.
+	* cpplib.c (print_help): If COMPAT_OPTION_TEXT, use the target's
+	help text of -Wtraditional and -Wno-undef.
+
 2026-12-15  Joseph DiGiovanni  <good.yard7176@jdigi.net>
 
 	* config/mips/mips.h (PROCESSOR_R5400, MASK_MIPS5400)
