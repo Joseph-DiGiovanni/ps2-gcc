@@ -9075,6 +9075,18 @@ expand_builtin (exp, target, subtarget, mode, ignore)
 	  return tmp;
 	}
 
+    case BUILT_IN_EXPECT:
+      /* The value is that of the first argument.  The second one says what
+	 it is likely to be.  */
+      if (arglist == 0 || TREE_CHAIN (arglist) == 0)
+	break;
+      if (TREE_CODE (TREE_VALUE (TREE_CHAIN (arglist))) != INTEGER_CST)
+	{
+	  error ("invalid second arg to `__builtin_expect'");
+	  return target;
+	}
+      return expand_expr (TREE_VALUE (arglist), subtarget, VOIDmode, 0);
+
     case BUILT_IN_FRAME_ADDRESS:
       /* The argument must be a nonnegative integer constant.
 	 It counts the number of frames to scan up the stack.

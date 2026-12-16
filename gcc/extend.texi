@@ -3000,6 +3000,21 @@ or constructor expression (@pxref{Constructors}) and will not return 1
 when you pass a constant numeric value to the inline function unless you
 specify the @samp{-O} option.
 
+@findex __builtin_expect
+The function @code{__builtin_expect} states which value an integral
+expression is likely to have.  The call @code{__builtin_expect
+(@var{exp}, @var{c})} returns the value of @var{exp}; @var{c}, the value
+that is expected, must be an integer constant.  For example, this says
+that @code{x} is seldom nonzero:
+
+@smallexample
+if (__builtin_expect (x, 0))
+  foo ();
+@end smallexample
+
+@noindent
+The compiler makes no use of the expected value yet.
+
 @node C++ Extensions
 @chapter Extensions to the C++ Language
 @cindex extensions, C++ language

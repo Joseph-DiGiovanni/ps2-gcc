@@ -6258,6 +6258,15 @@ init_decl_processing ()
   builtin_function ("__builtin_constant_p", default_function_type,
 		    BUILT_IN_CONSTANT_P, NULL_PTR);
 
+  builtin_function ("__builtin_expect",
+		    build_function_type (integer_type_node,
+					 tree_cons (NULL_TREE,
+						    integer_type_node,
+						    tree_cons (NULL_TREE,
+							       integer_type_node,
+							       void_list_node))),
+		    BUILT_IN_EXPECT, NULL_PTR);
+
   builtin_return_address_fndecl
     = builtin_function ("__builtin_return_address", ptr_ftype_unsigned,
 			BUILT_IN_RETURN_ADDRESS, NULL_PTR);
