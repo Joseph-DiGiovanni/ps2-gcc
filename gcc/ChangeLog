@@ -1,5 +1,64 @@
 2026-12-16  Joseph DiGiovanni  <good.yard7176@jdigi.net>
 
+	* config/mips/ee.h, config/mips/r5900.h, config/mips/t-ee: New
+	files.
+	* final.c (output_asm_insn): Add %A.
+	* configure.in (mips64r5900el-*-elf*): New target.  Use the haifa
+	scheduler and a 64-bit HOST_WIDE_INT, set use_collect2 and build C
+	and C++ by default.
+	(enable_languages): Default to default_languages if the target
+	configuration sets it.
+	* configure: Regenerate.
+	* config/mips/mips.h (PROCESSOR_R5900, MASK_MIPS5900)
+	(TARGET_MIPS5900): New.
+	(TARGET_SWITCHES): Add -m5900.
+	(TARGET_OPTIONS): Add -mvu0-use-vf0-.
+	(FIRST_PSEUDO_REGISTER, FIXED_REGISTERS, CALL_USED_REGISTERS)
+	(REG_ALLOC_ORDER, REGISTER_NAMES, DEBUG_REGISTER_NAMES): Add hi1,
+	lo1, accum1 and vf0-vf31.
+	(MD1_REG_*, VU_REG_*, HI1_REGNUM, LO1_REGNUM, HILO1_REGNUM)
+	(MD1_REG_P, VU_REG_P): New.
+	(HARD_REGNO_NREGS, CLASS_MAX_NREGS): An R5900 general register
+	holds 16 bytes of a MODE_INT mode, with -mgp32 of TImode only; a
+	VU0 register holds 16 bytes.
+	(enum reg_class, REG_CLASS_NAMES, REG_CLASS_CONTENTS): Add the R5900
+	classes.
+	(MD_REG_CLASS_P): New macro.
+	(REGISTER_MOVE_COST): Use it: the R5900 HI1, LO1, MD1, HILO1,
+	HI01, LO01 and HILO01 classes cost as HI and LO.  A move from
+	VU_REGS to GR_REGS costs 3, less than a load.
+	(CONDITIONAL_REGISTER_USAGE): Fix vf0 and the VU0 registers past
+	-mvu0-use-vf0-vf<n>.
+	(MIPS_TI_ADDRESS_MODE_P): New.
+	(GO_IF_LEGITIMATE_ADDRESS): For it, neither a constant address nor
+	a LO_SUM.
+	(mips_move_ti): Declare.
+	* config/mips/mips.c (mips_vu0_string, mips_vu0_last): New.
+	(mips_reg_names, mips_sw_reg_names, mips_regno_to_class): Add the
+	new registers.
+	(override_options): Accept -mcpu=r5900, map j, q, u, v, w, parse
+	-mvu0-use-vf0-.  Allow MODE_INT values up to 16 bytes in R5900
+	general registers, TImode only with -mgp32, and TImode in VU0
+	registers.  Save general registers in TImode on the R5900.  Clear
+	MASK_FLOAT64 with the floating-point option TARGET_DEFAULT set.
+	Split addresses on the R5900 also without -mgas.  Repeat the
+	error for -mabi=32.  Give the VU0 registers their own numbers in
+	debugging information.
+	(mips_secondary_reload_class): Treat the new multiply/divide
+	classes, hi1, lo1 and the second accumulator as HI, LO and HILO.
+	(mips_move_ti): New function.
+	(print_operand): Print a VOIDmode CONST_DOUBLE with %X.  Add
+	%H.
+	(function_arg_advance, function_arg): Pass TImode in one general
+	register on the R5900.
+	(function_arg_pass_by_reference): Not TImode on the R5900.
+	* config/mips/mips.md (cpu): Add r5900.
+	(type): Add vload, vstore, vxfer and vmove.
+	(mode): Add TI.
+	(movti, movti_internal): New patterns.
+
+2026-12-16  Joseph DiGiovanni  <good.yard7176@jdigi.net>
+
 	* configure.in (NEED_64BIT_HOST_WIDE_INT): Define if
 	need_64bit_hwint is set.
 	* acconfig.h (NEED_64BIT_HOST_WIDE_INT): New.
