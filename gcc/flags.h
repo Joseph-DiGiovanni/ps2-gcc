@@ -457,6 +457,9 @@ extern int flag_optimize_comparisons;
    them.  */
 extern int flag_unaligned_struct_hack;
 
+/* Nonzero means data reached through a pointer may be unaligned.  */
+extern int flag_unaligned_pointers;
+
 /* Emit code to check for stack overflow; also may cause large objects
    to be allocated dynamically.  */
 extern int flag_stack_check;

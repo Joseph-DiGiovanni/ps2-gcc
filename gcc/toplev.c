@@ -592,6 +592,11 @@ int flag_optimize_comparisons;
 
 int flag_unaligned_struct_hack;
 
+/* Nonzero means data reached through a pointer may be unaligned: load
+   and store it a byte at a time (-funaligned-pointers).  */
+
+int flag_unaligned_pointers;
+
 /* Nonzero means to rerun cse after loop optimization.  This increases
    compilation time about 20% and picks up a few more common expressions.  */
 
@@ -962,6 +967,8 @@ lang_independent_options f_options[] =
    "Output GNU ld formatted global initialisers"},
   {"unaligned-struct-hack", &flag_unaligned_struct_hack, 1,
    "Assume structure fields may be unaligned" },
+  {"unaligned-pointers", &flag_unaligned_pointers, 1,
+   "Assume all pointers might be unaligned" },
   {"regmove", &flag_regmove, 1,
    "Enables a register move optimisation"},
   {"optimize-register-move", &flag_regmove, 1,
