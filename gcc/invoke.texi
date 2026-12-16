@@ -2364,6 +2364,10 @@ Run the loop optimizer twice.
 This option is accepted and listed among the options in effect, but it
 does not change the code.  It is on at @samp{-O2} and above.
 
+@item -funaligned-struct-hack
+Access a bit-field in the narrowest mode that holds it instead of the
+widest that its alignment allows.
+
 @item -fgcse
 Perform a global common subexpression elimination pass.
 This pass also performs global constant and copy propagation.

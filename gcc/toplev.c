@@ -582,6 +582,11 @@ static int flag_gcse;
 
 int flag_peephole2;
 
+/* Nonzero means access bit-fields in the narrowest mode that holds them
+   (-funaligned-struct-hack).  */
+
+int flag_unaligned_struct_hack;
+
 /* Nonzero means to rerun cse after loop optimization.  This increases
    compilation time about 20% and picks up a few more common expressions.  */
 
@@ -948,6 +953,8 @@ lang_independent_options f_options[] =
    "Add extra commentry to assembler output"},
   {"gnu-linker", &flag_gnu_linker, 1,
    "Output GNU ld formatted global initialisers"},
+  {"unaligned-struct-hack", &flag_unaligned_struct_hack, 1,
+   "Assume structure fields may be unaligned" },
   {"regmove", &flag_regmove, 1,
    "Enables a register move optimisation"},
   {"optimize-register-move", &flag_regmove, 1,

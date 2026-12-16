@@ -1,5 +1,14 @@
 2026-12-16  Joseph DiGiovanni  <good.yard7176@jdigi.net>
 
+	* toplev.c (flag_unaligned_struct_hack): New.
+	(f_options): Add unaligned-struct-hack.
+	* flags.h (flag_unaligned_struct_hack): Declare.
+	* stor-layout.c (get_best_mode): Do not look for a wider mode with
+	-funaligned-struct-hack.
+	* invoke.texi: Document -funaligned-struct-hack.
+
+2026-12-16  Joseph DiGiovanni  <good.yard7176@jdigi.net>
+
 	* toplev.c (flag_peephole2, peephole2_dump): New.
 	(f_options): Add peephole2.
 	(compile_file): Clean the .peephole2 dump.

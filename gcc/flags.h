@@ -450,6 +450,10 @@ extern int flag_strict_aliasing;
 /* Accepted, without an effect on the code; see toplev.c.  */
 extern int flag_peephole2;
 
+/* Nonzero means access bit-fields in the narrowest mode that holds
+   them.  */
+extern int flag_unaligned_struct_hack;
+
 /* Emit code to check for stack overflow; also may cause large objects
    to be allocated dynamically.  */
 extern int flag_stack_check;
