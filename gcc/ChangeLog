@@ -1,5 +1,11 @@
 2026-12-16  Joseph DiGiovanni  <good.yard7176@jdigi.net>
 
+	* global.c (global_alloc): Dump the allocnos in sorted order.
+	* toplev.c (rest_of_compilation): Dump the register dispositions
+	in .flow2.
+
+2026-12-16  Joseph DiGiovanni  <good.yard7176@jdigi.net>
+
 	* cppobsc.c: New file.
 	* Makefile.in (LIBCPP_OBJS): Add cppobsc.o.
 	(cppobsc.o): New rule.

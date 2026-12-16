@@ -4365,6 +4365,7 @@ rest_of_compilation (decl)
 
   if (flow2_dump)
     {
+      TIMEVAR (dump_time, dump_global_regs (rtl_dump_file));
       close_dump_file (print_rtl_with_bb, insns);
       if (graph_dump_format != no_graph)
 	print_rtl_graph_with_bb (dump_base_name, ".flow2", insns);
