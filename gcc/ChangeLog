@@ -1,5 +1,15 @@
 2026-12-16  Joseph DiGiovanni  <good.yard7176@jdigi.net>
 
+	* toplev.c (flag_peephole2, peephole2_dump): New.
+	(f_options): Add peephole2.
+	(compile_file): Clean the .peephole2 dump.
+	(rest_of_compilation): Dump .peephole2 after .flow2.
+	(main): Set flag_peephole2 at -O2.  -dz sets peephole2_dump.
+	* flags.h (flag_peephole2): Declare.
+	* invoke.texi: Document -fpeephole2 and -dz.
+
+2026-12-16  Joseph DiGiovanni  <good.yard7176@jdigi.net>
+
 	* toplev.c (flag_volatile_static): Remove.
 	(f_options): Remove volatile-static.
 	* flags.h (flag_volatile_static): Remove.

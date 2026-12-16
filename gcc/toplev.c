@@ -299,6 +299,7 @@ int sched_dump = 0;
 int local_reg_dump = 0;
 int global_reg_dump = 0;
 int flow2_dump = 0;
+int peephole2_dump = 0;
 int sched2_dump = 0;
 int jump2_opt_dump = 0;
 #ifdef DELAY_SLOTS
@@ -574,6 +575,12 @@ int flag_syntax_only = 0;
 /* Nonzero means perform global cse.  */
 
 static int flag_gcse;
+
+/* -fpeephole2 is accepted and listed among the options enabled
+   (-version); there is no such pass yet and it does not
+   change the code.  It is on at -O2 and above.  */
+
+int flag_peephole2;
 
 /* Nonzero means to rerun cse after loop optimization.  This increases
    compilation time about 20% and picks up a few more common expressions.  */
@@ -969,8 +976,10 @@ lang_independent_options f_options[] =
    "External symbols have a leading underscore" },
 #ifndef COMPAT_OPTION_TEXT
   {"ident", &flag_no_ident, 0,
-   "Process #ident directives"}
+   "Process #ident directives"},
 #endif
+  {"peephole2", &flag_peephole2, 1,
+   "Enables an rtl peephole pass run before sched2" }
 };
 
 #define NUM_ELEM(a)  (sizeof (a) / sizeof ((a)[0]))
@@ -2821,6 +2830,8 @@ compile_file (name)
       if (graph_dump_format != no_graph)
 	clean_graph_dump_file (dump_base_name, ".flow2");
     }
+  if (peephole2_dump)
+    clean_dump_file (".peephole2");
   if (sched2_dump)
     {
       clean_dump_file (".sched2");
@@ -4289,6 +4300,15 @@ rest_of_compilation (decl)
 	print_rtl_graph_with_bb (dump_base_name, ".flow2", insns);
     }
 
+  /* There is no peephole2 pass.  With -fpeephole2, -dz writes its
+     dump of the insns where the pass
+     would run.  */
+  if (optimize > 0 && flag_peephole2 && peephole2_dump)
+    {
+      open_dump_file (".peephole2", decl_printable_name (decl, 2));
+      close_dump_file (print_rtl_with_bb, insns);
+    }
+
   if (optimize > 0 && flag_schedule_insns_after_reload)
     {
       if (sched2_dump)
@@ -4888,6 +4908,7 @@ main (argc, argv)
 #endif
       flag_regmove = 1;
       flag_strict_aliasing = 1;
+      flag_peephole2 = 1;
     }
 
   if (optimize >= 3)
@@ -5055,6 +5076,9 @@ main (argc, argv)
 		    break;
 		  case 'w':
 		    flow2_dump = 1;
+		    break;
+		  case 'z':
+		    peephole2_dump = 1;
 		    break;
 		  case 'y':
 		    set_yydebug (1);

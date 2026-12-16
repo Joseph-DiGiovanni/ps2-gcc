@@ -2047,6 +2047,9 @@ Dump after conversion from registers to stack, to @file{@var{file}.stack}.
 Dump after local register allocation, to @file{@var{file}.lreg}.
 @item L
 Dump after loop optimization, to @file{@var{file}.loop}.
+@item z
+With @samp{-fpeephole2}, dump the RTL before the second scheduling pass,
+to @file{@var{file}.peephole2}.
 @item M
 Dump after performing the machine dependent reorganisation pass, to
 @file{@var{file}.mach}. 
@@ -2356,6 +2359,10 @@ performed.
 
 @item -frerun-loop-opt
 Run the loop optimizer twice.
+
+@item -fpeephole2
+This option is accepted and listed among the options in effect, but it
+does not change the code.  It is on at @samp{-O2} and above.
 
 @item -fgcse
 Perform a global common subexpression elimination pass.

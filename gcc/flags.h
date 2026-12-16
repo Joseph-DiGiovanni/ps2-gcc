@@ -447,6 +447,9 @@ extern int flag_argument_noalias;
    if alias analysis (in general) is enabled.  */
 extern int flag_strict_aliasing;
 
+/* Accepted, without an effect on the code; see toplev.c.  */
+extern int flag_peephole2;
+
 /* Emit code to check for stack overflow; also may cause large objects
    to be allocated dynamically.  */
 extern int flag_stack_check;
