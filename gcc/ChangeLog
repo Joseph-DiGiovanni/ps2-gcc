@@ -1,5 +1,13 @@
 2026-12-16  Joseph DiGiovanni  <good.yard7176@jdigi.net>
 
+	* toplev.c (flag_volatile_static): Remove.
+	(f_options): Remove volatile-static.
+	* flags.h (flag_volatile_static): Remove.
+	* varasm.c (make_decl_rtl): No flag_volatile_static.
+	* invoke.texi: Remove -fvolatile-static.
+
+2026-12-16  Joseph DiGiovanni  <good.yard7176@jdigi.net>
+
 	* tree.h (enum built_in_function): Add BUILT_IN_EXPECT.
 	* c-decl.c (init_decl_processing): Declare __builtin_expect.
 	* expr.c (expand_builtin): Expand it.
