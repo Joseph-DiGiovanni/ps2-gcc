@@ -94,7 +94,7 @@ main (argc, argv)
   for (;;)
     {
       enum cpp_token kind;
-      if (! opts->no_output)
+      if (! opts->no_output && ! CPP_BUFFER (&parse_in)->hidden)
 	{
 	  fwrite (parse_in.token_buffer, 1, CPP_WRITTEN (&parse_in), stdout);
 	}

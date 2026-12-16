@@ -36,6 +36,7 @@ static struct include_hash *redundant_include_p
 					PROTO ((cpp_reader *,
 						struct include_hash *,
 						struct file_name_list *));
+static int open_header			PROTO ((cpp_reader *, char *));
 static struct file_name_map *read_name_map	PROTO ((cpp_reader *,
 							const char *));
 static char *read_filename_string	PROTO ((int, FILE *));
@@ -357,6 +358,22 @@ file_cleanup (pbuf, pfile)
   return 0;
 }
 
+/* Open the header NAME, or the obscured header to read instead.  */
+
+static int
+open_header (pfile, name)
+     cpp_reader *pfile;
+     char *name;
+{
+  char *obscured = find_obscured (pfile, name);
+  int fd = open (obscured ? obscured : name, O_RDONLY, 0666);
+
+  if (obscured)
+    free (obscured);
+  pfile->reading_obscured = obscured != 0 && fd >= 0;
+  return fd;
+}
+
 /* Search for include file FNAME in the include chain starting at
    SEARCH_START.  Return -2 if this file doesn't need to be included
    (because it was included already and it's marked idempotent),
@@ -389,7 +406,7 @@ find_include_file (pfile, fname, search_start, ihash, before)
       if (jh == (struct include_hash *)-1)
 	return -2;
       else
-	return open (jh->name, O_RDONLY, 0666);
+	return open_header (pfile, jh->name);
     }
 
   if (ih->foundhere)
@@ -419,7 +436,7 @@ find_include_file (pfile, fname, search_start, ihash, before)
     {
       ih->foundhere = ABSOLUTE_PATH;
       ih->name = ih->nshort;
-      return open (ih->name, O_RDONLY, 0666);
+      return open_header (pfile, ih->name);
     }
 
   /* Search directory path, trying to open the file. */
@@ -436,7 +453,7 @@ find_include_file (pfile, fname, search_start, ihash, before)
       if (CPP_OPTIONS (pfile)->remap)
 	name = remap_filename (pfile, name, l);
       
-      f = open (name, O_RDONLY, 0666);
+      f = open_header (pfile, name);
 #ifdef EACCES
       if (f == -1 && errno == EACCES)
 	{
@@ -674,6 +691,7 @@ finclude (pfile, fd, ihash)
   size_t st_size;
   long i, length;
   cpp_buffer *fp;
+  int obscured;
 
   if (fstat (fd, &st) < 0)
     goto perror_fail;
@@ -743,6 +761,16 @@ finclude (pfile, fd, ihash)
       length = st_size;
     }
 
+  obscured = read_obscured (pfile, ihash->name, &fp->buf, &length);
+  pfile->reading_obscured = 0;
+  if (obscured)
+    {
+      fp->cur = fp->buf;
+      fp->alimit = fp->buf + length + 2;
+      if (obscured < 0)
+	fp->hidden = 1;
+    }
+
   /* FIXME: Broken in presence of trigraphs (consider ??/<EOF>)
      and doesn't warn about a missing newline. */
   if ((length > 0 && fp->buf[length - 1] != '\n')
@@ -751,6 +779,10 @@ finclude (pfile, fd, ihash)
 
   fp->buf[length] = '\0';
   fp->rlimit = fp->buf + length;
+
+  /* The headers, but not the main file, may be written obscured.  */
+  if (! obscured && CPP_PREV_BUFFER (fp) != CPP_NULL_BUFFER (pfile))
+    write_obscured (pfile, ihash->name, fp->buf, length);
 
   close (fd);
   pfile->input_stack_listing_current = 0;

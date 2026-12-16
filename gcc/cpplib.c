@@ -1641,6 +1641,8 @@ cpp_push_buffer (pfile, buffer, length)
   buf->underflow = null_underflow;
   buf->buf = buf->cur = buffer;
   buf->alimit = buf->rlimit = buffer + length;
+  if (CPP_PREV_BUFFER (buf) != CPP_NULL_BUFFER (pfile))
+    buf->hidden = CPP_PREV_BUFFER (buf)->hidden;
   
   return buf;
 }
@@ -1843,7 +1845,8 @@ output_line_command (pfile, conditional, file_change)
   update_position (ip);
 
   if (CPP_OPTIONS (pfile)->no_line_commands
-      || CPP_OPTIONS (pfile)->no_output)
+      || CPP_OPTIONS (pfile)->no_output
+      || ip->hidden)
     return;
 
   line = CPP_BUFFER (pfile)->lineno;
@@ -4030,7 +4033,8 @@ cpp_get_token (pfile)
 	      cpp_buffer *cur_buffer = CPP_BUFFER (pfile);
 	      CPP_BUFFER (pfile) = next_buf;
 	      pfile->input_stack_listing_current = 0;
-	      output_line_command (pfile, 0, leave_file);
+	      if (! cur_buffer->hidden)
+		output_line_command (pfile, 0, leave_file);
 	      CPP_BUFFER (pfile) = cur_buffer;
 	    }
 	  return CPP_POP;
@@ -5244,6 +5248,8 @@ print_help ()
 {
   printf ("Usage: %s [switches] input output\n", progname);
   printf ("Switches:\n");
+  printf ("  -fgenobscured=<args>      Generate obscured versions of header files used\n");
+  printf ("  -fuseobscured=<args>      Search for obscured versions of header files\n");
   printf ("  -include <file>           Include the contents of <file> before other files\n");
   printf ("  -imacros <file>           Accept definition of marcos in <file>\n");
   printf ("  -iprefix <path>           Specify <path> as a prefix for next two options\n");
@@ -5355,6 +5361,14 @@ cpp_handle_option (pfile, argc, argv)
  	user_label_prefix = "_";
       else if (!strcmp (argv[i], "-fno-leading-underscore"))
  	user_label_prefix = "";
+      else if (!strncmp (argv[i], "-fgenobscured", 13)
+	       && (argv[i][13] == '=' || argv[i][13] == ':'
+		   || argv[i][13] == '\0'))
+	opts->gen_obscured = parse_obscured_option (argv[i] + 13);
+      else if (!strncmp (argv[i], "-fuseobscured", 13)
+	       && (argv[i][13] == '=' || argv[i][13] == ':'
+		   || argv[i][13] == '\0'))
+	opts->use_obscured = parse_obscured_option (argv[i] + 13);
       break;
 
     case 'I':			/* Add directory to path for includes.  */

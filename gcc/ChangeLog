@@ -1,5 +1,29 @@
 2026-12-16  Joseph DiGiovanni  <good.yard7176@jdigi.net>
 
+	* cppobsc.c: New file.
+	* Makefile.in (LIBCPP_OBJS): Add cppobsc.o.
+	(cppobsc.o): New rule.
+	* cpplib.h (struct cpp_buffer): Add hidden.
+	(struct cpp_reader): Add reading_obscured.
+	(struct cpp_options): Add gen_obscured and use_obscured.
+	(parse_obscured_option, find_obscured, write_obscured)
+	(read_obscured): Declare.
+	* cpplib.c (cpp_push_buffer): Inherit hidden.
+	(output_line_command): Write nothing for a hidden buffer.
+	(cpp_get_token): Write no line command after one.
+	(cpp_handle_option): Handle -fgenobscured and -fuseobscured.
+	(print_help): List them.
+	* cppfiles.c (open_header): New function.
+	(find_include_file): Use it.
+	(finclude): Read and write obscured headers.
+	* cppmain.c (main): Do not write the text of a hidden buffer.
+	* toplev.c (documented_lang_options): Add -fgenobscured and
+	-fuseobscured.
+	* gcc.c (default_compilers): Pass them to cpp.
+	* cpp.texi: Document -fgenobscured and -fuseobscured.
+
+2026-12-16  Joseph DiGiovanni  <good.yard7176@jdigi.net>
+
 	* toplev.c (offset_info_file, offset_info_file_name): New.
 	(output_offset_info): New function.
 	(compile_file): Open and close the -offset-info file.

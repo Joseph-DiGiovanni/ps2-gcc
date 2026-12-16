@@ -1163,6 +1163,8 @@ documented_lang_options[] =
   { "-MMD", "Print dependencies to FILE.d" },
   { "-M", "Print dependencies to stdout" },
   { "-MM", "Print dependencies to stdout" },
+  { "-fgenobscured", NULL },
+  { "-fuseobscured", NULL },
   
 #define DEFINE_LANG_NAME(NAME) { NULL, NAME },
   
