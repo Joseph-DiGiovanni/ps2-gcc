@@ -1111,6 +1111,10 @@ documented_lang_options[] =
   { "-nostdinc++", "" },
   { "-trigraphs", "" },
   { "-undef", "" },
+  { "-MD", "Print dependencies to FILE.d" },
+  { "-MMD", "Print dependencies to FILE.d" },
+  { "-M", "Print dependencies to stdout" },
+  { "-MM", "Print dependencies to stdout" },
   
 #define DEFINE_LANG_NAME(NAME) { NULL, NAME },
   

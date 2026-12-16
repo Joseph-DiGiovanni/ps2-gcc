@@ -1,5 +1,26 @@
 2026-12-15  Joseph DiGiovanni  <good.yard7176@jdigi.net>
 
+	* gcc.c (DIR_UP, IS_DIR_SEPARATOR, STANDARD_BINDIR_PREFIX)
+	(standard_bindir_prefix): New.
+	(split_directories, free_split_directories)
+	(make_relative_prefix): New, from the mainline (Tom Tromey,
+	1999-11-10).
+	(process_command): Make GCC_EXEC_PREFIX from argv[0] if it is
+	not set.
+	(main): Ask for bug reports at egcs-bugs@cygnus.com.
+	(default_compilers): No -Qn and no -std=.  Give cc1 -lang-c,
+	and -std=c89 for -ansi.
+	* Makefile.in (DRIVER_DEFINES): Make the startfile and tooldir
+	prefixes relative; define STANDARD_BINDIR_PREFIX.
+	(SPECS): New.
+	(all.cross, start.encap, rest.cross): Use it.
+	* config/mips/t-r5900 (SPECS): Define, empty.
+	* toplev.c (documented_lang_options): Add -MD, -MMD, -M and -MM.
+	* objc/lang-specs.h: Run cpp, then cc1obj on a .i file.  No .mi
+	and no -Qn.
+
+2026-12-15  Joseph DiGiovanni  <good.yard7176@jdigi.net>
+
 	* config/mips/r5900.h (TYPEID_ASSUME_NONNULL): Define.
 
 2026-12-15  Joseph DiGiovanni  <good.yard7176@jdigi.net>

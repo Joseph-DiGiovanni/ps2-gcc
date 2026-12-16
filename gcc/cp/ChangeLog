@@ -1,5 +1,9 @@
 2026-12-15  Joseph DiGiovanni  <good.yard7176@jdigi.net>
 
+	* lang-specs.h: No -Qn.
+
+2026-12-15  Joseph DiGiovanni  <good.yard7176@jdigi.net>
+
 	* rtti.c (TYPEID_ASSUME_NONNULL): New.
 	(build_x_typeid): Initialize NONNULL from it.
 
