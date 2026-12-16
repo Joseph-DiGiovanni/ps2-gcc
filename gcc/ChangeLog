@@ -1,5 +1,17 @@
 2026-12-16  Joseph DiGiovanni  <good.yard7176@jdigi.net>
 
+	* config/mips/mips.md (minsf3, maxsf3, R5900 rsqrt.s): New R5900
+	patterns.
+	(movsicc, movdicc): Also on the R5900, failing there for floating
+	comparisons, even with -mips4.
+	(the integer conditional moves): Also on the R5900.
+	(fix_truncsfsi2): Use cvt.w.s on the R5900.
+	(fixuns_truncsfsi2): Not on the R5900.
+	(movdf_internal2): Only without 64-bit registers.
+	(movdf_internal2a): New pattern, one instruction per move.
+
+2026-12-16  Joseph DiGiovanni  <good.yard7176@jdigi.net>
+
 	* expmed.c (expand_mult_highpart): Pass OP1, not WIDE_OP1, for the
 	high-part multiplications.
 
