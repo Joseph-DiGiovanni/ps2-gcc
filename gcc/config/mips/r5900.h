@@ -175,6 +175,9 @@ Boston, MA 02111-1307, USA.  */
    independent operations the R5900 issues together.  */
 #define FOLD_REGROUP_CHAINS 1
 
+/* The pointer of `typeid (*p)' is not tested for null.  */
+#define TYPEID_ASSUME_NONNULL 1
+
 /* Temporary stack slots are reused, split and combined whatever their
    alias sets, and copy_rtx copies the mode and the in_struct, volatil,
    unchanging, integrated, jump and call flags only.  */

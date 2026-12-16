@@ -1,5 +1,9 @@
 2026-12-15  Joseph DiGiovanni  <good.yard7176@jdigi.net>
 
+	* config/mips/r5900.h (TYPEID_ASSUME_NONNULL): Define.
+
+2026-12-15  Joseph DiGiovanni  <good.yard7176@jdigi.net>
+
 	* system.h (abort): Ask for a problem report with send-pr.
 
 2026-12-15  Joseph DiGiovanni  <good.yard7176@jdigi.net>
