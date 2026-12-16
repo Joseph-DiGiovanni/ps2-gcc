@@ -10081,6 +10081,12 @@ gen_mode_int (mode, value)
   return GEN_INT (cval);
 }
 
+/* Only reuse a constant that was loaded in a mode of the same size.  The
+   register may be used in a wider mode than it is set in, so the bits
+   above a narrower mode matter.  */
+#define MODES_OK_FOR_MOVE2ADD(OUTMODE, INMODE) \
+  (GET_MODE_SIZE (OUTMODE) == GET_MODE_SIZE (INMODE))
+
 static void
 reload_cse_move2add (first)
      rtx first;
@@ -10114,12 +10120,9 @@ reload_cse_move2add (first)
 
 	  /* Check if we have valid information on the contents of this
 	     register in the mode of REG.  */
-	  /* ??? We don't know how zero / sign extension is handled, hence
-	     we can't go from a narrower to a wider mode.  */
 	  if (reg_set_luid[regno] > last_label_luid
-	     && (GET_MODE_SIZE (GET_MODE (reg))
-		 <= GET_MODE_SIZE (reg_mode[regno]))
-	     && GET_CODE (reg_offset[regno]) == CONST_INT)
+	      && MODES_OK_FOR_MOVE2ADD (GET_MODE (reg), reg_mode[regno])
+	      && GET_CODE (reg_offset[regno]) == CONST_INT)
 	    {
 	      /* Try to transform (set (REGX) (CONST_INT A))
 				  ...
