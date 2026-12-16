@@ -86,7 +86,7 @@
 
 ;; ??? Fix everything that tests this attribute.
 (define_attr "cpu"
-  "default,r3000,r3900,r6000,r4000,r4100,r4300,r4600,r4650,r5000,r8000,r5900"
+  "default,r3000,r3900,r6000,r4000,r4100,r4300,r4600,r4650,r5000,r5400,r8000,r5900"
   (const (symbol_ref "mips_cpu_attr")))
 
 ;; Does the instruction have a mandatory delay slot?
@@ -157,12 +157,12 @@
 
 (define_function_unit "memory" 1 0
   (and (eq_attr "type" "load")
-       (eq_attr "cpu" "!r3000,r3900,r4600,r4650,r4100,r4300,r5000,r5900"))
+       (eq_attr "cpu" "!r3000,r3900,r4600,r4650,r4100,r4300,r5000,r5900,r5400"))
   3 0)
 
 (define_function_unit "memory" 1 0
   (and (eq_attr "type" "load")
-       (eq_attr "cpu" "r3000,r3900,r4600,r4650,r4100,r4300,r5000,r5900"))
+       (eq_attr "cpu" "r3000,r3900,r4600,r4650,r4100,r4300,r5000,r5400,r5900"))
   2 0)
 
 (define_function_unit "memory"   1 0
@@ -177,7 +177,7 @@
 
 (define_function_unit "imuldiv"  1 0
   (and (eq_attr "type" "imul")
-       (eq_attr "cpu" "!r3000,r3900,r4000,r4600,r4650,r4100,r4300,r5000,r5900"))
+       (eq_attr "cpu" "!r3000,r3900,r4000,r4600,r4650,r4100,r4300,r5000,r5900,r5400"))
   17 17)
 
 ;; On them mips16, we want to stronly discourage a mult from appearing
@@ -231,7 +231,7 @@
 
 (define_function_unit "imuldiv"  1 0
   (and (eq_attr "type" "idiv")
-       (eq_attr "cpu" "!r3000,r3900,r4000,r4600,r4650,r4100,r4300,r5000,r5900"))
+       (eq_attr "cpu" "!r3000,r3900,r4000,r4600,r4650,r4100,r4300,r5000,r5900,r5400"))
   38 38)
 
 (define_function_unit "imuldiv"  1 0
@@ -288,7 +288,7 @@
 ;; instructions to be processed in the "imuldiv" unit.
 
 (define_function_unit "adder" 1 1
-  (and (eq_attr "type" "fcmp") (eq_attr "cpu" "!r3000,r3900,r6000,r4300,r5000,r5900"))
+  (and (eq_attr "type" "fcmp") (eq_attr "cpu" "!r3000,r3900,r6000,r4300,r5000,r5900,r5400"))
   3 0)
 
 (define_function_unit "adder" 1 1
@@ -300,7 +300,7 @@
   1 0)
 
 (define_function_unit "adder" 1 1
-  (and (eq_attr "type" "fadd") (eq_attr "cpu" "!r3000,r3900,r6000,r4300,r5900"))
+  (and (eq_attr "type" "fadd") (eq_attr "cpu" "!r3000,r3900,r6000,r4300,r5900,r5400"))
   4 0)
 
 (define_function_unit "adder" 1 1
@@ -313,7 +313,7 @@
 
 (define_function_unit "adder" 1 1
   (and (eq_attr "type" "fabs,fneg")
-       (eq_attr "cpu" "!r3000,r3900,r4600,r4650,r4300,r5000,r5900"))
+       (eq_attr "cpu" "!r3000,r3900,r4600,r4650,r4300,r5000,r5900,r5400"))
   2 0)
 
 (define_function_unit "adder" 1 1
@@ -323,7 +323,7 @@
 (define_function_unit "mult" 1 1
   (and (eq_attr "type" "fmul")
        (and (eq_attr "mode" "SF")
-	    (eq_attr "cpu" "!r3000,r3900,r6000,r4600,r4650,r4300,r5000,r5900")))
+	    (eq_attr "cpu" "!r3000,r3900,r6000,r4600,r4650,r4300,r5000,r5900,r5400")))
   7 0)
 
 (define_function_unit "mult" 1 1
@@ -343,7 +343,7 @@
 
 (define_function_unit "mult" 1 1
   (and (eq_attr "type" "fmul")
-       (and (eq_attr "mode" "DF") (eq_attr "cpu" "!r3000,r3900,r6000,r4300,r5000")))
+       (and (eq_attr "mode" "DF") (eq_attr "cpu" "!r3000,r3900,r6000,r4300,r5000,r5400")))
   8 0)
 
 (define_function_unit "mult" 1 1
@@ -359,7 +359,7 @@
 (define_function_unit "divide" 1 1
   (and (eq_attr "type" "fdiv")
        (and (eq_attr "mode" "SF")
-	    (eq_attr "cpu" "!r3000,r3900,r6000,r4600,r4650,r4300,r5000,r5900")))
+	    (eq_attr "cpu" "!r3000,r3900,r6000,r4600,r4650,r4300,r5000,r5900,r5400")))
   23 0)
 
 (define_function_unit "divide" 1 1
@@ -385,7 +385,7 @@
 (define_function_unit "divide" 1 1
   (and (eq_attr "type" "fdiv")
        (and (eq_attr "mode" "DF")
-	    (eq_attr "cpu" "!r3000,r3900,r6000,r4600,r4650,r4300")))
+	    (eq_attr "cpu" "!r3000,r3900,r6000,r4600,r4650,r4300,r5400")))
   36 0)
 
 (define_function_unit "divide" 1 1
@@ -406,7 +406,7 @@
 ;;; ??? Is this number right?
 (define_function_unit "divide" 1 1
   (and (eq_attr "type" "fsqrt")
-       (and (eq_attr "mode" "SF") (eq_attr "cpu" "!r4600,r4650,r4300,r5000,r5900")))
+       (and (eq_attr "mode" "SF") (eq_attr "cpu" "!r4600,r4650,r4300,r5000,r5900,r5400")))
   54 0)
 
 (define_function_unit "divide" 1 1
@@ -422,7 +422,7 @@
 ;;; ??? Is this number right?
 (define_function_unit "divide" 1 1
   (and (eq_attr "type" "fsqrt")
-       (and (eq_attr "mode" "DF") (eq_attr "cpu" "!r4600,r4650,r4300,r5000")))
+       (and (eq_attr "mode" "DF") (eq_attr "cpu" "!r4600,r4650,r4300,r5000,r5400")))
   112 0)
 
 (define_function_unit "divide" 1 1
@@ -462,6 +462,64 @@
        (and (eq_attr "mode" "DF") (eq_attr "cpu" "r4300")))
   58 58)
 
+
+(define_function_unit "imuldiv" 1 0
+  (and (eq_attr "type" "imul") (eq_attr "cpu" "r5400"))
+  3 1)
+
+(define_function_unit "imuldiv" 1 0
+  (and (eq_attr "type" "idiv") (eq_attr "cpu" "r5400"))
+  34 34)
+
+;; The VR5400 issues two instructions a cycle to two pipelines, each of
+;; which takes integer and floating-point operations alike.
+
+(define_function_unit "alu_5400" 2 0
+  (and (eq_attr "type" "move,arith,darith,icmp,nop")
+       (eq_attr "cpu" "r5400"))
+  1 0)
+
+(define_function_unit "alu_5400" 2 0
+  (and (eq_attr "type" "fabs,fneg,fcmp") (eq_attr "cpu" "r5400"))
+  2 1)
+
+(define_function_unit "alu_5400" 2 0
+  (and (eq_attr "type" "fadd") (eq_attr "cpu" "r5400"))
+  4 3)
+
+(define_function_unit "alu_5400" 2 0
+  (and (eq_attr "type" "fmul")
+       (and (eq_attr "mode" "SF") (eq_attr "cpu" "r5400")))
+  5 4)
+
+(define_function_unit "alu_5400" 2 0
+  (and (eq_attr "type" "fmul")
+       (and (eq_attr "mode" "DF") (eq_attr "cpu" "r5400")))
+  6 5)
+
+(define_function_unit "alu_5400" 2 0
+  (and (eq_attr "type" "fmadd")
+       (and (eq_attr "mode" "SF") (eq_attr "cpu" "r5400")))
+  9 8)
+
+(define_function_unit "alu_5400" 2 0
+  (and (eq_attr "type" "fmadd")
+       (and (eq_attr "mode" "DF") (eq_attr "cpu" "r5400")))
+  10 9)
+
+(define_function_unit "alu_5400" 2 0
+  (and (eq_attr "type" "fcvt") (eq_attr "cpu" "r5400"))
+  6 5)
+
+(define_function_unit "alu_5400" 2 0
+  (and (eq_attr "type" "fdiv,fsqrt")
+       (and (eq_attr "mode" "SF") (eq_attr "cpu" "r5400")))
+  31 30)
+
+(define_function_unit "alu_5400" 2 0
+  (and (eq_attr "type" "fdiv,fsqrt")
+       (and (eq_attr "mode" "DF") (eq_attr "cpu" "r5400")))
+  59 58)
 
 ;; The R5900 issues two instructions a cycle: two integer pipelines (alu),
 ;; one load/store pipeline, two multiply/divide units (the second one is
