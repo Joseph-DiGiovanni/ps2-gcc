@@ -3228,7 +3228,11 @@ expand_block_move (operands)
   if (constp && bytes <= 0)
     return;
 
-  if (align > UNITS_PER_WORD)
+  /* The R5900 moves 16 aligned bytes at a time (lq/sq); any other
+     alignment above a word counts as a word.  */
+  if (TARGET_MIPS5900 && align >= 16)
+    align = 16;
+  else if (align > UNITS_PER_WORD)
     align = UNITS_PER_WORD;
 
   /* Move the address into scratch registers.  */
@@ -3462,7 +3466,19 @@ output_block_move (insn, operands, num_regs, move_type)
     {
       load_store[num].offset = offset;
 
-      if (TARGET_64BIT && bytes >= 8 && align >= 8)
+      if (TARGET_MIPS5900 && bytes >= 16 && align >= 16)
+	{
+	  load_store[num].load = "lq\t%0,%1";
+	  load_store[num].load_nop = "lq\t%0,%1%#";
+	  load_store[num].store = "sq\t%0,%1";
+	  load_store[num].last_store = "sq\t%0,%1";
+	  load_store[num].final = 0;
+	  load_store[num].mode = TImode;
+	  offset += 16;
+	  bytes -= 16;
+	}
+
+      else if (TARGET_64BIT && bytes >= 8 && align >= 8)
 	{
 	  load_store[num].load = "ld\t%0,%1";
 	  load_store[num].load_nop = "ld\t%0,%1%#";
