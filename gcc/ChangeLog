@@ -1,5 +1,9 @@
 2026-12-17  Joseph DiGiovanni  <good.yard7176@jdigi.net>
 
+	* c-decl.c (finish_struct): Say `struct has no members'.
+
+2026-12-17  Joseph DiGiovanni  <good.yard7176@jdigi.net>
+
 	* c-lex.c (finish_parse): Count cpplib's errors.
 	* toplev.c (documented_lang_options): Add -pedantic if
 	COMPAT_OPTION_TEXT.

@@ -5883,7 +5883,7 @@ finish_struct (t, fieldlist, attributes)
 	pedwarn ((fieldlist
 		  ? "%s has no named members"
 		  : "%s has no members"),
-		 TREE_CODE (t) == UNION_TYPE ? "union" : "structure");
+		 TREE_CODE (t) == UNION_TYPE ? "union" : "struct");
     }
 
   /* Install struct as DECL_CONTEXT of each field decl.
