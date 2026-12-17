@@ -1,5 +1,22 @@
 2026-12-17  Joseph DiGiovanni  <good.yard7176@jdigi.net>
 
+	Port from the mainline:
+	1999-05-19  Jason Merrill  <jason@yorick.cygnus.com>
+
+	Implement anonymous structs.
+	* cp-tree.h (ANON_AGGR_TYPE_P): Rename from ANON_UNION_TYPE_P.
+	* class.c, decl.c, decl2.c, init.c, method.c, pt.c, search.c, typeck.c:
+	Adjust.
+	* class.c (finish_struct_1): Remove redundant check for anon struct.
+	* decl.c (fixup_anonymous_aggr): Renamed from fixup_anonymous_union.
+	(check_tag_decl): Check for anonymous struct here.
+	* decl2.c (build_anon_union_vars): Catch anon struct at file scope.
+
+	* class.c (finish_struct_1): Use ANON_AGGR_TYPE_P on the field's
+	type instead of the removed ANON_UNION_P.
+
+2026-12-17  Joseph DiGiovanni  <good.yard7176@jdigi.net>
+
 	* semantics.c (finish_while_stmt): Emit a line note before
 	expand_end_loop.
 
