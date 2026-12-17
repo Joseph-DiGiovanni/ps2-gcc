@@ -2063,8 +2063,8 @@ mips_move_1word (operands, insn, unsignedp)
 /* Return the instructions for a 128-bit move on the R5900: OPERANDS[0]
    and OPERANDS[1] are a general register, memory or (into a general
    register) a constant.  A CONST_INT is at most 64 bits (the
-   host's two words); its upper 64 bits are zero except for one
-   from -65535 to -32769.  A CONST_DOUBLE gives both halves.  */
+   host's two words); its upper 64 bits are zero except for a small
+   negative one.  A CONST_DOUBLE gives both halves.  */
 
 const char *
 mips_move_ti (operands, insn)
@@ -2088,7 +2088,7 @@ mips_move_ti (operands, insn)
 	  xoperands[0] = op0;
 	  xoperands[1] = GEN_INT (CONST_DOUBLE_HIGH (op1));
 	  xoperands[2] = GEN_INT (CONST_DOUBLE_LOW (op1));
-	  output_asm_insn ("li\t%0,%X1\n\tpcpyld\t%0,%0,$0\n\tli\t%0,%X2",
+	  output_asm_insn ("dli\t%0,%X1\n\tpcpyld\t%0,%0,$0\n\tdli\t%0,%X2",
 			   xoperands);
 	  return "";
 	}
@@ -2096,10 +2096,8 @@ mips_move_ti (operands, insn)
 	{
 	  HOST_WIDE_INT v = INTVAL (op1);
 
-	  if (v >= -0x8000 && v < 0x8000)
-	    return "por\t%0,$0,$0\n\tli\t%0,%1 \t\t\t# andiu";
 	  if (v < 0 && v > -0x10000)
-	    return "li\t%0,%1\n\tpcpyld\t%0,%0,$0\n\tli\t%0,%1";
+	    return "dli\t%0,%1\n\tpcpyld\t%0,%0,$0\n\tdli\t%0,%1";
 	  if (v >= 0 && v < 0x10000)
 	    return "por\t%0,$0,$0\n\tli\t%0,%1 \t\t\t# ori";
 	  if ((v & 0xffff) == 0
@@ -2108,7 +2106,7 @@ mips_move_ti (operands, insn)
 		     == ~(HOST_WIDE_INT) 0x7fffffff))
 	    return "por\t%0,$0,$0\n\tli\t%0,%1 \t\t\t# lui";
 	}
-      return "por\t%0,$0,$0\n\tli\t%0,%1 \t\t\t# general li macro";
+      return "por\t%0,$0,$0\n\tdli\t%0,%1 \t\t\t# general li macro";
     }
 
   if (GET_CODE (op0) == MEM && GET_CODE (op1) == REG

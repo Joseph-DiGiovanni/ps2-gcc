@@ -11,8 +11,8 @@ c1:
 	.frame	$sp,0,$31		# vars= 0, regs= 0/0, args= 0, extra= 0
 	.mask	0x00000000,0
 	.fmask	0x00000000,0
-	por	$2,$0,$0	 # 8	movti_internal/10	[length = 8]
-	li	$2,74565 			# general li macro
+	por	$2,$0,$0	 # 8	movti_internal/9	[length = 8]
+	dli	$2,74565 			# general li macro
 	j	$31	 # 22	return	[length = 1]
 	.end	c1
 	.p2align 3
@@ -23,8 +23,8 @@ c2:
 	.frame	$sp,0,$31		# vars= 0, regs= 0/0, args= 0, extra= 0
 	.mask	0x00000000,0
 	.fmask	0x00000000,0
-	por	$2,$0,$0	 # 8	movti_internal/10	[length = 8]
-	li	$2,-74565 			# general li macro
+	por	$2,$0,$0	 # 8	movti_internal/9	[length = 8]
+	dli	$2,-74565 			# general li macro
 	j	$31	 # 22	return	[length = 1]
 	.end	c2
 	.p2align 3
@@ -35,8 +35,8 @@ c3:
 	.frame	$sp,0,$31		# vars= 0, regs= 0/0, args= 0, extra= 0
 	.mask	0x00000000,0
 	.fmask	0x00000000,0
-	por	$2,$0,$0	 # 8	movti_internal/10	[length = 8]
-	li	$2,2147483648 			# general li macro
+	por	$2,$0,$0	 # 8	movti_internal/9	[length = 8]
+	dli	$2,2147483648 			# general li macro
 	j	$31	 # 22	return	[length = 1]
 	.end	c3
 	.p2align 3
@@ -47,8 +47,9 @@ c4:
 	.frame	$sp,0,$31		# vars= 0, regs= 0/0, args= 0, extra= 0
 	.mask	0x00000000,0
 	.fmask	0x00000000,0
-	por	$2,$0,$0	 # 8	movti_internal/7	[length = 2]
-	li	$2,-5 			# andiu
+	dli	$2,-5	 # 8	movti_internal/10	[length = 15]
+	pcpyld	$2,$2,$0
+	dli	$2,-5
 	j	$31	 # 22	return	[length = 1]
 	.end	c4
 	.p2align 3
@@ -59,9 +60,9 @@ c5:
 	.frame	$sp,0,$31		# vars= 0, regs= 0/0, args= 0, extra= 0
 	.mask	0x00000000,0
 	.fmask	0x00000000,0
-	li	$2,0x0	 # 8	movti_internal/11	[length = 15]
+	dli	$2,0x0	 # 8	movti_internal/10	[length = 15]
 	pcpyld	$2,$2,$0
-	li	$2,0x8000000000000000
+	dli	$2,0x8000000000000000
 	j	$31	 # 22	return	[length = 1]
 	.end	c5
 	.p2align 3
@@ -72,9 +73,9 @@ c6:
 	.frame	$sp,0,$31		# vars= 0, regs= 0/0, args= 0, extra= 0
 	.mask	0x00000000,0
 	.fmask	0x00000000,0
-	li	$2,0x0	 # 8	movti_internal/11	[length = 15]
+	dli	$2,0x0	 # 8	movti_internal/10	[length = 15]
 	pcpyld	$2,$2,$0
-	li	$2,0xffffffffffffffff
+	dli	$2,0xffffffffffffffff
 	j	$31	 # 22	return	[length = 1]
 	.end	c6
 	.p2align 3

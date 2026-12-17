@@ -1,5 +1,12 @@
 2026-12-17  Joseph DiGiovanni  <good.yard7176@jdigi.net>
 
+	* config/mips/mips.c (mips_move_ti): Load constants with dli.  Load
+	a negative 16-bit constant into both halves.
+	* config/mips/mips.md (movti_internal): Remove the alternative of a
+	signed 16-bit constant.
+
+2026-12-17  Joseph DiGiovanni  <good.yard7176@jdigi.net>
+
 	* config/mips/abi64.h (SETUP_INCOMING_VARARGS): Do not save the
 	floating point argument registers on the R5900.
 
