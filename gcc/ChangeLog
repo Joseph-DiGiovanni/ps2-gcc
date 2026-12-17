@@ -1,5 +1,10 @@
 2026-12-17  Joseph DiGiovanni  <good.yard7176@jdigi.net>
 
+	* tree.c (type_hash_lookup): Check for equal TYPE_ALIGN fields
+	when comparing types.
+
+2026-12-17  Joseph DiGiovanni  <good.yard7176@jdigi.net>
+
 	From Alastair J. Houghton and Mumit Khan's change of 1999-10-15:
 	* c-parse.in (component_decl): Support anonymous struct/union.
 	(%expect): Update.
