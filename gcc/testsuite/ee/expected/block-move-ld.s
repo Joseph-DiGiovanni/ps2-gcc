@@ -234,14 +234,14 @@ f5:
 
 	.end	f5
 
-	.comm	src,80
+	.comm	src,80,16
 
-	.comm	dst,80
+	.comm	dst,80,16
 
-	.comm	x,32
+	.comm	x,32,16
 
-	.comm	y,32
+	.comm	y,32,16
 
-	.comm	tx,160
+	.comm	tx,160,16
 
-	.comm	ty,160
+	.comm	ty,160,16

@@ -150,16 +150,16 @@ $L6:
 	j	$31	 # 53	return_internal	[length = 1]
 	.end	f5
 
-	.comm	a,4
+	.comm	a,4,4
 
-	.comm	b,4
+	.comm	b,4,4
 
-	.comm	c,4
+	.comm	c,4,4
 
-	.comm	d,4
+	.comm	d,4,4
 
-	.comm	ux,4
+	.comm	ux,4,4
 
-	.comm	uy,4
+	.comm	uy,4,4
 
-	.comm	uz,4
+	.comm	uz,4,4

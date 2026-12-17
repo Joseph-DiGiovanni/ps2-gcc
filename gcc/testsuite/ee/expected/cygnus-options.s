@@ -161,8 +161,8 @@ $L21:
 
 	.end	f3
 
-	.comm	a,4
+	.comm	a,4,4
 
-	.comm	b,4
+	.comm	b,4,4
 
-	.comm	d,8
+	.comm	d,8,8

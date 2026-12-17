@@ -460,4 +460,4 @@ $Lscope4:
 .stabs "",36,0,0,$Lscope4-f8
 .stabs "x:G1",32,0,8,0
 
-	.comm	x,4
+	.comm	x,4,4

@@ -15,4 +15,4 @@ level:
 line:
 	.word	5
 
-	.comm	wide_if,4
+	.comm	wide_if,4,4

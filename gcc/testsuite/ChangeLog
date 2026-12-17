@@ -1,5 +1,9 @@
 2026-12-17  Joseph DiGiovanni  <good.yard7176@jdigi.net>
 
+	* ee/expected: Update.
+
+2026-12-17  Joseph DiGiovanni  <good.yard7176@jdigi.net>
+
 	* ee/gp32-pairs.c, ee/pack-struct-ti.c, ee/ti-save.c: Update.
 
 2026-12-17  Joseph DiGiovanni  <good.yard7176@jdigi.net>

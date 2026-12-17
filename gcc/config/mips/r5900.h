@@ -119,6 +119,13 @@ Boston, MA 02111-1307, USA.  */
     fputs ("\t.previous\n", STREAM);					\
   } while (0)
 
+/* Common symbols give their alignment in bytes (`.comm c,1,1').  */
+#define ASM_OUTPUT_ALIGNED_COMMON(STREAM, NAME, SIZE, ALIGN)		\
+  do {									\
+    mips_declare_object (STREAM, NAME, "\n\t.comm\t", ",%u,", (SIZE));	\
+    fprintf (STREAM, "%u\n", (ALIGN) / BITS_PER_UNIT);			\
+  } while (0)
+
 /* The stack is aligned on 16 bytes, frames and alloca, but for the 32
    and o64 ABIs, which keep their 8.  A local array or structure is
    aligned on 16 bytes (__alignof__ of a local `int p[2]' is 16).  */

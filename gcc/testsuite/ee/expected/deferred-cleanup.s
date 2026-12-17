@@ -73,7 +73,7 @@ _vt$1V:
 	.half	0
 	.word	_$_1V
 
-	.comm	__ti1C,16
+	.comm	__ti1C,16,8
 	.align	3
 $LC0:
 	.ascii	"1C\000"
@@ -154,7 +154,7 @@ $L36:
 	.end	__1Ci
 $LFE2:
 
-	.comm	__ti1A,16
+	.comm	__ti1A,16,8
 	.rdata
 	.align	3
 $LC2:
@@ -327,7 +327,7 @@ $L5:
 	.end	_$_1V
 $LFE5:
 
-	.comm	__ti1V,8
+	.comm	__ti1V,8,8
 	.rdata
 	.align	3
 $LC4:

@@ -127,4 +127,4 @@ f4:
 
 	.end	f4
 
-	.comm	p,4
+	.comm	p,4,4

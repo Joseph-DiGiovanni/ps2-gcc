@@ -166,7 +166,7 @@ $L5:
 	.end	_$_4Elem
 $LFE2:
 
-	.comm	__ti4Elem,8
+	.comm	__ti4Elem,8,8
 	.rdata
 	.align	3
 $LC0:

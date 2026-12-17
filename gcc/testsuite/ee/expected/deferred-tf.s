@@ -110,7 +110,7 @@ what__C1B:
 	.end	what__C1B
 $LFE3:
 
-	.comm	__ti1B,12
+	.comm	__ti1B,12,8
 	.rdata
 	.align	3
 $LC2:
@@ -256,7 +256,7 @@ __1E:
 	.end	__1E
 $LFE7:
 
-	.comm	__ti1E,8
+	.comm	__ti1E,8,8
 	.rdata
 	.align	3
 $LC3:

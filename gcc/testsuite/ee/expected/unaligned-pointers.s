@@ -651,8 +651,8 @@ x1:
 
 	.end	x1
 
-	.comm	gs,12
+	.comm	gs,12,8
 
-	.comm	gf,4
+	.comm	gf,4,4
 
-	.comm	gh,2
+	.comm	gh,2,2

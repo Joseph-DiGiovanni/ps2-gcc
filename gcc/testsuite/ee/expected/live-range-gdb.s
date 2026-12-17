@@ -299,4 +299,4 @@ hits:
 	.previous
 .stabs "v:G21=ar1;0;31;1",32,0,6,0
 
-	.comm	v,128
+	.comm	v,128,8

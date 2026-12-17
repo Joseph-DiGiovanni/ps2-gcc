@@ -313,7 +313,7 @@ _vt$1E:
 	.half	0
 	.word	_$_1E
 
-	.comm	__ti1G,12
+	.comm	__ti1G,12,8
 	.align	3
 $LC0:
 	.ascii	"1G\000"
@@ -403,7 +403,7 @@ $L72:
 	.end	_$_1G
 $LFE5:
 
-	.comm	__ti1F,12
+	.comm	__ti1F,12,8
 	.rdata
 	.align	3
 $LC1:
@@ -529,7 +529,7 @@ $L7:
 	.end	_$_1E
 $LFE8:
 
-	.comm	__ti1E,8
+	.comm	__ti1E,8,8
 	.rdata
 	.align	3
 $LC2:

@@ -52,4 +52,4 @@ f3:
 	j	$31
 	.end	f3
 
-	.comm	b,4
+	.comm	b,4,4

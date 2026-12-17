@@ -159,4 +159,4 @@ $L34:
 
 	.end	v3
 
-	.comm	x,4
+	.comm	x,4,4

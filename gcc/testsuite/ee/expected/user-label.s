@@ -234,4 +234,4 @@ $L45:
 
 	.end	f6
 
-	.comm	heap,4
+	.comm	heap,4,4

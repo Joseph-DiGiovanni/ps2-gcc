@@ -164,7 +164,7 @@ s1:
 	.space	4
 	.previous
 
-	.comm	g1,4
+	.comm	g1,4,4
 	.section	.sbss
 sf:
 	.align	2

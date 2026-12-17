@@ -489,6 +489,6 @@ $L47:
 
 	.end	h5
 
-	.comm	ga,4
+	.comm	ga,4,4
 
-	.comm	gs,8
+	.comm	gs,8,8

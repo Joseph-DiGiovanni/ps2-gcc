@@ -198,7 +198,7 @@ $L20:
 	.end	_$_1C
 $LFE4:
 
-	.comm	__ti1C,12
+	.comm	__ti1C,12,8
 	.rdata
 	.align	3
 $LC0:
@@ -289,7 +289,7 @@ $L7:
 	.end	_$_1E
 $LFE6:
 
-	.comm	__ti1E,8
+	.comm	__ti1E,8,8
 	.rdata
 	.align	3
 $LC1:

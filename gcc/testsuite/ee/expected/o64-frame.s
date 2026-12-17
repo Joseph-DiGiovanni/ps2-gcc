@@ -61,4 +61,4 @@ get_complex:
 
 	.end	get_complex
 
-	.comm	gcd,16
+	.comm	gcd,16,8

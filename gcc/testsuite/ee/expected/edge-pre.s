@@ -180,8 +180,8 @@ $L31:
 
 	.end	bar
 
-	.comm	g,4
+	.comm	g,4,4
 
-	.comm	p,4
+	.comm	p,4,4
 
-	.comm	fl,4
+	.comm	fl,4,4

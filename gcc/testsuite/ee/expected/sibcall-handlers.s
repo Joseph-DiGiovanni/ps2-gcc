@@ -171,7 +171,7 @@ _vt$1R:
 	.half	0
 	.word	_$_1R
 
-	.comm	__ti1I,16
+	.comm	__ti1I,16,8
 	.align	3
 $LC0:
 	.ascii	"1I\000"
@@ -276,7 +276,7 @@ $L94:
 	.end	_$_1I
 $LFE6:
 
-	.comm	__ti1H,12
+	.comm	__ti1H,12,8
 	.rdata
 	.align	3
 $LC2:
@@ -332,7 +332,7 @@ $L136:
 	.end	__tf1H
 $LFE7:
 
-	.comm	__ti1G,12
+	.comm	__ti1G,12,8
 	.rdata
 	.align	3
 $LC3:
@@ -423,7 +423,7 @@ $L75:
 	.end	_$_1R
 $LFE9:
 
-	.comm	__ti1R,8
+	.comm	__ti1R,8,8
 	.rdata
 	.align	3
 $LC4:
@@ -476,7 +476,7 @@ $L140:
 	.end	__tf1R
 $LFE10:
 
-	.comm	__ti1C,16
+	.comm	__ti1C,16,8
 	.rdata
 	.align	3
 $LC5:
@@ -682,7 +682,7 @@ $L143:
 	.end	_$_1C
 $LFE12:
 
-	.comm	__ti1B,16
+	.comm	__ti1B,16,8
 	.rdata
 	.align	3
 $LC7:
@@ -695,12 +695,12 @@ $LC8:
 	.byte	0x0
 	.byte	0x60
 
-	.comm	__ti1A,16
+	.comm	__ti1A,16,8
 	.align	3
 $LC9:
 	.ascii	"1A\000"
 
-	.comm	__ti1V,8
+	.comm	__ti1V,8,8
 	.align	3
 $LC10:
 	.ascii	"1V\000"

@@ -169,7 +169,7 @@ _vt$1D$3ios:
 	.half	0
 	.word	_$_1D
 
-	.comm	__ti1J,16
+	.comm	__ti1J,16,8
 	.align	3
 $LC0:
 	.ascii	"1J\000"
@@ -332,7 +332,7 @@ $L127:
 	.end	_$_1J
 $LFE4:
 
-	.comm	__ti1H,16
+	.comm	__ti1H,16,8
 	.rdata
 	.align	3
 $LC2:
@@ -489,7 +489,7 @@ $L130:
 	.end	_$_1H
 $LFE6:
 
-	.comm	__ti1D,16
+	.comm	__ti1D,16,8
 	.rdata
 	.align	3
 $LC3:

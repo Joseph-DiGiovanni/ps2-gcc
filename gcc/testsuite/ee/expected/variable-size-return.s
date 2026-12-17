@@ -43,4 +43,4 @@ f:
 
 	.end	f
 
-	.comm	q,4
+	.comm	q,4,4

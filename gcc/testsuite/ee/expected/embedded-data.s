@@ -74,13 +74,13 @@ rd:
 
 	.end	rd
 
-	.comm	a,4
+	.comm	a,4,4
 	.section	.sbss
 b:
 	.align	2
 	.space	4
 	.previous
 
-	.comm	fl,4
+	.comm	fl,4,4
 
 	.extern	c, 4

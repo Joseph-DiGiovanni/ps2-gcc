@@ -589,6 +589,6 @@ $L57:
 
 	.end	r7
 
-	.comm	s,4
+	.comm	s,4,4
 
-	.comm	h,4
+	.comm	h,4,4

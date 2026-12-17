@@ -389,6 +389,6 @@ $L42:
 
 	.end	pressure
 
-	.comm	a,256
+	.comm	a,256,8
 
-	.comm	z,32
+	.comm	z,32,8

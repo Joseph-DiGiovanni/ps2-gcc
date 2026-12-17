@@ -61,4 +61,4 @@ f3:
 
 	.end	f3
 
-	.comm	v2,16
+	.comm	v2,16,16

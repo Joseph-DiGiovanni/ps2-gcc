@@ -21,4 +21,4 @@ b:
 c:
 	.word	104
 
-	.comm	line,4
+	.comm	line,4,4

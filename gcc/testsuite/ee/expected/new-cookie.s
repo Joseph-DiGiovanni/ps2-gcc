@@ -209,7 +209,7 @@ $L5:
 	.end	_$_1B
 $LFE4:
 
-	.comm	__ti1B,8
+	.comm	__ti1B,8,8
 	.rdata
 	.align	3
 $LC0:

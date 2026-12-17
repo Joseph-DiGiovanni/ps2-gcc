@@ -64,13 +64,13 @@ $Lscope0:
 .stabs "",36,0,0,$Lscope0-f
 .stabs "x:G20",32,0,7,0
 
-	.comm	x,16
+	.comm	x,16,16
 .stabs "y:G22",32,0,8,0
 
-	.comm	y,16
+	.comm	y,16,16
 .stabs "z:G3",32,0,9,0
 
-	.comm	z,8
+	.comm	z,8,8
 .stabs "w:G7",32,0,10,0
 
-	.comm	w,8
+	.comm	w,8,8

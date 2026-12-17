@@ -20,6 +20,6 @@ cmp:
 
 	.end	cmp
 
-	.comm	ll,8
+	.comm	ll,8,8
 
-	.comm	z,0
+	.comm	z,0,8

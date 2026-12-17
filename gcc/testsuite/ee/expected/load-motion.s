@@ -106,10 +106,10 @@ $L25:
 	j	$31
 	.end	h
 
-	.comm	a,4
+	.comm	a,4,4
 
-	.comm	b,4
+	.comm	b,4,4
 
-	.comm	c,4
+	.comm	c,4,4
 
-	.comm	s,8
+	.comm	s,8,8

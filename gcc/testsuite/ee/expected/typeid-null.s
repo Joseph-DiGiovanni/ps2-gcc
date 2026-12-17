@@ -111,7 +111,7 @@ $L15:
 	.end	g__FPC1Ei
 $LFE3:
 
-	.comm	__ti1E,8
+	.comm	__ti1E,8,8
 	.rdata
 	.align	3
 $LC1:

@@ -51,10 +51,10 @@ k:
 
 	.end	k
 
-	.comm	g_two,4
+	.comm	g_two,4,4
 
-	.comm	g_a,4
+	.comm	g_a,4,4
 
-	.comm	g_b,4
+	.comm	g_b,4,4
 
-	.comm	g_c,4
+	.comm	g_c,4,4

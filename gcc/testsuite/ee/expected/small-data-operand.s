@@ -185,11 +185,11 @@ st:
 	.space	4
 	.previous
 
-	.comm	big,40
+	.comm	big,40,8
 
-	.comm	fl,4
+	.comm	fl,4,4
 
-	.comm	z,8
+	.comm	z,8,8
 
 	.extern	count, 4
 	.extern	cp, 4

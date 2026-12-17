@@ -515,36 +515,36 @@ t7:
 
 	.end	t7
 
-	.comm	a,4
+	.comm	a,4,4
 
-	.comm	b,4
+	.comm	b,4,4
 
-	.comm	c,4
+	.comm	c,4,4
 
-	.comm	d,4
+	.comm	d,4,4
 
-	.comm	e,4
+	.comm	e,4,4
 
-	.comm	f,4
+	.comm	f,4,4
 
-	.comm	g,4
+	.comm	g,4,4
 
-	.comm	h,4
+	.comm	h,4,4
 
-	.comm	i,4
+	.comm	i,4,4
 
-	.comm	u,4
+	.comm	u,4,4
 
-	.comm	v,4
+	.comm	v,4,4
 
-	.comm	w,4
+	.comm	w,4,4
 
-	.comm	b0,1
+	.comm	b0,1,1
 
-	.comm	b1,1
+	.comm	b1,1,1
 
-	.comm	b2,1
+	.comm	b2,1,1
 
-	.comm	b3,1
+	.comm	b3,1,1
 
-	.comm	p,4
+	.comm	p,4,4

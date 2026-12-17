@@ -126,4 +126,4 @@ $Lscope0:
 .stabs "",36,0,0,$Lscope0-walk
 .stabs "w:G20=ar1;0;15;1",32,0,4,0
 
-	.comm	w,64
+	.comm	w,64,8
