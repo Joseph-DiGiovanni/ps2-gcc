@@ -1,5 +1,9 @@
 2026-12-17  Joseph DiGiovanni  <good.yard7176@jdigi.net>
 
+	* decl2.c (lang_decode_option): Handle -Wsoftware-math-library.
+
+2026-12-17  Joseph DiGiovanni  <good.yard7176@jdigi.net>
+
 	* decl2.c (lang_decode_option): Handle -Wpromote-doubles, and
 	-Wno-promote-doubles in the same way.
 	* lex.c (parse_float): With -fdefault-single-float, a constant

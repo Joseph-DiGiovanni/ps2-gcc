@@ -2553,6 +2553,20 @@ expand_call (exp, target, ignore)
    optimized.  For instance, the instruction scheduler may incorrectly
    move memory references across the non-const call.  */
 
+/* With -Wsoftware-math-library, warn, at most once per source line, that
+   a library call that does arithmetic is emitted.  */
+
+void
+software_library_call_warning ()
+{
+  static int last_line = -1;
+
+  if (lineno == last_line || ! warn_software_math_library)
+    return;
+  warning ("software math library call!");
+  last_line = lineno;
+}
+
 void
 emit_library_call VPROTO((rtx orgfun, int no_queue, enum machine_mode outmode,
 			  int nargs, ...))

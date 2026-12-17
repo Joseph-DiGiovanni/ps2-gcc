@@ -816,6 +816,10 @@ extern void emit_library_call PVPROTO((rtx orgfun, int no_queue,
 extern rtx emit_library_call_value PVPROTO((rtx orgfun, rtx value, int no_queue,
   enum machine_mode outmode, int nargs, ...));
 
+/* Warn about a library call that does arithmetic, just emitted
+   (-Wsoftware-math-library).  */
+extern void software_library_call_warning PROTO((void));
+
 /* Expand an assignment that stores the value of FROM into TO. */
 extern rtx expand_assignment PROTO((tree, tree, int, int));
 
