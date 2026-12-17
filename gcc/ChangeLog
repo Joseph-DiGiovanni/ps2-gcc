@@ -1,5 +1,9 @@
 2026-12-16  Joseph DiGiovanni  <good.yard7176@jdigi.net>
 
+	* config/mips/t-r5900 (check-ee): New rule.
+
+2026-12-16  Joseph DiGiovanni  <good.yard7176@jdigi.net>
+
 	* version.c: Bump to 2.9-ee-990721.
 	(version_build, version_host_compiler): New.
 	* gcov.c (gcov_version_string): Bump to 1.5-ee-990721.

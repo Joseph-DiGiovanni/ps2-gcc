@@ -1,0 +1,31 @@
+decl-messages.c:5: warning: structure has no members
+decl-messages.c:6: warning: union has no members
+decl-messages.c:7: warning: structure has no named members
+decl-messages.c:9: conflicting types for `f1'
+decl-messages.c:9: A parameter list with an ellipsis can't match
+decl-messages.c:9: an empty parameter name list declaration.
+decl-messages.c:8: previous declaration of `f1'
+decl-messages.c:11: conflicting types for `f2'
+decl-messages.c:11: An argument type that has a default promotion
+decl-messages.c:11: can't match an empty parameter name list declaration.
+decl-messages.c:10: previous declaration of `f2'
+decl-messages.c:13: prototype for `g1' follows and number of arguments
+decl-messages.c:12: doesn't match non-prototype definition here
+decl-messages.c:15: prototype for `g2' follows and argument 1
+decl-messages.c:14: doesn't match non-prototype definition here
+decl-messages.c:17: warning: ANSI does not permit the keyword `inline'
+decl-messages.c: In function `h1':
+decl-messages.c:17: warning: ANSI C forbids `&&'
+decl-messages.c:17: warning: function with label addresses used in initializers cannot inline
+decl-messages.c: At top level:
+decl-messages.c:18: warning: ANSI does not permit the keyword `inline'
+decl-messages.c: In function `h2':
+decl-messages.c:18: warning: ANSI C forbids `&&'
+decl-messages.c:18: warning: ANSI C forbids `goto *expr;'
+decl-messages.c:18: warning: function with computed jump cannot inline
+decl-messages.c: In function `h3':
+decl-messages.c:17: warning: can't inline call to `h1'
+decl-messages.c:19: warning: called from here
+decl-messages.c:18: warning: can't inline call to `h2'
+decl-messages.c:19: warning: called from here
+exit status 33

@@ -1,0 +1,14 @@
+wide-literals.c:8: warning: width of integer constant changes with -traditional
+wide-literals.c:10: warning: integer constant is unsigned in ANSI C, signed with -traditional
+wide-literals.c:10: warning: decimal constant is so large that it is unsigned
+wide-literals.c:11: warning: width of integer constant changes with -traditional
+wide-literals.c:11: warning: large integer implicitly truncated to unsigned type
+wide-literals.c:12: warning: width of integer constant changes with -traditional
+wide-literals.c:12: warning: large integer implicitly truncated to unsigned type
+wide-literals.c:13: warning: integer constant out of range
+wide-literals.c:13: warning: width of integer constant changes with -traditional
+wide-literals.c:14: warning: large integer implicitly truncated to unsigned type
+wide-literals.c:15: warning: width of integer constant changes with -traditional
+wide-literals.c:15: warning: width of integer constant changes with -traditional
+wide-literals.c:17: warning: width of integer constant changes with -traditional
+wide-literals.c:18: warning: width of integer constant changes with -traditional

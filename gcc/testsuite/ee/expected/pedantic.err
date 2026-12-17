@@ -1,0 +1,4 @@
+pedantic.c:3: warning: ANSI C does not support `long long'
+pedantic.c:4: warning: ANSI C forbids zero-size array `z'
+pedantic.c: In function `cmp':
+pedantic.c:5: warning: ordered comparison of pointer with integer zero

@@ -1,0 +1,124 @@
+== -fgenobscured
+# 1 "main.c"
+int before;
+# 1 "inc/h.h" 1
+ 
+
+int in_header;
+# 2 "main.c" 2
+
+int in_main = ((4) + (4));
+ 00 0b 05 0c 00 07 0e 00 30 32 30 30 00 96 fd fb
+ 04 fb 08 f7 0a fb fa b6 01 fb 0f 96 a0 d1 08 fb
+ fa f7 fb fe f5 04 ff b6 0a 04 ff a0 bf bf 0e be
+ b6 c1 b6 bf 0e be be b6 bf 0e be db d9 df ed ea
+ b6 fb 04 ff fc fb fa b9 a0 c5 c0 b6 b6 c4 08 fb
+ fa f7 fb fe b6 d7 b6 c0 c5
+== -fgenobscured=other:key=abc
+# 1 "main.c"
+int before;
+# 1 "inc/h.h" 1
+ 
+
+int in_header;
+# 2 "main.c" 2
+
+int in_main = ((4) + (4));
+ 00 0b 05 0c 00 07 0e 00 30 32 30 30 00 03 64 65
+ 66 03 0d 3e 75 68 67 64 68 6b 62 71 6c 23 77 71
+ 6c 0d 2c 2c 7b 2b 23 2e 23 2c 7b 2b 2b 23 2c 7b
+ 2b 48 46 4c 5a 57 23 68 71 6c 69 68 67 26 0d 32
+ 2d 23 23 31 75 68 67 64 68 6b 23 44 23 2d 32
+== 
+# 1 "main.c"
+int before;
+# 1 "inc/h.h" 1
+ 
+
+int in_changed_header;
+# 2 "main.c" 2
+
+int in_main = ((4) + (4));
+== -fuseobscured
+# 1 "main.c"
+int before;
+# 1 "inc/h.h" 1
+ 
+
+int in_header;
+# 2 "main.c" 2
+
+int in_main = ((4) + (4));
+== -fuseobscured=other
+# 1 "main.c"
+int before;
+
+# 3 "main.c"
+int in_main = ((4) + (4));
+== -fuseobscured=other:key=x:key=abc
+# 1 "main.c"
+int before;
+# 1 "inc/h.h" 1
+ 
+
+int in_header;
+# 2 "main.c" 2
+
+int in_main = ((4) + (4));
+== -fuseobscured=other:key=abc -fuseobscured=other
+# 1 "main.c"
+int before;
+
+# 3 "main.c"
+int in_main = ((4) + (4));
+== 
+# 1 "main.c"
+int before;
+
+# 3 "main.c"
+int in_main = ((4) + (4));
+== -fuseobscured=obscured:key=abc
+# 1 "main.c"
+int before;
+# 1 "inc/h.h" 1
+ 
+
+int in_header;
+# 2 "main.c" 2
+
+int in_main = ((4) + (4));
+/* A header.  */
+#define TWICE(x) ((x) + (x))
+int in_header;
+   =   =      \n   #       1       "   m   a   i   n   .   c   "
+  \n   i   n   t       b   e   f   o   r   e   ;  \n   #       1
+       "   i   n   c   /   h   .   h   "       1  \n  \0  \v 005
+  \f  \0  \a 016  \0   0   9   9   9  \0  \n   #       2       "
+   m   a   i   n   .   c   "       2  \n  \n   i   n   t       i
+   n   _   m   a   i   n       =       T   W   I   C   E       (
+   4   )   ;  \n   e   x   i   t       s   t   a   t   u   s    
+   3   3  \n   U   n   k   n   o   w   n       o   b   s   c   u
+   r   e   d       h   e   a   d   e   r       v   e   r   s   i
+   o   n  \n
+# 1 "main.c"
+# 1 "zero/h.h" 1
+int zero;
+# 1 "main.c" 2
+
+ 00 0b 05 0c 00 07 0e 00 30 32 30 30 00 7b dc dc
+ df 7b 85 b6 ea ed e0 f5 9b ef e9 e4
+== -fgenobscured:key=k1 -fuseobscured=other
+# 1 "main.c"
+# 1 "inc/h.h" 1
+int in_header;
+# 1 "main.c" 2
+
+ 00 0b 05 0c 00 07 0e 00 30 32 30 30 00 de 49 0f
+ de e8 19 50 43 42 3f 43 46 3d 4c 47 fe 52 4c 47
+== -fgenobscured=other -fuseobscured=obscured:key=k1
+# 1 "main.c"
+# 1 "inc/h.h" 1
+int in_header;
+# 1 "main.c" 2
+
+int in_header;

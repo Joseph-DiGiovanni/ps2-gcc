@@ -1,0 +1,3 @@
+mips16.c: In function `l3':
+mips16.c:12: too few arguments to function `g'
+exit status 33

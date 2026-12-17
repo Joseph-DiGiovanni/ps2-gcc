@@ -1,0 +1,10 @@
+== string
+string.c:2:2: unterminated string or character constant
+# 1 "string.c"
+exit status 33
+== group
+# 1 "group.c"
+== else
+# 1 "else.c"
+
+

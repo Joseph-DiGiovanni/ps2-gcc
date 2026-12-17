@@ -1,0 +1,5 @@
+reach-end.c: In function `abort':
+reach-end.c:10: warning: left-hand operand of comma expression has no effect
+reach-end.c: In function `q':
+reach-end.c:19: warning: passing arg 2 from incompatible pointer type
+reach-end.c:20: warning: passing arg 2 from incompatible pointer type
