@@ -594,6 +594,10 @@ int flag_relax_128;
 
 int flag_default_single_float;
 
+/* -fcompiler-id is accepted, but changes nothing in the output.  */
+
+int flag_compiler_id;
+
 /* Nonzero means messages are written as Microsoft Developer Studio
    reads them: `FILE(LINE) : ' (-fdevstudio).  */
 
@@ -874,6 +878,8 @@ lang_independent_options f_options[] =
    "Perform jump threading optimisations"},
   {"devstudio", &flag_devstudio, 1,
    "Produce errors and warnings in devstudio format" },
+  {"compiler-id", &flag_compiler_id, 1,
+   "Add a compiler version ID into the assembly" },
   {"strength-reduce", &flag_strength_reduce, 1,
    "Perform strength reduction optimisations" },
   {"unroll-loops", &flag_unroll_loops, 1,

@@ -300,6 +300,10 @@ extern int flag_relax_128;
 
 extern int flag_default_single_float;
 
+/* -fcompiler-id.  */
+
+extern int flag_compiler_id;
+
 /* -fdevstudio.  */
 
 extern int flag_devstudio;

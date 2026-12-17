@@ -1,5 +1,11 @@
 2026-12-17  Joseph DiGiovanni  <good.yard7176@jdigi.net>
 
+	* toplev.c (flag_compiler_id): New variable.
+	(f_options): Add -fcompiler-id.
+	* flags.h (flag_compiler_id): Declare.
+
+2026-12-17  Joseph DiGiovanni  <good.yard7176@jdigi.net>
+
 	* toplev.c (flag_devstudio): New variable.
 	(f_options): Add -fdevstudio.
 	(report_error_function): With -fdevstudio, write each place of the
