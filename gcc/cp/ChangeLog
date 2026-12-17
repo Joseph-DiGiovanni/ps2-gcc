@@ -1,5 +1,12 @@
 2026-12-17  Joseph DiGiovanni  <good.yard7176@jdigi.net>
 
+	* decl2.c (lang_decode_option): Handle -Wpromote-doubles, and
+	-Wno-promote-doubles in the same way.
+	* lex.c (parse_float): With -fdefault-single-float, a constant
+	without a suffix is a float.  Handle -Wpromote-doubles.
+
+2026-12-17  Joseph DiGiovanni  <good.yard7176@jdigi.net>
+
 	* init.c (init_init_processing): Align the array cookie like a
 	long long (16 bytes).
 

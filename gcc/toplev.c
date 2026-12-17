@@ -589,6 +589,11 @@ int flag_volatile_static;
 
 int flag_relax_128;
 
+/* Nonzero means floating constants without a suffix have type float
+   (-fdefault-single-float).  */
+
+int flag_default_single_float;
+
 /* Nonzero means just do syntax checking; don't output anything.  */
 
 int flag_syntax_only = 0;
@@ -924,6 +929,8 @@ lang_independent_options f_options[] =
   {"sched-spec-load-dangerous",&flag_schedule_speculative_load_dangerous, 1,
    "Allow speculative motion of more loads" },
 #endif  /* HAIFA */
+  {"default-single-float", &flag_default_single_float, 1,
+   "Any integer will default to type float rather than double" },
   {"relax-128", &flag_relax_128, 1,
    "128 bit maths will be allowed.  This will not work when the upper 64 bits are used" },
   {"branch-count-reg",&flag_branch_on_count_reg, 1,
@@ -1068,6 +1075,8 @@ documented_lang_options[] =
   { "-Wno-implicit-int", "" },
   { "-Wimplicit", "" },
   { "-Wno-implicit", "" },
+  { "-Wpromote-doubles", "Warn when the compiler promotes a float to a double" },
+  { "-Wno-promote-doubles", "" },
   { "-Wimport", "Warn about the use of the #import directive" },
   { "-Wno-import", "" },
   { "-Wlong-long","" },
@@ -1248,6 +1257,11 @@ int warn_inline;
    since there are often incompatible calling conventions for doing this.  */
 
 int warn_aggregate_return;
+
+/* Nonzero means warn about floating constants of type double
+   (-Wpromote-doubles).  */
+
+int warn_promote_doubles;
 
 /* Likewise for -W.  */
 

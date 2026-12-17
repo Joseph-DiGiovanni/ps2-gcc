@@ -1,5 +1,17 @@
 2026-12-17  Joseph DiGiovanni  <good.yard7176@jdigi.net>
 
+	* toplev.c (flag_default_single_float, warn_promote_doubles): New
+	variables.
+	(f_options): Add -fdefault-single-float.
+	(documented_lang_options): Add -Wpromote-doubles.
+	* flags.h (flag_default_single_float, warn_promote_doubles):
+	Declare.
+	* c-decl.c (c_decode_option): Handle -Wpromote-doubles.
+	* c-lex.c (parse_float): With -fdefault-single-float, a constant
+	without a suffix is a float.  Handle -Wpromote-doubles.
+
+2026-12-17  Joseph DiGiovanni  <good.yard7176@jdigi.net>
+
 	* cpplib.c, cpplib.h, cpphash.c, cpphash.h, cppalloc.c, cpperror.c,
 	cppexp.c, cppfiles.c, cppmain.c: Go back to the versions of
 	1999-01-25, before Zack Weinberg's change to cppexp.c of that day.
