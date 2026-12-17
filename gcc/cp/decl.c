@@ -7646,7 +7646,7 @@ grok_reference_init (decl, type, init)
 
   tmp = convert_to_reference
     (type, init, CONV_IMPLICIT,
-     LOOKUP_SPECULATIVELY|LOOKUP_NORMAL|DIRECT_BIND, decl);
+     LOOKUP_SPECULATIVELY|LOOKUP_NORMAL|LOOKUP_ONLYCONVERTING|DIRECT_BIND, decl);
 
   if (tmp == error_mark_node)
     goto fail;

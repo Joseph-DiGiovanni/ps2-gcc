@@ -1,5 +1,9 @@
 2026-12-17  Joseph DiGiovanni  <good.yard7176@jdigi.net>
 
+	* decl.c (grok_reference_init): Pass LOOKUP_ONLYCONVERTING.
+
+2026-12-17  Joseph DiGiovanni  <good.yard7176@jdigi.net>
+
 	* rtti.c (build_x_typeid): Do not test the pointer of typeid (*p)
 	for null.
 	(throw_bad_typeid): Remove.
