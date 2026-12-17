@@ -1266,18 +1266,21 @@ sdbout_one_type (type)
 	    /* Output the name, type, position (in bits), size (in bits)
 	       of each field.  */
 
-	    /* Omit here the nameless fields that are used to skip bits.
-	       Also omit fields with variable size or position.
+	    /* Give nameless fields, as anonymous unions and the bit-fields
+	       that are used to skip bits, a fake name.
+	       Omit fields with variable size or position.
 	       Also omit non FIELD_DECL nodes that GNU C++ may put here.  */
 	    if (TREE_CODE (tem) == FIELD_DECL
-		&& DECL_NAME (tem) != 0
 		&& TREE_CODE (DECL_SIZE (tem)) == INTEGER_CST
 		&& TREE_CODE (DECL_FIELD_BITPOS (tem)) == INTEGER_CST)
 	      {
 		char *name;
 
 		CONTIN;
-		name = IDENTIFIER_POINTER (DECL_ASSEMBLER_NAME (tem));
+		if (DECL_NAME (tem))
+		  name = IDENTIFIER_POINTER (DECL_ASSEMBLER_NAME (tem));
+		else
+		  name = gen_fake_label ();
 		PUT_SDB_DEF (name);
 		if (DECL_BIT_FIELD_TYPE (tem))
 		  {

@@ -1,5 +1,10 @@
 2026-12-17  Joseph DiGiovanni  <good.yard7176@jdigi.net>
 
+	* sdbout.c (sdbout_one_type): Give nameless fields a fake name instead
+	of omitting them.
+
+2026-12-17  Joseph DiGiovanni  <good.yard7176@jdigi.net>
+
 	* config/mips/mips.c (function_prologue): With stabs or COFF
 	debugging information, output a line note for the function's line
 	between .ent and the label, not before .ent.
