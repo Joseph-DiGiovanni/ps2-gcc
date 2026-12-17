@@ -14,24 +14,16 @@ sum:
 	subu	$sp,$sp,144
 	sd	$5,88($sp)
 	sd	$31,0($sp)
+	addu	$5,$sp,144
 	sd	$6,96($sp)
 	sd	$7,104($sp)
 	sd	$8,112($sp)
 	sd	$9,120($sp)
 	sd	$10,128($sp)
-	sd	$11,136($sp)
-	s.d	$f12,24($sp)
-	s.d	$f13,32($sp)
-	s.d	$f14,40($sp)
-	s.d	$f15,48($sp)
-	s.d	$f16,56($sp)
-	s.d	$f17,64($sp)
-	s.d	$f18,72($sp)
-	s.d	$f19,80($sp)
 	.set	noreorder
 	.set	nomacro
 	jal	vs
-	addu	$5,$sp,144
+	sd	$11,136($sp)
 	.set	macro
 	.set	reorder
 
@@ -60,23 +52,16 @@ dsum:
 	sd	$5,104($sp)
 	move	$4,$0
 	sd	$31,0($sp)
+	addu	$5,$sp,160
 	sd	$6,112($sp)
 	sd	$7,120($sp)
 	sd	$8,128($sp)
 	sd	$9,136($sp)
 	sd	$10,144($sp)
-	sd	$11,152($sp)
-	s.d	$f13,40($sp)
-	s.d	$f14,48($sp)
-	s.d	$f15,56($sp)
-	s.d	$f16,64($sp)
-	s.d	$f17,72($sp)
-	s.d	$f18,80($sp)
-	s.d	$f19,88($sp)
 	.set	noreorder
 	.set	nomacro
 	jal	vs
-	addu	$5,$sp,160
+	sd	$11,152($sp)
 	.set	macro
 	.set	reorder
 

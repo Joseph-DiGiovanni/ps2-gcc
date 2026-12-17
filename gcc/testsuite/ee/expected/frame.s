@@ -260,14 +260,10 @@ va:
 	sd	$8,112($sp)
 	sd	$9,120($sp)
 	sd	$10,128($sp)
-	sd	$11,136($sp)
-	s.s	$f12,72($sp)
-	s.s	$f14,76($sp)
-	s.s	$f16,80($sp)
 	.set	noreorder
 	.set	nomacro
 	jal	g
-	s.s	$f18,84($sp)
+	sd	$11,136($sp)
 	.set	macro
 	.set	reorder
 

@@ -20,14 +20,10 @@ p3:
 	sd	$8,112($sp)
 	sd	$9,120($sp)
 	sd	$10,128($sp)
-	sd	$11,136($sp)
-	s.s	$f12,72($sp)
-	s.s	$f14,76($sp)
-	s.s	$f16,80($sp)
 	.set	noreorder
 	.set	nomacro
 	jal	FO
-	s.s	$f18,84($sp)
+	sd	$11,136($sp)
 	.set	macro
 	.set	reorder
 
@@ -49,11 +45,11 @@ p4:
 	.mask	0x80000000,-160
 	.fmask	0x00100000,-144
 	subu	$sp,$sp,160
-	sd	$4,96($sp)
 	s.s	$f20,16($sp)
-	move	$4,$0
-	sd	$5,104($sp)
+	sd	$4,96($sp)
 	mov.s	$f20,$f12
+	sd	$5,104($sp)
+	move	$4,$0
 	sd	$31,0($sp)
 	addu	$5,$sp,160
 	sd	$6,112($sp)
@@ -61,14 +57,10 @@ p4:
 	sd	$8,128($sp)
 	sd	$9,136($sp)
 	sd	$10,144($sp)
-	sd	$11,152($sp)
-	s.s	$f13,84($sp)
-	s.s	$f15,88($sp)
-	s.s	$f17,92($sp)
 	.set	noreorder
 	.set	nomacro
 	jal	FO
-	s.s	$f19,96($sp)
+	sd	$11,152($sp)
 	.set	macro
 	.set	reorder
 
@@ -100,14 +92,10 @@ p1:
 	sd	$8,112($sp)
 	sd	$9,120($sp)
 	sd	$10,128($sp)
-	sd	$11,136($sp)
-	s.s	$f12,72($sp)
-	s.s	$f14,76($sp)
-	s.s	$f16,80($sp)
 	.set	noreorder
 	.set	nomacro
 	jal	FO
-	s.s	$f18,84($sp)
+	sd	$11,136($sp)
 	.set	macro
 	.set	reorder
 
