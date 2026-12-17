@@ -1,5 +1,17 @@
 2026-12-17  Joseph DiGiovanni  <good.yard7176@jdigi.net>
 
+	From Alastair J. Houghton and Mumit Khan's change of 1999-10-15:
+	* c-parse.in (component_decl): Support anonymous struct/union.
+	(%expect): Update.
+	* c-parse.y: Regenerate.
+	* c-parse.c: Likewise.
+	* objc/objc-parse.y: Likewise.
+	* objc/objc-parse.c: Likewise.
+	* c-decl.c (finish_struct): Don't sort the fields.
+	(field_decl_cmp): Delete unused function.
+
+2026-12-17  Joseph DiGiovanni  <good.yard7176@jdigi.net>
+
 	* sdbout.c (sdbout_one_type): Give nameless fields a fake name instead
 	of omitting them.
 
