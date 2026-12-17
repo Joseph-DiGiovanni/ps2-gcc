@@ -5943,6 +5943,39 @@ compute_frame_size (size)
 
 #define BITSET_P(VALUE,BIT) (((VALUE) & (1L << (BIT))) != 0)
 
+/* The mode wider than a word that a function compiled so far sets each
+   general register in, VOIDmode if none: the register is saved and
+   restored in that mode from then on (sq and lq for TImode, a register
+   pair for DImode and DFmode with -mgp32), as are the argument
+   registers of the 32-bit ABI's varargs functions.  */
+static enum machine_mode gp_reg_save_mode[GP_REG_NUM];
+
+/* Record in gp_reg_save_mode the general registers that insn pattern X
+   sets as a whole in a mode wider than the one recorded.  */
+
+static void
+note_wide_reg_sets (x)
+     rtx x;
+{
+  int i;
+
+  if (GET_CODE (x) == PARALLEL)
+    for (i = 0; i < XVECLEN (x, 0); i++)
+      note_wide_reg_sets (XVECEXP (x, 0, i));
+  else if ((GET_CODE (x) == SET || GET_CODE (x) == CLOBBER)
+	   && GET_CODE (SET_DEST (x)) == REG
+	   && GP_REG_P (REGNO (SET_DEST (x))))
+    {
+      enum machine_mode mode = GET_MODE (SET_DEST (x));
+      enum machine_mode *mp
+	= &gp_reg_save_mode[REGNO (SET_DEST (x)) - GP_REG_FIRST];
+
+      if (GET_MODE_SIZE (mode)
+	  > GET_MODE_SIZE (*mp != VOIDmode ? *mp : gpr_mode))
+	*mp = mode;
+    }
+}
+
 static void
 save_restore_insns (store_p, large_reg, large_offset, file)
      int store_p;	/* true if this is prologue */
@@ -6091,14 +6124,32 @@ save_restore_insns (store_p, large_reg, large_offset, file)
 	  && large_offset <= 32767)
 	base_offset += current_function_outgoing_args_size;
 
+      if (store_p && file == 0)
+	{
+	  rtx insn;
+
+	  /* The function's insns, not the prologue being made.  */
+	  push_topmost_sequence ();
+	  insn = get_insns ();
+	  pop_topmost_sequence ();
+	  for (; insn; insn = NEXT_INSN (insn))
+	    if (GET_RTX_CLASS (GET_CODE (insn)) == 'i')
+	      note_wide_reg_sets (PATTERN (insn));
+	}
+
       for (regno = GP_REG_LAST; regno >= GP_REG_FIRST; regno--)
 	if (BITSET_P (mask, regno - GP_REG_FIRST))
 	  {
+	    enum machine_mode save_mode = gp_reg_save_mode[regno - GP_REG_FIRST];
+
+	    if (save_mode == VOIDmode)
+	      save_mode = gpr_mode;
+
 	    if (file == 0)
 	      {
 		rtx reg_rtx;
 		rtx mem_rtx
-		  = gen_rtx (MEM, gpr_mode,
+		  = gen_rtx (MEM, save_mode,
 			     gen_rtx (PLUS, Pmode, base_reg_rtx,
 				      GEN_INT (gp_offset - base_offset)));
 
@@ -6124,7 +6175,7 @@ save_restore_insns (store_p, large_reg, large_offset, file)
 		      }
 		  }
 		else
-		  reg_rtx = gen_rtx (REG, gpr_mode, regno);
+		  reg_rtx = gen_rtx (REG, save_mode, regno);
 
 		if (store_p)
 		  {
@@ -6678,10 +6729,14 @@ mips_expand_prologue ()
 
       for (; regno <= GP_ARG_LAST; regno++)
 	{
+	  enum machine_mode save_mode = gp_reg_save_mode[regno - GP_REG_FIRST];
+
+	  if (save_mode == VOIDmode)
+	    save_mode = gpr_mode;
 	  if (offset != 0)
 	    ptr = gen_rtx (PLUS, Pmode, stack_pointer_rtx, GEN_INT (offset));
-	  emit_move_insn (gen_rtx (MEM, gpr_mode, ptr),
-			  gen_rtx (REG, gpr_mode, regno));
+	  emit_move_insn (gen_rtx (MEM, save_mode, ptr),
+			  gen_rtx (REG, save_mode, regno));
 
 	  offset += GP_SAVE_SLOT_SIZE;
 	}

@@ -12,7 +12,7 @@ f:
 	.mask	0x80010000,-16
 	.fmask	0x00000000,0
 	subu	$sp,$sp,32
-	sd	$16,0($sp)
+	sq $16,0($sp)
 	sd	$31,16($sp)
 	.set	noreorder
 	.set	nomacro
@@ -23,8 +23,7 @@ f:
 
 	por $2,$0,$16
 	ld	$31,16($sp)
-	ld	$16,0($sp)
-	#nop
+	lq $16,0($sp)
 	.set	noreorder
 	.set	nomacro
 	j	$31
@@ -42,7 +41,7 @@ h:
 	.mask	0x80010000,-16
 	.fmask	0x00000000,0
 	subu	$sp,$sp,32
-	sd	$16,0($sp)
+	sq $16,0($sp)
 	sd	$31,16($sp)
 	.set	noreorder
 	.set	nomacro
@@ -53,8 +52,7 @@ h:
 
 	move	$2,$16
 	ld	$31,16($sp)
-	ld	$16,0($sp)
-	#nop
+	lq $16,0($sp)
 	.set	noreorder
 	.set	nomacro
 	j	$31

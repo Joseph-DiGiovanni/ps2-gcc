@@ -31,15 +31,17 @@ keep_double:
 	subu	$sp,$sp,48
 	sw	$17,16($sp)
 	sw	$16,0($sp)
+	sw	$17,4($sp)
 	lw	$16,gd
 	lw	$17,gd+4
 	sw	$31,32($sp)
 	jal	g
 	sw	$16,gd
 	sw	$17,gd+4
-	lw	$31,32($sp)
 	lw	$17,16($sp)
+	lw	$31,32($sp)
 	lw	$16,0($sp)
+	lw	$17,4($sp)
 	#nop
 	.set	noreorder
 	.set	nomacro
@@ -59,15 +61,17 @@ keep_long:
 	subu	$sp,$sp,48
 	sw	$17,16($sp)
 	sw	$16,0($sp)
+	sw	$17,4($sp)
 	lw	$16,gl
 	lw	$17,gl+4
 	sw	$31,32($sp)
 	jal	g
 	sw	$16,gl
 	sw	$17,gl+4
-	lw	$31,32($sp)
 	lw	$17,16($sp)
+	lw	$31,32($sp)
 	lw	$16,0($sp)
+	lw	$17,4($sp)
 	#nop
 	.set	noreorder
 	.set	nomacro

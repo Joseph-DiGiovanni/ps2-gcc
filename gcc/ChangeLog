@@ -1,5 +1,14 @@
 2026-12-17  Joseph DiGiovanni  <good.yard7176@jdigi.net>
 
+	* config/mips/mips.c (gp_reg_save_mode): New.
+	(note_wide_reg_sets): New function.
+	(save_restore_insns): Save and restore a general register in the
+	widest mode the function sets it in.
+	(mips_expand_prologue): Likewise for the argument registers of
+	the 32-bit ABI's varargs functions.
+
+2026-12-17  Joseph DiGiovanni  <good.yard7176@jdigi.net>
+
 	* config/mips/mips.c (mips_move_ti): Load constants with dli.  Load
 	a negative 16-bit constant into both halves.
 	* config/mips/mips.md (movti_internal): Remove the alternative of a

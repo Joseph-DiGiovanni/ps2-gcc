@@ -161,7 +161,7 @@ a5:
 	.fmask	0x00000000,0
 	subu	$sp,$sp,48
 	sd	$17,16($sp)
-	sd	$16,0($sp)
+	sq $16,0($sp)
 	move	$17,$4
 	sd	$31,32($sp)
 	move	$5,$17
@@ -187,8 +187,7 @@ a5:
 	usd	$2,56($17)
 	ld	$31,32($sp)
 	ld	$17,16($sp)
-	ld	$16,0($sp)
-	#nop
+	lq $16,0($sp)
 	.set	noreorder
 	.set	nomacro
 	j	$31
@@ -222,7 +221,7 @@ a7:
 	.mask	0x80010000,-16
 	.fmask	0x00000000,0
 	subu	$sp,$sp,32
-	sd	$16,0($sp)
+	sq $16,0($sp)
 	sd	$31,16($sp)
 	move	$16,$4
 	uld	$2,0($5)
@@ -236,8 +235,7 @@ a7:
 
 	usd	$2,0($16)
 	ld	$31,16($sp)
-	ld	$16,0($sp)
-	#nop
+	lq $16,0($sp)
 	.set	noreorder
 	.set	nomacro
 	j	$31
