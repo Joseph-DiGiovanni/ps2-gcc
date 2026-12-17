@@ -1,5 +1,9 @@
 2026-12-17  Joseph DiGiovanni  <good.yard7176@jdigi.net>
 
+	* cpplib.c (skip_if_group): Give an error at the end of the file.
+
+2026-12-17  Joseph DiGiovanni  <good.yard7176@jdigi.net>
+
 	* cpplib.c (macroexpand): Restore the line count of the output after
 	the only argument of a call.
 

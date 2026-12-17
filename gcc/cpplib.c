@@ -3846,7 +3846,10 @@ skip_if_group (pfile)
 	    break;
 	}
       else if (c == EOF)
-	return;	 /* Caller will issue error. */
+	{
+	  cpp_error (pfile, "unterminated '#if' construct");
+	  return;
+	}
 
       FORWARD(-1);
       if (CPP_OPTIONS (pfile)->output_conditionals)
