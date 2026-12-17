@@ -1,5 +1,5 @@
 /* CPP main program, using CPP Library.
-   Copyright (C) 1995, 1997, 1998, 1999 Free Software Foundation, Inc.
+   Copyright (C) 1995, 1997, 1998 Free Software Foundation, Inc.
    Written by Per Bothner, 1994-95.
 
 This program is free software; you can redistribute it and/or modify it
@@ -30,12 +30,34 @@ extern char *getenv ();
 #endif /* not EMACS */
 
 #include "cpplib.h"
-#include "intl.h"
 
 char *progname;
 
 cpp_reader parse_in;
 cpp_options options;
+
+/* Print an error message and exit; abort reports its place with it.  */
+
+void
+fatal VPROTO ((const char *format, ...))
+{
+#ifndef ANSI_PROTOTYPES
+  const char *format;
+#endif
+  va_list ap;
+
+  VA_START (ap, format);
+
+#ifndef ANSI_PROTOTYPES
+  format = va_arg (ap, const char *);
+#endif
+
+  fprintf (stderr, "%s: ", progname);
+  vfprintf (stderr, format, ap);
+  va_end (ap);
+  fputc ('\n', stderr);
+  exit (FATAL_EXIT_CODE);
+}
 
 
 int
@@ -46,17 +68,10 @@ main (argc, argv)
   char *p;
   int argi = 1;  /* Next argument to handle.  */
   struct cpp_options *opts = &options;
-  enum cpp_token kind;
 
   p = argv[0] + strlen (argv[0]);
   while (p != argv[0] && p[-1] != '/') --p;
   progname = p;
-
-#ifdef HAVE_LC_MESSAGES
-  setlocale (LC_MESSAGES, "");
-#endif
-  (void) bindtextdomain (PACKAGE, localedir);
-  (void) textdomain (PACKAGE);
 
   cpp_reader_init (&parse_in);
   parse_in.opts = opts;
@@ -81,30 +96,20 @@ main (argc, argv)
   else if (! freopen (opts->out_fname, "w", stdout))
     cpp_pfatal_with_name (&parse_in, opts->out_fname);
 
-  do
+  for (;;)
     {
-      kind = cpp_get_token (&parse_in);
-      if (CPP_WRITTEN (&parse_in) >= BUFSIZ || kind == CPP_EOF)
+      enum cpp_token kind;
+      if (! opts->no_output)
 	{
-	  if (! opts->no_output)
-	    {
-	      size_t rem, count = CPP_WRITTEN (&parse_in);
-
-	      rem = fwrite (parse_in.token_buffer, 1, count, stdout);
-	      if (rem < count)
-		/* Write error. */
-		cpp_pfatal_with_name (&parse_in, opts->out_fname);
-	    }
-
-	  CPP_SET_WRITTEN (&parse_in, 0);
+	  fwrite (parse_in.token_buffer, 1, CPP_WRITTEN (&parse_in), stdout);
 	}
+      CPP_SET_WRITTEN (&parse_in, 0);
+      kind = cpp_get_token (&parse_in);
+      if (kind == CPP_EOF)
+	break;
     }
-  while (kind != CPP_EOF);
 
   cpp_finish (&parse_in);
-  if (fwrite (parse_in.token_buffer, 1, CPP_WRITTEN (&parse_in), stdout)
-      < CPP_WRITTEN (&parse_in))
-    cpp_pfatal_with_name (&parse_in, opts->out_fname);
 
   if (parse_in.errors)
     exit (FATAL_EXIT_CODE);
