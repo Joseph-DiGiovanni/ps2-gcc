@@ -5359,6 +5359,8 @@ cpp_handle_option (pfile, argc, argv)
  	user_label_prefix = "_";
       else if (!strcmp (argv[i], "-fno-leading-underscore"))
  	user_label_prefix = "";
+      else if (!strcmp (argv[i], "-fdevstudio"))
+	opts->devstudio = 1;
       break;
 
     case 'I':			/* Add directory to path for includes.  */

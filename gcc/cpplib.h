@@ -304,6 +304,10 @@ struct cpp_options {
   /* Non-0 means -v, so print the full set of include dirs.  */
   char verbose;
 
+  /* Nonzero means write the place of a message in the form that Microsoft
+     Developer Studio reads.  */
+  char devstudio;
+
   /* Nonzero means use extra default include directories for C++.  */
 
   char cplusplus;
