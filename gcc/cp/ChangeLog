@@ -1,3 +1,8 @@
+2026-12-17  Joseph DiGiovanni  <good.yard7176@jdigi.net>
+
+	* semantics.c (finish_while_stmt): Emit a line note before
+	expand_end_loop.
+
 2026-12-16  Joseph DiGiovanni  <good.yard7176@jdigi.net>
 
 	* error.c (OB_PUTI), ptree.c (print_lang_type)
