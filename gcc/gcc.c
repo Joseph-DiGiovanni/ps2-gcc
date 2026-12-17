@@ -164,7 +164,7 @@ static struct obstack obstack;
 
 static struct obstack collect_obstack;
 
-extern char *version_string;
+extern char *version_string, *version_build;
 
 /* Forward declaration for prototypes.  */
 struct path_prefix;
@@ -4906,6 +4906,10 @@ main (argc, argv)
   p = argv[0] + strlen (argv[0]);
   while (p != argv[0] && p[-1] != '/' && p[-1] != DIR_SEPARATOR) --p;
   programname = p;
+
+  /* The driver's version is the version string with its build, if it
+     has one (version_build).  */
+  version_string = concat (version_string, version_build, NULL_PTR);
 
 #ifdef HAVE_LC_MESSAGES
   setlocale (LC_MESSAGES, "");

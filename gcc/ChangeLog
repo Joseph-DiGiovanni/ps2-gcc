@@ -1,5 +1,18 @@
 2026-12-16  Joseph DiGiovanni  <good.yard7176@jdigi.net>
 
+	* version.c: Bump to 2.9-ee-990721.
+	(version_build, version_host_compiler): New.
+	* gcov.c (gcov_version_string): Bump to 1.5-ee-990721.
+	* toplev.c (main): Append version_build to version_string.
+	(print_version): Print version_host_compiler.
+	* gcc.c (main): Append version_build to version_string.
+	* Makefile.in (mainversion): Take it from the version_string
+	line.
+	* configure.in (gcc_version): Likewise.
+	* configure: Regenerate.
+
+2026-12-16  Joseph DiGiovanni  <good.yard7176@jdigi.net>
+
 	* range.c, range.h: New files.
 	* Makefile.in (OBJS): Add range.o.
 	(range.o): New rule.
