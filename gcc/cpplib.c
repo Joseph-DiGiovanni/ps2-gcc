@@ -2381,6 +2381,7 @@ macroexpand (pfile, hp)
 #endif
   int rest_args, rest_zero;
       register int i;
+  int lineno;
 
 #if 0
   CHECK_DEPTH (return;);
@@ -2433,6 +2434,7 @@ macroexpand (pfile, hp)
       rest_args = 0;
       rest_args = 0;
       FORWARD(1); /* Discard the open-parenthesis before the first arg.  */
+      lineno = pfile->lineno;
       do
 	{
 	  if (rest_args)
@@ -2463,6 +2465,11 @@ macroexpand (pfile, hp)
 	{
 	  register U_CHAR *bp = ARG_BASE + args[0].raw;
 	  register U_CHAR *lim = bp + args[0].raw_length;
+
+	  /* The newlines in the only arg have not been output: those that
+	     the expansion loses are made up for at the end of the line.  */
+	  pfile->lineno = lineno;
+
 	  /* cpp.texi says for foo ( ) we provide one argument.
 	     However, if foo wants just 0 arguments, treat this as 0.  */
 	  if (nargs == 0)

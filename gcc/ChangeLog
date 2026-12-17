@@ -1,3 +1,8 @@
+2026-12-17  Joseph DiGiovanni  <good.yard7176@jdigi.net>
+
+	* cpplib.c (macroexpand): Restore the line count of the output after
+	the only argument of a call.
+
 2026-12-16  Joseph DiGiovanni  <good.yard7176@jdigi.net>
 
 	* config/mips/t-r5900 (check-ee): New rule.
