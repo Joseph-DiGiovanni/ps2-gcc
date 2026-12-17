@@ -1,5 +1,12 @@
 2026-12-17  Joseph DiGiovanni  <good.yard7176@jdigi.net>
 
+	* c-lex.c (finish_parse): Count cpplib's errors.
+	* toplev.c (documented_lang_options): Add -pedantic if
+	COMPAT_OPTION_TEXT.
+	* config/mips/r5900.h (COMPAT_OPTION_TEXT): Update comment.
+
+2026-12-17  Joseph DiGiovanni  <good.yard7176@jdigi.net>
+
 	* cpplib.c (skip_if_group): Give an error at the end of the file.
 
 2026-12-17  Joseph DiGiovanni  <good.yard7176@jdigi.net>

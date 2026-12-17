@@ -1,5 +1,10 @@
 2026-12-17  Joseph DiGiovanni  <good.yard7176@jdigi.net>
 
+	* ee/cpp-if-char.c, ee/decl-messages.c, ee/pedantic.c,
+	ee/wide-char.c: Update.
+
+2026-12-17  Joseph DiGiovanni  <good.yard7176@jdigi.net>
+
 	* ee/cpp-macro-lines.c: New test.
 
 2026-12-16  Joseph DiGiovanni  <good.yard7176@jdigi.net>

@@ -1181,6 +1181,10 @@ documented_lang_options[] =
   { "-MMD", "Print dependencies to FILE.d" },
   { "-M", "Print dependencies to stdout" },
   { "-MM", "Print dependencies to stdout" },
+#ifdef COMPAT_OPTION_TEXT
+  /* -pedantic goes to the integrated cpplib alone.  */
+  { "-pedantic", "" },
+#endif
   { "-fgenobscured", NULL },
   { "-fuseobscured", NULL },
   

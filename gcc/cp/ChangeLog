@@ -1,3 +1,7 @@
+2026-12-17  Joseph DiGiovanni  <good.yard7176@jdigi.net>
+
+	* lex.c (finish_parse): Count cpplib's errors.
+
 2026-12-16  Joseph DiGiovanni  <good.yard7176@jdigi.net>
 
 	* lang-specs.h: Pass -fgenobscured and -fuseobscured to cpp.

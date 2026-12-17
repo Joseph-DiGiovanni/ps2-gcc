@@ -52,7 +52,8 @@ Boston, MA 02111-1307, USA.  */
 #include "mips/abi64.h"
 
 /* The ee target words some of its option messages and help text itself, and
-   takes -fident and -fno-ident as C options.  */
+   takes -fident and -fno-ident as C options.  -pedantic is listed with the
+   options of the integrated cpplib.  */
 #define COMPAT_OPTION_TEXT
 
 /* The driver's specs: the EABI and single float macros for the preprocessor,
