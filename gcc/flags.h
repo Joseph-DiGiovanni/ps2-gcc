@@ -292,6 +292,10 @@ extern int flag_volatile_global;
 
 extern int flag_volatile_static;
 
+/* -fbyte-bool.  */
+
+extern int flag_byte_bool;
+
 /* -frelax-128.  */
 
 extern int flag_relax_128;

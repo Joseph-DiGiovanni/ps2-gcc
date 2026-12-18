@@ -1,5 +1,12 @@
 2026-12-18  Joseph DiGiovanni  <good.yard7176@jdigi.net>
 
+	* toplev.c (flag_byte_bool): New variable.
+	(f_options): Add -fbyte-bool.
+	* flags.h (flag_byte_bool): Declare.
+	* testsuite/ee/cc1plus/byte-bool.c: New test.
+
+2026-12-18  Joseph DiGiovanni  <good.yard7176@jdigi.net>
+
 	* config/mips/ee.h (TARGET_VERSION): Define as nothing.
 	(INCLUDE_DEFAULTS): Search /usr/include.
 	* testsuite/ee/cpp/verbose-cxx.log,

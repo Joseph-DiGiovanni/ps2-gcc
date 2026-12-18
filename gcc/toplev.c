@@ -585,6 +585,10 @@ int flag_volatile_global;
 
 int flag_volatile_static;
 
+/* Nonzero means bool is one byte wide (-fbyte-bool).  */
+
+int flag_byte_bool;
+
 /* Nonzero means arithmetic on integers wider than
    MAX_INTEGER_COMPUTATION_MODE is allowed (-frelax-128).  */
 
@@ -947,6 +951,8 @@ lang_independent_options f_options[] =
    "Any integer will default to type float rather than double" },
   {"relax-128", &flag_relax_128, 1,
    "128 bit maths will be allowed.  This will not work when the upper 64 bits are used" },
+  {"byte-bool", &flag_byte_bool, 1,
+   "byte sized bool type" },
   {"branch-count-reg",&flag_branch_on_count_reg, 1,
    "Replace add,compare,branch with branch on count reg"},
   {"pic", &flag_pic, 1,
