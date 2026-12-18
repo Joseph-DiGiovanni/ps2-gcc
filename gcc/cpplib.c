@@ -29,6 +29,14 @@ Foundation, 59 Temple Place - Suite 330, Boston, MA 02111-1307, USA.  */
 #include "cpphash.h"
 #include "output.h"
 #include "prefix.h"
+#include "textio.h"
+
+#if defined (_WIN32) || defined (WIN32_COMPAT)
+#undef DIR_SEPARATOR
+#define DIR_SEPARATOR '\\'
+#undef PATH_SEPARATOR
+#define PATH_SEPARATOR ';'
+#endif
 
 #ifndef GET_ENV_PATH_LIST
 #define GET_ENV_PATH_LIST(VAR,NAME)	do { (VAR) = getenv (NAME); } while (0)
@@ -3196,7 +3204,7 @@ do_line (pfile, keyword)
   /* The Newline at the end of this line remains to be processed.
      To put the next line at the specified line number,
      we must store a line number now that is one less.  */
-  new_lineno = atoi ((char *)(pfile->token_buffer + old_written)) - 1;
+  new_lineno = text_atoi ((char *)(pfile->token_buffer + old_written)) - 1;
   CPP_SET_WRITTEN (pfile, old_written);
 
   /* NEW_LINENO is one less than the actual line number here.  */
@@ -4706,15 +4714,17 @@ cpp_start_read (pfile, fname)
   is_idchar['$'] = opts->dollars_in_ident;
   is_idstart['$'] = opts->dollars_in_ident;
   
-  /* Add dirs from CPATH after dirs from -I.  */
+  /* Add dirs from CPATH after dirs from -I, but not on Win32.  */
   /* There seems to be confusion about what CPATH should do,
      so for the moment it is not documented.  */
   /* Some people say that CPATH should replace the standard include dirs,
      but that seems pointless: it comes before them, so it overrides them
      anyway.  */
+#if ! (defined (_WIN32) || defined (WIN32_COMPAT))
   GET_ENV_PATH_LIST (p, "CPATH");
   if (p != 0 && ! opts->no_standard_includes)
     path_include (pfile, p);
+#endif
 
   /* Do partial setup of input buffer for the sake of generating
      early #line directives (when -g is in effect).  */
@@ -4963,7 +4973,7 @@ cpp_start_read (pfile, fname)
   if (fname == NULL || *fname == 0) {
     fname = "";
     f = 0;
-  } else if ((f = open (fname, O_RDONLY, 0666)) < 0)
+  } else if ((f = text_open (fname)) < 0)
     cpp_pfatal_with_name (pfile, fname);
 
   /* -MG doesn't select the form of output and must be specified with one of
@@ -5133,7 +5143,7 @@ cpp_start_read (pfile, fname)
         {
 	  if (strcmp (pend->cmd, "-imacros") == 0)
 	    {
-	      int fd = open (pend->arg, O_RDONLY, 0666);
+	      int fd = text_open (pend->arg);
 	      if (fd < 0)
 	        {
 	          cpp_perror_with_name (pfile, pend->arg);
@@ -5165,7 +5175,7 @@ cpp_start_read (pfile, fname)
         {
 	  if (strcmp (pend->cmd, "-include") == 0)
 	    {
-	      int fd = open (pend->arg, O_RDONLY, 0666);
+	      int fd = text_open (pend->arg);
 	      if (fd < 0)
 	        {
 	          cpp_perror_with_name (pfile, pend->arg);
@@ -5842,7 +5852,7 @@ cpp_finish (pfile)
 	  char *deps_mode = opts->print_deps_append ? "a" : "w";
 	  if (opts->deps_file == 0)
 	    deps_stream = stdout;
-	  else if ((deps_stream = fopen (opts->deps_file, deps_mode)) == 0)
+	  else if ((deps_stream = text_fopen (opts->deps_file, deps_mode)) == 0)
 	    cpp_pfatal_with_name (pfile, opts->deps_file);
 	  fputs (pfile->deps_buffer, deps_stream);
 	  putc ('\n', deps_stream);

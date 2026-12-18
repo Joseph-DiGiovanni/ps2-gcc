@@ -26,6 +26,7 @@ Foundation, 59 Temple Place - Suite 330, Boston, MA 02111-1307, USA.
 #include "config.h"
 #include "system.h"
 #include "cpplib.h"
+#include "textio.h"
 
 /* The entry points to this file are: find_include_file, finclude,
    include_hash, append_include_chain, deps_output, and file_cleanup.
@@ -53,7 +54,7 @@ static void hack_vms_include_specification PROTO ((char *));
    VMS has non-numeric inodes. */
 #ifdef VMS
 #define INO_T_EQ(a, b) (!bcmp((char *) &(a), (char *) &(b), sizeof (a)))
-#elif (defined _WIN32 && !defined CYGWIN) || defined __MSDOS__
+#elif (defined _WIN32 && !defined CYGWIN) || defined __MSDOS__ || defined WIN32_COMPAT
 #define INO_T_EQ(a, b) 0
 #else
 #define INO_T_EQ(a, b) ((a) == (b))
@@ -77,6 +78,17 @@ append_include_chain (pfile, list, dir, sysp)
   char * newdir = xstrdup (dir);
 
   simplify_pathname (newdir);
+
+#if (defined _WIN32 && !defined CYGWIN) || defined WIN32_COMPAT
+  /* stat in the Microsoft C library does not find a directory whose
+     name ends in a slash, unless it is a root directory.  The stat of
+     other libraries may.  */
+  len = strlen (newdir);
+  if (len > 1 && (newdir[len - 1] == '/' || newdir[len - 1] == '\\')
+      && ! (len == 3 && newdir[1] == ':'))
+    return;
+#endif
+
   if (stat (newdir, &st))
     {
       /* Dirs that don't exist are silently ignored. */
@@ -389,7 +401,7 @@ find_include_file (pfile, fname, search_start, ihash, before)
       if (jh == (struct include_hash *)-1)
 	return -2;
       else
-	return open (jh->name, O_RDONLY, 0666);
+	return text_open (jh->name);
     }
 
   if (ih->foundhere)
@@ -419,7 +431,7 @@ find_include_file (pfile, fname, search_start, ihash, before)
     {
       ih->foundhere = ABSOLUTE_PATH;
       ih->name = ih->nshort;
-      return open (ih->name, O_RDONLY, 0666);
+      return text_open (ih->name);
     }
 
   /* Search directory path, trying to open the file. */
@@ -436,7 +448,7 @@ find_include_file (pfile, fname, search_start, ihash, before)
       if (CPP_OPTIONS (pfile)->remap)
 	name = remap_filename (pfile, name, l);
       
-      f = open (name, O_RDONLY, 0666);
+      f = text_open (name);
 #ifdef EACCES
       if (f == -1 && errno == EACCES)
 	{
@@ -710,6 +722,7 @@ finclude (pfile, fd, ihash)
       fp->rlimit = fp->buf + length;
       if (length < 0)
 	  goto perror_fail;
+      length = text_convert_input (fp->buf, length);
     }
   else if (S_ISDIR (st.st_mode))
     {
@@ -740,7 +753,7 @@ finclude (pfile, fd, ihash)
 	  fp->buf = (U_CHAR *) xrealloc (fp->buf, bsize + 2);
 	}
       fp->cur = fp->buf;
-      length = st_size;
+      length = text_convert_input (fp->buf, st_size);
     }
 
   /* FIXME: Broken in presence of trigraphs (consider ??/<EOF>)
@@ -930,7 +943,7 @@ simplify_pathname (path)
     char *base;
     int absolute = 0;
 
-#if defined _WIN32 || defined __MSDOS__
+#if defined _WIN32 || defined __MSDOS__ || defined WIN32_COMPAT
     /* Convert all backslashes to slashes. */
     for (from = path; *from; from++)
 	if (*from == '\\') *from = '/';
