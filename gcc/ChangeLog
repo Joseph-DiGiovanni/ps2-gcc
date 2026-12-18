@@ -1,5 +1,10 @@
 2026-12-18  Joseph DiGiovanni  <good.yard7176@jdigi.net>
 
+	* config/mips/mips.md (*mul_acc_si_const_r5900): New insn, and a
+	split for it.
+
+2026-12-18  Joseph DiGiovanni  <good.yard7176@jdigi.net>
+
 	* config/mips/mips.md: New splits of a multiply-accumulate and a
 	multiply-subtract into LO.
 

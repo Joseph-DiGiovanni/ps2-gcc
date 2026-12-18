@@ -11088,3 +11088,44 @@ move\\t%0,%z4\\n\\
   [(set_attr "type"	"branch")
    (set_attr "mode"	"none")
    (set_attr "length"	"2")])
+
+;; When reload replaces the accumulator of *mul_acc_si_r5900 with an address
+;; in the stack frame, the insn also adds a constant.  Add it in the
+;; scratch register that the product goes to.
+(define_insn "*mul_acc_si_const_r5900"
+  [(set (match_operand:SI 0 "register_operand" "=d,d")
+	(plus:SI (plus:SI (mult:SI (match_operand:SI 1 "register_operand" "d,d")
+				   (match_operand:SI 2 "register_operand" "d,d"))
+			  (match_operand:SI 3 "register_operand" "d,d"))
+		 (match_operand:SI 4 "const_int_operand" "n,n")))
+   (clobber (match_scratch:SI 5 "=h,q"))
+   (clobber (match_scratch:SI 6 "=l,u"))
+   (clobber (match_scratch:SI 7 "=a,v"))
+   (clobber (match_scratch:SI 8 "=d,d"))]
+  "TARGET_MIPS5900 && (reload_in_progress || reload_completed)"
+  "#"
+  [(set_attr "type"	"multi")
+   (set_attr "mode"	"SI")
+   (set_attr "length"	"4")])
+
+(define_split
+  [(set (match_operand:SI 0 "register_operand" "")
+	(plus:SI (plus:SI (mult:SI (match_operand:SI 1 "register_operand" "")
+				   (match_operand:SI 2 "register_operand" ""))
+			  (match_operand:SI 3 "register_operand" ""))
+		 (match_operand:SI 4 "const_int_operand" "")))
+   (clobber (match_scratch:SI 5 ""))
+   (clobber (match_scratch:SI 6 ""))
+   (clobber (match_scratch:SI 7 ""))
+   (clobber (match_scratch:SI 8 ""))]
+  "TARGET_MIPS5900 && reload_completed"
+  [(parallel [(set (match_dup 8)
+		   (plus:SI (mult:SI (match_dup 1) (match_dup 2))
+			    (match_dup 3)))
+	      (clobber (match_dup 5))
+	      (clobber (match_dup 6))
+	      (clobber (match_dup 7))
+	      (clobber (match_dup 8))])
+   (set (match_dup 8) (plus:SI (match_dup 8) (match_dup 4)))
+   (set (match_dup 0) (match_dup 8))]
+  "")

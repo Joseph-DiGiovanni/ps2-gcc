@@ -1,5 +1,9 @@
 2026-12-18  Joseph DiGiovanni  <good.yard7176@jdigi.net>
 
+	* ee/madd-frame-address.c: New test.
+
+2026-12-18  Joseph DiGiovanni  <good.yard7176@jdigi.net>
+
 	* ee/madd-3900.c: New test.
 	* ee/call-arg-addressof.c, ee/constant-p-inline.c, ee/cprop-jump.c,
 	ee/nullcheck-unreachable.c, ee/rtl-dumps.c, ee/sibcall-leaf.c,
