@@ -1,0 +1,4 @@
+reference-init.c: In function `void f()':
+reference-init.c:3: conversion from `int' to non-scalar type `a' requested
+reference-init.c:3: cannot initialize `const a &' from `int'
+exit 33

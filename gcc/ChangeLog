@@ -1,5 +1,10 @@
 2026-12-18  Joseph DiGiovanni  <good.yard7176@jdigi.net>
 
+	* configure.in: Default to --enable-c-mbchar for the EE target.
+	* configure: Regenerate.
+
+2026-12-18  Joseph DiGiovanni  <good.yard7176@jdigi.net>
+
 	* configure.in (mips64r5900el-*-elf*): Do not set cpp_main.
 	* configure: Regenerate.
 	* cppalloc.c, cpperror.c, cppexp.c, cppfiles.c, cpphash.c, cpphash.h,
