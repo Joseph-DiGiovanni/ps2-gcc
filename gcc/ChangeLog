@@ -1,5 +1,10 @@
 2026-12-17  Joseph DiGiovanni  <good.yard7176@jdigi.net>
 
+	* version.c (version_string): 2.95.3 SN BUILD v1.07 for Playstation2.
+	* toplev.c (print_version): Always say "compiled by CC".
+
+2026-12-17  Joseph DiGiovanni  <good.yard7176@jdigi.net>
+
 	* configure.in (ac_exeext): .exe for a Win32 host.
 	* configure: Regenerate.
 	* build-make (ALL): Set to all.build.
