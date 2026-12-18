@@ -1,5 +1,13 @@
 2026-12-18  Joseph DiGiovanni  <good.yard7176@jdigi.net>
 
+	* config/mips/ee.h (TARGET_VERSION): Define as nothing.
+	(INCLUDE_DEFAULTS): Search /usr/include.
+	* testsuite/ee/cpp/verbose-cxx.log,
+	testsuite/ee/cpp/verbose-nostdinc.log, testsuite/ee/cpp/verbose.log:
+	Update.
+
+2026-12-18  Joseph DiGiovanni  <good.yard7176@jdigi.net>
+
 	* cccp.c (main): -Wall does not imply -Wcomment.
 	* testsuite/ee/cpp/wall-comments.log: Update.
 

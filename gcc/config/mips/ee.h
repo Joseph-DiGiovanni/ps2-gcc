@@ -63,12 +63,25 @@ Boston, MA 02111-1307, USA.  */
    conflicts with.  */
 #define RELOAD_SINGLES_SHARE_GROUP_REGS
 
-/* cpp has no include directories of its own.  */
-#define INCLUDE_DEFAULTS { { 0, 0, 0, 0, 0 } }
-
 /* Functions start on 8 bytes (`.align 3').  */
 #undef FUNCTION_BOUNDARY
 #define FUNCTION_BOUNDARY 64
+
+/* `cpp -v' prints its version and nothing after it.  */
+#undef TARGET_VERSION
+#define TARGET_VERSION
+
+/* The include defaults: four directories with empty names, which are
+   skipped, then /usr/include, a C system directory.  */
+#define INCLUDE_DEFAULTS				\
+  {							\
+    { "", "G++", 1, 1, 0 },				\
+    { "", 0, 0, 1, 0 },					\
+    { "", "BINUTILS", 0, 0, 0 },			\
+    { "", "GCC", 0, 0, 0 },				\
+    { "/usr/include", 0, 0, 0, 0 },			\
+    { 0, 0, 0, 0, 0 }					\
+  }
 
 /* A HOST_WIDE_INT printed in decimal in the assembler output and the
    dumps shows its low 32 bits, signed; in hexadecimal it shows
