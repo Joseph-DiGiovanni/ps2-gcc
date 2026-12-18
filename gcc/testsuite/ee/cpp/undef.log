@@ -1,2 +1,1 @@
-cpp.exe: Invalid option `-undef'
-exit 33
+exit 0

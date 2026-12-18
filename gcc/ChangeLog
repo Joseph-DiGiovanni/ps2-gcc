@@ -1,5 +1,11 @@
 2026-12-18  Joseph DiGiovanni  <good.yard7176@jdigi.net>
 
+	* cccp.c (main): Accept -undef, and -u as -U.
+	* testsuite/ee/cpp/undef.c: Adjust.
+	* testsuite/ee/cpp/undef.log, testsuite/ee/cpp/undef.out: Update.
+
+2026-12-18  Joseph DiGiovanni  <good.yard7176@jdigi.net>
+
 	* configure.in: Default to --enable-c-mbchar for the EE target.
 	* configure: Regenerate.
 
