@@ -1,3 +1,9 @@
+2026-12-18  Joseph DiGiovanni  <good.yard7176@jdigi.net>
+
+	* config/gofast.h (GOFAST_RENAME_LIBCALLS): Do not copy the names of
+	the comparison functions.
+	* testsuite/ee/cc1/long-calls-compare.out: Update.
+
 2026-12-17  Joseph DiGiovanni  <good.yard7176@jdigi.net>
 
 	* testsuite/ee: New directory.
