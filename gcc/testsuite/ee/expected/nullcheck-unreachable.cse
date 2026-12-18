@@ -9,11 +9,11 @@
 (note 73 2 4 [bb 0] NOTE_INSN_BASIC_BLOCK)
 
 (insn 4 73 6 (set (reg/v:SI 84)
-        (reg:SI 4 a0)) 251 {movsi_internal2} (nil)
+        (reg:SI 4 a0)) 253 {movsi_internal2} (nil)
     (nil))
 
 (insn 6 4 7 (set (reg/v:SI 85)
-        (reg:SI 5 a1)) 251 {movsi_internal2} (nil)
+        (reg:SI 5 a1)) 253 {movsi_internal2} (nil)
     (nil))
 
 (note 7 6 8 "" NOTE_INSN_FUNCTION_BEG)
@@ -23,7 +23,7 @@
 (note 10 8 12 0 NOTE_INSN_BLOCK_BEG)
 
 (insn 12 10 79 (set (reg/v:SI 86)
-        (mem:SI (reg/v:SI 84) 2)) 251 {movsi_internal2} (nil)
+        (mem:SI (reg/v:SI 84) 2)) 253 {movsi_internal2} (nil)
     (nil))
 
 (insn 79 12 80 (set (reg/v:SI 85)
@@ -32,7 +32,7 @@
     (nil))
 
 (insn 80 79 81 (set (reg:SI 90)
-        (const_int -1)) 251 {movsi_internal2} (nil)
+        (const_int -1)) 253 {movsi_internal2} (nil)
     (expr_list:REG_EQUAL (const_int -1)
         (nil)))
 
@@ -40,7 +40,7 @@
         (if_then_else (eq:SI (reg/v:SI 85)
                 (reg:SI 90))
             (label_ref 82)
-            (pc))) 362 {branch_equality} (nil)
+            (pc))) 364 {branch_equality} (nil)
     (nil))
 
 (note 14 81 25 "" NOTE_INSN_LOOP_BEG)
@@ -54,7 +54,7 @@
 (note 74 30 33 [bb 1] NOTE_INSN_BASIC_BLOCK)
 
 (insn 33 74 35 (set (reg:SI 4 a0)
-        (reg/v:SI 85)) 251 {movsi_internal2} (nil)
+        (reg/v:SI 85)) 253 {movsi_internal2} (nil)
     (nil))
 
 (call_insn 35 33 37 (parallel[ 
@@ -87,7 +87,7 @@
 (note 76 82 64 [bb 2] NOTE_INSN_BASIC_BLOCK)
 
 (insn 64 76 65 (set (reg/i:SI 2 v0)
-        (reg/v:SI 86)) 251 {movsi_internal2} (nil)
+        (reg/v:SI 86)) 253 {movsi_internal2} (nil)
     (nil))
 
 (insn 65 64 69 (use (reg/i:SI 2 v0)) -1 (nil)
@@ -107,11 +107,11 @@
 (note 66 2 4 [bb 0] NOTE_INSN_BASIC_BLOCK)
 
 (insn 4 66 6 (set (reg/v:SI 84)
-        (reg:SI 4 a0)) 251 {movsi_internal2} (nil)
+        (reg:SI 4 a0)) 253 {movsi_internal2} (nil)
     (nil))
 
 (insn 6 4 7 (set (reg/v:SI 85)
-        (reg:SI 5 a1)) 251 {movsi_internal2} (nil)
+        (reg:SI 5 a1)) 253 {movsi_internal2} (nil)
     (nil))
 
 (note 7 6 8 "" NOTE_INSN_FUNCTION_BEG)
@@ -121,7 +121,7 @@
 (note 10 8 15 0 NOTE_INSN_BLOCK_BEG)
 
 (insn 15 10 20 (set (reg/v:SI 87)
-        (mem:SI (reg/v:SI 84) 2)) 251 {movsi_internal2} (nil)
+        (mem:SI (reg/v:SI 84) 2)) 253 {movsi_internal2} (nil)
     (nil))
 
 (note 20 15 21 "" NOTE_INSN_LOOP_BEG)
@@ -131,7 +131,7 @@
 (note 67 21 24 [bb 1] NOTE_INSN_BASIC_BLOCK)
 
 (insn 24 67 26 (set (reg:SI 4 a0)
-        (reg/v:SI 85)) 251 {movsi_internal2} (nil)
+        (reg/v:SI 85)) 253 {movsi_internal2} (nil)
     (nil))
 
 (call_insn 26 24 28 (parallel[ 

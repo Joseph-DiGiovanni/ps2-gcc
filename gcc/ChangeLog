@@ -1,5 +1,10 @@
 2026-12-18  Joseph DiGiovanni  <good.yard7176@jdigi.net>
 
+	* config/mips/mips.md: New splits of a multiply-accumulate and a
+	multiply-subtract into LO.
+
+2026-12-18  Joseph DiGiovanni  <good.yard7176@jdigi.net>
+
 	* config/mips/mips.md (slt_sf, sle_sf, sgt_sf, sge_sf): Write
 	c.lt.s and c.le.s.
 

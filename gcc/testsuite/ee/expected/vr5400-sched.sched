@@ -65,17 +65,17 @@
 (note 22 12 14 "" NOTE_INSN_DELETED)
 
 (insn 14 22 16 (set (reg:SI 88)
-        (mem:SI (reg:SI 4 a0) 2)) 251 {movsi_internal2} (nil)
+        (mem:SI (reg:SI 4 a0) 2)) 253 {movsi_internal2} (nil)
     (expr_list:REG_DEAD (reg:SI 4 a0)
         (nil)))
 
 (insn 16 14 20 (set (reg:SI 89)
-        (mem:SI (reg:SI 5 a1) 2)) 251 {movsi_internal2} (nil)
+        (mem:SI (reg:SI 5 a1) 2)) 253 {movsi_internal2} (nil)
     (expr_list:REG_DEAD (reg:SI 5 a1)
         (nil)))
 
 (insn 20 16 18 (set (reg:SI 91)
-        (mem:SI (reg:SI 6 a2) 2)) 251 {movsi_internal2} (nil)
+        (mem:SI (reg:SI 6 a2) 2)) 253 {movsi_internal2} (nil)
     (expr_list:REG_DEAD (reg:SI 6 a2)
         (nil)))
 
@@ -164,12 +164,12 @@
 (note 20 12 4 "" NOTE_INSN_DELETED)
 
 (insn 4 20 8 (set (reg/v:SI 84)
-        (reg:SI 4 a0)) 251 {movsi_internal2} (nil)
+        (reg:SI 4 a0)) 253 {movsi_internal2} (nil)
     (expr_list:REG_DEAD (reg:SI 4 a0)
         (nil)))
 
 (insn 8 4 14 (set (reg/v:SI 86)
-        (reg:SI 6 a2)) 251 {movsi_internal2} (nil)
+        (reg:SI 6 a2)) 253 {movsi_internal2} (nil)
     (expr_list:REG_DEAD (reg:SI 6 a2)
         (nil)))
 
@@ -282,7 +282,7 @@
 (note 16 13 6 "" NOTE_INSN_DELETED)
 
 (insn 6 16 11 (set (reg/v:SI 85)
-        (reg:SI 5 a1)) 251 {movsi_internal2} (nil)
+        (reg:SI 5 a1)) 253 {movsi_internal2} (nil)
     (expr_list:REG_DEAD (reg:SI 5 a1)
         (nil)))
 
@@ -294,7 +294,7 @@
                 (mod:SI (reg:SI 4 a0)
                     (reg/v:SI 85)))
             (clobber (scratch:SI))
-        ] ) 99 {divmodsi4_internal_r5900} (insn_list 6 (nil))
+        ] ) 101 {divmodsi4_internal_r5900} (insn_list 6 (nil))
     (expr_list:REG_DEAD (reg:SI 4 a0)
         (expr_list:REG_UNUSED (scratch:SI)
             (expr_list:REG_UNUSED (reg:SI 89)
@@ -302,7 +302,7 @@
 
 (insn 14 11 18 (trap_if (eq (reg/v:SI 85)
             (const_int 0))
-        (const_int 7)) 108 {div_trap} (insn_list 6 (nil))
+        (const_int 7)) 110 {div_trap} (insn_list 6 (nil))
     (nil))
 
 (insn 18 14 19 (set (reg/i:SI 2 v0)
@@ -388,17 +388,17 @@
 (note 17 12 4 "" NOTE_INSN_DELETED)
 
 (insn 4 17 6 (set (reg/v:SF 84)
-        (reg:SF 44 $f12)) 280 {movsf_internal1} (nil)
+        (reg:SF 44 $f12)) 282 {movsf_internal1} (nil)
     (expr_list:REG_DEAD (reg:SF 44 $f12)
         (nil)))
 
 (insn 6 4 8 (set (reg/v:SF 85)
-        (reg:SF 45 $f13)) 280 {movsf_internal1} (nil)
+        (reg:SF 45 $f13)) 282 {movsf_internal1} (nil)
     (expr_list:REG_DEAD (reg:SF 45 $f13)
         (nil)))
 
 (insn 8 6 13 (set (reg/v:SF 86)
-        (reg:SF 46 $f14)) 280 {movsf_internal1} (nil)
+        (reg:SF 46 $f14)) 282 {movsf_internal1} (nil)
     (expr_list:REG_DEAD (reg:SF 46 $f14)
         (nil)))
 
@@ -510,17 +510,17 @@
 (note 20 12 4 "" NOTE_INSN_DELETED)
 
 (insn 4 20 6 (set (reg/v:SF 84)
-        (reg:SF 44 $f12)) 280 {movsf_internal1} (nil)
+        (reg:SF 44 $f12)) 282 {movsf_internal1} (nil)
     (expr_list:REG_DEAD (reg:SF 44 $f12)
         (nil)))
 
 (insn 6 4 8 (set (reg/v:SF 85)
-        (reg:SF 45 $f13)) 280 {movsf_internal1} (nil)
+        (reg:SF 45 $f13)) 282 {movsf_internal1} (nil)
     (expr_list:REG_DEAD (reg:SF 45 $f13)
         (nil)))
 
 (insn 8 6 14 (set (reg/v:SF 86)
-        (reg:SF 46 $f14)) 280 {movsf_internal1} (nil)
+        (reg:SF 46 $f14)) 282 {movsf_internal1} (nil)
     (expr_list:REG_DEAD (reg:SF 46 $f14)
         (nil)))
 
@@ -625,7 +625,7 @@
 (note 17 12 6 "" NOTE_INSN_DELETED)
 
 (insn 6 17 16 (set (reg/v:DF 85)
-        (reg:DF 45 $f13)) 284 {movdf_internal1} (nil)
+        (reg:DF 45 $f13)) 286 {movdf_internal1} (nil)
     (expr_list:REG_DEAD (reg:DF 45 $f13)
         (nil)))
 
@@ -725,34 +725,34 @@
 (note 17 12 4 "" NOTE_INSN_DELETED)
 
 (insn 4 17 6 (set (reg/v:SF 84)
-        (reg:SF 44 $f12)) 280 {movsf_internal1} (nil)
+        (reg:SF 44 $f12)) 282 {movsf_internal1} (nil)
     (expr_list:REG_DEAD (reg:SF 44 $f12)
         (nil)))
 
 (insn 6 4 8 (set (reg/v:SF 85)
-        (reg:SF 45 $f13)) 280 {movsf_internal1} (nil)
+        (reg:SF 45 $f13)) 282 {movsf_internal1} (nil)
     (expr_list:REG_DEAD (reg:SF 45 $f13)
         (nil)))
 
 (insn 8 6 13 (set (reg/v:SF 86)
-        (reg:SF 46 $f14)) 280 {movsf_internal1} (nil)
+        (reg:SF 46 $f14)) 282 {movsf_internal1} (nil)
     (expr_list:REG_DEAD (reg:SF 46 $f14)
         (nil)))
 
 (insn 13 8 14 (set (reg:SF 88)
         (div:SF (reg/v:SF 84)
-            (reg/v:SF 85))) 95 {divsf3} (insn_list 4 (insn_list 6 (nil)))
+            (reg/v:SF 85))) 97 {divsf3} (insn_list 4 (insn_list 6 (nil)))
     (nil))
 
 (insn 14 13 16 (set (reg:SF 89)
         (div:SF (reg/v:SF 85)
-            (reg/v:SF 86))) 95 {divsf3} (insn_list 6 (insn_list 8 (nil)))
+            (reg/v:SF 86))) 97 {divsf3} (insn_list 6 (insn_list 8 (nil)))
     (expr_list:REG_DEAD (reg/v:SF 85)
         (nil)))
 
 (insn 16 14 15 (set (reg:SF 91)
         (div:SF (reg/v:SF 86)
-            (reg/v:SF 84))) 95 {divsf3} (insn_list 8 (insn_list 4 (nil)))
+            (reg/v:SF 84))) 97 {divsf3} (insn_list 8 (insn_list 4 (nil)))
     (expr_list:REG_DEAD (reg/v:SF 86)
         (expr_list:REG_DEAD (reg/v:SF 84)
             (nil))))
@@ -831,7 +831,7 @@
 (note 12 10 11 "" NOTE_INSN_DELETED)
 
 (insn 11 12 14 (set (reg:SF 87)
-        (sqrt:SF (reg:SF 44 $f12))) 126 {sqrtsf2} (nil)
+        (sqrt:SF (reg:SF 44 $f12))) 128 {sqrtsf2} (nil)
     (expr_list:REG_DEAD (reg:SF 44 $f12)
         (nil)))
 
@@ -910,17 +910,17 @@
 (note 15 10 11 "" NOTE_INSN_DELETED)
 
 (insn 11 15 6 (set (reg:SF 87)
-        (neg:SF (reg:SF 44 $f12))) 143 {negsf2} (nil)
+        (neg:SF (reg:SF 44 $f12))) 145 {negsf2} (nil)
     (expr_list:REG_DEAD (reg:SF 44 $f12)
         (nil)))
 
 (insn 6 11 14 (set (reg/v:SF 85)
-        (reg:SF 45 $f13)) 280 {movsf_internal1} (nil)
+        (reg:SF 45 $f13)) 282 {movsf_internal1} (nil)
     (expr_list:REG_DEAD (reg:SF 45 $f13)
         (nil)))
 
 (insn 14 6 13 (set (reg:SF 89)
-        (abs:SF (reg/v:SF 85))) 133 {abssf2} (insn_list 6 (nil))
+        (abs:SF (reg/v:SF 85))) 135 {abssf2} (insn_list 6 (nil))
     (nil))
 
 (insn 13 14 17 (set (reg:SF 88)
@@ -997,12 +997,12 @@
 (note 14 10 11 "" NOTE_INSN_DELETED)
 
 (insn 11 14 12 (set (reg:SF 87)
-        (float:SF (reg:SI 4 a0))) 220 {floatsisf2} (nil)
+        (float:SF (reg:SI 4 a0))) 222 {floatsisf2} (nil)
     (expr_list:REG_DEAD (reg:SI 4 a0)
         (nil)))
 
 (insn 12 11 16 (set (reg:SF 88)
-        (float:SF (reg:SI 5 a1))) 220 {floatsisf2} (nil)
+        (float:SF (reg:SI 5 a1))) 222 {floatsisf2} (nil)
     (expr_list:REG_DEAD (reg:SI 5 a1)
         (nil)))
 
@@ -1109,13 +1109,13 @@
 
 (insn 13 10 12 (set (reg:CC 67 $fcc0)
         (lt:CC (reg:SF 44 $f12)
-            (reg:SF 45 $f13))) 444 {slt_sf} (nil)
+            (reg:SF 45 $f13))) 446 {slt_sf} (nil)
     (expr_list:REG_DEAD (reg:SF 44 $f12)
         (expr_list:REG_DEAD (reg:SF 45 $f13)
             (nil))))
 
 (insn 12 13 14 (set (reg:SI 86)
-        (const_int 1)) 251 {movsi_internal2} (nil)
+        (const_int 1)) 253 {movsi_internal2} (nil)
     (expr_list:REG_EQUAL (const_int 1)
         (nil)))
 
@@ -1123,7 +1123,7 @@
         (if_then_else (ne:CC (reg:CC 67 $fcc0)
                 (const_int 0))
             (label_ref 17)
-            (pc))) 356 {branch_fp_ne} (insn_list:REG_DEP_ANTI 12 (insn_list 13 (nil)))
+            (pc))) 358 {branch_fp_ne} (insn_list:REG_DEP_ANTI 12 (insn_list 13 (nil)))
     (expr_list:REG_DEAD (reg:CC 67 $fcc0)
         (nil)))
 ;; End of basic block 0
@@ -1132,7 +1132,7 @@
 (note 27 14 16 [bb 1] NOTE_INSN_BASIC_BLOCK)
 
 (insn 16 27 17 (set (reg:SI 86)
-        (const_int 0)) 251 {movsi_internal2} (nil)
+        (const_int 0)) 253 {movsi_internal2} (nil)
     (expr_list:REG_EQUAL (const_int 0)
         (nil)))
 ;; End of basic block 1
@@ -1143,7 +1143,7 @@
 (note 28 17 19 [bb 2] NOTE_INSN_BASIC_BLOCK)
 
 (insn 19 28 20 (set (reg/i:SI 2 v0)
-        (reg:SI 86)) 251 {movsi_internal2} (nil)
+        (reg:SI 86)) 253 {movsi_internal2} (nil)
     (expr_list:REG_DEAD (reg:SI 86)
         (nil)))
 
@@ -1236,78 +1236,78 @@
 
 (insn 13 40 4 (set (reg/v:SF 87)
         (div:SF (reg:SF 44 $f12)
-            (reg:SF 45 $f13))) 95 {divsf3} (nil)
+            (reg:SF 45 $f13))) 97 {divsf3} (nil)
     (expr_list:REG_DEAD (reg:SF 44 $f12)
         (expr_list:REG_DEAD (reg:SF 45 $f13)
             (nil))))
 
 (insn 4 13 16 (set (reg/v:SI 84)
-        (reg:SI 4 a0)) 251 {movsi_internal2} (nil)
+        (reg:SI 4 a0)) 253 {movsi_internal2} (nil)
     (expr_list:REG_DEAD (reg:SI 4 a0)
         (nil)))
 
 (insn 16 4 20 (set (reg:SI 88)
-        (const_int 1)) 251 {movsi_internal2} (nil)
+        (const_int 1)) 253 {movsi_internal2} (nil)
     (expr_list:REG_EQUAL (const_int 1)
         (nil)))
 
 (insn 20 16 18 (set (reg:SI 89)
-        (const_int 2)) 251 {movsi_internal2} (nil)
+        (const_int 2)) 253 {movsi_internal2} (nil)
     (expr_list:REG_EQUAL (const_int 2)
         (nil)))
 
 (insn 18 20 24 (set (mem:SI (reg/v:SI 84) 2)
-        (reg:SI 88)) 251 {movsi_internal2} (insn_list 4 (insn_list 16 (nil)))
+        (reg:SI 88)) 253 {movsi_internal2} (insn_list 4 (insn_list 16 (nil)))
     (expr_list:REG_DEAD (reg:SI 88)
         (nil)))
 
 (insn 24 18 22 (set (reg:SI 90)
-        (const_int 3)) 251 {movsi_internal2} (nil)
+        (const_int 3)) 253 {movsi_internal2} (nil)
     (expr_list:REG_EQUAL (const_int 3)
         (nil)))
 
 (insn 22 24 28 (set (mem/s:SI (plus:SI (reg/v:SI 84)
                 (const_int 4)) 2)
-        (reg:SI 89)) 251 {movsi_internal2} (insn_list 4 (insn_list 20 (nil)))
+        (reg:SI 89)) 253 {movsi_internal2} (insn_list 4 (insn_list 20 (nil)))
     (expr_list:REG_DEAD (reg:SI 89)
         (nil)))
 
 (insn 28 22 26 (set (reg:SI 91)
-        (const_int 4)) 251 {movsi_internal2} (nil)
+        (const_int 4)) 253 {movsi_internal2} (nil)
     (expr_list:REG_EQUAL (const_int 4)
         (nil)))
 
 (insn 26 28 32 (set (mem/s:SI (plus:SI (reg/v:SI 84)
                 (const_int 8)) 2)
-        (reg:SI 90)) 251 {movsi_internal2} (insn_list 4 (insn_list 24 (nil)))
+        (reg:SI 90)) 253 {movsi_internal2} (insn_list 4 (insn_list 24 (nil)))
     (expr_list:REG_DEAD (reg:SI 90)
         (nil)))
 
 (insn 32 26 30 (set (reg:SI 92)
-        (const_int 5)) 251 {movsi_internal2} (nil)
+        (const_int 5)) 253 {movsi_internal2} (nil)
     (expr_list:REG_EQUAL (const_int 5)
         (nil)))
 
 (insn 30 32 36 (set (mem/s:SI (plus:SI (reg/v:SI 84)
                 (const_int 12)) 2)
-        (reg:SI 91)) 251 {movsi_internal2} (insn_list 4 (insn_list 28 (nil)))
+        (reg:SI 91)) 253 {movsi_internal2} (insn_list 4 (insn_list 28 (nil)))
     (expr_list:REG_DEAD (reg:SI 91)
         (nil)))
 
 (insn 36 30 34 (set (reg:SI 93)
-        (const_int 6)) 251 {movsi_internal2} (nil)
+        (const_int 6)) 253 {movsi_internal2} (nil)
     (expr_list:REG_EQUAL (const_int 6)
         (nil)))
 
 (insn 34 36 38 (set (mem/s:SI (plus:SI (reg/v:SI 84)
                 (const_int 16)) 2)
-        (reg:SI 92)) 251 {movsi_internal2} (insn_list 4 (insn_list 32 (nil)))
+        (reg:SI 92)) 253 {movsi_internal2} (insn_list 4 (insn_list 32 (nil)))
     (expr_list:REG_DEAD (reg:SI 92)
         (nil)))
 
 (insn 38 34 42 (set (mem/s:SI (plus:SI (reg/v:SI 84)
                 (const_int 20)) 2)
-        (reg:SI 93)) 251 {movsi_internal2} (insn_list 4 (insn_list 36 (nil)))
+        (reg:SI 93)) 253 {movsi_internal2} (insn_list 4 (insn_list 36 (nil)))
     (expr_list:REG_DEAD (reg:SI 93)
         (nil)))
 
@@ -1317,7 +1317,7 @@
                 (fix:SI (reg/v:SF 87)))
             (clobber (scratch:SI))
             (clobber (scratch:SF))
-        ] ) 215 {fix_truncsfsi2} (insn_list 4 (insn_list 13 (nil)))
+        ] ) 217 {fix_truncsfsi2} (insn_list 4 (insn_list 13 (nil)))
     (expr_list:REG_DEAD (reg/v:SI 84)
         (expr_list:REG_DEAD (reg/v:SF 87)
             (expr_list:REG_UNUSED (scratch:SF)

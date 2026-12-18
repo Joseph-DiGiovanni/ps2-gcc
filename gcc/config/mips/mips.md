@@ -1925,6 +1925,50 @@
    (set (match_dup 0) (plus:SI (match_dup 7) (match_dup 3)))]
   "")
 
+;; Split a multiply-accumulate into LO whose addend did not get LO.
+(define_split
+  [(set (match_operand:SI 0 "register_operand" "")
+	(plus:SI (mult:SI (match_operand:SI 1 "register_operand" "")
+			  (match_operand:SI 2 "register_operand" ""))
+		 (match_operand:SI 3 "register_operand" "")))
+   (clobber (match_scratch:SI 4 ""))
+   (clobber (match_scratch:SI 5 ""))
+   (clobber (match_scratch:SI 6 ""))
+   (clobber (match_scratch:SI 7 ""))]
+  "reload_completed && true_regnum (operands[0]) == LO_REGNUM
+   && GP_REG_P (true_regnum (operands[3]))"
+  [(set (match_dup 0) (match_dup 3))
+   (parallel [(set (match_dup 0)
+		   (plus:SI (mult:SI (match_dup 1) (match_dup 2))
+			    (match_dup 0)))
+	      (clobber (match_dup 4))
+	      (clobber (match_dup 5))
+	      (clobber (match_dup 6))
+	      (clobber (match_dup 7))])]
+  "")
+
+;; Likewise for a multiply-subtract.
+(define_split
+  [(set (match_operand:SI 0 "register_operand" "")
+	(minus:SI (match_operand:SI 1 "register_operand" "")
+		  (mult:SI (match_operand:SI 2 "register_operand" "")
+			   (match_operand:SI 3 "register_operand" ""))))
+   (clobber (match_scratch:SI 4 ""))
+   (clobber (match_scratch:SI 5 ""))
+   (clobber (match_scratch:SI 6 ""))
+   (clobber (match_scratch:SI 7 ""))]
+  "reload_completed && true_regnum (operands[0]) == LO_REGNUM
+   && GP_REG_P (true_regnum (operands[1]))"
+  [(set (match_dup 0) (match_dup 1))
+   (parallel [(set (match_dup 0)
+		   (minus:SI (match_dup 0)
+			     (mult:SI (match_dup 2) (match_dup 3))))
+	      (clobber (match_dup 4))
+	      (clobber (match_dup 5))
+	      (clobber (match_dup 6))
+	      (clobber (match_dup 7))])]
+  "")
+
 ;; The VR5400 multiplies and negates, and multiplies and subtracts from
 ;; LO, giving the result in LO or a general register.
 (define_insn "*muls_r5400"

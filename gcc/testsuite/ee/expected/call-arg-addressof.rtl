@@ -16,11 +16,11 @@
 (note 8 6 10 0 NOTE_INSN_BLOCK_BEG)
 
 (insn 10 8 18 (set (mem/f:SI (addressof:SI (reg/v:SI 86) 85) 1)
-        (reg/v:SI 84)) 251 {movsi_internal2} (nil)
+        (reg/v:SI 84)) 253 {movsi_internal2} (nil)
     (nil))
 
 (insn 18 10 20 (set (reg:SI 4 a0)
-        (mem/f:SI (addressof:SI (reg/v:SI 86) 85) 1)) 251 {movsi_internal2} (nil)
+        (mem/f:SI (addressof:SI (reg/v:SI 86) 85) 1)) 253 {movsi_internal2} (nil)
     (nil))
 
 (call_insn 20 18 21 (parallel[ 

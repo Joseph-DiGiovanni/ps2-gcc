@@ -18,12 +18,12 @@
 (note 21 6 8 [bb 0] NOTE_INSN_BASIC_BLOCK)
 
 (insn 8 21 10 (set (reg:SI 4 a0)
-        (const_int 1)) 251 {movsi_internal2} (nil)
+        (const_int 1)) 253 {movsi_internal2} (nil)
     (expr_list:REG_EQUAL (const_int 1)
         (nil)))
 
 (call_insn/j 10 8 22 (call (mem:SI (symbol_ref:SI ("g")) 0)
-        (const_int 0)) 486 {sibcall_internal1} (insn_list 8 (nil))
+        (const_int 0)) 488 {sibcall_internal1} (insn_list 8 (nil))
     (nil)
     (expr_list (use (reg:SI 4 a0))
         (nil)))

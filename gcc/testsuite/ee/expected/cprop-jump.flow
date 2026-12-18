@@ -35,7 +35,7 @@ Registers live at end: 1 29 30
 (note 35 2 4 [bb 0] NOTE_INSN_BASIC_BLOCK)
 
 (insn 4 35 5 (set (reg/v:DF 84)
-        (reg:DF 4 a0)) 287 {movdf_internal2a} (nil)
+        (reg:DF 4 a0)) 289 {movdf_internal2a} (nil)
     (expr_list:REG_DEAD (reg:DF 4 a0)
         (nil)))
 
@@ -46,16 +46,16 @@ Registers live at end: 1 29 30
 (note 8 6 10 "" NOTE_INSN_DELETED)
 
 (insn 10 8 12 (set (reg:DF 85)
-        (const_double:DF (cc0) 0 0 [0])) 287 {movdf_internal2a} (nil)
+        (const_double:DF (cc0) 0 0 [0])) 289 {movdf_internal2a} (nil)
     (expr_list:REG_EQUAL (const_double:DF (cc0) 0 0 [0])
         (nil)))
 
 (insn 12 10 14 (set (reg:DF 4 a0)
-        (reg/v:DF 84)) 287 {movdf_internal2a} (insn_list 4 (nil))
+        (reg/v:DF 84)) 289 {movdf_internal2a} (insn_list 4 (nil))
     (nil))
 
 (insn 14 12 16 (set (reg:DF 5 a1)
-        (reg:DF 85)) 287 {movdf_internal2a} (insn_list 10 (nil))
+        (reg:DF 85)) 289 {movdf_internal2a} (insn_list 10 (nil))
     (expr_list:REG_EQUAL (const_double:DF (cc0) 0 0 [0])
         (nil)))
 
@@ -74,7 +74,7 @@ Registers live at end: 1 29 30
             (nil))))
 
 (insn 18 16 20 (set (reg:DI 86)
-        (reg:DI 2 v0)) 242 {movdi_internal2} (insn_list 16 (nil))
+        (reg:DI 2 v0)) 244 {movdi_internal2} (insn_list 16 (nil))
     (expr_list:REG_DEAD (reg:DI 2 v0)
         (nil)))
 
@@ -82,7 +82,7 @@ Registers live at end: 1 29 30
         (if_then_else (ne:DI (reg:DI 86)
                 (const_int 0))
             (label_ref 24)
-            (pc))) 360 {branch_zero_di} (insn_list 18 (nil))
+            (pc))) 362 {branch_zero_di} (insn_list 18 (nil))
     (expr_list:REG_DEAD (reg:DI 86)
         (nil)))
 ;; End of basic block 0
@@ -91,7 +91,7 @@ Registers live at end: 1 29 30
 (note 36 20 23 [bb 1] NOTE_INSN_BASIC_BLOCK)
 
 (insn 23 36 24 (set (reg/v:DF 84)
-        (reg:DF 85)) 287 {movdf_internal2a} (nil)
+        (reg:DF 85)) 289 {movdf_internal2a} (nil)
     (expr_list:REG_DEAD (reg:DF 85)
         (expr_list:REG_EQUAL (const_double:DF (cc0) 0 0 [0])
             (nil))))
@@ -103,7 +103,7 @@ Registers live at end: 1 29 30
 (note 37 24 27 [bb 2] NOTE_INSN_BASIC_BLOCK)
 
 (insn 27 37 28 (set (reg/i:DF 2 v0)
-        (reg/v:DF 84)) 287 {movdf_internal2a} (nil)
+        (reg/v:DF 84)) 289 {movdf_internal2a} (nil)
     (expr_list:REG_DEAD (reg/v:DF 84)
         (nil)))
 

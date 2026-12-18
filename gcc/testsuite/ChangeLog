@@ -1,5 +1,12 @@
 2026-12-18  Joseph DiGiovanni  <good.yard7176@jdigi.net>
 
+	* ee/madd-3900.c: New test.
+	* ee/call-arg-addressof.c, ee/constant-p-inline.c, ee/cprop-jump.c,
+	ee/nullcheck-unreachable.c, ee/rtl-dumps.c, ee/sibcall-leaf.c,
+	ee/vr5400-sched.c: Update.
+
+2026-12-18  Joseph DiGiovanni  <good.yard7176@jdigi.net>
+
 	* ee/abi.c, ee/float-insns.cc, ee/mips4-fcond.c, ee/vr5400-sched.c:
 	Update.
 

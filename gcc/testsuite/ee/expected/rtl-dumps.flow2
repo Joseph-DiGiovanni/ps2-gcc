@@ -71,7 +71,7 @@ Registers live at end: 1 29 30
 (note 79 58 14 "" NOTE_INSN_PROLOGUE_END)
 
 (insn 14 79 63 (set (reg/v:SI 65 lo)
-        (const_int 0)) 251 {movsi_internal2} (nil)
+        (const_int 0)) 253 {movsi_internal2} (nil)
     (nil))
 
 (insn 63 14 64 (set (reg/v:SI 7 a3)
@@ -83,7 +83,7 @@ Registers live at end: 1 29 30
         (if_then_else (eq:SI (reg:SI 6 a2)
                 (const_int 0))
             (label_ref 65)
-            (pc))) 358 {branch_zero} (insn_list:REG_DEP_ANTI 4 (insn_list:REG_DEP_ANTI 6 (insn_list:REG_DEP_ANTI 14 (insn_list:REG_DEP_ANTI 63 (nil)))))
+            (pc))) 360 {branch_zero} (insn_list:REG_DEP_ANTI 4 (insn_list:REG_DEP_ANTI 6 (insn_list:REG_DEP_ANTI 14 (insn_list:REG_DEP_ANTI 63 (nil)))))
     (expr_list:REG_DEAD (reg:SI 6 a2)
         (nil)))
 ;; End of basic block 0
@@ -92,7 +92,7 @@ Registers live at end: 1 29 30
 (note 75 64 74 [bb 1] NOTE_INSN_BASIC_BLOCK)
 
 (insn 74 75 16 (set (reg/s:SI 6 a2)
-        (const_int -1)) 251 {movsi_internal2} (nil)
+        (const_int -1)) 253 {movsi_internal2} (nil)
     (expr_list:REG_EQUIV (const_int -1)
         (nil)))
 ;; End of basic block 1
@@ -111,7 +111,7 @@ Registers live at end: 1 29 30
 (note 68 39 30 "" NOTE_INSN_LOOP_VTOP)
 
 (insn 30 68 19 (set (reg:SI 3 v1)
-        (mem:SI (reg/v:SI 4 a0) 2)) 251 {movsi_internal2} (nil)
+        (mem:SI (reg/v:SI 4 a0) 2)) 253 {movsi_internal2} (nil)
     (nil))
 
 (insn 19 30 32 (set (reg/v:SI 7 a3)
@@ -120,7 +120,7 @@ Registers live at end: 1 29 30
     (nil))
 
 (insn 32 19 38 (set (reg:SI 2 v0)
-        (mem:SI (reg/v:SI 5 a1) 2)) 251 {movsi_internal2} (nil)
+        (mem:SI (reg/v:SI 5 a1) 2)) 253 {movsi_internal2} (nil)
     (nil))
 
 (insn 38 32 37 (set (reg/v:SI 4 a0)
@@ -142,7 +142,7 @@ Registers live at end: 1 29 30
             (clobber (scratch:SI))
             (clobber (reg:SI 66 accum))
             (clobber (scratch:SI))
-        ] ) 63 {*msac_r5400} (insn_list 30 (insn_list 32 (insn_list 32 (insn_list 30 (nil)))))
+        ] ) 65 {*msac_r5400} (insn_list 30 (insn_list 32 (insn_list 32 (insn_list 30 (nil)))))
     (expr_list:REG_DEAD (reg:SI 3 v1)
         (expr_list:REG_DEAD (reg:SI 2 v0)
             (expr_list:REG_UNUSED (reg:SI 64 hi)
@@ -155,7 +155,7 @@ Registers live at end: 1 29 30
         (if_then_else (ne:SI (reg/v:SI 7 a3)
                 (reg/s:SI 6 a2))
             (label_ref 72)
-            (pc))) 362 {branch_equality} (insn_list 19 (insn_list:REG_DEP_ANTI 30 (insn_list:REG_DEP_ANTI 32 (insn_list:REG_DEP_ANTI 36 (insn_list:REG_DEP_ANTI 37 (insn_list:REG_DEP_ANTI 38 (insn_list 19 (nil))))))))
+            (pc))) 364 {branch_equality} (insn_list 19 (insn_list:REG_DEP_ANTI 30 (insn_list:REG_DEP_ANTI 32 (insn_list:REG_DEP_ANTI 36 (insn_list:REG_DEP_ANTI 37 (insn_list:REG_DEP_ANTI 38 (insn_list 19 (nil))))))))
     (nil))
 ;; End of basic block 2
 
@@ -167,7 +167,7 @@ Registers live at end: 1 29 30
 (note 70 65 49 [bb 3] NOTE_INSN_BASIC_BLOCK)
 
 (insn 49 70 83 (set (reg/i:SI 2 v0)
-        (reg/v:SI 65 lo)) 251 {movsi_internal2} (nil)
+        (reg/v:SI 65 lo)) 253 {movsi_internal2} (nil)
     (expr_list:REG_DEAD (reg/v:SI 65 lo)
         (nil)))
 
@@ -225,13 +225,13 @@ Registers live at end: 1 29 30
 (note 23 19 4 "" NOTE_INSN_PROLOGUE_END)
 
 (insn 4 23 9 (set (reg/v:SI 2 v0)
-        (reg:SI 4 a0)) 251 {movsi_internal2} (nil)
+        (reg:SI 4 a0)) 253 {movsi_internal2} (nil)
     (expr_list:REG_DEAD (reg:SI 4 a0)
         (nil)))
 
 (insn 9 4 27 (set (reg:SI 2 v0)
         (rotatert:SI (reg/v:SI 2 v0)
-            (const_int 27))) 346 {rotrsi3} (insn_list 4 (insn_list 4 (nil)))
+            (const_int 27))) 348 {rotrsi3} (insn_list 4 (insn_list 4 (nil)))
     (nil))
 
 (note 27 9 11 "" NOTE_INSN_EPILOGUE_BEG)
@@ -292,7 +292,7 @@ Registers live at end: 1 29 30
 
 (insn 14 26 30 (set (reg/i:DI 2 v0)
         (ashiftrt:DI (reg:DI 4 a0)
-            (reg:SI 5 a1))) 328 {ashrdi3_internal4} (nil)
+            (reg:SI 5 a1))) 330 {ashrdi3_internal4} (nil)
     (expr_list:REG_DEAD (reg:DI 4 a0)
         (expr_list:REG_DEAD (reg:SI 5 a1)
             (nil))))
