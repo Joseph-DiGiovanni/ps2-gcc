@@ -1,5 +1,9 @@
 2026-12-18  Joseph DiGiovanni  <good.yard7176@jdigi.net>
 
+	* decl2.c (lang_decode_option): Handle -Wsoftware-extern-library.
+
+2026-12-18  Joseph DiGiovanni  <good.yard7176@jdigi.net>
+
 	* decl.c (init_decl_processing): With -fbyte-bool, bool has the
 	size of a char.
 

@@ -730,6 +730,8 @@ lang_decode_option (argc, argv)
 	warn_promote_doubles = 1;
       else if (!strcmp (p, "software-math-library"))
 	warn_software_math_library = setting;
+      else if (!strcmp (p, "software-extern-library"))
+	warn_software_extern_library = setting;
       else if (!strcmp (p, "long-long"))
 	warn_long_long = setting;
       else if (!strcmp (p, "return-type"))
