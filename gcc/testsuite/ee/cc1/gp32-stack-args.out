@@ -181,13 +181,18 @@ c16:
 	.frame	$sp,0,$31		# vars= 0, regs= 0/0, args= 0, extra= 0
 	.mask	0x00000000,0
 	.fmask	0x00000000,0
-	lui	$2,%hi(g16) # high
-	addiu	$7,$2,%lo(g16)
-	lq	$3,0($7)
-	lq	$5,16($7)
-	sq	$3,0($4)
-	sq	$5,16($4)
+	lui	$5,%hi(g16) # high
+	addiu	$5,$5,%lo(g16) # low
+	lq $2,0($5)
+	sq $2,0($4)
+	lq $3,16($5)
+	.set	noreorder
+	.set	nomacro
 	j	$31
+	sq $3,16($4)
+	.set	macro
+	.set	reorder
+
 	.end	c16
 	.align	3
 	.globl	c4
@@ -234,11 +239,16 @@ cb16:
 	.frame	$sp,0,$31		# vars= 0, regs= 0/0, args= 0, extra= 0
 	.mask	0x00000000,0
 	.fmask	0x00000000,0
-	lui	$2,%hi(gb16) # high
-	addiu	$7,$2,%lo(gb16)
-	lq	$3,0($7)
-	sq	$3,0($4)
+	lui	$3,%hi(gb16) # high
+	addiu	$3,$3,%lo(gb16) # low
+	lq $2,0($3)
+	.set	noreorder
+	.set	nomacro
 	j	$31
+	sq $2,0($4)
+	.set	macro
+	.set	reorder
+
 	.end	cb16
 
 	.comm	g8,32,8

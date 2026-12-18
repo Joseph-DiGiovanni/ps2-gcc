@@ -3397,8 +3397,8 @@ while (0)
 #endif
 
 /* Max number of bytes we can move from memory to memory
-   in one reasonably fast instruction.  */
-#define MOVE_MAX (TARGET_64BIT ? 8 : 4)
+   in one reasonably fast instruction: 16 with the R5900's lq/sq.  */
+#define MOVE_MAX (TARGET_MIPS5900 ? 16 : TARGET_64BIT ? 8 : 4)
 #define MAX_MOVE_MAX 8
 
 /* Define this macro as a C expression which is nonzero if

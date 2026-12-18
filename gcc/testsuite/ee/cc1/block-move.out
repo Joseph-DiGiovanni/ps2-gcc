@@ -9,11 +9,11 @@ c1:
 	.frame	$sp,0,$31		# vars= 0, regs= 0/0, args= 0, extra= 0
 	.mask	0x00000000,0
 	.fmask	0x00000000,0
-	lq	$2,0($5)
+	lq $2,0($5)
 	.set	noreorder
 	.set	nomacro
 	j	$31
-	sq	$2,0($4)
+	sq $2,0($4)
 	.set	macro
 	.set	reorder
 
@@ -25,13 +25,13 @@ c2:
 	.frame	$sp,0,$31		# vars= 0, regs= 0/0, args= 0, extra= 0
 	.mask	0x00000000,0
 	.fmask	0x00000000,0
-	lq	$2,0($5)
-	lq	$3,16($5)
-	sq	$2,0($4)
+	lq $2,0($5)
+	sq $2,0($4)
+	lq $3,16($5)
 	.set	noreorder
 	.set	nomacro
 	j	$31
-	sq	$3,16($4)
+	sq $3,16($4)
 	.set	macro
 	.set	reorder
 
@@ -43,15 +43,15 @@ c3:
 	.frame	$sp,0,$31		# vars= 0, regs= 0/0, args= 0, extra= 0
 	.mask	0x00000000,0
 	.fmask	0x00000000,0
-	lq	$2,0($5)
-	lq	$3,16($5)
-	lq	$6,32($5)
-	sq	$2,0($4)
-	sq	$3,16($4)
+	lq $2,0($5)
+	sq $2,0($4)
+	lq $3,16($5)
+	sq $3,16($4)
+	lq $2,32($5)
 	.set	noreorder
 	.set	nomacro
 	j	$31
-	sq	$6,32($4)
+	sq $2,32($4)
 	.set	macro
 	.set	reorder
 
@@ -181,8 +181,13 @@ g1:
 	.mask	0x00000000,0
 	.fmask	0x00000000,0
 	lui	$2,%hi(gv) # high
-	addiu	$7,$2,%lo(gv)
-	lq	$3,0($7)
-	sq	$3,0($4)
+	addiu	$2,$2,%lo(gv) # low
+	lq $3,0($2)
+	.set	noreorder
+	.set	nomacro
 	j	$31
+	sq $3,0($4)
+	.set	macro
+	.set	reorder
+
 	.end	g1

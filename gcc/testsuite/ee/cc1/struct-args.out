@@ -199,9 +199,9 @@ g3:
 	.frame	$sp,16,$31		# vars= 16, regs= 0/0, args= 0, extra= 0
 	.mask	0x00000000,0
 	.fmask	0x00000000,0
+	lq $2,0($5)
 	subu	$sp,$sp,16
-	lq	$2,0($5)
-	sq	$2,0($sp)
+	sq $2,0($sp)
 	l.s	$f0,8($sp)
 	#nop
 	cvt.w.s $f1,$f0

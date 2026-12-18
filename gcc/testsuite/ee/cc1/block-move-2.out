@@ -9,17 +9,17 @@ c4:
 	.frame	$sp,0,$31		# vars= 0, regs= 0/0, args= 0, extra= 0
 	.mask	0x00000000,0
 	.fmask	0x00000000,0
-	lq	$2,0($5)
-	lq	$3,16($5)
-	lq	$6,32($5)
-	lq	$7,48($5)
-	sq	$2,0($4)
-	sq	$3,16($4)
-	sq	$6,32($4)
+	lq $2,0($5)
+	sq $2,0($4)
+	lq $3,16($5)
+	sq $3,16($4)
+	lq $2,32($5)
+	sq $2,32($4)
+	lq $3,48($5)
 	.set	noreorder
 	.set	nomacro
 	j	$31
-	sq	$7,48($4)
+	sq $3,48($4)
 	.set	macro
 	.set	reorder
 
@@ -91,13 +91,13 @@ cw:
 	.frame	$sp,0,$31		# vars= 0, regs= 0/0, args= 0, extra= 0
 	.mask	0x00000000,0
 	.fmask	0x00000000,0
-	lq	$2,0($5)
-	lq	$3,16($5)
-	sq	$2,0($4)
+	lq $2,0($5)
+	sq $2,0($4)
+	lq $3,16($5)
 	.set	noreorder
 	.set	nomacro
 	j	$31
-	sq	$3,16($4)
+	sq $3,16($4)
 	.set	macro
 	.set	reorder
 
@@ -106,30 +106,17 @@ cw:
 	.globl	z1
 	.ent	z1
 z1:
-	.frame	$sp,48,$31		# vars= 16, regs= 4/0, args= 0, extra= 0
-	.mask	0x80010000,-16
+	.frame	$sp,16,$31		# vars= 16, regs= 0/0, args= 0, extra= 0
+	.mask	0x00000000,0
 	.fmask	0x00000000,0
-	subu	$sp,$sp,48
-	move	$5,$0
-	sq $16,16($sp)
-	li	$6,16			# 0x10
-	move	$16,$4
-	sq $31,32($sp)
-	.set	noreorder
-	.set	nomacro
-	jal	memset
-	move	$4,$sp
-	.set	macro
-	.set	reorder
-
-	lq	$2,0($sp)
-	sq	$2,0($16)
-	lq $31,32($sp)
-	lq $16,16($sp)
+	por $2,$0,$0
+	subu	$sp,$sp,16
+	sq $2,0($4)
+	sq $2,0($sp)
 	.set	noreorder
 	.set	nomacro
 	j	$31
-	addu	$sp,$sp,48
+	addu	$sp,$sp,16
 	.set	macro
 	.set	reorder
 
@@ -154,14 +141,14 @@ z4:
 	.set	macro
 	.set	reorder
 
-	lq	$2,0($sp)
-	lq	$3,16($sp)
-	lq	$4,32($sp)
-	lq	$5,48($sp)
-	sq	$2,0($16)
-	sq	$3,16($16)
-	sq	$4,32($16)
-	sq	$5,48($16)
+	lq $3,0($sp)
+	lq $4,16($sp)
+	lq $5,32($sp)
+	lq $2,48($sp)
+	sq $3,0($16)
+	sq $2,48($16)
+	sq $4,16($16)
+	sq $5,32($16)
 	lq $31,80($sp)
 	lq $16,64($sp)
 	.set	noreorder
@@ -205,9 +192,9 @@ m20:
 	.frame	$sp,0,$31		# vars= 0, regs= 0/0, args= 0, extra= 0
 	.mask	0x00000000,0
 	.fmask	0x00000000,0
-	lq	$2,0($5)
+	lq $2,0($5)
+	sq $2,0($4)
 	lw	$3,16($5)
-	sq	$2,0($4)
 	.set	noreorder
 	.set	nomacro
 	j	$31

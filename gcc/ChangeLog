@@ -1,5 +1,14 @@
 2026-12-18  Joseph DiGiovanni  <good.yard7176@jdigi.net>
 
+	* config/mips/mips.h (MOVE_MAX): 16 on the R5900.
+	* config/mips/mips.c (expand_block_move): Move by pieces at the
+	alignment of a word or more.
+	* testsuite/ee/cc1/block-move-2.out, testsuite/ee/cc1/block-move.out,
+	testsuite/ee/cc1/gp32-stack-args.out, testsuite/ee/cc1/struct-args.out:
+	Update.
+
+2026-12-18  Joseph DiGiovanni  <good.yard7176@jdigi.net>
+
 	* config/gofast.h (GOFAST_RENAME_LIBCALLS): Do not copy the names of
 	the comparison functions.
 	* testsuite/ee/cc1/long-calls-compare.out: Update.
