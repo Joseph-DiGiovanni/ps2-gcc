@@ -1158,7 +1158,7 @@
 ;; Function st
 
 ;;   ======================================================
-;;   -- basic block 0 from 49 to 43 -- before reload
+;;   -- basic block 0 from 48 to 42 -- before reload
 ;;   ======================================================
 
 
@@ -1178,9 +1178,7 @@
 
 ;;	Ready list (t =  8):    38
 
-;;	Ready list (t = 32):    40
-
-;;	Ready list (t = 38):    43
+;;	Ready list (t = 32):    42
 ;;	Ready list (final):  
 
 ;;   ==================== scheduling visualization for block 0  
@@ -1195,21 +1193,19 @@
 ;;   7         34   [r84+0x10]=r92                ------------------------------     13   r87=$f12/$f13                 36   r93=0x6                     
 ;;   8         38   [r84+0x14]=r93                ------------------------------     13   r87=$f12/$f13                 ------------------------------   
 ;;       .......................
-;;   32        ------------------------------     ------------------------------     40   r95=fxn(r87)                  ------------------------------   
-;;       .....
-;;   38        ------------------------------     ------------------------------     43   {[r84+0x18]=fix(r95);clob     ------------------------------   
+;;   32        ------------------------------     ------------------------------     42   {[r84+0x18]=fix(r87);clob     ------------------------------   
 
-;;   total time = 38
-;;   new basic block head = 49
-;;   new basic block end = 43
+;;   total time = 32
+;;   new basic block head = 48
+;;   new basic block end = 42
 
-;; register 1 life shortened from 19 to 16
+;; register 1 life shortened from 18 to 15
 ;; register 4 life extended from 1 to 2
-;; register 29 life shortened from 19 to 16
-;; register 30 life shortened from 19 to 16
+;; register 29 life shortened from 18 to 15
+;; register 30 life shortened from 18 to 15
 ;; register 44 life shortened from 2 to 1
 ;; register 45 life shortened from 3 to 1
-;; register 84 life shortened from 19 to 15
+;; register 84 life shortened from 18 to 14
 ;; register 87 life extended from 14 to 15
 ;; register 88 life extended from 2 to 3
 ;; register 89 life extended from 2 to 4
@@ -1221,12 +1217,12 @@
 ;; Procedure interblock/speculative motions == 0/0 
 
 
-(note 2 0 49 "" NOTE_INSN_DELETED)
+(note 2 0 48 "" NOTE_INSN_DELETED)
 
 ;; Start of basic block 0, registers live: 1 [$1] 4 [$4] 29 [$sp] 30 [$fp] 44 [$f12] 45 [$f13]
-(note 49 2 6 [bb 0] NOTE_INSN_BASIC_BLOCK)
+(note 48 2 6 [bb 0] NOTE_INSN_BASIC_BLOCK)
 
-(note 6 49 8 "" NOTE_INSN_DELETED)
+(note 6 48 8 "" NOTE_INSN_DELETED)
 
 (note 8 6 9 "" NOTE_INSN_DELETED)
 
@@ -1234,11 +1230,11 @@
 
 (note 10 9 12 "" NOTE_INSN_DELETED)
 
-(note 12 10 41 0 NOTE_INSN_BLOCK_BEG)
+(note 12 10 40 0 NOTE_INSN_BLOCK_BEG)
 
-(note 41 12 13 "" NOTE_INSN_DELETED)
+(note 40 12 13 "" NOTE_INSN_DELETED)
 
-(insn 13 41 4 (set (reg/v:SF 87)
+(insn 13 40 4 (set (reg/v:SF 87)
         (div:SF (reg:SF 44 $f12)
             (reg:SF 45 $f13))) 95 {divsf3} (nil)
     (expr_list:REG_DEAD (reg:SF 44 $f12)
@@ -1309,32 +1305,27 @@
     (expr_list:REG_DEAD (reg:SI 92)
         (nil)))
 
-(insn 38 34 40 (set (mem/s:SI (plus:SI (reg/v:SI 84)
+(insn 38 34 42 (set (mem/s:SI (plus:SI (reg/v:SI 84)
                 (const_int 20)) 2)
         (reg:SI 93)) 251 {movsi_internal2} (insn_list 4 (insn_list 36 (nil)))
     (expr_list:REG_DEAD (reg:SI 93)
         (nil)))
 
-(insn 40 38 43 (set (reg:DF 95)
-        (float_extend:DF (reg/v:SF 87))) 213 {extendsfdf2} (insn_list 13 (nil))
-    (expr_list:REG_DEAD (reg/v:SF 87)
-        (nil)))
-
-(insn 43 40 51 (parallel[ 
+(insn 42 38 50 (parallel[ 
             (set (mem/s:SI (plus:SI (reg/v:SI 84)
                         (const_int 24)) 2)
-                (fix:SI (reg:DF 95)))
+                (fix:SI (reg/v:SF 87)))
             (clobber (scratch:SI))
-            (clobber (scratch:DF))
-        ] ) 214 {fix_truncdfsi2} (insn_list 4 (insn_list 40 (nil)))
+            (clobber (scratch:SF))
+        ] ) 215 {fix_truncsfsi2} (insn_list 4 (insn_list 13 (nil)))
     (expr_list:REG_DEAD (reg/v:SI 84)
-        (expr_list:REG_DEAD (reg:DF 95)
-            (expr_list:REG_UNUSED (scratch:DF)
+        (expr_list:REG_DEAD (reg/v:SF 87)
+            (expr_list:REG_UNUSED (scratch:SF)
                 (expr_list:REG_UNUSED (scratch:SI)
                     (nil))))))
 ;; End of basic block 0
 
-(note 51 43 45 "" NOTE_INSN_DELETED)
+(note 50 42 44 "" NOTE_INSN_DELETED)
 
-(note 45 51 0 0 NOTE_INSN_BLOCK_END)
+(note 44 50 0 0 NOTE_INSN_BLOCK_END)
 

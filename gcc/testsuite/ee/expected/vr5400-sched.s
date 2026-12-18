@@ -230,8 +230,7 @@ st:
 	li	$3,5			# 0x5
 	sw	$6,12($4)
 	sw	$3,16($4)
-	cvt.d.s	$f12,$f12
-	trunc.w.d $f0,$f12,$2
+	cvt.w.s $f0,$f12
 	s.s	$f0,24($4)
 	j	$31
 	.end	st

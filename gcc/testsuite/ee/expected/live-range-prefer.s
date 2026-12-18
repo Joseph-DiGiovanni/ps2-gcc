@@ -13,11 +13,11 @@ f1:
 	subu	$sp,$sp,176
 	sll	$4,$4,24
 	sd	$20,80($sp)
-	sd	$19,64($sp)
+	sd	$18,48($sp)
 	sra	$20,$4,24
-	move	$19,$5
+	move	$18,$5
 	sd	$16,16($sp)
-	addu	$16,$20,$19
+	addu	$16,$20,$18
 	sd	$22,112($sp)
 	subu	$16,$0,$16
 	sd	$21,96($sp)
@@ -32,7 +32,7 @@ f1:
 	.set	noreorder
 	.set	nomacro
 	jal	xi
-	sd	$18,48($sp)
+	sd	$19,64($sp)
 	.set	macro
 	.set	reorder
 
@@ -55,12 +55,14 @@ f1:
 
 	.set	noreorder
 	.set	nomacro
-	beq	$18,$0,$L19
+	beq	$19,$0,$L19
 	lui	$2,%hi(ga) # high
 	.set	macro
 	.set	reorder
 
-	move	$19,$21
+	move	$17,$19
+	move	$18,$21
+	move	$19,$20
 	lui	$fp,%hi(gi) # high
 	addiu	$23,$2,%lo(ga) # low
 	li	$22,-512			# 0xfffffffffffffe00
@@ -68,15 +70,15 @@ f1:
 $L21:
 	lw	$2,%lo(gi)($fp)
 	#nop
-	srl	$17,$2,31
+	srl	$16,$2,31
 	.set	noreorder
 	.set	nomacro
-	bltz	$17,$L8
-	lw	$4,%lo(gp)($19)
+	bltz	$16,$L8
+	lw	$4,%lo(gp)($18)
 	.set	macro
 	.set	reorder
 
-	mtc1	$17,$f0
+	mtc1	$16,$f0
 	cvt.s.w	$f0,$f0
 	.set	noreorder
 	.set	nomacro
@@ -87,61 +89,59 @@ $L21:
 
 	.p2align 2
 $L8:
-	andi	$2,$17,0x1
-	srl	$3,$17,1
+	andi	$2,$16,0x1
+	srl	$3,$16,1
 	or	$2,$2,$3
 	mtc1	$2,$f0
 	cvt.s.w	$f0,$f0
 	add.s	$f0,$f0,$f0
 	s.s	$f0,12($4)
 $L22:
-	addu	$18,$18,1
+	addu	$17,$17,1
 	.set	noreorder
 	.set	nomacro
 	jal	xi
-	move	$4,$17
+	move	$4,$16
 	.set	macro
 	.set	reorder
 
-	mtc1	$20,$f12
-	cvt.s.w	$f12,$f12
-	.set	noreorder
-	.set	nomacro
-	jal	fptosi
-	lw	$16,%lo(gp)($19)
-	.set	macro
-	.set	reorder
-
+	mtc1	$19,$f0
+	cvt.s.w	$f0,$f0
+	lw	$5,%lo(gp)($18)
 	lw	$4,124($23)
-	lw	$3,20($16)
+	lw	$3,20($5)
+	cvt.w.s $f1,$f0
+	mfc1	$2,$f1
+	and	$3,$3,$22
 	addu	$2,$2,$4
 	andi	$2,$2,0x1ff
-	and	$3,$3,$22
 	or	$3,$3,$2
 	.set	noreorder
 	.set	nomacro
-	bne	$18,$0,$L21
-	sw	$3,20($16)
+	bne	$17,$0,$L21
+	sw	$3,20($5)
 	.set	macro
 	.set	reorder
 
-	move	$21,$19
-	move	$19,$17
+	move	$21,$18
+	move	$20,$19
+	move	$18,$16
 $L19:
 	lw	$2,0($sp)
 	#nop
 	.set	noreorder
 	.set	nomacro
 	beq	$2,$0,$L20
-	move	$16,$19
+	move	$16,$18
 	.set	macro
 	.set	reorder
 
-	li	$18,1			# 0x1
-	move	$19,$21
+	move	$19,$20
+	move	$18,$21
+	li	$20,1			# 0x1
 	.p2align 3
 $L14:
-	addu	$2,$20,$16
+	addu	$2,$19,$16
 	.set	noreorder
 	.set	nomacro
 	beq	$2,$0,$L15
@@ -157,7 +157,7 @@ $L14:
 	.set	macro
 	.set	reorder
 
-	lw	$3,%lo(gp)($19)
+	lw	$3,%lo(gp)($18)
 	move	$4,$2
 	lh	$2,0($3)
 	#nop
@@ -169,7 +169,7 @@ $L14:
 	.set	macro
 	.set	reorder
 
-	move	$17,$18
+	move	$17,$20
 	movz	$17,$0,$2
 $L15:
 	.set	noreorder

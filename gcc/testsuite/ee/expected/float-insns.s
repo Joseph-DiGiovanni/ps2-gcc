@@ -154,23 +154,12 @@ $LFE7:
 $LFB8:
 	.ent	tr__Ff
 tr__Ff:
-	.frame	$sp,16,$31		# vars= 0, regs= 2/0, args= 0, extra= 0
-	.mask	0x80000000,-16
+	.frame	$sp,0,$31		# vars= 0, regs= 0/0, args= 0, extra= 0
+	.mask	0x00000000,0
 	.fmask	0x00000000,0
-	subu	$sp,$sp,16
-$LCFI0:
-	sd	$31,0($sp)
-$LCFI1:
-	jal	fptosi
-	ld	$31,0($sp)
-	#nop
-	.set	noreorder
-	.set	nomacro
+	cvt.w.s $f0,$f12
+	mfc1	$2,$f0
 	j	$31
-	addu	$sp,$sp,16
-	.set	macro
-	.set	reorder
-
 	.end	tr__Ff
 $LFE8:
 	.p2align 3
@@ -182,9 +171,9 @@ tu__Ff:
 	.mask	0x80000000,-16
 	.fmask	0x00000000,0
 	subu	$sp,$sp,16
-$LCFI2:
+$LCFI0:
 	sd	$31,0($sp)
-$LCFI3:
+$LCFI1:
 	jal	fptoui
 	ld	$31,0($sp)
 	#nop
@@ -286,15 +275,6 @@ $LSFDE15:
 	.4byte	$LSFDE15-__FRAME_BEGIN__
 	.4byte	$LFB8
 	.4byte	$LFE8-$LFB8
-	.byte	0x4
-	.4byte	$LCFI0-$LFB8
-	.byte	0xe
-	.byte	0x10
-	.byte	0x4
-	.4byte	$LCFI1-$LCFI0
-	.byte	0x5
-	.byte	0x40
-	.byte	0x2
 	.align	2
 $LEFDE15:
 	.4byte	$LEFDE17-$LSFDE17
@@ -303,11 +283,11 @@ $LSFDE17:
 	.4byte	$LFB9
 	.4byte	$LFE9-$LFB9
 	.byte	0x4
-	.4byte	$LCFI2-$LFB9
+	.4byte	$LCFI0-$LFB9
 	.byte	0xe
 	.byte	0x10
 	.byte	0x4
-	.4byte	$LCFI3-$LCFI2
+	.4byte	$LCFI1-$LCFI0
 	.byte	0x5
 	.byte	0x40
 	.byte	0x2

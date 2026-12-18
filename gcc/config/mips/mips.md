@@ -4564,15 +4564,17 @@ move\\t%0,%z4\\n\\
 	(fix:SI (match_operand:SF 1 "register_operand" "f,*f,f,f")))
    (clobber (match_scratch:SI 2 "=d,*d,&d,&d"))
    (clobber (match_scratch:SF 3 "=f,?*X,f,f"))]
-  "TARGET_HARD_FLOAT && !TARGET_MIPS5900"
+  "TARGET_HARD_FLOAT"
   "*
 {
   rtx xoperands[10];
 
+  /* The R5900 has no trunc.w.s; its cvt.w.s rounds towards zero.  */
   if (which_alternative == 1)
-    return \"trunc.w.s %0,%1,%2\";
+    return TARGET_MIPS5900 ? \"cvt.w.s %0,%1\" : \"trunc.w.s %0,%1,%2\";
 
-  output_asm_insn (\"trunc.w.s %3,%1,%2\", operands);
+  output_asm_insn (TARGET_MIPS5900 ? \"cvt.w.s %3,%1\" : \"trunc.w.s %3,%1,%2\",
+		   operands);
 
   xoperands[0] = operands[0];
   xoperands[1] = operands[3];

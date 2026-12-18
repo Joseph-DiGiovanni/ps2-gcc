@@ -162,21 +162,12 @@ d2i:
 	.globl	f2i
 	.ent	f2i
 f2i:
-	.frame	$sp,16,$31		# vars= 0, regs= 2/0, args= 0, extra= 0
-	.mask	0x80000000,-16
+	.frame	$sp,0,$31		# vars= 0, regs= 0/0, args= 0, extra= 0
+	.mask	0x00000000,0
 	.fmask	0x00000000,0
-	subu	$sp,$sp,16
-	sd	$31,0($sp)
-	jal	fptosi
-	ld	$31,0($sp)
-	#nop
-	.set	noreorder
-	.set	nomacro
+	cvt.w.s $f0,$f12
+	mfc1	$2,$f0
 	j	$31
-	addu	$sp,$sp,16
-	.set	macro
-	.set	reorder
-
 	.end	f2i
 	.p2align 3
 	.globl	i2f

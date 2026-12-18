@@ -7,51 +7,56 @@ __gnu_compiled_c:
 	.file	2 "pre-libcall-copy.c"
 	.ent	f1
 f1:
-	.frame	$sp,144,$31		# vars= 80, regs= 6/1, args= 0, extra= 0
-	.mask	0x80030000,-32
-	.fmask	0x00100000,-16
-	subu	$sp,$sp,144
-	s.s	$f20,128($sp)
+	.frame	$sp,224,$31		# vars= 80, regs= 18/0, args= 0, extra= 0
+	.mask	0x80ff0000,-16
+	.fmask	0x00000000,0
+	subu	$sp,$sp,224
+	sd	$21,160($sp)
 	move	$4,$sp
+	sd	$23,192($sp)
+	cvt.w.s $f0,$f12
+	mfc1	$21,$f0
+	sd	$22,176($sp)
+	sd	$20,144($sp)
+	sd	$31,208($sp)
+	sd	$19,128($sp)
+	sd	$18,112($sp)
 	sd	$17,96($sp)
-	sd	$16,80($sp)
-	sd	$31,112($sp)
 	.set	noreorder
 	.set	nomacro
 	jal	g
-	mov.s	$f20,$f12
+	sd	$16,80($sp)
 	.set	macro
 	.set	reorder
 
-	.set	noreorder
-	.set	nomacro
-	jal	fptosi
-	mov.s	$f12,$f20
-	.set	macro
-	.set	reorder
-
-	li	$4,12			# 0xc
-	lui	$3,%hi(gs) # high
-	mult	$4,$16,$4
-	sll	$2,$16,2
-	addiu	$3,$3,%lo(gs) # low
-	addu	$17,$sp,$2
-	addu	$16,$4,$3
-	lw	$2,0($16)
+	li	$3,12			# 0xc
+	lui	$2,%hi(gs) # high
+	mult	$3,$21,$3
+	move	$23,$2
+	addiu	$2,$2,%lo(gs) # low
+	addu	$20,$sp,32
+	addu	$22,$3,$2
 	.p2align 3
-$L12:
-	.set	noreorder
-	.set	nomacro
-	beql	$2,$0,$L12
-	lw	$2,0($16)
-	.set	macro
-	.set	reorder
-
-	#nop
-	lw	$2,0($17)
-	.p2align 3
+$L3:
+	lw	$2,0($22)
 $L13:
-	addu	$4,$sp,32
+	.set	noreorder
+	.set	nomacro
+	beq	$2,$0,$L3
+	move	$17,$21
+	.set	macro
+	.set	reorder
+
+	addiu	$19,$23,%lo(gs) # low
+	li	$18,12			# 0xc
+	sll	$2,$17,2
+	.p2align 3
+$L14:
+	move	$4,$20
+	addu	$3,$sp,$2
+	move	$16,$17
+	lw	$2,0($3)
+	#nop
 	.set	noreorder
 	.set	nomacro
 	jal	g
@@ -59,19 +64,21 @@ $L13:
 	.set	macro
 	.set	reorder
 
-	lw	$3,0($16)
+	mult	$2,$16,$18
+	addu	$16,$2,$19
+	lw	$2,0($16)
 	#nop
 	.set	noreorder
 	.set	nomacro
-	bnel	$3,$0,$L13
-	lw	$2,0($17)
+	bne	$2,$0,$L14
+	sll	$2,$17,2
 	.set	macro
 	.set	reorder
 
 	.set	noreorder
 	.set	nomacro
-	b	$L12
-	lw	$2,0($16)
+	b	$L13
+	lw	$2,0($22)
 	.set	macro
 	.set	reorder
 
@@ -80,66 +87,77 @@ $L13:
 	.globl	f2
 	.ent	f2
 f2:
-	.frame	$sp,96,$31		# vars= 16, regs= 8/1, args= 0, extra= 0
-	.mask	0x80070000,-32
-	.fmask	0x00100000,-16
-	subu	$sp,$sp,96
-	s.s	$f20,80($sp)
+	.frame	$sp,160,$31		# vars= 16, regs= 18/0, args= 0, extra= 0
+	.mask	0x80ff0000,-16
+	.fmask	0x00000000,0
+	subu	$sp,$sp,160
+	sd	$21,96($sp)
+	sd	$23,128($sp)
+	cvt.w.s $f0,$f12
+	mfc1	$21,$f0
+	sd	$22,112($sp)
+	sd	$19,64($sp)
+	sd	$31,144($sp)
+	sd	$20,80($sp)
 	sd	$18,48($sp)
 	sd	$17,32($sp)
-	sd	$16,16($sp)
-	sd	$31,64($sp)
 	.set	noreorder
 	.set	nomacro
 	jal	g
-	mov.s	$f20,$f12
-	.set	macro
-	.set	reorder
-
-	sll	$2,$2,24
-	mov.s	$f12,$f20
-	.set	noreorder
-	.set	nomacro
-	jal	fptosi
-	sra	$18,$2,24
+	sd	$16,16($sp)
 	.set	macro
 	.set	reorder
 
 	li	$4,12			# 0xc
 	lui	$3,%hi(gs+4) # high
-	mult	$4,$16,$4
-	sll	$2,$16,2
+	mult	$4,$21,$4
+	move	$23,$3
+	sll	$2,$2,24
 	addiu	$3,$3,%lo(gs+4) # low
-	addu	$17,$sp,$2
-	addu	$16,$4,$3
-	lw	$2,0($16)
+	sra	$19,$2,24
+	addu	$22,$4,$3
 	.p2align 3
-$L24:
+$L16:
+	lw	$2,0($22)
+$L26:
 	.set	noreorder
 	.set	nomacro
-	beql	$2,$0,$L24
-	lw	$2,0($16)
+	beq	$2,$0,$L16
+	move	$17,$21
 	.set	macro
 	.set	reorder
 
-	sw	$18,0($17)
+	li	$20,12			# 0xc
+	addiu	$18,$23,%lo(gs+4) # low
+	sll	$2,$17,2
 	.p2align 3
-$L25:
+$L27:
+	move	$4,$sp
+	addu	$3,$sp,$2
+	move	$16,$17
 	.set	noreorder
 	.set	nomacro
 	jal	g
-	move	$4,$sp
+	sw	$19,0($3)
 	.set	macro
 	.set	reorder
 
+	mult	$2,$16,$20
+	addu	$16,$2,$18
 	lw	$2,0($16)
 	#nop
 	.set	noreorder
 	.set	nomacro
-	bnel	$2,$0,$L25
-	sw	$18,0($17)
+	bne	$2,$0,$L27
+	sll	$2,$17,2
 	.set	macro
 	.set	reorder
 
-	b	$L24
+	.set	noreorder
+	.set	nomacro
+	b	$L26
+	lw	$2,0($22)
+	.set	macro
+	.set	reorder
+
 	.end	f2

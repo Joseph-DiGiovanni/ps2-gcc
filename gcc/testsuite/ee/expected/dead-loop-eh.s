@@ -25,7 +25,13 @@ $LCFI2:
 	.set	reorder
 
 	jal	__floatdisf
-	b	$L3
+	.set	noreorder
+	.set	nomacro
+	b	$L14
+	slt	$2,$16,2
+	.set	macro
+	.set	reorder
+
 	.p2align 2
 $L4:
 	dsrl	$2,$4,1
@@ -38,16 +44,10 @@ $L4:
 	.set	reorder
 
 	add.s	$f0,$f0,$f0
-$L3:
-	.set	noreorder
-	.set	nomacro
-	jal	fptosi
-	mov.s	$f12,$f0
-	.set	macro
-	.set	reorder
-
-	move	$4,$2
 	slt	$2,$16,2
+$L14:
+	cvt.w.s $f1,$f0
+	mfc1	$4,$f1
 	.set	noreorder
 	.set	nomacro
 	beq	$2,$0,$L5
@@ -57,18 +57,18 @@ $L3:
 
 	.set	noreorder
 	.set	nomacro
-	bltz	$16,$L14
+	bltz	$16,$L15
 	lw	$2,%lo(gp)($3)
 	.set	macro
 	.set	reorder
 
 	#nop
 	slt	$2,$16,4
-$L15:
-	beq	$2,$0,$L15
+$L16:
+	beq	$2,$0,$L16
 $L5:
 	lw	$2,%lo(gp)($3)
-$L14:
+$L15:
 	ld	$31,16($sp)
 	lw	$3,4($2)
 	ld	$16,0($sp)

@@ -1,5 +1,12 @@
 2026-12-17  Joseph DiGiovanni  <good.yard7176@jdigi.net>
 
+	* ee/abi.c, ee/dead-loop-eh.cc, ee/float-insns.cc,
+	ee/live-range-again.c, ee/live-range-prefer.c, ee/live-range-undo.c,
+	ee/pre-libcall-args.c, ee/pre-libcall-copy.c, ee/pre-split-args.c,
+	ee/vr5400-sched.c: Update.
+
+2026-12-17  Joseph DiGiovanni  <good.yard7176@jdigi.net>
+
 	* ee/call-arg-addressof.c, ee/constant-p-inline.c, ee/cprop-jump.c,
 	ee/float-insns.cc, ee/nullcheck-unreachable.c, ee/rtl-dumps.c,
 	ee/sibcall-leaf.c, ee/vr5400-sched.c: Update.

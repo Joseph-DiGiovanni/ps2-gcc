@@ -1,5 +1,9 @@
 2026-12-17  Joseph DiGiovanni  <good.yard7176@jdigi.net>
 
+	* config/mips/mips.md (fix_truncsfsi2): Handle the R5900.
+
+2026-12-17  Joseph DiGiovanni  <good.yard7176@jdigi.net>
+
 	* config/mips/mips.md (minsf3, maxsf3): New patterns.
 
 2026-12-17  Joseph DiGiovanni  <good.yard7176@jdigi.net>
