@@ -1,0 +1,96 @@
+	.file	1 "pedantic-warnings-2.c"
+gcc2_compiled.:
+__gnu_compiled_cplusplus:
+	.text
+	.align	3
+	.globl	g__FPvG1B
+$LFB1:
+	.ent	g__FPvG1B
+g__FPvG1B:
+	.frame	$sp,48,$31		# vars= 16, regs= 4/0, args= 0, extra= 0
+	.mask	0x80010000,-16
+	.fmask	0x00000000,0
+	subu	$sp,$sp,48
+$LCFI0:
+	sq $16,16($sp)
+$LCFI1:
+	move	$16,$4
+	sq $31,32($sp)
+$LCFI2:
+	move	$4,$sp
+	.set	noreorder
+	.set	nomacro
+	jal	__opPc__1B
+	sb	$5,0($sp)
+	.set	macro
+	.set	reorder
+
+	.set	noreorder
+	.set	nomacro
+	jal	f__FPCc
+	move	$4,$2
+	.set	macro
+	.set	reorder
+
+	.set	noreorder
+	.set	nomacro
+	jal	__builtin_delete
+	move	$4,$16
+	.set	macro
+	.set	reorder
+
+	lq $31,32($sp)
+	lq $16,16($sp)
+	.set	noreorder
+	.set	nomacro
+	j	$31
+	addu	$sp,$sp,48
+	.set	macro
+	.set	reorder
+
+	.end	g__FPvG1B
+$LFE1:
+
+	.data
+	.align	2
+	.globl	_GLOBAL_$F$g__FPvG1B
+_GLOBAL_$F$g__FPvG1B:
+__FRAME_BEGIN__:
+	.4byte	$LECIE1-$LSCIE1
+$LSCIE1:
+	.4byte	0x0
+	.byte	0x1
+	.byte	0x0
+	.byte	0x1
+	.byte	0x78
+	.byte	0x40
+	.byte	0xc
+	.byte	0x1d
+	.byte	0x0
+	.byte	0x9
+	.byte	0x40
+	.byte	0x1f
+	.align	2
+$LECIE1:
+	.4byte	$LEFDE1-$LSFDE1
+$LSFDE1:
+	.4byte	$LSFDE1-__FRAME_BEGIN__
+	.4byte	$LFB1
+	.4byte	$LFE1-$LFB1
+	.byte	0x4
+	.4byte	$LCFI0-$LFB1
+	.byte	0xe
+	.byte	0x30
+	.byte	0x4
+	.4byte	$LCFI1-$LCFI0
+	.byte	0x90
+	.byte	0x4
+	.byte	0x4
+	.4byte	$LCFI2-$LCFI1
+	.byte	0x5
+	.byte	0x40
+	.byte	0x2
+	.align	2
+$LEFDE1:
+	.4byte	0x0
+	.align	0

@@ -1,0 +1,23 @@
+# 1 "macro-lines.c"
+ 
+
+
+
+ 
+
+
+int a = 8;
+int
+b = 10;
+# 11 "macro-lines.c"
+int c = 11;
+ 
+
+d 
+c
+# 16 "macro-lines.c"
+int d = 16;
+   
+
+
+int e = 20;

@@ -1,0 +1,15 @@
+/* The deletion of a void pointer and the choice of a conversion warn
+   with -pedantic.
+   ARGS: -quiet -O2 -G0 -pedantic */
+
+struct A { operator int (); operator int () const; operator char * (); };
+struct B { operator const char * () const; operator char * (); };
+
+void f (const char *);
+
+void
+g (void *p, B b)
+{
+  f (b);
+  delete p;
+}

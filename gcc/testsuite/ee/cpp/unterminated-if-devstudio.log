@@ -1,0 +1,2 @@
+unterminated-if-devstudio.c(4):1: unterminated '#if' construct
+exit 33

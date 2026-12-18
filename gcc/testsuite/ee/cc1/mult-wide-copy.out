@@ -1,0 +1,90 @@
+	.file	1 "mult-wide-copy.c"
+gcc2_compiled.:
+__gnu_compiled_c:
+	.text
+	.align	3
+	.globl	f
+	.ent	f
+f:
+	.frame	$sp,32,$31		# vars= 0, regs= 4/0, args= 0, extra= 0
+	.mask	0x80010000,-16
+	.fmask	0x00000000,0
+	subu	$sp,$sp,32
+	sq $31,16($sp)
+	sq $16,0($sp)
+	sll	$16,$5,16
+	sra	$16,$16,16
+	lui	$2,%hi(p) # high
+	lw	$2,%lo(p)($2)
+	#nop
+	lw	$5,0($2)
+	li	$2,127			# 0x7f
+	mult	$5,$2
+	mflo	$3
+	#nop
+	#nop
+	dsll	$3,$3,32
+	dsrl	$3,$3,32
+	mfhi	$5
+	#nop
+	#nop
+	dsll	$5,$5,32
+	.set	noreorder
+	.set	nomacro
+	jal	__muldi3
+	or	$5,$5,$3
+	.set	macro
+	.set	reorder
+
+	andi	$2,$2,0xffff
+	sll	$2,$2,16
+	sra	$2,$2,16
+	addu	$2,$2,$16
+	lq $31,16($sp)
+	lq $16,0($sp)
+	.set	noreorder
+	.set	nomacro
+	j	$31
+	addu	$sp,$sp,32
+	.set	macro
+	.set	reorder
+
+	.end	f
+	.align	3
+	.globl	g
+	.ent	g
+g:
+	.frame	$sp,16,$31		# vars= 0, regs= 2/0, args= 0, extra= 0
+	.mask	0x80000000,-16
+	.fmask	0x00000000,0
+	subu	$sp,$sp,16
+	sq $31,0($sp)
+	mult	$4,$5
+	mflo	$2
+	#nop
+	#nop
+	dsll	$2,$2,32
+	dsrl	$2,$2,32
+	mfhi	$4
+	#nop
+	#nop
+	dsll	$4,$4,32
+	or	$4,$4,$2
+	.set	noreorder
+	.set	nomacro
+	jal	__muldi3
+	move	$5,$6
+	.set	macro
+	.set	reorder
+
+	lq $31,0($sp)
+	.set	noreorder
+	.set	nomacro
+	j	$31
+	addu	$sp,$sp,16
+	.set	macro
+	.set	reorder
+
+	.end	g
+
+	.comm	p,4,4

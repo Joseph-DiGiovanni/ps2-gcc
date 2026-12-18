@@ -1,0 +1,174 @@
+	.file	1 "divide-loop.c"
+gcc2_compiled.:
+__gnu_compiled_c:
+	.text
+	.align	3
+	.globl	f
+	.ent	f
+f:
+	.frame	$sp,64,$31		# vars= 0, regs= 8/0, args= 0, extra= 0
+	.mask	0x80070000,-16
+	.fmask	0x00000000,0
+	subu	$sp,$sp,64
+	sq $31,48($sp)
+	sq $18,32($sp)
+	sq $17,16($sp)
+	sq $16,0($sp)
+	move	$16,$4
+	.set	noreorder
+	.set	nomacro
+	beq	$5,$0,$L4
+	addu	$17,$5,-1
+	.set	macro
+	.set	reorder
+
+	li	$18,-1			# 0xffffffffffffffff
+	.p2align 3
+$L5:
+	move	$4,$16
+	.set	noreorder
+	.set	nomacro
+	jal	__udivdi3
+	dli	$5,0x3		# 3
+	.set	macro
+	.set	reorder
+
+	addu	$17,$17,-1
+	.set	noreorder
+	.set	nomacro
+	bne	$17,$18,$L5
+	dsubu	$16,$16,$2
+	.set	macro
+	.set	reorder
+
+$L4:
+	move	$2,$16
+	lq $31,48($sp)
+	lq $18,32($sp)
+	lq $17,16($sp)
+	lq $16,0($sp)
+	.set	noreorder
+	.set	nomacro
+	j	$31
+	addu	$sp,$sp,64
+	.set	macro
+	.set	reorder
+
+	.end	f
+
+=== rtl
+
+;; Function f
+
+(note 2 0 4 "" NOTE_INSN_DELETED)
+
+(insn 4 2 6 (set (reg/v:DI 116)
+        (reg:DI 4 a0)) -1 (nil)
+    (nil))
+
+(insn 6 4 7 (set (reg/v:SI 117)
+        (reg:SI 5 a1)) -1 (nil)
+    (nil))
+
+(note 7 6 8 "" NOTE_INSN_FUNCTION_BEG)
+
+(note 8 7 10 "" NOTE_INSN_DELETED)
+
+(note 10 8 11 "" NOTE_INSN_DELETED)
+
+(note 11 10 34 "" NOTE_INSN_LOOP_BEG)
+
+(jump_insn 34 11 35 (set (pc)
+        (label_ref 12)) -1 (nil)
+    (nil))
+
+(barrier 35 34 33)
+
+(code_label 33 35 20 6 "" [num uses: 0])
+
+(code_label 20 33 23 5 "" [num uses: 0])
+
+(insn 23 20 25 (set (reg:DI 4 a0)
+        (reg/v:DI 116)) -1 (nil)
+    (insn_list:REG_LIBCALL 29 (nil)))
+
+(insn 25 23 27 (set (reg:DI 5 a1)
+        (const_int 3 [0x3])) -1 (nil)
+    (nil))
+
+(call_insn/u 27 25 29 (parallel[ 
+            (set (reg:DI 2 v0)
+                (call (mem:SI (symbol_ref:SI ("__udivdi3")) 0)
+                    (const_int 0 [0x0])))
+            (clobber (reg:SI 31 ra))
+        ] ) -1 (nil)
+    (expr_list:REG_EH_REGION (const_int -1 [0xffffffffffffffff])
+        (nil))
+    (expr_list (use (reg:DI 5 a1))
+        (expr_list (use (reg:DI 4 a0))
+            (nil))))
+
+(insn 29 27 31 (set (reg:DI 123)
+        (reg:DI 2 v0)) -1 (nil)
+    (insn_list:REG_RETVAL 23 (expr_list:REG_EQUAL (udiv:DI (reg/v:DI 116)
+                (const_int 3 [0x3]))
+            (nil))))
+
+(insn 31 29 32 (set (reg/v:DI 116)
+        (minus:DI (reg/v:DI 116)
+            (reg:DI 123))) -1 (nil)
+    (nil))
+
+(note 32 31 12 "" NOTE_INSN_LOOP_CONT)
+
+(code_label 12 32 14 3 "" [num uses: 0])
+
+(insn 14 12 16 (set (reg/v:SI 117)
+        (plus:SI (reg/v:SI 117)
+            (const_int -1 [0xffffffffffffffff]))) -1 (nil)
+    (nil))
+
+(insn 16 14 17 (set (reg:SI 118)
+        (const_int -1 [0xffffffffffffffff])) -1 (nil)
+    (expr_list:REG_EQUAL (const_int -1 [0xffffffffffffffff])
+        (nil)))
+
+(jump_insn 17 16 18 (set (pc)
+        (if_then_else (ne:SI (reg/v:SI 117)
+                (reg:SI 118))
+            (label_ref 20)
+            (pc))) -1 (nil)
+    (nil))
+
+(jump_insn 18 17 19 (set (pc)
+        (label_ref 39)) -1 (nil)
+    (nil))
+
+(barrier 19 18 36)
+
+(jump_insn 36 19 37 (set (pc)
+        (label_ref 33)) -1 (nil)
+    (nil))
+
+(barrier 37 36 38)
+
+(note 38 37 39 "" NOTE_INSN_LOOP_END)
+
+(code_label 39 38 42 4 "" [num uses: 0])
+
+(insn 42 39 43 (set (reg/i:DI 2 v0)
+        (reg/v:DI 116)) -1 (nil)
+    (nil))
+
+(insn 43 42 44 (use (reg/i:DI 2 v0)) -1 (nil)
+    (nil))
+
+(jump_insn 44 43 45 (set (pc)
+        (label_ref 49)) -1 (nil)
+    (nil))
+
+(barrier 45 44 47)
+
+(note 47 45 49 "" NOTE_INSN_FUNCTION_END)
+
+(code_label 49 47 0 2 "" [num uses: 0])

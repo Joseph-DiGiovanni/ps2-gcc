@@ -1,0 +1,2 @@
+unterminated-if.c:8:1: unterminated '#if' construct
+exit 33

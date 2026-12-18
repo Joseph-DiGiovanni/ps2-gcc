@@ -1,0 +1,45 @@
+	.file	1 "move2add-narrow.c"
+gcc2_compiled.:
+__gnu_compiled_c:
+	.text
+	.align	3
+	.globl	f
+	.ent	f
+f:
+	.frame	$sp,0,$31		# vars= 0, regs= 0/0, args= 0, extra= 0
+	.mask	0x00000000,0
+	.fmask	0x00000000,0
+	lui	$2,%hi(gn+4) # high
+	lw	$4,%lo(gn+4)($2)
+	#nop
+	srl	$4,$4,31
+	lui	$3,%hi(sn) # high
+	addiu	$3,$3,%lo(sn) # low
+	li	$2,20			# 0x14
+	movz	$2,$0,$4
+	addu	$6,$2,$3
+	lui	$2,%hi(gp) # high
+	lw	$3,%lo(gp)($2)
+	li	$2,32768			# 0x8000
+	addu	$3,$3,$2
+	.set	noreorder
+	.set	nomacro
+	bne	$4,$5,$L3
+	move	$2,$0
+	.set	macro
+	.set	reorder
+
+	li	$2,1			# 0x1
+$L3:
+	sb	$2,8($3)
+	sw	$2,0($6)
+	lui	$2,%hi(l) # high
+	sd	$0,%lo(l)($2)
+	.set	noreorder
+	.set	nomacro
+	j	$31
+	li	$2,32767			# 0x7fff
+	.set	macro
+	.set	reorder
+
+	.end	f

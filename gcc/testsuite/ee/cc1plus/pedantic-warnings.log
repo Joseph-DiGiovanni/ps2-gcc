@@ -1,0 +1,6 @@
+pedantic-warnings.c: In function `void g(void *, B)':
+pedantic-warnings.c:13: warning: choosing `B::operator char *()' over `B::operator const char *() const'
+pedantic-warnings.c:13: warning:   for conversion from `B' to `const char *'
+pedantic-warnings.c:13: warning:   because conversion sequence for the argument is better
+pedantic-warnings.c:14: warning: `void *' is not a pointer-to-object type
+exit 0

@@ -1,0 +1,2 @@
+anon-union-functions.c:11: an anonymous union cannot have function members
+exit 33

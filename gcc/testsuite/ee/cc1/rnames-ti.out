@@ -1,0 +1,90 @@
+	.file	1 "rnames-ti.c"
+gcc2_compiled.:
+__gnu_compiled_c:
+	.text
+	.align	3
+	.globl	f0
+	.ent	f0
+f0:
+	.frame	$sp,0,$ra		# vars= 0, regs= 0/0, args= 0, extra= 0
+	.mask	0x00000000,0
+	.fmask	0x00000000,0
+	.set	noreorder
+	.set	nomacro
+	j	$31
+	por $v0,$0,$a1
+	.set	macro
+	.set	reorder
+
+	.end	f0
+	.align	3
+	.globl	f1
+	.ent	f1
+f1:
+	.frame	$sp,0,$ra		# vars= 0, regs= 0/0, args= 0, extra= 0
+	.mask	0x00000000,0
+	.fmask	0x00000000,0
+	.set	noreorder
+	.set	nomacro
+	j	$31
+	por $v0,$zero,$zero
+	.set	macro
+	.set	reorder
+
+	.end	f1
+	.align	3
+	.globl	f2
+	.ent	f2
+f2:
+	.frame	$sp,0,$ra		# vars= 0, regs= 0/0, args= 0, extra= 0
+	.mask	0x00000000,0
+	.fmask	0x00000000,0
+	por	$v0,$zero,$zero
+	li	$v0,5 			# ori
+	j	$31
+	.end	f2
+	.align	3
+	.globl	f3
+	.ent	f3
+f3:
+	.frame	$sp,0,$ra		# vars= 0, regs= 0/0, args= 0, extra= 0
+	.mask	0x00000000,0
+	.fmask	0x00000000,0
+	por	$v0,$zero,$zero
+	li	$v0,305397760 			# lui
+	j	$31
+	.end	f3
+	.align	3
+	.globl	f4
+	.ent	f4
+f4:
+	.frame	$sp,0,$ra		# vars= 0, regs= 0/0, args= 0, extra= 0
+	.mask	0x00000000,0
+	.fmask	0x00000000,0
+	por	$v0,$zero,$zero
+	dli	$v0,0x12345678 			# general li macro
+	j	$31
+	.end	f4
+	.align	3
+	.globl	f5
+	.ent	f5
+f5:
+	.frame	$sp,0,$ra		# vars= 0, regs= 0/0, args= 0, extra= 0
+	.mask	0x00000000,0
+	.fmask	0x00000000,0
+	dli	$v0,-1
+	pcpyld	$v0,$v0,$zero
+	dli	$v0,-1
+	j	$31
+	.end	f5
+	.align	3
+	.globl	f6
+	.ent	f6
+f6:
+	.frame	$sp,0,$ra		# vars= 0, regs= 0/0, args= 0, extra= 0
+	.mask	0x00000000,0
+	.fmask	0x00000000,0
+	por	$v0,$zero,$zero
+	dli	$v0,0x123456789abcdef 			# general li macro
+	j	$31
+	.end	f6

@@ -1,0 +1,302 @@
+	.file	1 "exceptions-on.c"
+gcc2_compiled.:
+__gnu_compiled_cplusplus:
+	.text
+	.align	3
+	.globl	g__FP1A
+$LFB1:
+	.ent	g__FP1A
+g__FP1A:
+	.frame	$sp,64,$31		# vars= 16, regs= 6/0, args= 0, extra= 0
+	.mask	0x80030000,-16
+	.fmask	0x00000000,0
+	subu	$sp,$sp,64
+$LCFI0:
+	sq $16,16($sp)
+$LCFI1:
+	move	$16,$4
+	sq $31,48($sp)
+$LCFI2:
+	sq $17,32($sp)
+$LCFI3:
+	.set	noreorder
+	.set	nomacro
+	jal	__1A
+	move	$4,$sp
+	.set	macro
+	.set	reorder
+
+$LEHB3:
+$LEHB5:
+	.set	noreorder
+	.set	nomacro
+	beq	$16,$0,$L8
+	move	$2,$0
+	.set	macro
+	.set	reorder
+
+	lw	$2,4($16)
+	lui	$5,%hi(__tf1B) # high
+	lui	$8,%hi(__tf1A) # high
+	addiu	$5,$5,%lo(__tf1B) # low
+	lh	$7,0($2)
+	addiu	$8,$8,%lo(__tf1A) # low
+	lw	$4,4($2)
+	move	$9,$16
+	addu	$7,$16,$7
+	.set	noreorder
+	.set	nomacro
+	jal	__dynamic_cast
+	li	$6,1			# 0x1
+	.set	macro
+	.set	reorder
+
+$L8:
+	.set	noreorder
+	.set	nomacro
+	beq	$2,$0,$L9
+	move	$4,$sp
+	.set	macro
+	.set	reorder
+
+	lw	$16,0($2)
+$LEHB25:
+	.set	noreorder
+	.set	nomacro
+	jal	_$_1A
+	li	$5,2			# 0x2
+	.set	macro
+	.set	reorder
+
+$LEHE25:
+	.set	noreorder
+	.set	nomacro
+	b	$L31
+	move	$2,$16
+	.set	macro
+	.set	reorder
+
+	.p2align 2
+$L9:
+	.set	noreorder
+	.set	nomacro
+	jal	f__1A
+	move	$4,$sp
+	.set	macro
+	.set	reorder
+
+	move	$16,$2
+$LEHB23:
+	move	$4,$sp
+	.set	noreorder
+	.set	nomacro
+	jal	_$_1A
+	li	$5,2			# 0x2
+	.set	macro
+	.set	reorder
+
+$LEHE23:
+	.set	noreorder
+	.set	nomacro
+	b	$L31
+	move	$2,$16
+	.set	macro
+	.set	reorder
+
+$LEHE5:
+	.p2align 2
+$L6:
+	jal	__throw
+$LEHE3:
+	.p2align 2
+$L4:
+	jal	__throw
+$LEHB28:
+$LEHB12:
+	.p2align 2
+$L5:
+	lui	$4,%hi(__tfi) # high
+	.set	noreorder
+	.set	nomacro
+	jal	__eh_rtime_match
+	addiu	$4,$4,%lo(__tfi) # low
+	.set	macro
+	.set	reorder
+
+	beq	$2,$0,$L6
+	jal	__start_cp_handler
+	move	$16,$2
+$LEHB15:
+	lw	$2,8($16)
+	#nop
+	lw	$17,0($2)
+$LEHB18:
+	.set	noreorder
+	.set	nomacro
+	jal	__cp_pop_exception
+	move	$4,$16
+	.set	macro
+	.set	reorder
+
+$LEHE18:
+$LEHB21:
+	move	$4,$sp
+	.set	noreorder
+	.set	nomacro
+	jal	_$_1A
+	li	$5,2			# 0x2
+	.set	macro
+	.set	reorder
+
+$LEHE21:
+	.set	noreorder
+	.set	nomacro
+	b	$L31
+	move	$2,$17
+	.set	macro
+	.set	reorder
+
+$LEHE15:
+	.p2align 2
+$L16:
+	jal	__throw
+$LEHE12:
+	.p2align 2
+$L15:
+	.set	noreorder
+	.set	nomacro
+	jal	__cp_pop_exception
+	move	$4,$16
+	.set	macro
+	.set	reorder
+
+$L18:
+	b	$L16
+	.p2align 2
+$L12:
+	b	$L6
+	.p2align 2
+$L3:
+	move	$4,$sp
+	.set	noreorder
+	.set	nomacro
+	jal	_$_1A
+	li	$5,2			# 0x2
+	.set	macro
+	.set	reorder
+
+$L21:
+$L23:
+$L25:
+	b	$L4
+$LEHE28:
+	.p2align 2
+$L28:
+	jal	terminate__Fv
+	.p2align 2
+$L31:
+	lq $31,48($sp)
+	lq $17,32($sp)
+	lq $16,16($sp)
+	.set	noreorder
+	.set	nomacro
+	j	$31
+	addu	$sp,$sp,64
+	.set	macro
+	.set	reorder
+
+	.end	g__FP1A
+$LFE1:
+	.section .gcc_except_table,"aw",@progbits
+	.align	2
+__EXCEPTION_TABLE__:
+	.word	$LEHB3
+	.word	$LEHE3
+	.word	$L3
+
+	.word	$LEHB5
+	.word	$LEHE5
+	.word	$L5
+
+	.word	$LEHB25
+	.word	$LEHE25
+	.word	$L25
+
+	.word	$LEHB23
+	.word	$LEHE23
+	.word	$L23
+
+	.word	$LEHB28
+	.word	$LEHE28
+	.word	$L28
+
+	.word	$LEHB12
+	.word	$LEHE12
+	.word	$L12
+
+	.word	$LEHB15
+	.word	$LEHE15
+	.word	$L15
+
+	.word	$LEHB18
+	.word	$LEHE18
+	.word	$L18
+
+	.word	$LEHB21
+	.word	$LEHE21
+	.word	$L21
+
+$LRTH1:
+	.word	-1
+	.word	-1
+
+
+	.data
+	.align	2
+	.globl	_GLOBAL_$F$g__FP1A
+_GLOBAL_$F$g__FP1A:
+__FRAME_BEGIN__:
+	.4byte	$LECIE1-$LSCIE1
+$LSCIE1:
+	.4byte	0x0
+	.byte	0x1
+	.ascii	"eh\000"
+
+	.4byte	__EXCEPTION_TABLE__
+	.byte	0x1
+	.byte	0x78
+	.byte	0x40
+	.byte	0xc
+	.byte	0x1d
+	.byte	0x0
+	.byte	0x9
+	.byte	0x40
+	.byte	0x1f
+	.align	2
+$LECIE1:
+	.4byte	$LEFDE1-$LSFDE1
+$LSFDE1:
+	.4byte	$LSFDE1-__FRAME_BEGIN__
+	.4byte	$LFB1
+	.4byte	$LFE1-$LFB1
+	.byte	0x4
+	.4byte	$LCFI0-$LFB1
+	.byte	0xe
+	.byte	0x40
+	.byte	0x4
+	.4byte	$LCFI1-$LCFI0
+	.byte	0x90
+	.byte	0x6
+	.byte	0x4
+	.4byte	$LCFI2-$LCFI1
+	.byte	0x5
+	.byte	0x40
+	.byte	0x2
+	.byte	0x4
+	.4byte	$LCFI3-$LCFI2
+	.byte	0x91
+	.byte	0x4
+	.align	2
+$LEFDE1:
+	.4byte	0x0
+	.align	0

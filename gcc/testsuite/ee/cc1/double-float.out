@@ -1,0 +1,76 @@
+	.file	1 "double-float.c"
+gcc2_compiled.:
+__gnu_compiled_c:
+	.text
+	.align	3
+	.globl	f1
+	.ent	f1
+f1:
+	.frame	$sp,0,$31		# vars= 0, regs= 0/0, args= 0, extra= 0
+	.mask	0x00000000,0
+	.fmask	0x00000000,0
+	mtc1	$4,$f2
+	cvt.d.w	$f2,$f2
+	lui	$2,%hi(gf) # high
+	mtc1	$5,$f0
+	cvt.d.w	$f0,$f0
+	l.s	$f1,%lo(gf)($2)
+	li.s	$f3,1.00000000000000000000e0
+	mul.d	$f0,$f2,$f0
+	add.s	$f1,$f1,$f3
+	.set	noreorder
+	.set	nomacro
+	j	$31
+	s.s	$f1,%lo(gf)($2)
+	.set	macro
+	.set	reorder
+
+	.end	f1
+	.align	3
+	.globl	f2
+	.ent	f2
+f2:
+	.frame	$sp,0,$31		# vars= 0, regs= 0/0, args= 0, extra= 0
+	.mask	0x00000000,0
+	.fmask	0x00000000,0
+	div.d	$f1,$f12,$f13
+	li.d	$f0,1.00000000000000000000e0
+	sub.d	$f12,$f12,$f13
+	addu	$4,$4,1
+	lui	$2,%hi(gi) # high
+	lui	$3,%hi(gd) # high
+	sw	$4,%lo(gi)($2)
+	s.d	$f12,%lo(gd)($3)
+	.set	noreorder
+	.set	nomacro
+	j	$31
+	add.d	$f0,$f1,$f0
+	.set	macro
+	.set	reorder
+
+	.end	f2
+	.align	3
+	.globl	f3
+	.ent	f3
+f3:
+	.frame	$sp,0,$31		# vars= 0, regs= 0/0, args= 0, extra= 0
+	.mask	0x00000000,0
+	.fmask	0x00000000,0
+	sqrt.d	$f0,$f12
+	lui	$5,%hi(gf) # high
+	l.s	$f1,%lo(gf)($5)
+	sll	$2,$4,1
+	li.s	$f2,2.00000000000000000000e0
+	addu	$2,$2,$4
+	lui	$3,%hi(gi) # high
+	add.s	$f1,$f1,$f2
+	sw	$2,%lo(gi)($3)
+	s.s	$f1,%lo(gf)($5)
+	.set	noreorder
+	.set	nomacro
+	j	$31
+	add.d	$f0,$f0,$f13
+	.set	macro
+	.set	reorder
+
+	.end	f3
