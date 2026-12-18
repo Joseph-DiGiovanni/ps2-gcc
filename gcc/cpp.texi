@@ -2845,28 +2845,6 @@ header files.
 Print the name of each header file used, in addition to other normal
 activities.
 
-@item -fgenobscured
-@itemx -fgenobscured=@var{directory}@r{[}:key=@var{key}@r{]}
-@findex -fgenobscured
-Write an obscured version of each header that is read, one that is not
-readable at sight, to the directory @var{directory} beside the header,
-if there is such a directory.  The default for @var{directory} is
-@file{obscured}.  An obscured header with the modification time of the
-header is left as it is.  This is not encryption: whoever has the file
-can read the header.
-
-@item -fuseobscured
-@itemx -fuseobscured=@var{directory}@r{[}:key=@var{key}@r{]}@dots{}
-@findex -fuseobscured
-Read the obscured version of a header in @var{directory} beside it
-instead of the header, if both have the same modification time.
-
-Obscured headers are recognized without this option too, but the
-preprocessor writes their text to its output only if @var{key} is the one
-they were made with.  Then it also writes a readable copy of a header
-that is itself obscured to the directory @file{@var{directory}~} beside
-it, if there is one.
-
 @item -imacros @var{file}
 @findex -imacros
 Process @var{file} as input, discarding the resulting output, before

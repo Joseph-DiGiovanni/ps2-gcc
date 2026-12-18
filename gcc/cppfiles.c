@@ -26,7 +26,6 @@ Foundation, 59 Temple Place - Suite 330, Boston, MA 02111-1307, USA.
 #include "config.h"
 #include "system.h"
 #include "cpplib.h"
-#include "textio.h"
 
 /* The entry points to this file are: find_include_file, finclude,
    include_hash, append_include_chain, deps_output, and file_cleanup.
@@ -37,15 +36,17 @@ static struct include_hash *redundant_include_p
 					PROTO ((cpp_reader *,
 						struct include_hash *,
 						struct file_name_list *));
-static int open_header			PROTO ((cpp_reader *, char *));
 static struct file_name_map *read_name_map	PROTO ((cpp_reader *,
 							const char *));
 static char *read_filename_string	PROTO ((int, FILE *));
 static char *remap_filename 		PROTO ((cpp_reader *, char *,
 						struct file_name_list *));
-static long safe_read			PROTO ((int, char *, int));
-static void simplify_pathname		PROTO ((char *));
+static long read_and_prescan		PROTO ((cpp_reader *, cpp_buffer *,
+						int, size_t));
 static struct file_name_list *actual_directory PROTO ((cpp_reader *, char *));
+
+static void initialize_input_buffer	PROTO ((cpp_reader *, int,
+						struct stat *));
 
 #if 0
 static void hack_vms_include_specification PROTO ((char *));
@@ -55,70 +56,12 @@ static void hack_vms_include_specification PROTO ((char *));
    VMS has non-numeric inodes. */
 #ifdef VMS
 #define INO_T_EQ(a, b) (!bcmp((char *) &(a), (char *) &(b), sizeof (a)))
-#elif (defined _WIN32 && !defined CYGWIN) || defined __MSDOS__ || defined WIN32_COMPAT
+#elif (defined _WIN32 && !defined CYGWIN && ! defined (_UWIN)) \
+       || defined __MSDOS__
 #define INO_T_EQ(a, b) 0
 #else
 #define INO_T_EQ(a, b) ((a) == (b))
 #endif
-
-/* Append an entry for dir DIR to list LIST, simplifying it if
-   possible.  SYS says whether this is a system include directory.
-   *** DIR is modified in place.  It must be writable and permanently
-   allocated. LIST is a pointer to the head pointer, because we actually
-   *prepend* the dir, and reverse the list later (in merge_include_chains). */
-void
-append_include_chain (pfile, list, dir, sysp)
-     cpp_reader *pfile;
-     struct file_name_list **list;
-     const char *dir;
-     int sysp;
-{
-  struct file_name_list *new;
-  struct stat st;
-  unsigned int len;
-  char * newdir = xstrdup (dir);
-
-  simplify_pathname (newdir);
-
-#if (defined _WIN32 && !defined CYGWIN) || defined WIN32_COMPAT
-  /* stat in the Microsoft C library does not find a directory whose
-     name ends in a slash, unless it is a root directory.  The stat of
-     other libraries may.  */
-  len = strlen (newdir);
-  if (len > 1 && (newdir[len - 1] == '/' || newdir[len - 1] == '\\')
-      && ! (len == 3 && newdir[1] == ':'))
-    return;
-#endif
-
-  if (stat (newdir, &st))
-    {
-      /* Dirs that don't exist are silently ignored. */
-      if (errno != ENOENT)
-	cpp_perror_with_name (pfile, newdir);
-      return;
-    }
-
-  if (!S_ISDIR (st.st_mode))
-    {
-      cpp_message (pfile, 1, "%s: %s: Not a directory", progname, newdir);
-      return;
-    }
-
-  len = strlen(newdir);
-  if (len > pfile->max_include_len)
-    pfile->max_include_len = len;
-  
-  new = (struct file_name_list *)xmalloc (sizeof (struct file_name_list));
-  new->name = newdir;
-  new->nlen = len;
-  new->next = *list;
-  new->ino  = st.st_ino;
-  new->dev  = st.st_dev;
-  new->sysp = sysp;
-  new->name_map = NULL;
-
-  *list = new;
-}
 
 /* Merge the four include chains together in the order quote, bracket,
    system, after.  Remove duplicate dirs (as determined by
@@ -133,51 +76,19 @@ void
 merge_include_chains (opts)
      struct cpp_options *opts;
 {
-  struct file_name_list *prev, *next, *cur, *other;
+  struct file_name_list *prev, *cur, *other;
   struct file_name_list *quote, *brack, *systm, *after;
   struct file_name_list *qtail, *btail, *stail, *atail;
 
-  qtail = opts->quote_include;
-  btail = opts->bracket_include;
-  stail = opts->system_include;
-  atail = opts->after_include;
+  qtail = opts->pending->quote_tail;
+  btail = opts->pending->brack_tail;
+  stail = opts->pending->systm_tail;
+  atail = opts->pending->after_tail;
 
-  /* Nreverse the four lists. */
-  prev = 0;
-  for (cur = qtail; cur; cur = next)
-    {
-      next = cur->next;
-      cur->next = prev;
-      prev = cur;
-    }
-  quote = prev;
-
-  prev = 0;
-  for (cur = btail; cur; cur = next)
-    {
-      next = cur->next;
-      cur->next = prev;
-      prev = cur;
-    }
-  brack = prev;
-
-  prev = 0;
-  for (cur = stail; cur; cur = next)
-    {
-      next = cur->next;
-      cur->next = prev;
-      prev = cur;
-    }
-  systm = prev;
-
-  prev = 0;
-  for (cur = atail; cur; cur = next)
-    {
-      next = cur->next;
-      cur->next = prev;
-      prev = cur;
-    }
-  after = prev;
+  quote = opts->pending->quote_head;
+  brack = opts->pending->brack_head;
+  systm = opts->pending->systm_head;
+  after = opts->pending->after_head;
 
   /* Paste together bracket, system, and after include chains. */
   if (stail)
@@ -199,14 +110,20 @@ merge_include_chains (opts)
      then we may lose directories from the <> search path that should
      be there; consider -Ifoo -Ibar -I- -Ifoo -Iquux. It is however
      safe to treat -Ibar -Ifoo -I- -Ifoo -Iquux as if written
-     -Ibar -I- -Ifoo -Iquux. */
+     -Ibar -I- -Ifoo -Iquux.
 
-  for (cur = quote; cur; cur = cur->next)
+     Note that this algorithm is quadratic in the number of -I switches,
+     which is acceptable since there aren't usually that many of them.  */
+
+  for (cur = quote, prev = NULL; cur; cur = cur->next)
     {
       for (other = quote; other != cur; other = other->next)
         if (INO_T_EQ (cur->ino, other->ino)
 	    && cur->dev == other->dev)
           {
+	    if (opts->verbose)
+	      cpp_notice ("ignoring duplicate directory `%s'\n", cur->name);
+
 	    prev->next = cur->next;
 	    free (cur->name);
 	    free (cur);
@@ -223,6 +140,9 @@ merge_include_chains (opts)
         if (INO_T_EQ (cur->ino, other->ino)
 	    && cur->dev == other->dev)
           {
+	    if (opts->verbose)
+	      cpp_notice ("ignoring duplicate directory `%s'\n", cur->name);
+
 	    prev->next = cur->next;
 	    free (cur->name);
 	    free (cur);
@@ -238,6 +158,10 @@ merge_include_chains (opts)
         {
 	  if (quote == qtail)
 	    {
+	      if (opts->verbose)
+		cpp_notice ("ignoring duplicate directory `%s'\n",
+			    quote->name);
+
 	      free (quote->name);
 	      free (quote);
 	      quote = brack;
@@ -248,6 +172,10 @@ merge_include_chains (opts)
 	      while (cur->next != qtail)
 		  cur = cur->next;
 	      cur->next = brack;
+	      if (opts->verbose)
+		cpp_notice ("ignoring duplicate directory `%s'\n",
+			    qtail->name);
+
 	      free (qtail->name);
 	      free (qtail);
 	    }
@@ -260,8 +188,6 @@ merge_include_chains (opts)
 
   opts->quote_include = quote;
   opts->bracket_include = brack;
-  opts->system_include = NULL;
-  opts->after_include = NULL;
 }
 
 /* Look up or add an entry to the table of all includes.  This table
@@ -370,22 +296,6 @@ file_cleanup (pbuf, pfile)
   return 0;
 }
 
-/* Open the header NAME, or the obscured header to read instead.  */
-
-static int
-open_header (pfile, name)
-     cpp_reader *pfile;
-     char *name;
-{
-  char *obscured = find_obscured (pfile, name);
-  int fd = text_open (obscured ? obscured : name);
-
-  if (obscured)
-    free (obscured);
-  pfile->reading_obscured = obscured != 0 && fd >= 0;
-  return fd;
-}
-
 /* Search for include file FNAME in the include chain starting at
    SEARCH_START.  Return -2 if this file doesn't need to be included
    (because it was included already and it's marked idempotent),
@@ -418,7 +328,7 @@ find_include_file (pfile, fname, search_start, ihash, before)
       if (jh == (struct include_hash *)-1)
 	return -2;
       else
-	return open_header (pfile, jh->name);
+	return open (jh->name, O_RDONLY, 0666);
     }
 
   if (ih->foundhere)
@@ -448,7 +358,7 @@ find_include_file (pfile, fname, search_start, ihash, before)
     {
       ih->foundhere = ABSOLUTE_PATH;
       ih->name = ih->nshort;
-      return open_header (pfile, ih->name);
+      return open (ih->name, O_RDONLY, 0666);
     }
 
   /* Search directory path, trying to open the file. */
@@ -464,8 +374,8 @@ find_include_file (pfile, fname, search_start, ihash, before)
       simplify_pathname (name);
       if (CPP_OPTIONS (pfile)->remap)
 	name = remap_filename (pfile, name, l);
-      
-      f = open_header (pfile, name);
+
+      f = open (name, O_RDONLY|O_NONBLOCK|O_NOCTTY, 0666);
 #ifdef EACCES
       if (f == -1 && errno == EACCES)
 	{
@@ -701,113 +611,106 @@ finclude (pfile, fd, ihash)
 {
   struct stat st;
   size_t st_size;
-  long i, length;
+  long length;
   cpp_buffer *fp;
-  int obscured;
 
   if (fstat (fd, &st) < 0)
     goto perror_fail;
-  
+  if (fcntl (fd, F_SETFL, 0) == -1)  /* turn off nonblocking mode */
+    goto perror_fail;
+
   fp = CPP_BUFFER (pfile);
-  fp->nominal_fname = fp->fname = ihash->name;
+
+  /* If fd points to a plain file, we know how big it is, so we can
+     allocate the buffer all at once.  If fd is a pipe or terminal, we
+     can't.  Most C source files are 4k or less, so we guess that.  If
+     fd is something weird, like a block device or a directory, we
+     don't want to read it at all.
+
+     Unfortunately, different systems use different st.st_mode values
+     for pipes: some have S_ISFIFO, some S_ISSOCK, some are buggy and
+     zero the entire struct stat except a couple fields.  Hence the
+     mess below.
+
+     In all cases, read_and_prescan will resize the buffer if it
+     turns out there's more data than we thought.  */
+
+  if (S_ISREG (st.st_mode))
+    {
+      /* off_t might have a wider range than size_t - in other words,
+	 the max size of a file might be bigger than the address
+	 space.  We can't handle a file that large.  (Anyone with
+         a single source file bigger than 4GB needs to rethink
+	 their coding style.)  */
+      st_size = (size_t) st.st_size;
+      if ((unsigned HOST_WIDEST_INT) st_size
+	  != (unsigned HOST_WIDEST_INT) st.st_size)
+	{
+	  cpp_error (pfile, "file `%s' is too large", ihash->name);
+	  goto fail;
+	}
+    }
+  else if (S_ISFIFO (st.st_mode) || S_ISSOCK (st.st_mode)
+	   /* Permit any kind of character device: the sensible ones are
+	      ttys and /dev/null, but weeding out the others is too hard.  */
+	   || S_ISCHR (st.st_mode)
+	   /* Some 4.x (x<4) derivatives have a bug that makes fstat() of a
+	      socket or pipe return a stat struct with most fields zeroed.  */
+	   || (st.st_mode == 0 && st.st_nlink == 0 && st.st_size == 0))
+    {
+      /* Cannot get its file size before reading.  4k is a decent
+         first guess. */
+      st_size = 4096;
+    }
+  else
+    {
+      cpp_error (pfile, "`%s' is not a file, pipe, or tty", ihash->name);
+      goto fail;
+    }
+
+  if (pfile->input_buffer == NULL)
+    initialize_input_buffer (pfile, fd, &st);
+
+  /* Read the file, converting end-of-line characters and trigraphs
+     (if enabled). */
   fp->ihash = ihash;
-  fp->system_header_p = (ihash->foundhere != ABSOLUTE_PATH
-			 && ihash->foundhere->sysp);
+  fp->nominal_fname = fp->fname = ihash->name;
+  length = read_and_prescan (pfile, fp, fd, st_size);
+  if (length < 0)
+    goto fail;
+  if (length == 0)
+    ihash->control_macro = "";  /* never re-include */
+
+  close (fd);
+  fp->rlimit = fp->alimit = fp->buf + length;
+  fp->cur = fp->buf;
+  if (ihash->foundhere != ABSOLUTE_PATH)
+      fp->system_header_p = ihash->foundhere->sysp;
   fp->lineno = 1;
   fp->colno = 1;
+  fp->line_base = fp->buf;
   fp->cleanup = file_cleanup;
 
   /* The ->actual_dir field is only used when ignore_srcdir is not in effect;
      see do_include */
   if (!CPP_OPTIONS (pfile)->ignore_srcdir)
     fp->actual_dir = actual_directory (pfile, fp->fname);
-	
-  if (S_ISREG (st.st_mode))
-    {
-      st_size = (size_t) st.st_size;
-      if (st_size != st.st_size || st_size + 2 < st_size)
-      {
-        cpp_error (pfile, "file `%s' too large", ihash->name);
-	goto fail;
-      }
-      fp->buf = (U_CHAR *) xmalloc (st_size + 2);
-      fp->alimit = fp->buf + st_size + 2;
-      fp->cur = fp->buf;
-      
-      /* Read the file contents, knowing that st_size is an upper bound
-	 on the number of bytes we can read.  */
-      length = safe_read (fd, fp->buf, st_size);
-      fp->rlimit = fp->buf + length;
-      if (length < 0)
-	  goto perror_fail;
-      length = text_convert_input (fp->buf, length);
-    }
-  else if (S_ISDIR (st.st_mode))
-    {
-      cpp_pop_buffer (pfile);
-      cpp_error (pfile, "directory `%s' specified in #include", ihash->name);
-      goto fail;
-    }
-  else
-    {
-      /* Cannot count its file size before reading.
-	 First read the entire file into heap and
-	 copy them into buffer on stack.  */
 
-      size_t bsize = 2000;
-
-      st_size = 0;
-      fp->buf = (U_CHAR *) xmalloc (bsize + 2);
-
-      for (;;)
-        {
-	  i = safe_read (fd, fp->buf + st_size, bsize - st_size);
-	  if (i < 0)
-	    goto perror_fail;
-	  st_size += i;
-	  if (st_size != bsize)
-	    break;	/* End of file */
-	  bsize *= 2;
-	  fp->buf = (U_CHAR *) xrealloc (fp->buf, bsize + 2);
-	}
-      fp->cur = fp->buf;
-      length = text_convert_input (fp->buf, st_size);
-    }
-
-  obscured = read_obscured (pfile, ihash->name, &fp->buf, &length);
-  pfile->reading_obscured = 0;
-  if (obscured)
-    {
-      fp->cur = fp->buf;
-      fp->alimit = fp->buf + length + 2;
-      if (obscured < 0)
-	fp->hidden = 1;
-    }
-
-  /* FIXME: Broken in presence of trigraphs (consider ??/<EOF>)
-     and doesn't warn about a missing newline. */
-  if ((length > 0 && fp->buf[length - 1] != '\n')
-      || (length > 1 && fp->buf[length - 2] == '\\'))
-    fp->buf[length++] = '\n';
-
-  fp->buf[length] = '\0';
-  fp->rlimit = fp->buf + length;
-
-  /* The headers, but not the main file, may be written obscured.  */
-  if (! obscured && CPP_PREV_BUFFER (fp) != CPP_NULL_BUFFER (pfile))
-    write_obscured (pfile, ihash->name, fp->buf, length);
-
-  close (fd);
   pfile->input_stack_listing_current = 0;
   return 1;
 
  perror_fail:
-  cpp_pop_buffer (pfile);
   cpp_error_from_errno (pfile, ihash->name);
  fail:
+  cpp_pop_buffer (pfile);
   close (fd);
   return 0;
 }
+
+/* Given a path FNAME, extract the directory component and place it
+   onto the actual_dirs list.  Return a pointer to the allocated
+   file_name_list structure.  These structures are used to implement
+   current-directory "" include searching. */
 
 static struct file_name_list *
 actual_directory (pfile, fname)
@@ -856,49 +759,388 @@ actual_directory (pfile, fname)
   x->nlen = dlen;
   x->next = CPP_OPTIONS (pfile)->quote_include;
   x->alloc = pfile->actual_dirs;
-  x->sysp = 0;
+  x->sysp = CPP_BUFFER (pfile)->system_header_p;
   x->name_map = NULL;
 
   pfile->actual_dirs = x;
   return x;
 }
 
-/* Read LEN bytes at PTR from descriptor DESC, for file FILENAME,
-   retrying if necessary.  If MAX_READ_LEN is defined, read at most
-   that bytes at a time.  Return a negative value if an error occurs,
-   otherwise return the actual number of bytes read,
-   which must be LEN unless end-of-file was reached.  */
+/* Determine the current line and column.  Used only by read_and_prescan. */
+static void
+find_position (start, limit, linep, colp)
+     U_CHAR *start;
+     U_CHAR *limit;
+     unsigned long *linep;
+     unsigned long *colp;
+{
+  unsigned long line = *linep, col = 0;
+  while (start < limit)
+    {
+      U_CHAR ch = *start++;
+      if (ch == '\n' || ch == '\r')
+	line++, col = 1;
+      else
+	col++;
+    }
+  *linep = line, *colp = col;
+}
+
+/* Read the entire contents of file DESC into buffer BUF.  LEN is how
+   much memory to allocate initially; more will be allocated if
+   necessary.  Convert end-of-line markers (\n, \r, \r\n, \n\r) to
+   canonical form (\n).  If enabled, convert and/or warn about
+   trigraphs.  Convert backslash-newline to a one-character escape
+   (\r) and remove it from "embarrassing" places (i.e. the middle of a
+   token).  If there is no newline at the end of the file, add one and
+   warn.  Returns -1 on failure, or the actual length of the data to
+   be scanned.
+
+   This function does a lot of work, and can be a serious performance
+   bottleneck.  It has been tuned heavily; make sure you understand it
+   before hacking.  The common case - no trigraphs, Unix style line
+   breaks, backslash-newline set off by whitespace, newline at EOF -
+   has been optimized at the expense of the others.  The performance
+   penalty for DOS style line breaks (\r\n) is about 15%.
+   
+   Warnings lose particularly heavily since we have to determine the
+   line number, which involves scanning from the beginning of the file
+   or from the last warning.  The penalty for the absence of a newline
+   at the end of reload1.c is about 60%.  (reload1.c is 329k.)
+
+   If your file has more than one kind of end-of-line marker, you
+   will get messed-up line numbering.  */
+
+/* Table of characters that can't be handled in the inner loop.
+   Keep these contiguous to optimize the performance of the code generated
+   for the switch that uses them.  */
+#define SPECCASE_EMPTY     0
+#define SPECCASE_NUL       1
+#define SPECCASE_CR        2
+#define SPECCASE_BACKSLASH 3
+#define SPECCASE_QUESTION  4
 
 static long
-safe_read (desc, ptr, len)
+read_and_prescan (pfile, fp, desc, len)
+     cpp_reader *pfile;
+     cpp_buffer *fp;
      int desc;
-     char *ptr;
-     int len;
+     size_t len;
 {
-  int left, rcount, nchars;
+  U_CHAR *buf = (U_CHAR *) xmalloc (len);
+  U_CHAR *ip, *op, *line_base;
+  U_CHAR *ibase;
+  U_CHAR *speccase = pfile->input_speccase;
+  unsigned long line;
+  unsigned int deferred_newlines;
+  int count;
+  size_t offset;
 
-  left = len;
-  while (left > 0) {
-    rcount = left;
-#ifdef MAX_READ_LEN
-    if (rcount > MAX_READ_LEN)
-      rcount = MAX_READ_LEN;
+  offset = 0;
+  op = buf;
+  line_base = buf;
+  line = 1;
+  ibase = pfile->input_buffer + 2;
+  deferred_newlines = 0;
+
+  for (;;)
+    {
+    read_next:
+
+      count = read (desc, pfile->input_buffer + 2, pfile->input_buffer_len);
+      if (count < 0)
+	goto error;
+      else if (count == 0)
+	break;
+
+      offset += count;
+      ip = ibase;
+      ibase = pfile->input_buffer + 2;
+      ibase[count] = ibase[count+1] = '\0';
+
+      if (offset > len)
+	{
+	  size_t delta_op;
+	  size_t delta_line_base;
+	  len *= 2;
+	  if (offset > len)
+	    /* len overflowed.
+	       This could happen if the file is larger than half the
+	       maximum address space of the machine. */
+	    goto too_big;
+
+	  delta_op = op - buf;
+	  delta_line_base = line_base - buf;
+	  buf = (U_CHAR *) xrealloc (buf, len);
+	  op = buf + delta_op;
+	  line_base = buf + delta_line_base;
+	}
+
+      for (;;)
+	{
+	  unsigned int span = 0;
+
+	  /* Deal with \-newline in the middle of a token. */
+	  if (deferred_newlines)
+	    {
+	      while (speccase[ip[span]] == SPECCASE_EMPTY
+		     && ip[span] != '\n'
+		     && ip[span] != '\t'
+		     && ip[span] != ' ')
+		span++;
+	      memcpy (op, ip, span);
+	      op += span;
+	      ip += span;
+	      if (*ip == '\n' || *ip == '\t'
+		  || *ip == ' ' || *ip == ' ')
+		while (deferred_newlines)
+		  deferred_newlines--, *op++ = '\r';
+	      span = 0;
+	    }
+
+	  /* Copy as much as we can without special treatment. */
+	  while (speccase[ip[span]] == SPECCASE_EMPTY) span++;
+	  memcpy (op, ip, span);
+	  op += span;
+	  ip += span;
+
+	  switch (speccase[*ip++])
+	    {
+	    case SPECCASE_NUL:  /* \0 */
+	      ibase[-1] = op[-1];
+	      goto read_next;
+
+	    case SPECCASE_CR:  /* \r */
+	      if (*ip == '\n')
+		ip++;
+	      else if (*ip == '\0')
+		{
+		  *--ibase = '\r';
+		  goto read_next;
+		}
+	      else if (ip[-2] == '\n')
+		continue;
+	      *op++ = '\n';
+	      break;
+
+	    case SPECCASE_BACKSLASH:  /* \ */
+	    backslash:
+	    {
+	      /* If we're at the end of the intermediate buffer,
+		 we have to shift the backslash down to the start
+		 and come back next pass. */
+	      if (*ip == '\0')
+		{
+		  *--ibase = '\\';
+		  goto read_next;
+		}
+	      else if (*ip == '\n')
+		{
+		  ip++;
+		  if (*ip == '\r') ip++;
+		  if (*ip == '\n' || *ip == '\t' || *ip == ' ')
+		    *op++ = '\r';
+		  else if (op[-1] == '\t' || op[-1] == ' '
+			   || op[-1] == '\r' || op[-1] == '\n')
+		    *op++ = '\r';
+		  else
+		    deferred_newlines++;
+		  line++;
+		  line_base = op;
+		}
+	      else if (*ip == '\r')
+		{
+		  ip++;
+		  if (*ip == '\n') ip++;
+		  else if (*ip == '\0')
+		    {
+		      *--ibase = '\r';
+		      *--ibase = '\\';
+		      goto read_next;
+		    }
+		  else if (*ip == '\r' || *ip == '\t' || *ip == ' ')
+		    *op++ = '\r';
+		  else
+		    deferred_newlines++;
+		  line++;
+		  line_base = op;
+		}
+	      else
+		*op++ = '\\';
+	    }
+	    break;
+
+	    case SPECCASE_QUESTION: /* ? */
+	      {
+		unsigned int d;
+		/* If we're at the end of the intermediate buffer,
+		   we have to shift the ?'s down to the start and
+		   come back next pass. */
+		d = ip[0];
+		if (d == '\0')
+		  {
+		    *--ibase = '?';
+		    goto read_next;
+		  }
+		if (d != '?')
+		  {
+		    *op++ = '?';
+		    break;
+		  }
+		d = ip[1];
+		if (d == '\0')
+		  {
+		    *--ibase = '?';
+		    *--ibase = '?';
+		    goto read_next;
+		  }
+		if (!trigraph_table[d])
+		  {
+		    *op++ = '?';
+		    break;
+		  }
+
+		if (CPP_OPTIONS (pfile)->warn_trigraphs)
+		  {
+		    unsigned long col;
+		    find_position (line_base, op, &line, &col);
+		    line_base = op - col;
+		    cpp_warning_with_line (pfile, line, col,
+					   "trigraph ??%c encountered", d);
+		  }
+		if (CPP_OPTIONS (pfile)->trigraphs)
+		  {
+		    if (trigraph_table[d] == '\\')
+		      goto backslash;
+		    else
+		      *op++ = trigraph_table[d];
+		  }
+		else
+		  {
+		    *op++ = '?';
+		    *op++ = '?';
+		    *op++ = d;
+		  }
+		ip += 2;
+	      }
+	    }
+	}
+    }
+
+  if (offset == 0)
+    return 0;
+
+  /* Deal with pushed-back chars at true EOF.
+     This may be any of:  ?? ? \ \r \n \\r \\n.
+     \r must become \n, \\r or \\n must become \r.
+     We know we have space already. */
+  if (ibase == pfile->input_buffer)
+    {
+      if (*ibase == '?')
+	{
+	  *op++ = '?';
+	  *op++ = '?';
+	}
+      else
+	*op++ = '\r';
+    }
+  else if (ibase == pfile->input_buffer + 1)
+    {
+      if (*ibase == '\r')
+	*op++ = '\n';
+      else
+	*op++ = *ibase;
+    }
+
+  if (op[-1] != '\n')
+    {
+      unsigned long col;
+      find_position (line_base, op, &line, &col);
+      cpp_warning_with_line (pfile, line, col, "no newline at end of file\n");
+      if (offset + 1 > len)
+	{
+	  len += 1;
+	  if (offset + 1 > len)
+	    goto too_big;
+	  buf = (U_CHAR *) xrealloc (buf, len);
+	  op = buf + offset;
+	}
+      *op++ = '\n';
+    }
+
+  fp->buf = ((len - offset < 20) ? buf : (U_CHAR *)xrealloc (buf, op - buf));
+  return op - buf;
+
+ too_big:
+  cpp_error (pfile, "file is too large (>%lu bytes)\n", (unsigned long)offset);
+  free (buf);
+  return -1;
+
+ error:
+  cpp_error_from_errno (pfile, fp->fname);
+  free (buf);
+  return -1;
+}
+
+/* Initialize the `input_buffer' and `input_speccase' tables.
+   These are only used by read_and_prescan, but they're large and
+   somewhat expensive to set up, so we want them allocated once for
+   the duration of the cpp run.  */
+
+static void
+initialize_input_buffer (pfile, fd, st)
+     cpp_reader *pfile;
+     int fd;
+     struct stat *st;
+{
+  long pipe_buf;
+  U_CHAR *tmp;
+
+  /* Table of characters that cannot be handled by the
+     read_and_prescan inner loop.  The number of non-EMPTY entries
+     should be as small as humanly possible.  */
+
+  tmp = xmalloc (1 << CHAR_BIT);
+  memset (tmp, SPECCASE_EMPTY, 1 << CHAR_BIT);
+  tmp['\0'] = SPECCASE_NUL;
+  tmp['\r'] = SPECCASE_CR;
+  tmp['\\'] = SPECCASE_BACKSLASH;
+  if (CPP_OPTIONS (pfile)->trigraphs || CPP_OPTIONS (pfile)->warn_trigraphs)
+    tmp['?'] = SPECCASE_QUESTION;
+
+  pfile->input_speccase = tmp;
+
+  /* Determine the appropriate size for the input buffer.  Normal C
+     source files are smaller than eight K.  If we are reading a pipe,
+     we want to make sure the input buffer is bigger than the kernel's
+     pipe buffer.  */
+  pipe_buf = -1;
+
+  if (! S_ISREG (st->st_mode))
+    {
+#ifdef _PC_PIPE_BUF
+      pipe_buf = fpathconf (fd, _PC_PIPE_BUF);
 #endif
-    nchars = read (desc, ptr, rcount);
-    if (nchars < 0)
-      {
-#ifdef EINTR
-	if (errno == EINTR)
-	  continue;
+      if (pipe_buf == -1)
+	{
+#ifdef PIPE_BUF
+	  pipe_buf = PIPE_BUF;
+#else
+	  pipe_buf = 8192;
 #endif
-	return nchars;
-      }
-    if (nchars == 0)
-      break;
-    ptr += nchars;
-    left -= nchars;
-  }
-  return len - left;
+	}
+    }
+
+  if (pipe_buf < 8192)
+    pipe_buf = 8192;
+  /* PIPE_BUF bytes of buffer proper, 2 to detect running off the end
+     without address arithmetic all the time, and 2 for pushback in
+     the case there's a potential trigraph or end-of-line digraph at
+     the end of a block. */
+
+  tmp = xmalloc (pipe_buf + 2 + 2);
+  pfile->input_buffer = tmp;
+  pfile->input_buffer_len = pipe_buf;
 }
 
 /* Add output to `deps_buffer' for the -M switch.
@@ -926,11 +1168,11 @@ deps_output (pfile, string, spacer)
   if (pfile->deps_column > 0
       && (pfile->deps_column + size) > MAX_OUTPUT_COLUMNS)
     {
-      cr = 1;
+      cr = 5;
       pfile->deps_column = 0;
     }
 
-  if (pfile->deps_size + size + 13 > pfile->deps_allocated_size)
+  if (pfile->deps_size + size + cr + 8 > pfile->deps_allocated_size)
     {
       pfile->deps_allocated_size = (pfile->deps_size + size + 50) * 2;
       pfile->deps_buffer = (char *) xrealloc (pfile->deps_buffer,
@@ -967,7 +1209,7 @@ deps_output (pfile, string, spacer)
    Guarantees no trailing slashes. All transforms reduce the length
    of the string.
  */
-static void
+void
 simplify_pathname (path)
     char *path;
 {
@@ -975,7 +1217,7 @@ simplify_pathname (path)
     char *base;
     int absolute = 0;
 
-#if defined _WIN32 || defined __MSDOS__ || defined WIN32_COMPAT
+#if defined (HAVE_DOS_BASED_FILE_SYSTEM)
     /* Convert all backslashes to slashes. */
     for (from = path; *from; from++)
 	if (*from == '\\') *from = '/';

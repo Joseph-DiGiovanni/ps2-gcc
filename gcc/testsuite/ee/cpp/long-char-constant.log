@@ -1,0 +1,3 @@
+long-char-constant.c:2: warning: multi-character character constant
+long-char-constant.c:5: character constant too long
+exit 33

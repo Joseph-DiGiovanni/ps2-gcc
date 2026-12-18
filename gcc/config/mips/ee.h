@@ -19,6 +19,10 @@ along with GNU CC; see the file COPYING.  If not, write to
 the Free Software Foundation, 59 Temple Place - Suite 330,
 Boston, MA 02111-1307, USA.  */
 
+/* cpp does not know #sccs: like any unknown directive it is passed
+   through.  */
+#undef SCCS_DIRECTIVE
+
 /* What `-version' lists as enabled without options: -mlong64
    -msplit-addresses -mgas -mfp64 -mgp64 -msingle-float -m5900.  */
 #undef TARGET_DEFAULT

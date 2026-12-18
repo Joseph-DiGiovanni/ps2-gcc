@@ -33,6 +33,7 @@ typedef unsigned char U_CHAR;
 #include "pcp.h"
 #include "intl.h"
 #include "prefix.h"
+#include "textio.h"
 
 #ifdef MULTIBYTE_CHARS
 #include "mbchar.h"
@@ -48,11 +49,23 @@ typedef unsigned char U_CHAR;
 #endif
 
 /* By default, colon separates directories in a path.  */
+#ifdef WIN32_COMPAT
+#undef PATH_SEPARATOR
+#define PATH_SEPARATOR ';'
+#endif
 #ifndef PATH_SEPARATOR
 # define PATH_SEPARATOR ':'
 #endif
 
-/* By default, a slash separates directory names.  */
+/* By default, a slash separates directory names.  On Win32
+   and with WIN32_COMPAT a backslash separates them as well, and a slash
+   is written.  */
+#if defined (_WIN32) || defined (WIN32_COMPAT)
+#undef DIR_SEPARATOR
+#define DIR_SEPARATOR '/'
+#undef DIR_SEPARATOR_2
+#define DIR_SEPARATOR_2 '\\'
+#endif
 #ifndef DIR_SEPARATOR
 # define DIR_SEPARATOR '/'
 #endif
@@ -83,9 +96,10 @@ static int hack_vms_include_specification ();
 #define INCLUDE_LEN_FUDGE 12	/* leave room for VMS syntax conversion */
 #endif /* VMS */
 
-/* Windows does not natively support inodes, and neither does MSDOS.  */
+/* Windows does not natively support inodes, and neither does MSDOS.
+   With WIN32_COMPAT, never take two names for one file either.  */
 #if (defined (_WIN32) && ! defined (__CYGWIN__) && ! defined (_UWIN)) \
-  || defined (__MSDOS__)
+  || defined (__MSDOS__) || defined (WIN32_COMPAT)
 #define INO_T_EQ(a, b) 0
 #endif
 
@@ -272,6 +286,13 @@ static int no_output;
 
 /* Nonzero means we should look for header.gcc files that remap file names.  */
 static int remap;
+
+/* Nonzero means print the position of a message as `FILE(LINE) : ', the
+   form Microsoft's Developer Studio reads, instead of `FILE:LINE: '.  */
+static int devstudio_format;
+
+/* The format of the line number in a message's position.  */
+#define LINE_FORMAT (devstudio_format ? "(%d) : " : ":%d: ")
 
 /* Nonzero means this file was included with a -imacros or -include
    command line and should not be recorded as an include file.  */
@@ -874,7 +895,7 @@ static int deps_column;
 static int ignore_srcdir;
 
 static int safe_read PROTO((int, char *, int));
-static void safe_write PROTO((int, char *, int));
+static void write_stdout PROTO((char *, int));
 static void eprint_string PROTO((const char *, size_t));
 
 int main PROTO((int, char **));
@@ -1058,36 +1079,15 @@ safe_read (desc, ptr, len)
   return len - left;
 }
 
-/* Write LEN bytes at PTR to descriptor DESC,
-   retrying if necessary, and treating any real error as fatal.
-   If MAX_WRITE_LEN is defined, write at most that many bytes at a time.  */
+/* Write LEN bytes at PTR to the output, a text-mode stream.  */
 
 static void
-safe_write (desc, ptr, len)
-     int desc;
+write_stdout (ptr, len)
      char *ptr;
      int len;
 {
-  int wcount, written;
-
-  while (len > 0) {
-    wcount = len;
-#ifdef MAX_WRITE_LEN
-    if (wcount > MAX_WRITE_LEN)
-      wcount = MAX_WRITE_LEN;
-#endif
-    written = write (desc, ptr, wcount);
-    if (written < 0)
-      {
-#ifdef EINTR
-	if (errno == EINTR)
-	  continue;
-#endif
-	pfatal_with_name (out_fname);
-      }
-    ptr += written;
-    len -= written;
-  }
+  if (fwrite (ptr, 1, len, stdout) != len)
+    pfatal_with_name (out_fname);
 }
 
 /* Print a string to stderr, with extra handling in case it contains
@@ -1185,6 +1185,7 @@ print_help ()
   printf ("  -P                        Do not generate #line directives\n");
   printf ("  -$                        Do not include '$' in identifiers\n");
   printf ("  -remap                    Remap file names when including files.\n");
+  printf ("  -fdevstudio               Issue errors and warnings in MS dev studio format.\n");
   printf ("  -h or --help              Display this information\n");
 }
 
@@ -1251,7 +1252,8 @@ main (argc, argv)
   (void) bindtextdomain (PACKAGE, localedir);
   (void) textdomain (PACKAGE);
 
-  progname = base_name (argv[0]);
+  text_stdio ();
+  progname = text_progname (base_name (argv[0]));
 
 #ifdef VMS
   {
@@ -1442,7 +1444,7 @@ main (argc, argv)
 	  pcp_fname = argv[++i];
 	  pcp_outfile
 	    = ((pcp_fname[0] != '-' || pcp_fname[1] != '\0')
-	       ? fopen (pcp_fname, "w")
+	       ? text_fopen (pcp_fname, "w")
 	       : stdout);
 	  if (pcp_outfile == 0)
 	    pfatal_with_name (pcp_fname);
@@ -1537,6 +1539,8 @@ main (argc, argv)
 	  user_label_prefix = "_";
 	else if (!strcmp (argv[i], "-fno-leading-underscore"))
 	  user_label_prefix = "";
+	else if (!strcmp (argv[i], "-fdevstudio"))
+	  devstudio_format = 1;
 	break;
 
       case 'M':
@@ -1739,15 +1743,17 @@ main (argc, argv)
     }
   }
 
-  /* Add dirs from CPATH after dirs from -I.  */
+  /* Add dirs from CPATH after dirs from -I, but not on Win32.  */
   /* There seems to be confusion about what CPATH should do,
      so for the moment it is not documented.  */
   /* Some people say that CPATH should replace the standard include dirs,
      but that seems pointless: it comes before them, so it overrides them
      anyway.  */
+#if ! (defined (_WIN32) || defined (WIN32_COMPAT))
   GET_ENV_PATH_LIST (cp, "CPATH");
   if (cp && ! no_standard_includes)
     path_include (cp);
+#endif
 
   /* Initialize output buffer */
 
@@ -2059,7 +2065,7 @@ main (argc, argv)
   if (in_fname == NULL || *in_fname == 0) {
     in_fname = "";
     f = 0;
-  } else if ((f = open (in_fname, O_RDONLY, 0666)) < 0)
+  } else if ((f = text_open (in_fname)) < 0)
     goto perror;
 
   if (fstat (f, &st) != 0)
@@ -2102,6 +2108,7 @@ main (argc, argv)
     fp->length = safe_read (f, (char *) fp->buf, s);
     if (fp->length < 0) goto perror;
   }
+  fp->length = text_convert_input ((char *) fp->buf, fp->length);
   fp->bufp = fp->buf;
   fp->if_stack = if_stack;
 
@@ -2124,7 +2131,7 @@ main (argc, argv)
 
   if (!out_fname || !strcmp (out_fname, ""))
     out_fname = "stdout";
-  else if (! freopen (out_fname, "w", stdout))
+  else if (! text_reopen_stdout (out_fname))
     pfatal_with_name (out_fname);
 
   output_line_directive (fp, &outbuf, 0, same_file);
@@ -2166,7 +2173,7 @@ main (argc, argv)
   if (print_deps) {
     /* Don't actually write the deps file if compilation has failed.  */
     if (errors == 0) {
-      if (deps_file && ! (deps_stream = fopen (deps_file, deps_mode)))
+      if (deps_file && ! (deps_stream = text_fopen (deps_file, deps_mode)))
 	pfatal_with_name (deps_file);
       fputs (deps_buffer, deps_stream);
       putc ('\n', deps_stream);
@@ -4785,6 +4792,9 @@ base_name (fname)
 #ifdef DIR_SEPARATOR
   if ((p = rindex (s, DIR_SEPARATOR))) s = p + 1;
 #endif
+#ifdef DIR_SEPARATOR_2
+  if ((p = rindex (s, DIR_SEPARATOR_2))) s = p + 1;
+#endif
   return s;
 }
 
@@ -5072,10 +5082,13 @@ open_include_file (filename, searchptr, importing, pinc)
       || ! inc->control_macro
       || (inc->control_macro[0] && ! lookup (inc->control_macro, -1, -1))) {
 
-    fd = open (fname, O_RDONLY, 0);
+    fd = text_open (fname);
 
     if (fd < 0)
       {
+#if (defined _WIN32 && !defined CYGWIN) || defined WIN32_COMPAT
+	struct stat st;
+#endif
 #ifdef VMS
 	/* if #include <dir/file> fails, try again with hacked spec.  */
 	if (!hack_vms_include_specification (fname, 0))
@@ -5083,7 +5096,13 @@ open_include_file (filename, searchptr, importing, pinc)
 	fd = open (fname, O_RDONLY, 0);
 	if (fd < 0)
 #endif
-	  return fd;
+#if (defined _WIN32 && !defined CYGWIN) || defined WIN32_COMPAT
+	/* Win32 denies the access to a directory; go on with the search as
+	   if it did not exist.  */
+	if (errno == EACCES && stat (fname, &st) == 0 && S_ISDIR (st.st_mode))
+	  errno = ENOENT;
+#endif
+	return fd;
       }
 
     if (!inc) {
@@ -5268,6 +5287,7 @@ finclude (f, inc, op, system_header_p, dirptr)
     fp->bufp = fp->buf;
     fp->length = st_size;
   }
+  fp->length = text_convert_input ((char *) fp->buf, fp->length);
 
   if ((fp->length > 0 && fp->buf[fp->length - 1] != '\n')
       /* Backslash-newline at end is not good enough.  */
@@ -5612,9 +5632,8 @@ write_output ()
 			      (char *) next_string->filename,
 			      strlen ((char *) next_string->filename)),
 		"\n");
-	safe_write (fileno (stdout), line_directive, strlen (line_directive));
-	safe_write (fileno (stdout),
-		    (char *) next_string->contents, next_string->len);
+	write_stdout (line_directive, strlen (line_directive));
+	write_stdout ((char *) next_string->contents, next_string->len);
       }	      
       next_string = next_string->chain;
     }
@@ -5624,7 +5643,7 @@ write_output ()
 		- (cur_buf_loc - outbuf.buf))
 	     : outbuf.bufp - cur_buf_loc);
       
-      safe_write (fileno (stdout), (char *) cur_buf_loc, len);
+      write_stdout ((char *) cur_buf_loc, len);
       cur_buf_loc += len;
     }
   }
@@ -6819,7 +6838,7 @@ do_line (buf, limit, op, keyword)
   /* The Newline at the end of this line remains to be processed.
      To put the next line at the specified line number,
      we must store a line number now that is one less.  */
-  new_lineno = atoi ((char *) bp) - 1;
+  new_lineno = text_atoi ((char *) bp) - 1;
 
   /* NEW_LINENO is one less than the actual line number here.  */
   if (pedantic && new_lineno < 0)
@@ -9331,7 +9350,7 @@ verror (msgid, args)
 
   if (ip != NULL) {
     eprint_string (ip->nominal_fname, ip->nominal_fname_len);
-    fprintf (stderr, ":%d: ", ip->lineno);
+    fprintf (stderr, LINE_FORMAT, ip->lineno);
   }
   vnotice (msgid, args);
   fprintf (stderr, "\n");
@@ -9358,7 +9377,7 @@ error_from_errno (name)
 
   if (ip != NULL) {
     eprint_string (ip->nominal_fname, ip->nominal_fname_len);
-    fprintf (stderr, ":%d: ", ip->lineno);
+    fprintf (stderr, LINE_FORMAT, ip->lineno);
   }
 
   fprintf (stderr, "%s: %s\n", name, my_strerror (e));
@@ -9410,7 +9429,7 @@ vwarning (msgid, args)
 
   if (ip != NULL) {
     eprint_string (ip->nominal_fname, ip->nominal_fname_len);
-    fprintf (stderr, ":%d: ", ip->lineno);
+    fprintf (stderr, LINE_FORMAT, ip->lineno);
   }
   notice ("warning: ");
   vnotice (msgid, args);
@@ -9457,7 +9476,7 @@ verror_with_line (line, msgid, args)
 
   if (ip != NULL) {
     eprint_string (ip->nominal_fname, ip->nominal_fname_len);
-    fprintf (stderr, ":%d: ", line);
+    fprintf (stderr, LINE_FORMAT, line);
   }
   vnotice (msgid, args);
   fprintf (stderr, "\n");
@@ -9509,7 +9528,7 @@ vwarning_with_line (line, msgid, args)
 
   if (ip != NULL) {
     eprint_string (ip->nominal_fname, ip->nominal_fname_len);
-    fprintf (stderr, line ? ":%d: " : ": ", line);
+    fprintf (stderr, line ? LINE_FORMAT : ": ", line);
   }
   notice ("warning: ");
   vnotice (msgid, args);
@@ -9591,7 +9610,7 @@ pedwarn_with_file_and_line VPROTO ((const char *file, size_t file_len, int line,
  
   if (file) {
     eprint_string (file, file_len);
-    fprintf (stderr, ":%d: ", line);
+    fprintf (stderr, LINE_FORMAT, line);
   }
   if (pedantic_errors)
     errors++;

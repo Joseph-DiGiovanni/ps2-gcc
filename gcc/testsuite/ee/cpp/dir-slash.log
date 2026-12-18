@@ -1,2 +1,1 @@
-dir-slash.c:5:37: No include path in which to find cpp-dir-slash/dir-slash.c
-exit 33
+exit 0

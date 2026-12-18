@@ -1,2 +1,2 @@
-char-constants.c:7:9: warning: multi-character character constant
+char-constants.c:7: warning: multi-character character constant
 exit 0

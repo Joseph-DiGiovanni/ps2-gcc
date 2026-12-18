@@ -1,5 +1,3 @@
-if-assignment.c:2:9: `=' not allowed in operand of `#if'
-if-assignment.c:2:9: invalid character in #if
-if-assignment.c:4:9: `+=' not allowed in operand of `#if'
-if-assignment.c:4:9: invalid character in #if
+if-assignment.c:2: parse error
+if-assignment.c:4: parse error
 exit 33

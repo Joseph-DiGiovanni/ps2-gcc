@@ -1,5 +1,44 @@
 2026-12-18  Joseph DiGiovanni  <good.yard7176@jdigi.net>
 
+	* configure.in (mips64r5900el-*-elf*): Do not set cpp_main.
+	* configure: Regenerate.
+	* cppalloc.c, cpperror.c, cppexp.c, cppfiles.c, cpphash.c, cpphash.h,
+	cpplib.c, cpplib.h, cppmain.c: Go back to the versions of GCC 2.95.3.
+	* cppinit.c: New file, from GCC 2.95.3.
+	* c-common.c (yy_get_token): Do not remember the end of the input.
+	* Makefile.in (CCCP_OBJS): Add textio.o.
+	(LIBCPP_OBJS): Add cppinit.o and remove textio.o.
+	(cpplib.o): No include directories.
+	(cppinit.o): New rule.
+	* cppobsc.c: Remove.
+	* cccp.c: Include textio.h.
+	(DIR_SEPARATOR, DIR_SEPARATOR_2): On _WIN32 and with
+	WIN32_COMPAT, a slash and a backslash.
+	(PATH_SEPARATOR): With WIN32_COMPAT, a semicolon.
+	(INO_T_EQ): Always false with WIN32_COMPAT too.
+	(open_include_file): Go on after a directory of that name.
+	(do_line): Read the number with text_atoi.
+	(base_name): Also strip directories ending in DIR_SEPARATOR_2.
+	(safe_write): Remove.
+	(write_stdout): New function.
+	(write_output): Use it.
+	(devstudio_format, LINE_FORMAT): New.
+	(print_help): Document -fdevstudio.
+	(main): Accept -fdevstudio.  Call text_stdio and text_progname.
+	Open the output and the dependency file with text_reopen_stdout and
+	text_fopen.  Convert the main input file with text_convert_input.
+	Do not look at CPATH on Win32.
+	(finclude): Convert the included file with text_convert_input.
+	(verror, error_from_errno, vwarning, verror_with_line)
+	(vwarning_with_line, pedwarn_with_file_and_line): Use LINE_FORMAT.
+	* prefix.c (DIR_SEPARATOR, DIR_SEPARATOR_2): On _WIN32 and with
+	WIN32_COMPAT, a slash and none.
+	* config/mips/ee.h (SCCS_DIRECTIVE): Undefine.
+	* testsuite/ee/cpp/long-char-constant.c: New test.
+	* testsuite/ee/cpp/*.log, testsuite/ee/cpp/*.out: Update.
+
+2026-12-18  Joseph DiGiovanni  <good.yard7176@jdigi.net>
+
 	* config/mips/abi64.h (SETUP_INCOMING_VARARGS): Round the space for
 	single-float argument registers up.
 	* testsuite/ee/cc1/varargs-float-regs.out: Update.

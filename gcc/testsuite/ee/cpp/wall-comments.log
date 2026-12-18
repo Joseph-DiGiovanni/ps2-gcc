@@ -1,1 +1,3 @@
+wall-comments.c:3: warning: multiline `//' comment
+wall-comments.c:5: warning: `/*' within comment
 exit 0

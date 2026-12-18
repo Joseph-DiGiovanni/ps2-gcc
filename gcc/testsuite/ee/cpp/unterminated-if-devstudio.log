@@ -1,2 +1,2 @@
-unterminated-if-devstudio.c(4):1: unterminated '#if' construct
+unterminated-if-devstudio.c(2) : unterminated `#if' conditional
 exit 33

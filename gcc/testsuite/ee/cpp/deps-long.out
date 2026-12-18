@@ -1,2 +1,1 @@
-deps-long.o: deps-long.c deps-long.c deps-long.c deps-long.c deps-long.c \
-  deps-long.c
+deps-long.o: deps-long.c deps-long.c

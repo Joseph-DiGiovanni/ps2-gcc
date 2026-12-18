@@ -1,2 +1,2 @@
-unterminated-if.c:8:1: unterminated '#if' construct
+unterminated-if.c:2: unterminated `#else' conditional
 exit 33

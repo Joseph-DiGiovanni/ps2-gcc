@@ -7,15 +7,13 @@
 
 
 int a = 8;
-int
-b = 10;
-# 11 "macro-lines.c"
+ int
+b   = 10;
 int c = 11;
  
 
-d 
-c
-# 16 "macro-lines.c"
+d   
+c  
 int d = 16;
    
 
