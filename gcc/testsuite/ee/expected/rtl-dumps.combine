@@ -7,12 +7,12 @@
 (note 58 2 4 [bb 0] NOTE_INSN_BASIC_BLOCK)
 
 (insn 4 58 6 (set (reg/v:SI 84)
-        (reg:SI 4 a0)) 249 {movsi_internal2} (nil)
+        (reg:SI 4 a0)) 251 {movsi_internal2} (nil)
     (expr_list:REG_DEAD (reg:SI 4 a0)
         (nil)))
 
 (insn 6 4 8 (set (reg/v:SI 85)
-        (reg:SI 5 a1)) 249 {movsi_internal2} (nil)
+        (reg:SI 5 a1)) 251 {movsi_internal2} (nil)
     (expr_list:REG_DEAD (reg:SI 5 a1)
         (nil)))
 
@@ -25,7 +25,7 @@
 (note 12 10 14 0 NOTE_INSN_BLOCK_BEG)
 
 (insn 14 12 62 (set (reg/v:SI 87)
-        (const_int 0)) 249 {movsi_internal2} (nil)
+        (const_int 0)) 251 {movsi_internal2} (nil)
     (expr_list:REG_EQUAL (const_int 0)
         (nil)))
 
@@ -40,7 +40,7 @@
         (if_then_else (eq:SI (reg:SI 6 a2)
                 (const_int 0))
             (label_ref 65)
-            (pc))) 356 {branch_zero} (nil)
+            (pc))) 358 {branch_zero} (nil)
     (expr_list:REG_DEAD (reg:SI 6 a2)
         (nil)))
 ;; End of basic block 0
@@ -49,7 +49,7 @@
 (note 75 64 74 [bb 1] NOTE_INSN_BASIC_BLOCK)
 
 (insn 74 75 16 (set (reg/s:SI 88)
-        (const_int -1)) 249 {movsi_internal2} (nil)
+        (const_int -1)) 251 {movsi_internal2} (nil)
     (expr_list:REG_EQUAL (const_int -1)
         (nil)))
 ;; End of basic block 1
@@ -62,11 +62,11 @@
 (note 69 72 30 [bb 2] NOTE_INSN_BASIC_BLOCK)
 
 (insn 30 69 32 (set (reg:SI 89)
-        (mem:SI (reg/v:SI 84) 2)) 249 {movsi_internal2} (nil)
+        (mem:SI (reg/v:SI 84) 2)) 251 {movsi_internal2} (nil)
     (nil))
 
 (insn 32 30 34 (set (reg:SI 90)
-        (mem:SI (reg/v:SI 85) 2)) 249 {movsi_internal2} (nil)
+        (mem:SI (reg/v:SI 85) 2)) 251 {movsi_internal2} (nil)
     (nil))
 
 (note 34 32 36 "" NOTE_INSN_DELETED)
@@ -112,7 +112,7 @@
         (if_then_else (ne:SI (reg/v:SI 86)
                 (reg/s:SI 88))
             (label_ref 72)
-            (pc))) 360 {branch_equality} (insn_list 19 (nil))
+            (pc))) 362 {branch_equality} (insn_list 19 (nil))
     (nil))
 ;; End of basic block 2
 
@@ -124,7 +124,7 @@
 (note 70 65 49 [bb 3] NOTE_INSN_BASIC_BLOCK)
 
 (insn 49 70 50 (set (reg/i:SI 2 v0)
-        (reg/v:SI 87)) 249 {movsi_internal2} (nil)
+        (reg/v:SI 87)) 251 {movsi_internal2} (nil)
     (expr_list:REG_DEAD (reg/v:SI 87)
         (nil)))
 
@@ -144,7 +144,7 @@
 (note 19 2 4 [bb 0] NOTE_INSN_BASIC_BLOCK)
 
 (insn 4 19 5 (set (reg/v:SI 84)
-        (reg:SI 4 a0)) 249 {movsi_internal2} (nil)
+        (reg:SI 4 a0)) 251 {movsi_internal2} (nil)
     (expr_list:REG_DEAD (reg:SI 4 a0)
         (nil)))
 
@@ -156,12 +156,12 @@
 
 (insn 9 8 11 (set (reg:SI 85)
         (rotatert:SI (reg/v:SI 84)
-            (const_int 27))) 344 {rotrsi3} (insn_list 4 (nil))
+            (const_int 27))) 346 {rotrsi3} (insn_list 4 (nil))
     (expr_list:REG_DEAD (reg/v:SI 84)
         (nil)))
 
 (insn 11 9 12 (set (reg/i:SI 2 v0)
-        (reg:SI 85)) 249 {movsi_internal2} (insn_list 9 (nil))
+        (reg:SI 85)) 251 {movsi_internal2} (insn_list 9 (nil))
     (expr_list:REG_DEAD (reg:SI 85)
         (nil)))
 
@@ -192,7 +192,7 @@
 
 (insn 14 12 15 (set (reg/i:DI 2 v0)
         (ashiftrt:DI (reg:DI 4 a0)
-            (reg:SI 5 a1))) 326 {ashrdi3_internal4} (nil)
+            (reg:SI 5 a1))) 328 {ashrdi3_internal4} (nil)
     (expr_list:REG_DEAD (reg:DI 4 a0)
         (expr_list:REG_DEAD (reg:SI 5 a1)
             (nil))))

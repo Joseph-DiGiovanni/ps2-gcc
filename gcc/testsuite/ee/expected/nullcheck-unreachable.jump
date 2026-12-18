@@ -37,7 +37,7 @@
         (if_then_else (eq:SI (reg/v:SI 85)
                 (reg:SI 90))
             (label_ref 82)
-            (pc))) 360 {branch_equality} (nil)
+            (pc))) 362 {branch_equality} (nil)
     (nil))
 
 (note 14 81 25 "" NOTE_INSN_LOOP_BEG)
@@ -124,7 +124,7 @@
         (if_then_else (eq:SI (reg/v:SI 84)
                 (const_int 0))
             (label_ref 34)
-            (pc))) 356 {branch_zero} (nil)
+            (pc))) 358 {branch_zero} (nil)
     (nil))
 
 (note 20 18 21 "" NOTE_INSN_LOOP_BEG)
@@ -164,7 +164,7 @@
         (if_then_else (eq:SI (reg/v:SI 85)
                 (const_int 0))
             (label_ref 53)
-            (pc))) 356 {branch_zero} (nil)
+            (pc))) 358 {branch_zero} (nil)
     (nil))
 
 (note 69 37 47 [bb 3] NOTE_INSN_BASIC_BLOCK)

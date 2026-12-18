@@ -3291,7 +3291,33 @@
    (set_attr "mode"	"SF")
    (set_attr "length"	"1")])
 
+;; The R5900's min.s and max.s.  `a <? b' and `a >? b' expand to these.
 
+(define_insn "minsf3"
+  [(set (match_operand:SF 0 "register_operand" "=f")
+	(if_then_else (lt:SF (match_operand:SF 1 "register_operand" "f")
+			     (match_operand:SF 2 "register_operand" "f"))
+		      (match_dup 1)
+		      (match_dup 2)))]
+  "TARGET_MIPS5900 && TARGET_HARD_FLOAT"
+  "min.s\\t%0,%1,%2"
+  [(set_attr "type"	"move")
+   (set_attr "mode"	"SF")
+   (set_attr "length"	"1")])
+
+(define_insn "maxsf3"
+  [(set (match_operand:SF 0 "register_operand" "=f")
+	(if_then_else (gt:SF (match_operand:SF 1 "register_operand" "f")
+			     (match_operand:SF 2 "register_operand" "f"))
+		      (match_dup 1)
+		      (match_dup 2)))]
+  "TARGET_MIPS5900 && TARGET_HARD_FLOAT"
+  "max.s\\t%0,%1,%2"
+  [(set_attr "type"	"move")
+   (set_attr "mode"	"SF")
+   (set_attr "length"	"1")])
+
+
 ;;
 ;;  ....................
 ;;

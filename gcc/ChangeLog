@@ -1,5 +1,9 @@
 2026-12-17  Joseph DiGiovanni  <good.yard7176@jdigi.net>
 
+	* config/mips/mips.md (minsf3, maxsf3): New patterns.
+
+2026-12-17  Joseph DiGiovanni  <good.yard7176@jdigi.net>
+
 	* config/mips/r5900.h (ASM_OUTPUT_ALIGNED_COMMON): Define, with the
 	alignment in bytes.
 

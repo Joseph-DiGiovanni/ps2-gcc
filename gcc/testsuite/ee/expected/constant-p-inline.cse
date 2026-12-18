@@ -17,7 +17,7 @@
 (note 22 11 13 [bb 0] NOTE_INSN_BASIC_BLOCK)
 
 (insn 13 22 14 (set (reg/i:SI 2 v0)
-        (const_int 1)) 249 {movsi_internal2} (nil)
+        (const_int 1)) 251 {movsi_internal2} (nil)
     (expr_list:REG_EQUAL (const_int 1)
         (nil)))
 
@@ -40,7 +40,7 @@
 (note 20 8 12 [bb 0] NOTE_INSN_BASIC_BLOCK)
 
 (insn 12 20 13 (set (reg/i:SI 2 v0)
-        (const_int 0)) 249 {movsi_internal2} (nil)
+        (const_int 0)) 251 {movsi_internal2} (nil)
     (expr_list:REG_EQUAL (const_int 0)
         (nil)))
 

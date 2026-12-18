@@ -12,17 +12,13 @@ mn__Fff:
 	.mask	0x00000000,0
 	.fmask	0x00000000,0
 	mov.s	$f0,$f12
-	c.ole.s	$f0,$f13
-	#nop
 	.set	noreorder
 	.set	nomacro
-	bc1fl	$L5
-	mov.s	$f0,$f13
+	j	$31
+	min.s	$f0,$f0,$f13
 	.set	macro
 	.set	reorder
 
-$L5:
-	j	$31
 	.end	mn__Fff
 $LFE1:
 	.p2align 3
@@ -34,17 +30,13 @@ mx__Fff:
 	.mask	0x00000000,0
 	.fmask	0x00000000,0
 	mov.s	$f0,$f12
-	c.ole.s	$f13,$f0
-	#nop
 	.set	noreorder
 	.set	nomacro
-	bc1fl	$L9
-	mov.s	$f0,$f13
+	j	$31
+	max.s	$f0,$f0,$f13
 	.set	macro
 	.set	reorder
 
-$L9:
-	j	$31
 	.end	mx__Fff
 $LFE2:
 	.p2align 3
@@ -59,13 +51,13 @@ lt__Fff:
 	#nop
 	.set	noreorder
 	.set	nomacro
-	bc1t	$L13
+	bc1t	$L9
 	li	$2,1			# 0x1
 	.set	macro
 	.set	reorder
 
 	move	$2,$0
-$L13:
+$L9:
 	j	$31
 	.end	lt__Fff
 $LFE3:
@@ -81,13 +73,13 @@ le__Fff:
 	#nop
 	.set	noreorder
 	.set	nomacro
-	bc1t	$L17
+	bc1t	$L13
 	li	$2,1			# 0x1
 	.set	macro
 	.set	reorder
 
 	move	$2,$0
-$L17:
+$L13:
 	j	$31
 	.end	le__Fff
 $LFE4:
@@ -103,13 +95,13 @@ gt__Fff:
 	#nop
 	.set	noreorder
 	.set	nomacro
-	bc1t	$L21
+	bc1t	$L17
 	li	$2,1			# 0x1
 	.set	macro
 	.set	reorder
 
 	move	$2,$0
-$L21:
+$L17:
 	j	$31
 	.end	gt__Fff
 $LFE5:
@@ -125,13 +117,13 @@ ge__Fff:
 	#nop
 	.set	noreorder
 	.set	nomacro
-	bc1t	$L25
+	bc1t	$L21
 	li	$2,1			# 0x1
 	.set	macro
 	.set	reorder
 
 	move	$2,$0
-$L25:
+$L21:
 	j	$31
 	.end	ge__Fff
 $LFE6:
@@ -147,13 +139,13 @@ eq__Fff:
 	#nop
 	.set	noreorder
 	.set	nomacro
-	bc1t	$L29
+	bc1t	$L25
 	li	$2,1			# 0x1
 	.set	macro
 	.set	reorder
 
 	move	$2,$0
-$L29:
+$L25:
 	j	$31
 	.end	eq__Fff
 $LFE7:

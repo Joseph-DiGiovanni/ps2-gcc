@@ -16,13 +16,13 @@
 
 (insn 29 26 22 (sequence[ 
             (call_insn/j:TI 10 26 8 (call (mem:SI (symbol_ref:SI ("g")) 0)
-                    (const_int 0)) 484 {sibcall_internal1} (insn_list 8 (insn_list 8 (nil)))
+                    (const_int 0)) 486 {sibcall_internal1} (insn_list 8 (insn_list 8 (nil)))
                 (expr_list:REG_DEAD (reg:SI 4 a0)
                     (nil))
                 (expr_list (use (reg:SI 4 a0))
                     (nil)))
             (insn:TI 8 10 22 (set (reg:SI 4 a0)
-                    (const_int 1)) 249 {movsi_internal2} (nil)
+                    (const_int 1)) 251 {movsi_internal2} (nil)
                 (expr_list:REG_EQUAL (const_int 1)
                     (nil)))
         ] ) -1 (nil)
