@@ -22,10 +22,10 @@ one:
 	sd	$9,104($sp)
 	sd	$10,112($sp)
 	sd	$11,120($sp)
-	s.s	$f13,52($sp)
-	s.s	$f15,56($sp)
-	s.s	$f17,60($sp)
-	s.s	$f19,64($sp)
+	s.s	$f13,48($sp)
+	s.s	$f15,52($sp)
+	s.s	$f17,56($sp)
+	s.s	$f19,60($sp)
 	.set	noreorder
 	.set	nomacro
 	j	$31
@@ -88,9 +88,9 @@ three:
 	sd	$10,96($sp)
 	sd	$11,104($sp)
 	addu	$2,$3,$2
-	s.s	$f15,40($sp)
-	s.s	$f17,44($sp)
-	s.s	$f19,48($sp)
+	s.s	$f15,36($sp)
+	s.s	$f17,40($sp)
+	s.s	$f19,44($sp)
 	.set	noreorder
 	.set	nomacro
 	j	$31
@@ -119,10 +119,10 @@ mixed:
 	sd	$9,88($sp)
 	sd	$10,96($sp)
 	sd	$11,104($sp)
-	s.s	$f13,44($sp)
-	s.s	$f15,48($sp)
-	s.s	$f17,52($sp)
-	s.s	$f19,56($sp)
+	s.s	$f13,40($sp)
+	s.s	$f15,44($sp)
+	s.s	$f17,48($sp)
+	s.s	$f19,52($sp)
 	.set	noreorder
 	.set	nomacro
 	j	$31

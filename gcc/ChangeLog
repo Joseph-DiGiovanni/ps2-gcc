@@ -1,5 +1,11 @@
 2026-12-18  Joseph DiGiovanni  <good.yard7176@jdigi.net>
 
+	* config/mips/abi64.h (SETUP_INCOMING_VARARGS): Round the space for
+	single-float argument registers up.
+	* testsuite/ee/cc1/varargs-float-regs.out: Update.
+
+2026-12-18  Joseph DiGiovanni  <good.yard7176@jdigi.net>
+
 	* config/mips/mips.h (MOVE_MAX): 16 on the R5900.
 	* config/mips/mips.c (expand_block_move): Move by pieces at the
 	alignment of a word or more.
