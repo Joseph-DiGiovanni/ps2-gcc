@@ -54,6 +54,9 @@ $L12:
 	sw	$2,%lo(v)($3)
 	#.set	novolatile
 	addu	$4,$4,-1
+	.set	noreorder
+	nop
+	.set	reorder
 	bne	$4,$5,$L12
 	j	$31
 	.end	f2
@@ -83,6 +86,12 @@ $L17:
 	lw	$2,%lo(v)($6)
 	#.set	novolatile
 	#nop
+	.set	noreorder
+	.set	nomacro
 	bne	$2,$0,$L17
+	nop
+	.set	macro
+	.set	reorder
+
 	j	$31
 	.end	f3

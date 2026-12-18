@@ -93,14 +93,18 @@ h:
 	lw	$3,s+4
 	.p2align 3
 $L23:
+	addu	$3,$3,3
 	addu	$4,$4,-1
 	.set	noreorder
-	.set	nomacro
-	bne	$4,$0,$L23
-	addu	$3,$3,3
-	.set	macro
+	nop
 	.set	reorder
-
+	.set	noreorder
+	nop
+	.set	reorder
+	.set	noreorder
+	nop
+	.set	reorder
+	bne	$4,$0,$L23
 	sw	$3,s+4
 $L25:
 	j	$31

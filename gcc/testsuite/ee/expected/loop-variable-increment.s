@@ -14,14 +14,19 @@ f1:
 	.p2align 3
 $L8:
 	addu	$2,$2,-86
-$L12:
 	.set	noreorder
-	.set	nomacro
-	bgez	$2,$L12
-	addu	$2,$2,-86
-	.set	macro
+	nop
 	.set	reorder
-
+	.set	noreorder
+	nop
+	.set	reorder
+	.set	noreorder
+	nop
+	.set	reorder
+	.set	noreorder
+	nop
+	.set	reorder
+	bgez	$2,$L8
 	.set	noreorder
 	.set	nomacro
 	b	$L8
@@ -39,15 +44,21 @@ f2:
 	.fmask	0x00000000,0
 	move	$2,$4
 	li	$3,84			# 0x54
-	addu	$3,$3,-84
 	.p2align 3
-$L20:
-	.set	noreorder
-	.set	nomacro
-	bgez	$3,$L20
+$L15:
 	addu	$3,$3,-84
-	.set	macro
+	.set	noreorder
+	nop
 	.set	reorder
-
+	.set	noreorder
+	nop
+	.set	reorder
+	.set	noreorder
+	nop
+	.set	reorder
+	.set	noreorder
+	nop
+	.set	reorder
+	bgez	$3,$L15
 	j	$31
 	.end	f2

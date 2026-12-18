@@ -135,13 +135,11 @@ $L8:
 	sd	$7,16($3)
 	sd	$8,24($3)
 	addu	$2,$2,32
-	.set	noreorder
-	.set	nomacro
-	bne	$2,$4,$L8
 	addu	$3,$3,32
-	.set	macro
+	.set	noreorder
+	nop
 	.set	reorder
-
+	bne	$2,$4,$L8
 	j	$31
 	.end	f2
 	.p2align 3

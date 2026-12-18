@@ -10,16 +10,22 @@ k0:
 	.frame	$sp,0,$31		# vars= 0, regs= 0/0, args= 0, extra= 0
 	.mask	0x00000000,0
 	.fmask	0x00000000,0
-	addu	$5,$5,-1
 	.p2align 3
-$L7:
-	.set	noreorder
-	.set	nomacro
-	bne	$5,$0,$L7
+$L5:
 	addu	$5,$5,-1
-	.set	macro
+	.set	noreorder
+	nop
 	.set	reorder
-
+	.set	noreorder
+	nop
+	.set	reorder
+	.set	noreorder
+	nop
+	.set	reorder
+	.set	noreorder
+	nop
+	.set	reorder
+	bne	$5,$0,$L5
 	j	$31
 	.end	k0
 	.p2align 3
@@ -30,15 +36,19 @@ k1:
 	.mask	0x00000000,0
 	.fmask	0x00000000,0
 	.p2align 3
-$L12:
+$L11:
+	sw	$6,4($4)
 	addu	$5,$5,-1
 	.set	noreorder
-	.set	nomacro
-	bne	$5,$0,$L12
-	sw	$6,4($4)
-	.set	macro
+	nop
 	.set	reorder
-
+	.set	noreorder
+	nop
+	.set	reorder
+	.set	noreorder
+	nop
+	.set	reorder
+	bne	$5,$0,$L11
 	j	$31
 	.end	k1
 	.p2align 3
@@ -49,17 +59,15 @@ k3:
 	.mask	0x00000000,0
 	.fmask	0x00000000,0
 	.p2align 3
-$L17:
+$L16:
 	sw	$6,4($4)
 	addu	$5,$5,-1
 	sw	$6,8($4)
-	.set	noreorder
-	.set	nomacro
-	bne	$5,$0,$L17
 	sw	$6,12($4)
-	.set	macro
+	.set	noreorder
+	nop
 	.set	reorder
-
+	bne	$5,$0,$L16
 	j	$31
 	.end	k3
 	.p2align 3
@@ -70,15 +78,16 @@ k4:
 	.mask	0x00000000,0
 	.fmask	0x00000000,0
 	.p2align 3
-$L22:
+$L21:
 	sw	$6,4($4)
 	addu	$5,$5,-1
 	sw	$6,8($4)
 	sw	$6,12($4)
+	sw	$6,16($4)
 	.set	noreorder
 	.set	nomacro
-	bne	$5,$0,$L22
-	sw	$6,16($4)
+	bne	$5,$0,$L21
+	nop
 	.set	macro
 	.set	reorder
 
@@ -92,16 +101,17 @@ k5:
 	.mask	0x00000000,0
 	.fmask	0x00000000,0
 	.p2align 3
-$L27:
+$L26:
 	sw	$6,4($4)
 	addu	$5,$5,-1
 	sw	$6,8($4)
 	sw	$6,12($4)
 	sw	$6,16($4)
+	sw	$6,20($4)
 	.set	noreorder
 	.set	nomacro
-	bne	$5,$0,$L27
-	sw	$6,20($4)
+	bne	$5,$0,$L26
+	nop
 	.set	macro
 	.set	reorder
 
@@ -115,7 +125,7 @@ k6:
 	.mask	0x00000000,0
 	.fmask	0x00000000,0
 	.p2align 3
-$L32:
+$L31:
 	sw	$6,4($4)
 	addu	$5,$5,-1
 	sw	$6,8($4)
@@ -124,7 +134,7 @@ $L32:
 	sw	$6,20($4)
 	.set	noreorder
 	.set	nomacro
-	bne	$5,$0,$L32
+	bne	$5,$0,$L31
 	sw	$6,24($4)
 	.set	macro
 	.set	reorder
@@ -140,23 +150,24 @@ mid:
 	.fmask	0x00000000,0
 	.set	noreorder
 	.set	nomacro
-	b	$L39
+	b	$L38
 	sw	$6,8($4)
 	.set	macro
 	.set	reorder
 
 	.p2align 3
-$L38:
+$L37:
+	sw	$6,4($4)
 	sw	$6,8($4)
-$L39:
+$L38:
 	addu	$5,$5,-1
 	.set	noreorder
-	.set	nomacro
-	bnel	$5,$0,$L38
-	sw	$6,4($4)
-	.set	macro
+	nop
 	.set	reorder
-
+	.set	noreorder
+	nop
+	.set	reorder
+	bne	$5,$0,$L37
 	j	$31
 	.end	mid
 	.p2align 3
@@ -167,17 +178,17 @@ branchy:
 	.mask	0x00000000,0
 	.fmask	0x00000000,0
 	.p2align 3
-$L45:
+$L44:
 	.set	noreorder
 	.set	nomacro
-	beq	$6,$0,$L43
+	beq	$6,$0,$L42
 	addu	$5,$5,-1
 	.set	macro
 	.set	reorder
 
 	sw	$6,4($4)
-$L43:
-	bne	$5,$0,$L45
+$L42:
+	bne	$5,$0,$L44
 	j	$31
 	.end	branchy
 	.p2align 3
@@ -188,11 +199,23 @@ inf:
 	.mask	0x00000000,0
 	.fmask	0x00000000,0
 	.p2align 3
-$L49:
+$L48:
 	#.set	volatile
 	sw	$0,0($4)
 	#.set	novolatile
-	b	$L49
+	.set	noreorder
+	nop
+	.set	reorder
+	.set	noreorder
+	nop
+	.set	reorder
+	.set	noreorder
+	nop
+	.set	reorder
+	.set	noreorder
+	nop
+	.set	reorder
+	b	$L48
 	.end	inf
 	.p2align 3
 	.globl	quot
@@ -203,9 +226,9 @@ quot:
 	.fmask	0x00000000,0
 	move	$2,$4
 	move	$3,$0
-	div	$0,$2,$5
 	.p2align 3
-$L56:
+$L54:
+	div	$0,$2,$5
 	.set	noreorder
 	beql	$5,$3,1f
 	break	7
@@ -213,14 +236,13 @@ $L56:
 	.set	reorder
 	mflo	$2
 	#nop
-	#nop
 	.set	noreorder
-	.set	nomacro
-	bnel	$2,$0,$L56
-	div	$0,$2,$5
-	.set	macro
+	nop
 	.set	reorder
-
+	.set	noreorder
+	nop
+	.set	reorder
+	bne	$2,$0,$L54
 	.set	noreorder
 	.set	nomacro
 	j	$31
@@ -236,16 +258,19 @@ u1:
 	.frame	$sp,0,$31		# vars= 0, regs= 0/0, args= 0, extra= 0
 	.mask	0x00000000,0
 	.fmask	0x00000000,0
-	addu	$4,$4,-1
 	.p2align 3
-$L63:
-	.set	noreorder
-	.set	nomacro
-	bne	$4,$0,$L63
+$L60:
 	addu	$4,$4,-1
-	.set	macro
+	.set	noreorder
+	nop
 	.set	reorder
-
+	.set	noreorder
+	nop
+	.set	reorder
+	.set	noreorder
+	nop
+	.set	reorder
+	bne	$4,$0,$L60
 	j	$31
 	.end	u1
 	.p2align 3
@@ -255,17 +280,14 @@ u3:
 	.frame	$sp,0,$31		# vars= 0, regs= 0/0, args= 0, extra= 0
 	.mask	0x00000000,0
 	.fmask	0x00000000,0
-	sw	$5,4($4)
 	.p2align 3
-$L69:
+$L65:
+	sw	$5,4($4)
 	addu	$5,$5,-1
 	.set	noreorder
-	.set	nomacro
-	bnel	$5,$0,$L69
-	sw	$5,4($4)
-	.set	macro
+	nop
 	.set	reorder
-
+	bne	$5,$0,$L65
 	j	$31
 	.end	u3
 	.p2align 3
@@ -275,16 +297,16 @@ u4:
 	.frame	$sp,0,$31		# vars= 0, regs= 0/0, args= 0, extra= 0
 	.mask	0x00000000,0
 	.fmask	0x00000000,0
-	sw	$5,4($4)
 	.p2align 3
-$L75:
+$L70:
+	sw	$5,4($4)
 	sw	$5,8($4)
 	sw	$5,12($4)
 	addu	$5,$5,-1
 	.set	noreorder
 	.set	nomacro
-	bnel	$5,$0,$L75
-	sw	$5,4($4)
+	bne	$5,$0,$L70
+	nop
 	.set	macro
 	.set	reorder
 
@@ -297,17 +319,17 @@ u5:
 	.frame	$sp,0,$31		# vars= 0, regs= 0/0, args= 0, extra= 0
 	.mask	0x00000000,0
 	.fmask	0x00000000,0
-	sw	$5,4($4)
 	.p2align 3
-$L81:
+$L75:
+	sw	$5,4($4)
 	sw	$5,8($4)
 	sw	$5,12($4)
 	sw	$5,16($4)
 	addu	$5,$5,-1
 	.set	noreorder
 	.set	nomacro
-	bnel	$5,$0,$L81
-	sw	$5,4($4)
+	bne	$5,$0,$L75
+	nop
 	.set	macro
 	.set	reorder
 
@@ -322,7 +344,7 @@ u6:
 	.fmask	0x00000000,0
 	sw	$5,4($4)
 	.p2align 3
-$L87:
+$L81:
 	sw	$5,8($4)
 	sw	$5,12($4)
 	sw	$5,16($4)
@@ -330,7 +352,7 @@ $L87:
 	addu	$5,$5,-1
 	.set	noreorder
 	.set	nomacro
-	bnel	$5,$0,$L87
+	bnel	$5,$0,$L81
 	sw	$5,4($4)
 	.set	macro
 	.set	reorder

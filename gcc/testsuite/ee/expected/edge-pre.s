@@ -83,11 +83,12 @@ $L13:
 	#nop
 	addu	$3,$3,$5
 	addu	$5,$5,1
+	sw	$3,0($2)
 	slt	$4,$5,$6
 	.set	noreorder
 	.set	nomacro
 	bne	$4,$0,$L13
-	sw	$3,0($2)
+	nop
 	.set	macro
 	.set	reorder
 
@@ -114,13 +115,11 @@ $L22:
 	lw	$2,0($5)
 	addu	$4,$4,-1
 	addu	$5,$5,4
-	.set	noreorder
-	.set	nomacro
-	bne	$4,$0,$L22
 	addu	$3,$3,$2
-	.set	macro
+	.set	noreorder
+	nop
 	.set	reorder
-
+	bne	$4,$0,$L22
 	sw	$3,%lo(g)($6)
 $L24:
 	j	$31
@@ -155,14 +154,18 @@ bar:
 	move	$4,$17
 	.p2align 3
 $L32:
+	addu	$16,$16,$2
 	addu	$4,$4,-1
 	.set	noreorder
-	.set	nomacro
-	bne	$4,$0,$L32
-	addu	$16,$16,$2
-	.set	macro
+	nop
 	.set	reorder
-
+	.set	noreorder
+	nop
+	.set	reorder
+	.set	noreorder
+	nop
+	.set	reorder
+	bne	$4,$0,$L32
 	sw	$16,8($sp)
 $L31:
 	lw	$2,8($sp)

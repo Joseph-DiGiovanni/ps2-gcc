@@ -40,6 +40,21 @@ f1:
 
 	.p2align 3
 $L13:
+	.set	noreorder
+	nop
+	.set	reorder
+	.set	noreorder
+	nop
+	.set	reorder
+	.set	noreorder
+	nop
+	.set	reorder
+	.set	noreorder
+	nop
+	.set	reorder
+	.set	noreorder
+	nop
+	.set	reorder
 	bne	$16,$0,$L13
 	.p2align 3
 $L11:

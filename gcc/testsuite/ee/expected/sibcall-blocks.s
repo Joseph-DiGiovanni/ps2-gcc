@@ -130,18 +130,18 @@ $LM5:
 	.set	macro
 	.set	reorder
 
-	addu	$4,$4,$3
 	.p2align 3
-$L17:
+$L16:
+	addu	$4,$4,$3
 	addu	$3,$3,1
 	slt	$2,$3,$5
 	.set	noreorder
-	.set	nomacro
-	bnel	$2,$0,$L17
-	addu	$4,$4,$3
-	.set	macro
+	nop
 	.set	reorder
-
+	.set	noreorder
+	nop
+	.set	reorder
+	bne	$2,$0,$L16
 $L15:
 $LBE13:
 $LBE12:
@@ -384,11 +384,11 @@ f8:
 	.frame	$sp,0,$31		# vars= 0, regs= 0/0, args= 0, extra= 0
 	.mask	0x00000000,0
 	.fmask	0x00000000,0
-$L22:
+$L21:
 $LBB34:
 	.set	noreorder
 	.set	nomacro
-	beq	$4,$0,$L23
+	beq	$4,$0,$L22
 	sra	$2,$4,8
 	.set	macro
 	.set	reorder
@@ -419,13 +419,13 @@ $LM19:
 	.stabn 68,0,15,$LM19
 	.set	noreorder
 	.set	nomacro
-	b	$L22
+	b	$L21
 	or	$4,$2,$3
 	.set	macro
 	.set	reorder
 
 	.p2align 2
-$L23:
+$L22:
 	j	$31
 $LBE34:
 	.end	f8

@@ -1,5 +1,9 @@
 2026-12-18  Joseph DiGiovanni  <good.yard7176@jdigi.net>
 
+	* ee/expected: Update.
+
+2026-12-18  Joseph DiGiovanni  <good.yard7176@jdigi.net>
+
 	* ee/frame-array-index.c, ee/frame-index-cond.c,
 	ee/frame-index-const.c, ee/frame-or.c, ee/frame-sum-address.c: New
 	tests.

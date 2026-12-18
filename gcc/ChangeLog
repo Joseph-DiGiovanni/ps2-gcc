@@ -1,5 +1,12 @@
 2026-12-18  Joseph DiGiovanni  <good.yard7176@jdigi.net>
 
+	* config/mips/mips.c (r5900_short_loop_count)
+	(mips_r5900_pad_short_loops): New.
+	(machine_dependent_reorg): Pad the R5900's short loops.
+	* config/mips/mips.h (MACHINE_DEPENDENT_REORG): Update comment.
+
+2026-12-18  Joseph DiGiovanni  <good.yard7176@jdigi.net>
+
 	* explow.c (plus_constant_wide): Add the constant to the frame or
 	argument pointer in a sum with another term.
 

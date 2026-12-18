@@ -62,10 +62,21 @@ $L14:
 	.set	macro
 	.set	reorder
 
-	#nop
+$L13:
 	slt	$2,$16,4
-$L16:
-	beq	$2,$0,$L16
+	.set	noreorder
+	nop
+	.set	reorder
+	.set	noreorder
+	nop
+	.set	reorder
+	.set	noreorder
+	nop
+	.set	reorder
+	.set	noreorder
+	nop
+	.set	reorder
+	beq	$2,$0,$L13
 $L5:
 	lw	$2,%lo(gp)($3)
 $L15:

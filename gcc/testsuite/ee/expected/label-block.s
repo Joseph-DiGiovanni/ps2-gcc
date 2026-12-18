@@ -54,13 +54,20 @@ $L3:
 	addu	$2,$3,$2
 	.p2align 3
 $L11:
-	.set	noreorder
-	.set	nomacro
-	b	$L11
 	sw	$5,0($2)
-	.set	macro
+	.set	noreorder
+	nop
 	.set	reorder
-
+	.set	noreorder
+	nop
+	.set	reorder
+	.set	noreorder
+	nop
+	.set	reorder
+	.set	noreorder
+	nop
+	.set	reorder
+	b	$L11
 	.p2align 3
 $L17:
 	move	$5,$6
@@ -207,16 +214,25 @@ f3:
 	.p2align 3
 $L61:
 	.set	noreorder
-	.set	nomacro
-	beq	$4,$0,$L61
-	move	$2,$4
-	.set	macro
+	nop
 	.set	reorder
-
+	.set	noreorder
+	nop
+	.set	reorder
+	.set	noreorder
+	nop
+	.set	reorder
+	.set	noreorder
+	nop
+	.set	reorder
+	.set	noreorder
+	nop
+	.set	reorder
+	beq	$4,$0,$L61
 	.set	noreorder
 	.set	nomacro
-	b	$L66
-	ld	$31,80($sp)
+	b	$L58
+	move	$2,$4
 	.set	macro
 	.set	reorder
 

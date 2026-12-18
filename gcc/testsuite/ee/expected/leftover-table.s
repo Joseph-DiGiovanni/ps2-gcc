@@ -27,10 +27,11 @@ $L18:
 	move	$3,$2
 	addu	$2,$2,-1
 	sltu	$3,$7,$3
+	sw	$2,%lo(gi)($5)
 	.set	noreorder
 	.set	nomacro
 	bne	$3,$0,$L18
-	sw	$2,%lo(gi)($5)
+	nop
 	.set	macro
 	.set	reorder
 

@@ -58,13 +58,14 @@ $LEHB38:
 $L53:
 	sw	$2,0($3)
 	addu	$4,$4,-1
-	.set	noreorder
-	.set	nomacro
-	bne	$4,$5,$L53
 	addu	$3,$3,4
-	.set	macro
+	.set	noreorder
+	nop
 	.set	reorder
-
+	.set	noreorder
+	nop
+	.set	reorder
+	bne	$4,$5,$L53
 $L40:
 $LEHE38:
 	.set	noreorder

@@ -35,10 +35,12 @@ $L8:
 	addu	$3,$3,-1
 	mfhi	$2
 	#nop
+	#nop
+	move	$4,$2
 	.set	noreorder
 	.set	nomacro
 	bgez	$3,$L8
-	move	$4,$2
+	nop
 	.set	macro
 	.set	reorder
 
@@ -47,22 +49,25 @@ $L8:
 $L3:
 	.set	noreorder
 	.set	nomacro
-	beq	$4,$0,$L21
+	beq	$4,$0,$L20
 	move	$3,$0
 	.set	macro
 	.set	reorder
 
-	addu	$3,$3,1
 	.p2align 3
-$L20:
+$L19:
+	addu	$3,$3,1
 	sltu	$2,$3,$4
 	.set	noreorder
-	.set	nomacro
-	bne	$2,$0,$L20
-	addu	$3,$3,1
-	.set	macro
+	nop
 	.set	reorder
-
-$L21:
+	.set	noreorder
+	nop
+	.set	reorder
+	.set	noreorder
+	nop
+	.set	reorder
+	bne	$2,$0,$L19
+$L20:
 	j	$31
 	.end	f1

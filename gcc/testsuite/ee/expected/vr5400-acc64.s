@@ -28,11 +28,12 @@ $L5:
 	#nop
 	macc	$0,$3,$2
 	addu	$5,$5,4
+	addu	$4,$4,4
 	addu	$7,$7,-1
 	.set	noreorder
 	.set	nomacro
 	bne	$7,$6,$L5
-	addu	$4,$4,4
+	nop
 	.set	macro
 	.set	reorder
 
@@ -80,11 +81,12 @@ $L11:
 	#nop
 	maccu	$0,$3,$2
 	addu	$5,$5,4
+	addu	$4,$4,4
 	addu	$7,$7,-1
 	.set	noreorder
 	.set	nomacro
 	bne	$7,$6,$L11
-	addu	$4,$4,4
+	nop
 	.set	macro
 	.set	reorder
 

@@ -31,6 +31,21 @@ f:
 	.set	reorder
 
 $L4:
+	.set	noreorder
+	nop
+	.set	reorder	 # 73	nop	[length = 1]
+	.set	noreorder
+	nop
+	.set	reorder	 # 74	nop	[length = 1]
+	.set	noreorder
+	nop
+	.set	reorder	 # 75	nop	[length = 1]
+	.set	noreorder
+	nop
+	.set	reorder	 # 76	nop	[length = 1]
+	.set	noreorder
+	nop
+	.set	reorder	 # 77	nop	[length = 1]
 	b	$L4	 # 46	jump	[length = 1]
 	.p2align 2
 $L3:

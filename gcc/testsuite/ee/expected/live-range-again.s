@@ -68,11 +68,12 @@ $L25:
 	sll	$2,$5,2
 	addu	$2,$2,$7
 	li	$5,2			# 0x2
+	sw	$4,0($2)
 	sltu	$3,$5,$6
 	.set	noreorder
 	.set	nomacro
 	bne	$3,$0,$L25
-	sw	$4,0($2)
+	nop
 	.set	macro
 	.set	reorder
 

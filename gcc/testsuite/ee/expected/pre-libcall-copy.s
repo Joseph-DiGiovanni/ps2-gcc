@@ -40,13 +40,17 @@ f1:
 $L3:
 	lw	$2,0($22)
 $L13:
-	.set	noreorder
-	.set	nomacro
-	beq	$2,$0,$L3
 	move	$17,$21
-	.set	macro
+	.set	noreorder
+	nop
 	.set	reorder
-
+	.set	noreorder
+	nop
+	.set	reorder
+	.set	noreorder
+	nop
+	.set	reorder
+	beq	$2,$0,$L3
 	addiu	$19,$23,%lo(gs) # low
 	li	$18,12			# 0xc
 	sll	$2,$17,2
@@ -120,13 +124,17 @@ f2:
 $L16:
 	lw	$2,0($22)
 $L26:
-	.set	noreorder
-	.set	nomacro
-	beq	$2,$0,$L16
 	move	$17,$21
-	.set	macro
+	.set	noreorder
+	nop
 	.set	reorder
-
+	.set	noreorder
+	nop
+	.set	reorder
+	.set	noreorder
+	nop
+	.set	reorder
+	beq	$2,$0,$L16
 	li	$20,12			# 0xc
 	addiu	$18,$23,%lo(gs+4) # low
 	sll	$2,$17,2

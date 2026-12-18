@@ -25,17 +25,23 @@ f1:
 	.set	reorder
 
 	li	$2,12			# 0xc
-	addu	$2,$2,-2
 	.p2align 3
-$L14:
-	.set	noreorder
-	.set	nomacro
-	bgezl	$2,$L14
+$L6:
 	addu	$2,$2,-2
-	.set	macro
+	.set	noreorder
+	nop
 	.set	reorder
-
-	beq	$3,$0,$L15
+	.set	noreorder
+	nop
+	.set	reorder
+	.set	noreorder
+	nop
+	.set	reorder
+	.set	noreorder
+	nop
+	.set	reorder
+	bgez	$2,$L6
+	beq	$3,$0,$L14
 	.set	noreorder
 	.set	nomacro
 	b	$L13
@@ -60,6 +66,6 @@ $L13:
 	lw	$3,%lo(gp)($2)
 	#nop
 	s.s	$f0,4($3)
-$L15:
+$L14:
 	j	$31
 	.end	f1

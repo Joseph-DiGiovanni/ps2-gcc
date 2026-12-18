@@ -12,11 +12,26 @@ f:
 	.fmask	0x00000000,0
 	.p2align 3
 $L8:
+	.set	noreorder
+	nop
+	.set	reorder
+	.set	noreorder
+	nop
+	.set	reorder
+	.set	noreorder
+	nop
+	.set	reorder
+	.set	noreorder
+	nop
+	.set	reorder
+	.set	noreorder
+	nop
+	.set	reorder
 	bne	$5,$0,$L8
-$L10:
+$L16:
 	.set	noreorder
 	.set	nomacro
-	bne	$6,$0,$L10
+	bne	$6,$0,$L16
 	lui	$2,%hi(h) # high
 	.set	macro
 	.set	reorder

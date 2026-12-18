@@ -30,12 +30,22 @@ f1:
 	.p2align 3
 $L6:
 	.set	noreorder
-	.set	nomacro
+	nop
+	.set	reorder
+	.set	noreorder
+	nop
+	.set	reorder
+	.set	noreorder
+	nop
+	.set	reorder
+	.set	noreorder
+	nop
+	.set	reorder
+	.set	noreorder
+	nop
+	.set	reorder
 	bne	$4,$0,$L6
 	l.s	$f0,%lo(gf)($8)
-	.set	macro
-	.set	reorder
-
 	lw	$2,%lo(gi)($6)
 	cvt.w.s $f1,$f0
 	mfc1	$4,$f1

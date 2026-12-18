@@ -31,13 +31,11 @@ $L3:
 	sd	$7,16($4)
 	sd	$8,24($4)
 	addu	$3,$3,32
-	.set	noreorder
-	.set	nomacro
-	bne	$3,$5,$L3
 	addu	$4,$4,32
-	.set	macro
+	.set	noreorder
+	nop
 	.set	reorder
-
+	bne	$3,$5,$L3
 	ld	$2,0($3)
 	sd	$2,0($4)
 	.set	noreorder

@@ -64,10 +64,11 @@ $L10:
 	lw	$2,0($5)
 	addu	$4,$4,4
 	addu	$5,$5,4
+	msac	$0,$3,$2
 	.set	noreorder
 	.set	nomacro
 	bne	$7,$6,$L10
-	msac	$0,$3,$2
+	nop
 	.set	macro
 	.set	reorder
 

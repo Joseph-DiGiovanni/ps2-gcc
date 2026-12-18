@@ -603,14 +603,11 @@ $L41:
 	ulw	$3,0($4)
 	addu	$4,$4,4
 	ulw	$2,0($4)
-	#nop
-	.set	noreorder
-	.set	nomacro
-	bne	$2,$0,$L41
 	addu	$5,$5,$3
-	.set	macro
+	.set	noreorder
+	nop
 	.set	reorder
-
+	bne	$2,$0,$L41
 $L40:
 	.set	noreorder
 	.set	nomacro

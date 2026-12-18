@@ -50,13 +50,11 @@ $L5:
 	sdl	$7,31($16)
 	sdr	$7,24($16)
 	addu	$3,$3,32
-	.set	noreorder
-	.set	nomacro
-	bne	$3,$2,$L5
 	addu	$16,$16,32
-	.set	macro
+	.set	noreorder
+	nop
 	.set	reorder
-
+	bne	$3,$2,$L5
 	.set	noreorder
 	.set	nomacro
 	b	$L7
@@ -77,13 +75,11 @@ $L6:
 	sd	$6,16($16)
 	sd	$7,24($16)
 	addu	$3,$3,32
-	.set	noreorder
-	.set	nomacro
-	bne	$3,$2,$L6
 	addu	$16,$16,32
-	.set	macro
+	.set	noreorder
+	nop
 	.set	reorder
-
+	bne	$3,$2,$L6
 	ld	$31,176($sp)
 $L7:
 	ld	$16,160($sp)
@@ -130,13 +126,11 @@ $L11:
 	sdl	$8,31($4)
 	sdr	$8,24($4)
 	addu	$5,$5,32
-	.set	noreorder
-	.set	nomacro
-	bne	$5,$2,$L11
 	addu	$4,$4,32
-	.set	macro
+	.set	noreorder
+	nop
 	.set	reorder
-
+	bne	$5,$2,$L11
 	j	$31
 	.p2align 2
 $L9:
@@ -150,13 +144,11 @@ $L12:
 	sd	$7,16($4)
 	sd	$8,24($4)
 	addu	$5,$5,32
-	.set	noreorder
-	.set	nomacro
-	bne	$5,$2,$L12
 	addu	$4,$4,32
-	.set	macro
+	.set	noreorder
+	nop
 	.set	reorder
-
+	bne	$5,$2,$L12
 	j	$31
 	.end	g
 	.p2align 3
