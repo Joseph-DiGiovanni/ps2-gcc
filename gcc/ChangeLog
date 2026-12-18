@@ -1,5 +1,25 @@
 2026-12-17  Joseph DiGiovanni  <good.yard7176@jdigi.net>
 
+	* cppobsc.c: New file.
+	* Makefile.in (LIBCPP_OBJS): Add cppobsc.o.
+	(cppobsc.o): New rule.
+	* cpplib.h (struct cpp_buffer): Add hidden.
+	(struct cpp_reader): Add reading_obscured.
+	(struct cpp_options): Add gen_obscured and use_obscured.
+	(parse_obscured_option, find_obscured, write_obscured)
+	(read_obscured): Declare.
+	* cpplib.c (cpp_push_buffer): Inherit hidden.
+	(output_line_command): Write nothing for a hidden buffer.
+	(cpp_get_token): Write no line command after one.
+	(cpp_handle_options): Handle -fgenobscured and -fuseobscured.
+	* cppfiles.c (open_header): New function.
+	(find_include_file): Use it.
+	(finclude): Read and write obscured headers.
+	* cppmain.c (main): Do not write the text of a hidden buffer.
+	* cpp.texi: Document -fgenobscured and -fuseobscured.
+
+2026-12-17  Joseph DiGiovanni  <good.yard7176@jdigi.net>
+
 	* configure.in (--enable-win32-compat): New option, to define
 	WIN32_COMPAT.
 	* configure: Regenerate.

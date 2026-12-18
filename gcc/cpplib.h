@@ -127,6 +127,10 @@ struct cpp_buffer {
      Used to prohibit unmatched #endif (etc) in an include file.  */
   struct if_stack *if_stack;
 
+  /* Nonzero if this is an obscured header with a key that is not known, or
+     was read from one: cppmain does not write its text.  */
+  char hidden;
+
   /* True if this is a header file included using <FILENAME>.  */
   char system_header_p;
   char seen_eof;
@@ -173,6 +177,10 @@ struct cpp_reader
 
   /* Current depth in #include directives that use <...>.  */
   int system_include_depth;
+
+  /* Nonzero if the file that finclude is about to read is the obscured
+     version of the header, not the header itself.  */
+  char reading_obscured;
 
   /* Hash table of other included files.  See cppfiles.c */
 #define ALL_INCLUDE_HASHSIZE 71
@@ -468,6 +476,10 @@ struct cpp_options {
      even if they are ifdefed out.  */
   int dump_includes;
 
+  /* The arguments of -fgenobscured and -fuseobscured, or null.  */
+  struct obscured_option *gen_obscured;
+  struct obscured_option *use_obscured;
+
   /* Pending -D, -U and -A options, in reverse order. */
   struct cpp_pending *pending;
 
@@ -714,6 +726,15 @@ extern void cpp_message PVPROTO ((cpp_reader *, int, const char *, ...))
 extern void cpp_pfatal_with_name PROTO ((cpp_reader *, const char *));
 extern void cpp_file_line_for_message PROTO ((cpp_reader *, char *, int, int));
 extern void cpp_print_containing_files PROTO ((cpp_reader *));
+
+/* In cppobsc.c */
+extern struct obscured_option *parse_obscured_option PROTO ((const char *));
+extern char *find_obscured		PROTO ((cpp_reader *, const char *));
+extern void write_obscured		PROTO ((cpp_reader *, const char *,
+						const unsigned char *,
+						size_t));
+extern int read_obscured		PROTO ((cpp_reader *, const char *,
+						unsigned char **, long *));
 
 /* In cppfiles.c */
 extern void append_include_chain	PROTO ((cpp_reader *,
