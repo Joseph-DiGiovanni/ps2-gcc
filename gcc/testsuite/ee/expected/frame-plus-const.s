@@ -10,21 +10,21 @@ f1:
 	.frame	$sp,144,$31		# vars= 112, regs= 2/0, args= 16, extra= 0
 	.mask	0x80000000,-16
 	.fmask	0x00000000,0
-	mult	$2,$4,$5
+	mult	$3,$4,$5
 	subu	$sp,$sp,144
+	addu	$8,$sp,20
+	li	$2,9			# 0x9
 	sd	$31,128($sp)
 	li	$4,1			# 0x1
+	sw	$2,0($sp)
 	li	$5,2			# 0x2
+	addu	$3,$3,$8
 	li	$6,3			# 0x3
 	li	$7,4			# 0x4
 	li	$8,5			# 0x5
-	addu	$3,$2,$sp
-	li	$9,6			# 0x6
-	li	$2,9			# 0x9
-	addu	$3,$3,20
-	sw	$2,0($sp)
-	li	$10,7			# 0x7
 	sw	$3,8($sp)
+	li	$9,6			# 0x6
+	li	$10,7			# 0x7
 	.set	noreorder
 	.set	nomacro
 	jal	h
@@ -51,13 +51,13 @@ f2:
 	.fmask	0x00000000,0
 	subu	$sp,$sp,144
 	addu	$5,$4,$5
-	addu	$5,$5,$sp
-	li	$2,9			# 0x9
-	addu	$5,$5,20
+	addu	$2,$sp,20
+	li	$3,9			# 0x9
+	addu	$5,$5,$2
 	sd	$31,128($sp)
 	sw	$5,8($sp)
 	li	$4,1			# 0x1
-	sw	$2,0($sp)
+	sw	$3,0($sp)
 	li	$5,2			# 0x2
 	li	$6,3			# 0x3
 	li	$7,4			# 0x4
@@ -89,11 +89,11 @@ f3:
 	.mask	0x80000000,-16
 	.fmask	0x00000000,0
 	subu	$sp,$sp,144
-	li	$2,9			# 0x9
-	addu	$4,$4,$sp
+	li	$3,9			# 0x9
+	addu	$2,$sp,12
 	sd	$31,128($sp)
-	addu	$4,$4,12
-	sw	$2,0($sp)
+	addu	$4,$4,$2
+	sw	$3,0($sp)
 	sw	$4,8($sp)
 	li	$5,2			# 0x2
 	li	$4,1			# 0x1
@@ -128,11 +128,11 @@ f4:
 	.fmask	0x00000000,0
 	subu	$sp,$sp,144
 	sll	$2,$4,2
-	addu	$2,$2,$sp
-	li	$3,9			# 0x9
-	addu	$2,$2,20
+	li	$4,9			# 0x9
+	addu	$3,$sp,20
+	addu	$2,$2,$3
+	sw	$4,0($sp)
 	sd	$31,128($sp)
-	sw	$3,0($sp)
 	li	$4,1			# 0x1
 	sw	$2,8($sp)
 	li	$5,2			# 0x2

@@ -142,6 +142,20 @@ plus_constant_wide (x, c)
 			    plus_constant (XEXP (x, 1), c));
 	  c = 0;
 	}
+
+      /* Add the constant to the frame or argument pointer in a sum with
+	 another term: the two will be one offset from the stack pointer.  */
+
+      else if (XEXP (x, 1) == frame_pointer_rtx || XEXP (x, 1) == arg_pointer_rtx)
+	{
+	  x = gen_rtx_PLUS (mode, XEXP (x, 0), plus_constant (XEXP (x, 1), c));
+	  c = 0;
+	}
+      else if (XEXP (x, 0) == frame_pointer_rtx || XEXP (x, 0) == arg_pointer_rtx)
+	{
+	  x = gen_rtx_PLUS (mode, plus_constant (XEXP (x, 0), c), XEXP (x, 1));
+	  c = 0;
+	}
       break;
       
     default:
