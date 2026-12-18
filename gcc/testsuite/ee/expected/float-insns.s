@@ -47,7 +47,7 @@ lt__Fff:
 	.frame	$sp,0,$31		# vars= 0, regs= 0/0, args= 0, extra= 0
 	.mask	0x00000000,0
 	.fmask	0x00000000,0
-	c.olt.s	$f12,$f13
+	c.lt.s	$f12,$f13
 	#nop
 	.set	noreorder
 	.set	nomacro
@@ -69,7 +69,7 @@ le__Fff:
 	.frame	$sp,0,$31		# vars= 0, regs= 0/0, args= 0, extra= 0
 	.mask	0x00000000,0
 	.fmask	0x00000000,0
-	c.ole.s	$f12,$f13
+	c.le.s	$f12,$f13
 	#nop
 	.set	noreorder
 	.set	nomacro
@@ -91,7 +91,7 @@ gt__Fff:
 	.frame	$sp,0,$31		# vars= 0, regs= 0/0, args= 0, extra= 0
 	.mask	0x00000000,0
 	.fmask	0x00000000,0
-	c.olt.s	$f13,$f12
+	c.lt.s	$f13,$f12
 	#nop
 	.set	noreorder
 	.set	nomacro
@@ -113,7 +113,7 @@ ge__Fff:
 	.frame	$sp,0,$31		# vars= 0, regs= 0/0, args= 0, extra= 0
 	.mask	0x00000000,0
 	.fmask	0x00000000,0
-	c.ole.s	$f13,$f12
+	c.le.s	$f13,$f12
 	#nop
 	.set	noreorder
 	.set	nomacro

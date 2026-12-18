@@ -336,7 +336,7 @@ fcmp:
 	.frame	$sp,0,$31		# vars= 0, regs= 0/0, args= 0, extra= 0
 	.mask	0x00000000,0
 	.fmask	0x00000000,0
-	c.olt.s	$f12,$f13
+	c.lt.s	$f12,$f13
 	#nop
 	.set	noreorder
 	.set	nomacro

@@ -9481,7 +9481,7 @@ move\\t%0,%z4\\n\\
   "TARGET_HARD_FLOAT"
   "*
 {
-  return mips_fill_delay_slot (\"c.olt.s\\t%Z0%1,%2\", DELAY_FCMP, operands, insn);
+  return mips_fill_delay_slot (\"c.lt.s\\t%Z0%1,%2\", DELAY_FCMP, operands, insn);
 }"
  [(set_attr "type"	"fcmp")
   (set_attr "mode"	"FPSW")
@@ -9494,7 +9494,7 @@ move\\t%0,%z4\\n\\
   "TARGET_HARD_FLOAT"
   "*
 {
-  return mips_fill_delay_slot (\"c.ole.s\\t%Z0%1,%2\", DELAY_FCMP, operands, insn);
+  return mips_fill_delay_slot (\"c.le.s\\t%Z0%1,%2\", DELAY_FCMP, operands, insn);
 }"
  [(set_attr "type"	"fcmp")
   (set_attr "mode"	"FPSW")
@@ -9507,7 +9507,7 @@ move\\t%0,%z4\\n\\
   "TARGET_HARD_FLOAT"
   "*
 {
-  return mips_fill_delay_slot (\"c.olt.s\\t%Z0%2,%1\", DELAY_FCMP, operands, insn);
+  return mips_fill_delay_slot (\"c.lt.s\\t%Z0%2,%1\", DELAY_FCMP, operands, insn);
 }"
  [(set_attr "type"	"fcmp")
   (set_attr "mode"	"FPSW")
@@ -9520,7 +9520,7 @@ move\\t%0,%z4\\n\\
   "TARGET_HARD_FLOAT"
   "*
 {
-  return mips_fill_delay_slot (\"c.ole.s\\t%Z0%2,%1\", DELAY_FCMP, operands, insn);
+  return mips_fill_delay_slot (\"c.le.s\\t%Z0%2,%1\", DELAY_FCMP, operands, insn);
 }"
  [(set_attr "type"	"fcmp")
   (set_attr "mode"	"FPSW")

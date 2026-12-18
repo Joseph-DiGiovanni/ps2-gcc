@@ -1,3 +1,8 @@
+2026-12-18  Joseph DiGiovanni  <good.yard7176@jdigi.net>
+
+	* ee/abi.c, ee/float-insns.cc, ee/mips4-fcond.c, ee/vr5400-sched.c:
+	Update.
+
 2026-12-17  Joseph DiGiovanni  <good.yard7176@jdigi.net>
 
 	* ee/abi.c, ee/dead-loop-eh.cc, ee/float-insns.cc,
