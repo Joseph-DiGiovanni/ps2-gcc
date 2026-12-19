@@ -10,23 +10,19 @@ f1:
 	.frame	$sp,0,$31		# vars= 0, regs= 0/0, args= 0, extra= 0
 	.mask	0x00000000,0
 	.fmask	0x00000000,0
-	.set	noreorder
-	.set	nomacro
-	b	$L20
-	lb	$2,0($4)
-	.set	macro
-	.set	reorder
-
-	.p2align 3
-$L18:
+	lbu	$6,0($4)
 	#nop
-	addu	$2,$3,-34
+	move	$2,$6
+	beq	$2,$0,$L16
+	.p2align 3
+$L5:
+	addu	$2,$2,-34
 	sll	$2,$2,24
 	sra	$2,$2,24
 	sltu	$3,$2,29
 	.set	noreorder
 	.set	nomacro
-	beq	$3,$0,$L17
+	beq	$3,$0,$L12
 	sll	$2,$2,2
 	.set	macro
 	.set	reorder
@@ -37,53 +33,52 @@ $L18:
 	.rdata
 	.align	4
 $L13:
-	.word	$L17
-	.word	$L17
-	.word	$L17
-	.word	$L17
-	.word	$L17
-	.word	$L17
-	.word	$L17
-	.word	$L17
-	.word	$L17
-	.word	$L17
-	.word	$L17
-	.word	$L17
+	.word	$L12
+	.word	$L12
+	.word	$L12
+	.word	$L12
+	.word	$L12
+	.word	$L12
+	.word	$L12
+	.word	$L12
+	.word	$L12
+	.word	$L12
+	.word	$L12
+	.word	$L12
 	.word	$L6
-	.word	$L17
-	.word	$L17
-	.word	$L17
-	.word	$L17
-	.word	$L17
-	.word	$L17
-	.word	$L17
-	.word	$L17
-	.word	$L17
-	.word	$L17
-	.word	$L17
-	.word	$L17
-	.word	$L17
-	.word	$L17
-	.word	$L17
-	.word	$L17
+	.word	$L12
+	.word	$L12
+	.word	$L12
+	.word	$L12
+	.word	$L12
+	.word	$L12
+	.word	$L12
+	.word	$L12
+	.word	$L12
+	.word	$L12
+	.word	$L12
+	.word	$L12
+	.word	$L12
+	.word	$L12
+	.word	$L12
+	.word	$L12
 	.text
 	.p2align 2
-$L17:
-	lbu	$2,0($4)
-	#nop
-	sb	$2,0($5)
+$L12:
+	sb	$6,0($5)
 	addu	$5,$5,1
 $L6:
 	addu	$4,$4,1
-	lb	$2,0($4)
-$L20:
+	lbu	$2,0($4)
+	#nop
 	.set	noreorder
 	.set	nomacro
-	bne	$2,$0,$L18
-	lbu	$3,0($4)
+	bne	$2,$0,$L5
+	move	$6,$2
 	.set	macro
 	.set	reorder
 
+$L16:
 	j	$31
 	.end	f1
 	.p2align 3
@@ -111,7 +106,7 @@ f2:
 
 	.set	noreorder
 	.set	nomacro
-	bne	$2,$0,$L24
+	bne	$2,$0,$L20
 	ld	$31,32($sp)
 	.set	macro
 	.set	reorder
@@ -128,7 +123,7 @@ f2:
 
 	.set	noreorder
 	.set	nomacro
-	bne	$2,$0,$L24
+	bne	$2,$0,$L20
 	ld	$31,32($sp)
 	.set	macro
 	.set	reorder
@@ -144,7 +139,7 @@ f2:
 	.set	reorder
 
 	ld	$31,32($sp)
-$L24:
+$L20:
 	ld	$17,16($sp)
 	ld	$16,0($sp)
 	#nop

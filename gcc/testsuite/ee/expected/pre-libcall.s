@@ -379,12 +379,12 @@ f5:
 	.mask	0x800f0000,-16
 	.fmask	0x00000000,0
 	subu	$sp,$sp,80
-	sd	$19,48($sp)
 	sd	$18,32($sp)
-	move	$19,$4
-	sd	$31,64($sp)
-	move	$18,$5
 	sd	$17,16($sp)
+	move	$18,$4
+	sd	$31,64($sp)
+	move	$17,$5
+	sd	$19,48($sp)
 	.set	noreorder
 	.set	nomacro
 	beq	$6,$0,$L22
@@ -410,35 +410,34 @@ $L22:
 	.set	noreorder
 	.set	nomacro
 	beq	$2,$0,$L23
-	lui	$17,%hi(x) # high
+	lui	$19,%hi(x) # high
 	.set	macro
 	.set	reorder
 
-	move	$4,$19
+	move	$4,$18
 	.set	noreorder
 	.set	nomacro
 	jal	dpmul
-	move	$5,$18
+	move	$5,$17
 	.set	macro
 	.set	reorder
 
-	lui	$3,%hi(x) # high
-	sd	$2,%lo(x)($3)
+	lui	$19,%hi(x) # high
 	.set	noreorder
 	.set	nomacro
 	b	$L24
-	move	$17,$3
+	sd	$2,%lo(x)($19)
 	.set	macro
 	.set	reorder
 
 	.p2align 2
 $L23:
-	move	$4,$19
-	move	$5,$18
+	move	$4,$18
+	move	$5,$17
 	.set	noreorder
 	.set	nomacro
 	jal	dpsub
-	addiu	$16,$17,%lo(x) # low
+	addiu	$16,$19,%lo(x) # low
 	.set	macro
 	.set	reorder
 
@@ -454,18 +453,18 @@ $L24:
 	.set	noreorder
 	.set	nomacro
 	beq	$2,$0,$L25
-	move	$4,$19
+	move	$4,$18
 	.set	macro
 	.set	reorder
 
 	.set	noreorder
 	.set	nomacro
 	jal	dpmul
-	move	$5,$18
+	move	$5,$17
 	.set	macro
 	.set	reorder
 
-	addiu	$3,$17,%lo(x) # low
+	addiu	$3,$19,%lo(x) # low
 	.set	noreorder
 	.set	nomacro
 	b	$L26
@@ -475,18 +474,18 @@ $L24:
 
 	.p2align 2
 $L25:
-	addiu	$2,$17,%lo(x) # low
-	sd	$18,16($2)
+	addiu	$2,$19,%lo(x) # low
+	sd	$17,16($2)
 $L26:
-	move	$4,$19
+	move	$4,$18
 	.set	noreorder
 	.set	nomacro
 	jal	dpmul
-	move	$5,$18
+	move	$5,$17
 	.set	macro
 	.set	reorder
 
-	addiu	$3,$17,%lo(x) # low
+	addiu	$3,$19,%lo(x) # low
 	ld	$31,64($sp)
 	ld	$19,48($sp)
 	ld	$18,32($sp)

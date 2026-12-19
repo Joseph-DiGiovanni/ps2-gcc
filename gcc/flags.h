@@ -447,6 +447,10 @@ extern int flag_argument_noalias;
    if alias analysis (in general) is enabled.  */
 extern int flag_strict_aliasing;
 
+/* Nonzero means global cse does its partial redundancy elimination with
+   edge based lazy code motion (-fedge-lcm).  */
+extern int flag_edge_lcm;
+
 /* Accepted, without an effect on the code; see toplev.c.  */
 extern int flag_peephole2;
 

@@ -75,7 +75,7 @@ f3:
 	.set	reorder
 
 	.p2align 3
-$L13:
+$L10:
 	.set	noreorder
 	.set	nomacro
 	jal	h
@@ -87,7 +87,7 @@ $L13:
 	#nop
 	.set	noreorder
 	.set	nomacro
-	bne	$3,$0,$L13
+	bne	$3,$0,$L10
 	addu	$16,$16,4
 	.set	macro
 	.set	reorder

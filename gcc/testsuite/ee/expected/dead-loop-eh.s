@@ -27,7 +27,7 @@ $LCFI2:
 	jal	__floatdisf
 	.set	noreorder
 	.set	nomacro
-	b	$L14
+	b	$L15
 	slt	$2,$16,2
 	.set	macro
 	.set	reorder
@@ -45,41 +45,53 @@ $L4:
 
 	add.s	$f0,$f0,$f0
 	slt	$2,$16,2
-$L14:
+$L15:
 	cvt.w.s $f1,$f0
 	mfc1	$4,$f1
 	.set	noreorder
 	.set	nomacro
-	beq	$2,$0,$L5
+	beq	$2,$0,$L17
 	lui	$3,%hi(gp) # high
 	.set	macro
 	.set	reorder
 
 	.set	noreorder
 	.set	nomacro
-	bltz	$16,$L15
+	bltz	$16,$L17
+	slt	$2,$16,4
+	.set	macro
+	.set	reorder
+
+	lui	$3,%hi(gp) # high
+$L8:
+	.set	noreorder
+	nop
+	.set	reorder
+	.set	noreorder
+	nop
+	.set	reorder
+	.set	noreorder
+	nop
+	.set	reorder
+	.set	noreorder
+	nop
+	.set	reorder
+	.set	noreorder
+	nop
+	.set	reorder
+	beq	$2,$0,$L8
+	.set	noreorder
+	.set	nomacro
+	b	$L16
 	lw	$2,%lo(gp)($3)
 	.set	macro
 	.set	reorder
 
-$L13:
-	slt	$2,$16,4
-	.set	noreorder
-	nop
-	.set	reorder
-	.set	noreorder
-	nop
-	.set	reorder
-	.set	noreorder
-	nop
-	.set	reorder
-	.set	noreorder
-	nop
-	.set	reorder
-	beq	$2,$0,$L13
-$L5:
+	.p2align 2
+$L17:
+	#nop
 	lw	$2,%lo(gp)($3)
-$L15:
+$L16:
 	ld	$31,16($sp)
 	lw	$3,4($2)
 	ld	$16,0($sp)

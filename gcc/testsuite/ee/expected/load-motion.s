@@ -13,40 +13,42 @@ f:
 	.fmask	0x00000000,0
 	.set	noreorder
 	.set	nomacro
-	blez	$4,$L13
-	move	$5,$4
+	blez	$4,$L11
+	move	$5,$0
 	.set	macro
 	.set	reorder
 
-	lw	$7,a
-	lw	$6,b
-	slt	$4,$4,5
-	lw	$3,c
-	addu	$7,$7,1
+	slt	$6,$4,5
+	lw	$2,a
 	.p2align 3
-$L12:
+$L10:
+	lw	$3,b
+	addu	$2,$2,1
+	addu	$3,$3,2
+	sw	$2,a
 	.set	noreorder
 	.set	nomacro
-	bne	$4,$0,$L5
-	addu	$6,$6,2
+	bne	$6,$0,$L5
+	sw	$3,b
 	.set	macro
 	.set	reorder
 
+	lw	$3,c
+	#nop
 	sll	$2,$3,1
-	addu	$3,$2,$3
+	addu	$2,$2,$3
+	sw	$2,c
 $L5:
-	addu	$5,$5,-1
+	addu	$5,$5,1
+	slt	$2,$5,$4
 	.set	noreorder
 	.set	nomacro
-	bnel	$5,$0,$L12
-	addu	$7,$7,1
+	bne	$2,$0,$L10
+	lw	$2,a
 	.set	macro
 	.set	reorder
 
-	sw	$3,c
-	sw	$6,b
-	sw	$7,a
-$L13:
+$L11:
 	j	$31
 	.end	f
 	.p2align 3
@@ -57,20 +59,21 @@ f2:
 	.frame	$sp,0,$31		# vars= 0, regs= 0/0, args= 0, extra= 0
 	.mask	0x00000000,0
 	.fmask	0x00000000,0
+	lw	$2,a
 	.set	noreorder
 	.set	nomacro
-	beq	$4,$0,$L15
-	lw	$3,a
+	beq	$4,$0,$L13
+	move	$3,$2
 	.set	macro
 	.set	reorder
 
 	sw	$4,a
-$L15:
-	lw	$2,a
+	move	$3,$4
+$L13:
 	.set	noreorder
 	.set	nomacro
 	j	$31
-	addu	$2,$3,$2
+	addu	$2,$2,$3
 	.set	macro
 	.set	reorder
 
@@ -85,28 +88,38 @@ h:
 	.fmask	0x00000000,0
 	.set	noreorder
 	.set	nomacro
-	blez	$4,$L25
-	lw	$2,s
+	blez	$4,$L21
+	move	$5,$0
 	.set	macro
 	.set	reorder
 
-	lw	$3,s+4
+	lw	$6,s
 	.p2align 3
-$L23:
-	addu	$3,$3,3
-	addu	$4,$4,-1
+$L18:
+	lw	$2,s+4
+	addu	$5,$5,1
+	slt	$3,$5,$4
+	addu	$2,$2,3
+	sw	$2,s+4
 	.set	noreorder
+	.set	nomacro
+	bne	$3,$0,$L18
 	nop
+	.set	macro
 	.set	reorder
+
 	.set	noreorder
-	nop
+	.set	nomacro
+	j	$31
+	move	$2,$6
+	.set	macro
 	.set	reorder
-	.set	noreorder
-	nop
-	.set	reorder
-	bne	$4,$0,$L23
-	sw	$3,s+4
-$L25:
+
+	.p2align 2
+$L21:
+	lw	$6,s
+	#nop
+	move	$2,$6
 	j	$31
 	.end	h
 

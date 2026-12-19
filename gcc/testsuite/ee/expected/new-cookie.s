@@ -26,34 +26,34 @@ $LCFI2:
 	.set	macro
 	.set	reorder
 
-	addu	$5,$2,8
-	addu	$4,$16,-1
+	addu	$7,$2,8
+	addu	$5,$16,-1
 	sw	$16,0($2)
 	.set	noreorder
 	.set	nomacro
 	beq	$16,$0,$L31
-	move	$3,$5
+	move	$4,$7
 	.set	macro
 	.set	reorder
 
-	lui	$2,%hi(_vt$1B) # high
-	li	$6,-1			# 0xffffffffffffffff
-	addiu	$2,$2,%lo(_vt$1B) # low
+	lui	$6,%hi(_vt$1B) # high
+	addiu	$2,$6,%lo(_vt$1B) # low
 	.p2align 3
 $L38:
-	sw	$2,0($3)
-	addu	$4,$4,-1
-	addu	$3,$3,4
+	addu	$5,$5,-1
+	sw	$2,0($4)
+	li	$3,-1			# 0xffffffffffffffff
+	addu	$4,$4,4
 	.set	noreorder
+	.set	nomacro
+	bne	$5,$3,$L38
 	nop
+	.set	macro
 	.set	reorder
-	.set	noreorder
-	nop
-	.set	reorder
-	bne	$4,$6,$L38
+
 $L31:
 	ld	$31,16($sp)
-	move	$2,$5
+	move	$2,$7
 	ld	$16,0($sp)
 	#nop
 	.set	noreorder
@@ -126,13 +126,13 @@ $LCFI7:
 	addu	$2,$4,$2
 	.set	noreorder
 	.set	nomacro
-	beq	$4,$2,$L52
+	beq	$4,$2,$L53
 	addu	$3,$4,-8
 	.set	macro
 	.set	reorder
 
 	.p2align 3
-$L53:
+$L49:
 	addu	$2,$2,-4
 	.set	noreorder
 	nop
@@ -146,8 +146,8 @@ $L53:
 	.set	noreorder
 	nop
 	.set	reorder
-	bne	$4,$2,$L53
-$L52:
+	bne	$4,$2,$L49
+$L53:
 	.set	noreorder
 	.set	nomacro
 	jal	__builtin_vec_delete

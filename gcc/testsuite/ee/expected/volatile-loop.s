@@ -67,6 +67,7 @@ f3:
 	.frame	$sp,0,$31		# vars= 0, regs= 0/0, args= 0, extra= 0
 	.mask	0x00000000,0
 	.fmask	0x00000000,0
+	addu	$7,$4,3
 	move	$3,$0
 	lui	$6,%hi(v) # high
 	.p2align 3
@@ -74,24 +75,19 @@ $L17:
 	#.set	volatile
 	sw	$3,%lo(v)($6)
 	#.set	novolatile
+	move	$3,$4
 	#.set	volatile
-	sw	$4,%lo(v)($6)
+	sw	$3,%lo(v)($6)
 	#.set	novolatile
 	move	$3,$5
 	#.set	volatile
 	sw	$3,%lo(v)($6)
 	#.set	novolatile
-	addu	$3,$4,3
+	move	$3,$7
 	#.set	volatile
 	lw	$2,%lo(v)($6)
 	#.set	novolatile
 	#nop
-	.set	noreorder
-	.set	nomacro
 	bne	$2,$0,$L17
-	nop
-	.set	macro
-	.set	reorder
-
 	j	$31
 	.end	f3

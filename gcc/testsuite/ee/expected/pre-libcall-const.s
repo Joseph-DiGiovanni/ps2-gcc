@@ -63,7 +63,7 @@ f1:
 	.set	noreorder
 	.set	nomacro
 	bgez	$2,$L23
-	lui	$2,%hi($LC1) # high
+	lui	$21,%hi($LC1) # high
 	.set	macro
 	.set	reorder
 
@@ -76,14 +76,13 @@ f1:
 	.set	reorder
 
 	move	$17,$2
-	lui	$2,%hi($LC1) # high
+	lui	$21,%hi($LC1) # high
 $L23:
 	move	$4,$17
-	ld	$5,%lo($LC1)($2)
 	.set	noreorder
 	.set	nomacro
 	jal	dpcmp
-	move	$21,$2
+	ld	$5,%lo($LC1)($21)
 	.set	macro
 	.set	reorder
 
@@ -129,18 +128,17 @@ $L10:
 	.set	macro
 	.set	reorder
 
-	lui	$16,%hi($LC1) # high
-	move	$17,$2
+	lui	$21,%hi($LC1) # high
+	move	$16,$2
 	move	$4,$18
-	move	$5,$18
 	.set	noreorder
 	.set	nomacro
 	jal	dpcmp
-	move	$21,$16
+	move	$5,$18
 	.set	macro
 	.set	reorder
 
-	ld	$5,%lo($LC1)($16)
+	ld	$5,%lo($LC1)($21)
 	.set	noreorder
 	.set	nomacro
 	jal	dpcmp
@@ -149,8 +147,8 @@ $L10:
 	.set	reorder
 
 	sd	$18,0($sp)
-	move	$16,$17
-	move	$4,$17
+	move	$17,$16
+	move	$4,$16
 	.set	noreorder
 	.set	nomacro
 	jal	dpcmp
@@ -169,24 +167,24 @@ $L10:
 	.set	noreorder
 	.set	nomacro
 	jal	dpsub
-	move	$5,$17
+	move	$5,$16
 	.set	macro
 	.set	reorder
 
-	move	$16,$2
+	move	$17,$2
 	ld	$5,%lo($LC1)($21)
 $L24:
 	.set	noreorder
 	.set	nomacro
 	jal	dpcmp
-	move	$4,$16
+	move	$4,$17
 	.set	macro
 	.set	reorder
 
 	.set	noreorder
 	.set	nomacro
 	bgezl	$2,$L21
-	sd	$17,8($sp)
+	sd	$16,8($sp)
 	.set	macro
 	.set	reorder
 

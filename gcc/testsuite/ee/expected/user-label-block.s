@@ -24,11 +24,11 @@ scan:
 	move	$16,$17
 	lw	$2,0($16)
 	.p2align 3
-$L13:
+$L11:
 	andi	$2,$2,0x4
 	.set	noreorder
 	.set	nomacro
-	bne	$2,$0,$L14
+	bne	$2,$0,$L12
 	lui	$4,%hi($LC0) # high
 	.set	macro
 	.set	reorder
@@ -39,14 +39,14 @@ $L13:
 	andi	$2,$2,0x1
 	.set	noreorder
 	.set	nomacro
-	beq	$2,$0,$L13
+	beq	$2,$0,$L11
 	lw	$2,0($16)
 	.set	macro
 	.set	reorder
 
 	#nop
 	andi	$2,$2,0x4
-	bne	$2,$0,$L14
+	bne	$2,$0,$L12
 	.set	noreorder
 	.set	nomacro
 	jal	next
@@ -56,13 +56,13 @@ $L13:
 
 	.set	noreorder
 	.set	nomacro
-	b	$L13
+	b	$L11
 	lw	$2,0($16)
 	.set	macro
 	.set	reorder
 
 	.p2align 2
-$L14:
+$L12:
 	#nop
 	.set	noreorder
 	.set	nomacro

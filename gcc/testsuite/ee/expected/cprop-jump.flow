@@ -1,7 +1,7 @@
 
 ;; Function normalize
 
-91 registers.
+92 registers.
 
 Register 84 used 4 times across 9 insns; set 2 times; user var; crosses 1 call.
 

@@ -38,15 +38,16 @@ scan:
 	.fmask	0x00000000,0
 $LBB2:
 	subu	$sp,$sp,80
+	move	$2,$4
 	sd	$18,32($sp)
 	sd	$17,16($sp)
-	move	$18,$5
-	sd	$16,0($sp)
 $LM2:
 	.stabn 68,0,11,$LM2
-	li	$17,-1			# 0xffffffffffffffff
+	li	$18,-1			# 0xffffffffffffffff
 $LM3:
 	.stabn 68,0,10,$LM3
+	sd	$16,0($sp)
+	move	$17,$5
 	sd	$31,64($sp)
 $LM4:
 	.stabn 68,0,13,$LM4
@@ -57,108 +58,106 @@ $LM6:
 	.stabn 68,0,13,$LM6
 	.set	noreorder
 	.set	nomacro
-	blez	$18,$L14
+	blez	$17,$L14
 	sd	$19,48($sp)
 	.set	macro
 	.set	reorder
 
 $LR0:
 .stabs "#1=",68,0,0,$LR0
-	lui	$8,%hi(hits) # high
-	move	$7,$17
-	lw	$3,%lo(hits)($8)
+	lui	$9,%hi(hits) # high
+	move	$4,$16
+	lw	$3,%lo(hits)($9)
+	move	$7,$18
+	move	$8,$2
 	.p2align 3
-$L16:
+$L6:
 $LM7:
 	.stabn 68,0,14,$LM7
-	lw	$2,0($4)
+	lw	$2,0($8)
 	#nop
 	.set	noreorder
 	.set	nomacro
-	bnel	$2,$6,$L19
-	addu	$16,$16,1
+	bnel	$2,$6,$L17
+	addu	$4,$4,1
 	.set	macro
 	.set	reorder
 
 $LM8:
 	.stabn 68,0,16,$LM8
-	move	$7,$16
+	move	$7,$4
 $LM9:
 	.stabn 68,0,17,$LM9
 	addu	$3,$3,1
 $LM10:
 	.stabn 68,0,13,$LM10
-	addu	$16,$16,1
-$L19:
-	slt	$2,$16,$5
+	addu	$4,$4,1
+$L17:
+	slt	$2,$4,$5
 	.set	noreorder
 	.set	nomacro
-	bne	$2,$0,$L16
-	addu	$4,$4,4
+	bne	$2,$0,$L6
+	addu	$8,$8,4
 	.set	macro
 	.set	reorder
 
 $LR1:
 .stabs "#2=",68,0,0,$LR1
-	sw	$3,%lo(hits)($8)
-	move	$18,$5
-	move	$17,$7
+	sw	$3,%lo(hits)($9)
+	move	$17,$5
+	move	$18,$7
 $L14:
 $LM11:
 	.stabn 68,0,19,$LM11
 	.set	noreorder
 	.set	nomacro
-	blez	$18,$L15
+	blez	$17,$L15
 	move	$16,$0
 	.set	macro
 	.set	reorder
 
-$LR2:
-.stabs "#3=",68,0,0,$LR2
-	lui	$2,%hi(v) # high
-	addiu	$19,$2,%lo(v) # low
+	lui	$19,%hi(v) # high
 	.p2align 3
-$L17:
+$L12:
 $LM12:
 	.stabn 68,0,20,$LM12
 	.set	noreorder
 	.set	nomacro
 	jal	g
-	addu	$4,$17,$16
+	addu	$4,$18,$16
 	.set	macro
 	.set	reorder
 
-	andi	$3,$16,0x1f
-	sll	$3,$3,2
+	andi	$4,$16,0x1f
+	addiu	$3,$19,%lo(v) # low
+	sll	$4,$4,2
 $LM13:
 	.stabn 68,0,19,$LM13
 	addu	$16,$16,1
 $LM14:
 	.stabn 68,0,20,$LM14
-	addu	$3,$3,$19
+	addu	$4,$4,$3
 $LM15:
 	.stabn 68,0,19,$LM15
-	slt	$5,$16,$18
+	slt	$5,$16,$17
 $LM16:
 	.stabn 68,0,20,$LM16
-	lw	$4,0($3)
+	lw	$3,0($4)
 	#nop
-	addu	$4,$4,$2
+	addu	$3,$3,$2
 $LM17:
 	.stabn 68,0,19,$LM17
 	.set	noreorder
 	.set	nomacro
-	bne	$5,$0,$L17
-	sw	$4,0($3)
+	bne	$5,$0,$L12
+	sw	$3,0($4)
 	.set	macro
 	.set	reorder
 
-$LR3:
-.stabs "#4=",68,0,0,$LR3
 $L15:
 $LM18:
 	.stabn 68,0,21,$LM18
-	move	$2,$17
+	move	$2,$18
 	ld	$31,64($sp)
 	ld	$19,48($sp)
 	ld	$18,32($sp)
@@ -177,20 +176,17 @@ $LM19:
 $LBE2:
 	.end	scan
 .stabs "scan:F1",36,0,10,scan
-.stabs "p:P20=*1",64,0,9,4
-.stabs "#5=n:P1",64,0,9,18
-.stabs "#6=key:P1",64,0,9,6
-.stabs "#7=i:r1",64,0,11,16
-.stabs "#7:r1;l(#3,#4)",64,0,0,16
-.stabs "#7:r1;l(#1,#2)",64,0,0,16
-.stabs "#8=found:r1",64,0,11,17
-.stabs "#8:r1;l(#3,#4)",64,0,0,17
-.stabs "#8:r1;l(#1,#2)",64,0,0,7
+.stabs "p:P20=*1",64,0,9,2
+.stabs "#3=n:P1",64,0,9,17
+.stabs "#4=key:P1",64,0,9,6
+.stabs "#5=i:r1",64,0,11,16
+.stabs "#5:r1;l(#1,#2)",64,0,0,4
+.stabs "#6=found:r1",64,0,11,18
+.stabs "#6:r1;l(#1,#2)",64,0,0,7
 .stabn 192,0,0,$LBB2
 .stabn 224,0,0,$LBE2
-.stabs "#5:r1;l(#3,#4)",64,0,0,18
-.stabs "#5:r1;l(#1,#2)",64,0,0,5
-.stabs "#6:r1;l(#1,#2)",64,0,0,6
+.stabs "#3:r1;l(#1,#2)",64,0,0,5
+.stabs "#4:r1;l(#1,#2)",64,0,0,6
 $Lscope0:
 .stabs "",36,0,0,$Lscope0-scan
 	.p2align 3
@@ -224,15 +220,15 @@ $LM25:
 	.stabn 68,0,32,$LM25
 	.set	noreorder
 	.set	nomacro
-	blez	$18,$L26
+	blez	$18,$L24
 	move	$16,$0
 	.set	macro
 	.set	reorder
 
-$LR4:
-.stabs "#9=",68,0,0,$LR4
+$LR2:
+.stabs "#7=",68,0,0,$LR2
 	.p2align 3
-$L27:
+$L22:
 $LM26:
 	.stabn 68,0,33,$LM26
 	.set	noreorder
@@ -251,10 +247,10 @@ $LM28:
 $LM29:
 	.stabn 68,0,32,$LM29
 	slt	$2,$16,$18
-	bne	$2,$0,$L27
-$LR5:
-.stabs "#10=",68,0,0,$LR5
-$L26:
+	bne	$2,$0,$L22
+$LR3:
+.stabs "#8=",68,0,0,$LR3
+$L24:
 $LM30:
 	.stabn 68,0,34,$LM30
 $LBE4:
@@ -279,13 +275,13 @@ $LBE3:
 	.end	count
 .stabs "count:F1",36,0,26,count
 .stabs "n:P1",64,0,25,4
-.stabs "#11=i:r1",64,0,27,16
-.stabs "#11:r1;l(#9,#10)",64,0,0,16
-.stabs "#12=c:r1",64,0,27,17
-.stabs "#12:r1;l(#9,#10)",64,0,0,17
+.stabs "#9=i:r1",64,0,27,16
+.stabs "#9:r1;l(#7,#8)",64,0,0,16
+.stabs "#10=c:r1",64,0,27,17
+.stabs "#10:r1;l(#7,#8)",64,0,0,17
 .stabn 192,0,0,$LBB3
-.stabs "#13=lim:r1",64,0,30,18
-.stabs "#13:r1;l(#9,#10)",64,0,0,18
+.stabs "#11=lim:r1",64,0,30,18
+.stabs "#11:r1;l(#7,#8)",64,0,0,18
 .stabn 192,0,0,$LBB4
 .stabn 224,0,0,$LBE4
 .stabn 224,0,0,$LBE3

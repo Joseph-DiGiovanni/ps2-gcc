@@ -7,78 +7,72 @@ __gnu_compiled_c:
 	.file	2 "live-range-prefer.c"
 	.ent	f1
 f1:
-	.frame	$sp,176,$31		# vars= 16, regs= 20/0, args= 0, extra= 0
-	.mask	0xc0ff0000,-16
-	.fmask	0x00000000,0
-	subu	$sp,$sp,176
+	.frame	$sp,144,$31		# vars= 0, regs= 16/1, args= 0, extra= 0
+	.mask	0x807f0000,-32
+	.fmask	0x00100000,-16
+	subu	$sp,$sp,144
 	sll	$4,$4,24
-	sd	$20,80($sp)
-	sd	$18,48($sp)
-	sra	$20,$4,24
-	move	$18,$5
-	sd	$16,16($sp)
-	addu	$16,$20,$18
-	sd	$22,112($sp)
+	sd	$18,32($sp)
+	sd	$17,16($sp)
+	sra	$18,$4,24
+	sd	$16,0($sp)
+	move	$17,$5
+	addu	$16,$18,$17
+	sd	$20,64($sp)
 	subu	$16,$0,$16
-	sd	$21,96($sp)
-	sd	$17,32($sp)
+	sd	$31,112($sp)
+	sd	$22,96($sp)
 	move	$4,$0
-	sd	$31,160($sp)
-	slt	$22,$22,6
-	sd	$fp,144($sp)
-	lui	$17,%hi(gp) # high
-	sd	$23,128($sp)
-	move	$21,$17
+	sd	$21,80($sp)
+	lui	$20,%hi(gp) # high
+	sd	$19,48($sp)
 	.set	noreorder
 	.set	nomacro
 	jal	xi
-	sd	$19,64($sp)
+	s.s	$f20,128($sp)
 	.set	macro
 	.set	reorder
 
 	move	$4,$16
+	.set	noreorder
+	.set	nomacro
+	jal	xj
 	move	$5,$2
+	.set	macro
+	.set	reorder
+
+	lw	$5,%lo(gp)($20)
 	.set	noreorder
 	.set	nomacro
 	jal	xj
-	sw	$22,0($sp)
-	.set	macro
-	.set	reorder
-
-	lw	$5,%lo(gp)($17)
-	.set	noreorder
-	.set	nomacro
-	jal	xj
-	move	$4,$20
+	move	$4,$18
 	.set	macro
 	.set	reorder
 
 	.set	noreorder
 	.set	nomacro
-	beq	$19,$0,$L19
-	lui	$2,%hi(ga) # high
+	beq	$19,$0,$L21
+	slt	$16,$21,6
 	.set	macro
 	.set	reorder
 
-	move	$17,$19
-	move	$18,$21
-	move	$19,$20
-	lui	$fp,%hi(gi) # high
-	addiu	$23,$2,%lo(ga) # low
-	li	$22,-512			# 0xfffffffffffffe00
+	mtc1	$18,$f20
+	cvt.s.w	$f20,$f20
+	lui	$22,%hi(gi) # high
+	lui	$21,%hi(ga) # high
 	.p2align 3
-$L21:
-	lw	$2,%lo(gi)($fp)
+$L6:
+	lw	$2,%lo(gi)($22)
 	#nop
-	srl	$16,$2,31
+	srl	$17,$2,31
 	.set	noreorder
 	.set	nomacro
-	bltz	$16,$L8
-	lw	$4,%lo(gp)($18)
+	bltz	$17,$L8
+	lw	$4,%lo(gp)($20)
 	.set	macro
 	.set	reorder
 
-	mtc1	$16,$f0
+	mtc1	$17,$f0
 	cvt.s.w	$f0,$f0
 	.set	noreorder
 	.set	nomacro
@@ -89,63 +83,57 @@ $L21:
 
 	.p2align 2
 $L8:
-	andi	$2,$16,0x1
-	srl	$3,$16,1
+	andi	$2,$17,0x1
+	srl	$3,$17,1
 	or	$2,$2,$3
 	mtc1	$2,$f0
 	cvt.s.w	$f0,$f0
 	add.s	$f0,$f0,$f0
 	s.s	$f0,12($4)
 $L22:
-	addu	$17,$17,1
+	addu	$19,$19,1
 	.set	noreorder
 	.set	nomacro
 	jal	xi
-	move	$4,$16
+	move	$4,$17
 	.set	macro
 	.set	reorder
 
-	mtc1	$19,$f0
-	cvt.s.w	$f0,$f0
-	lw	$5,%lo(gp)($18)
-	lw	$4,124($23)
-	lw	$3,20($5)
-	cvt.w.s $f1,$f0
-	mfc1	$2,$f1
-	and	$3,$3,$22
-	addu	$2,$2,$4
-	andi	$2,$2,0x1ff
-	or	$3,$3,$2
+	lw	$6,%lo(gp)($20)
+	addiu	$4,$21,%lo(ga) # low
+	cvt.w.s $f0,$f20
+	mfc1	$3,$f0
+	lw	$5,124($4)
+	lw	$2,20($6)
+	li	$4,-512			# 0xfffffffffffffe00
+	addu	$3,$3,$5
+	and	$2,$2,$4
+	andi	$3,$3,0x1ff
+	or	$2,$2,$3
 	.set	noreorder
 	.set	nomacro
-	bne	$17,$0,$L21
-	sw	$3,20($5)
+	bne	$19,$0,$L6
+	sw	$2,20($6)
 	.set	macro
 	.set	reorder
 
-	move	$21,$18
-	move	$20,$19
-	move	$18,$16
-$L19:
-	lw	$2,0($sp)
-	#nop
+$L21:
 	.set	noreorder
 	.set	nomacro
-	beq	$2,$0,$L20
-	move	$16,$18
+	beq	$16,$0,$L20
+	move	$16,$17
 	.set	macro
 	.set	reorder
 
-	move	$19,$20
-	move	$18,$21
+	move	$17,$20
 	li	$20,1			# 0x1
 	.p2align 3
 $L14:
-	addu	$2,$19,$16
+	addu	$2,$18,$16
 	.set	noreorder
 	.set	nomacro
 	beq	$2,$0,$L15
-	move	$17,$0
+	move	$19,$0
 	.set	macro
 	.set	reorder
 
@@ -157,7 +145,7 @@ $L14:
 	.set	macro
 	.set	reorder
 
-	lw	$3,%lo(gp)($18)
+	lw	$3,%lo(gp)($17)
 	move	$4,$2
 	lh	$2,0($3)
 	#nop
@@ -169,33 +157,32 @@ $L14:
 	.set	macro
 	.set	reorder
 
-	move	$17,$20
-	movz	$17,$0,$2
+	move	$19,$20
+	movz	$19,$0,$2
 $L15:
 	.set	noreorder
 	.set	nomacro
 	b	$L14
-	mult	$16,$16,$17
+	mult	$16,$16,$19
 	.set	macro
 	.set	reorder
 
 	.p2align 2
 $L20:
-	ld	$31,160($sp)
-	ld	$fp,144($sp)
-	ld	$23,128($sp)
-	ld	$22,112($sp)
-	ld	$21,96($sp)
-	ld	$20,80($sp)
-	ld	$19,64($sp)
-	ld	$18,48($sp)
-	ld	$17,32($sp)
-	ld	$16,16($sp)
+	ld	$31,112($sp)
+	ld	$22,96($sp)
+	ld	$21,80($sp)
+	ld	$20,64($sp)
+	ld	$19,48($sp)
+	ld	$18,32($sp)
+	ld	$17,16($sp)
+	ld	$16,0($sp)
+	l.s	$f20,128($sp)
 	#nop
 	.set	noreorder
 	.set	nomacro
 	j	$31
-	addu	$sp,$sp,176
+	addu	$sp,$sp,144
 	.set	macro
 	.set	reorder
 

@@ -128,9 +128,9 @@ f4:
 	subu	$sp,$sp,16
 	sd	$31,0($sp)
 	.set	noreorder
-	$LF106 = . + 8
-	bal	$LF106
-	la	$3,f4-$LF106
+	$LF107 = . + 8
+	bal	$LF107
+	la	$3,f4-$LF107
 	.set	reorder
 	addu	$3,$3,$31
 	la	$2,g-f4

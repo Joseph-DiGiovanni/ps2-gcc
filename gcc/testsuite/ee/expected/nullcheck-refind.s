@@ -12,14 +12,14 @@ f:
 	.fmask	0x00000000,0
 	lui	$3,%hi($L3) # high	 # 9	high	[length = 1]
 	lui	$2,%hi($L4) # high	 # 11	high	[length = 1]
-	subu	$sp,$sp,16	 # 69	subsi3_internal	[length = 1]
+	subu	$sp,$sp,16	 # 73	subsi3_internal	[length = 1]
 	addiu	$3,$3,%lo($L3) # low	 # 10	low	[length = 1]
 	addiu	$2,$2,%lo($L4) # low	 # 12	low	[length = 1]
 	subu	$3,$3,$2	 # 14	subsi3_internal	[length = 1]
 	.set	noreorder
 	.set	nomacro
 	bgez	$3,$L4	 # 16	branch_zero	[length = 1]
-	sd	$31,0($sp)	 # 71	movdi_internal2/7	[length = 1]
+	sd	$31,0($sp)	 # 75	movdi_internal2/7	[length = 1]
 	.set	macro
 	.set	reorder
 
@@ -33,19 +33,19 @@ f:
 $L4:
 	.set	noreorder
 	nop
-	.set	reorder	 # 73	nop	[length = 1]
-	.set	noreorder
-	nop
-	.set	reorder	 # 74	nop	[length = 1]
-	.set	noreorder
-	nop
-	.set	reorder	 # 75	nop	[length = 1]
-	.set	noreorder
-	nop
-	.set	reorder	 # 76	nop	[length = 1]
-	.set	noreorder
-	nop
 	.set	reorder	 # 77	nop	[length = 1]
+	.set	noreorder
+	nop
+	.set	reorder	 # 78	nop	[length = 1]
+	.set	noreorder
+	nop
+	.set	reorder	 # 79	nop	[length = 1]
+	.set	noreorder
+	nop
+	.set	reorder	 # 80	nop	[length = 1]
+	.set	noreorder
+	nop
+	.set	reorder	 # 81	nop	[length = 1]
 	b	$L4	 # 46	jump	[length = 1]
 	.p2align 2
 $L3:

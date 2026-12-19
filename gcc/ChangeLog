@@ -1,5 +1,45 @@
 2026-12-19  Joseph DiGiovanni  <good.yard7176@jdigi.net>
 
+	Backport from the mainline (Andrew MacLeod, 1999-10-17):
+	* basic-block.h (struct edge_list, EDGE_INDEX_NO_EDGE)
+	(EDGE_INDEX, INDEX_EDGE_PRED_BB, INDEX_EDGE_SUCC_BB, INDEX_EDGE)
+	(NUM_EDGES): New.
+	(create_edge_list, free_edge_list, print_edge_list)
+	(verify_edge_list, find_edge_index, remove_fake_edges)
+	(add_noreturn_fake_exit_edges, pre_edge_lcm, pre_edge_rev_lcm)
+	(compute_available): Declare.
+	* flow.c (create_basic_block): Always include the bb note in the
+	block.
+	(tidy_fallthru_edge): Look past labels that cannot be deleted.
+	(create_edge_list, free_edge_list, print_edge_list)
+	(verify_edge_list, find_edge_index, remove_edge)
+	(remove_fake_successors, remove_fake_edges)
+	(add_noreturn_fake_exit_edges): New.
+	* lcm.c (compute_antinout_edge, compute_earliest)
+	(compute_laterin, compute_insert_delete, pre_edge_lcm)
+	(compute_available, compute_farthest, compute_nearerout)
+	(compute_rev_insert_delete, pre_edge_rev_lcm): New.
+	* flags.h (flag_edge_lcm): Declare.
+	* toplev.c (flag_edge_lcm): New.
+	(f_options): Add edge-lcm.
+	* gcse.c (gcse_main): Dump the flow info.  Recompute the memory and
+	register sets when edge based PRE changed something, and rerun
+	jump only when a pass changed something.  Split critical edges
+	only for block based LCM.
+	(split_jump_edge): Remove.
+	(split_critical_edges): Do not split a jump to a block that
+	another edge falls into.
+	(compute_available): Remove.
+	(pre_insert_map, pre_delete_map, edge_list): New.
+	(alloc_pre_mem, free_pre_mem): Allocate and free the maps.
+	(compute_pre_data): Use pre_edge_lcm.
+	(pre_edge_insert): New.
+	(pre_insert_copies, pre_delete, pre_gcse, one_pre_gcse_pass): Use
+	the insertion and deletion points of edge or block based LCM.
+	* invoke.texi: Document -fedge-lcm.
+
+2026-12-19  Joseph DiGiovanni  <good.yard7176@jdigi.net>
+
 	* gcse.c (struct expr): Remove libcall, libcall_address,
 	libcall_keep_high, libcall_keep_const and libcall_keep_address.
 	(insert_expr_in_table): Do not set them.

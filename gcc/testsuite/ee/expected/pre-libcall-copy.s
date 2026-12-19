@@ -39,7 +39,7 @@ f1:
 	.p2align 3
 $L3:
 	lw	$2,0($22)
-$L13:
+$L12:
 	move	$17,$21
 	.set	noreorder
 	nop
@@ -55,7 +55,7 @@ $L13:
 	li	$18,12			# 0xc
 	sll	$2,$17,2
 	.p2align 3
-$L14:
+$L13:
 	move	$4,$20
 	addu	$3,$sp,$2
 	move	$16,$17
@@ -74,14 +74,14 @@ $L14:
 	#nop
 	.set	noreorder
 	.set	nomacro
-	bne	$2,$0,$L14
+	bne	$2,$0,$L13
 	sll	$2,$17,2
 	.set	macro
 	.set	reorder
 
 	.set	noreorder
 	.set	nomacro
-	b	$L13
+	b	$L12
 	lw	$2,0($22)
 	.set	macro
 	.set	reorder
@@ -121,9 +121,9 @@ f2:
 	sra	$19,$2,24
 	addu	$22,$4,$3
 	.p2align 3
-$L16:
+$L15:
 	lw	$2,0($22)
-$L26:
+$L24:
 	move	$17,$21
 	.set	noreorder
 	nop
@@ -134,12 +134,12 @@ $L26:
 	.set	noreorder
 	nop
 	.set	reorder
-	beq	$2,$0,$L16
+	beq	$2,$0,$L15
 	li	$20,12			# 0xc
 	addiu	$18,$23,%lo(gs+4) # low
 	sll	$2,$17,2
 	.p2align 3
-$L27:
+$L25:
 	move	$4,$sp
 	addu	$3,$sp,$2
 	move	$16,$17
@@ -156,14 +156,14 @@ $L27:
 	#nop
 	.set	noreorder
 	.set	nomacro
-	bne	$2,$0,$L27
+	bne	$2,$0,$L25
 	sll	$2,$17,2
 	.set	macro
 	.set	reorder
 
 	.set	noreorder
 	.set	nomacro
-	b	$L26
+	b	$L24
 	lw	$2,0($22)
 	.set	macro
 	.set	reorder

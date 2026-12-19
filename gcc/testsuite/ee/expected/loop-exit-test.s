@@ -14,13 +14,13 @@ f30:
 	move	$9,$4
 	.set	noreorder
 	.set	nomacro
-	b	$L9
+	b	$L8
 	sd	$31,0($sp)
 	.set	macro
 	.set	reorder
 
 	.p2align 3
-$L8:
+$L5:
 	.set	noreorder
 	.set	nomacro
 	jal	g
@@ -29,7 +29,7 @@ $L8:
 	.set	reorder
 
 	move	$9,$2
-$L9:
+$L8:
 	lw	$4,28($9)
 	lw	$6,20($9)
 	lw	$2,0($9)
@@ -61,7 +61,7 @@ $L9:
 	addu	$2,$2,$3
 	.set	noreorder
 	.set	nomacro
-	bne	$2,$0,$L8
+	bne	$2,$0,$L5
 	ld	$31,0($sp)
 	.set	macro
 	.set	reorder
@@ -89,13 +89,13 @@ f31:
 	li	$16,65536			# 0x10000
 	.set	noreorder
 	.set	nomacro
-	b	$L16
+	b	$L15
 	ori	$16,$16,0x86a0
 	.set	macro
 	.set	reorder
 
 	.p2align 3
-$L13:
+$L12:
 	.set	noreorder
 	.set	nomacro
 	jal	g
@@ -104,7 +104,7 @@ $L13:
 	.set	reorder
 
 	move	$9,$2
-$L16:
+$L15:
 	lw	$4,28($9)
 	lw	$6,20($9)
 	lw	$2,0($9)
@@ -136,7 +136,7 @@ $L16:
 	addu	$2,$2,$3
 	.set	noreorder
 	.set	nomacro
-	bne	$2,$16,$L13
+	bne	$2,$16,$L12
 	ld	$31,16($sp)
 	.set	macro
 	.set	reorder

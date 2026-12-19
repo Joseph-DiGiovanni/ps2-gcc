@@ -39,7 +39,7 @@ g2:
 	.set	reorder
 
 	.p2align 3
-$L10:
+$L7:
 	lw	$2,0($6)
 	addu	$5,$5,-1
 	lw	$3,4($6)
@@ -48,7 +48,7 @@ $L10:
 	madd	$2,$3
 	.set	noreorder
 	.set	nomacro
-	bne	$5,$0,$L10
+	bne	$5,$0,$L7
 	madd1	$2,$4
 	.set	macro
 	.set	reorder

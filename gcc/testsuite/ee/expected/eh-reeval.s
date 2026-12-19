@@ -8,21 +8,25 @@ $LFB1:
 	.file	2 "eh-reeval.cc"
 	.ent	thr__Fv
 thr__Fv:
-	.frame	$sp,64,$31		# vars= 16, regs= 6/0, args= 0, extra= 0
-	.mask	0x80030000,-16
+	.frame	$sp,80,$31		# vars= 16, regs= 8/0, args= 0, extra= 0
+	.mask	0x80070000,-16
 	.fmask	0x00000000,0
 $LEHB22:
-	subu	$sp,$sp,64
+	subu	$sp,$sp,80
 $LCFI0:
 	lui	$2,%hi(_vt$1C) # high
 	sd	$17,32($sp)
 $LCFI1:
 	li	$4,4			# 0x4
-	addiu	$17,$2,%lo(_vt$1C) # low
-	sd	$31,48($sp)
-$LCFI2:
 	sd	$16,16($sp)
+$LCFI2:
+	addiu	$17,$2,%lo(_vt$1C) # low
+	sd	$18,48($sp)
 $LCFI3:
+	lui	$16,%hi(_vt$1E) # high
+	sd	$31,64($sp)
+$LCFI4:
+	move	$18,$16
 	.set	noreorder
 	.set	nomacro
 	jal	__eh_alloc
@@ -44,8 +48,7 @@ $L23:
 	jal	__throw
 	.p2align 2
 $L39:
-	lui	$2,%hi(_vt$1E) # high
-	addiu	$2,$2,%lo(_vt$1E) # low
+	addiu	$2,$18,%lo(_vt$1E) # low
 	sw	$2,0($sp)
 	lw	$3,0($16)
 	#nop
@@ -65,8 +68,7 @@ $L39:
 	jal	__throw
 	.p2align 2
 $L22:
-	lui	$2,%hi(_vt$1E) # high
-	addiu	$2,$2,%lo(_vt$1E) # low
+	addiu	$2,$16,%lo(_vt$1E) # low
 	.set	noreorder
 	.set	nomacro
 	b	$L23
@@ -85,12 +87,12 @@ r__Fi:
 	.mask	0x80000000,-16
 	.fmask	0x00000000,0
 	subu	$sp,$sp,16
-$LCFI4:
+$LCFI5:
 	.set	noreorder
 	.set	nomacro
 	beq	$4,$0,$L47
 	sd	$31,0($sp)
-$LCFI5:
+$LCFI6:
 	.set	macro
 	.set	reorder
 
@@ -172,10 +174,10 @@ _$_1C:
 	.fmask	0x00000000,0
 	lui	$2,%hi(_vt$1E) # high
 	subu	$sp,$sp,16
-$LCFI6:
+$LCFI7:
 	addiu	$2,$2,%lo(_vt$1E) # low
 	sd	$31,0($sp)
-$LCFI7:
+$LCFI8:
 	andi	$5,$5,0x1
 	.set	noreorder
 	.set	nomacro
@@ -213,17 +215,17 @@ __tf1C:
 	.mask	0x80010000,-16
 	.fmask	0x00000000,0
 	subu	$sp,$sp,32
-$LCFI8:
+$LCFI9:
 	lui	$3,%hi(__ti1C) # high
 	sd	$16,0($sp)
-$LCFI9:
+$LCFI10:
 	lw	$2,%lo(__ti1C)($3)
 	addiu	$16,$3,%lo(__ti1C) # low
 	.set	noreorder
 	.set	nomacro
 	bne	$2,$0,$L52
 	sd	$31,16($sp)
-$LCFI10:
+$LCFI11:
 	.set	macro
 	.set	reorder
 
@@ -263,10 +265,10 @@ _$_1E:
 	.fmask	0x00000000,0
 	lui	$2,%hi(_vt$1E) # high
 	subu	$sp,$sp,16
-$LCFI11:
+$LCFI12:
 	addiu	$2,$2,%lo(_vt$1E) # low
 	sd	$31,0($sp)
-$LCFI12:
+$LCFI13:
 	andi	$5,$5,0x1
 	.set	noreorder
 	.set	nomacro
@@ -304,17 +306,17 @@ __tf1E:
 	.mask	0x80010000,-16
 	.fmask	0x00000000,0
 	subu	$sp,$sp,32
-$LCFI13:
+$LCFI14:
 	lui	$3,%hi(__ti1E) # high
 	sd	$16,0($sp)
-$LCFI14:
+$LCFI15:
 	lw	$2,%lo(__ti1E)($3)
 	addiu	$16,$3,%lo(__ti1E) # low
 	.set	noreorder
 	.set	nomacro
 	bne	$2,$0,$L54
 	sd	$31,16($sp)
-$LCFI15:
+$LCFI16:
 	.set	macro
 	.set	reorder
 
@@ -384,20 +386,24 @@ $LSFDE1:
 	.byte	0x4
 	.4byte	$LCFI0-$LFB1
 	.byte	0xe
-	.byte	0x40
+	.byte	0x50
 	.byte	0x4
 	.4byte	$LCFI1-$LCFI0
 	.byte	0x91
-	.byte	0x4
+	.byte	0x6
 	.byte	0x4
 	.4byte	$LCFI2-$LCFI1
+	.byte	0x90
+	.byte	0x8
+	.byte	0x4
+	.4byte	$LCFI3-$LCFI2
+	.byte	0x92
+	.byte	0x4
+	.byte	0x4
+	.4byte	$LCFI4-$LCFI3
 	.byte	0x5
 	.byte	0x40
 	.byte	0x2
-	.byte	0x4
-	.4byte	$LCFI3-$LCFI2
-	.byte	0x90
-	.byte	0x6
 	.align	2
 $LEFDE1:
 	.4byte	$LEFDE3-$LSFDE3
@@ -406,11 +412,11 @@ $LSFDE3:
 	.4byte	$LFB2
 	.4byte	$LFE2-$LFB2
 	.byte	0x4
-	.4byte	$LCFI4-$LFB2
+	.4byte	$LCFI5-$LFB2
 	.byte	0xe
 	.byte	0x10
 	.byte	0x4
-	.4byte	$LCFI5-$LCFI4
+	.4byte	$LCFI6-$LCFI5
 	.byte	0x5
 	.byte	0x40
 	.byte	0x2
@@ -429,11 +435,11 @@ $LSFDE7:
 	.4byte	$LFB4
 	.4byte	$LFE4-$LFB4
 	.byte	0x4
-	.4byte	$LCFI6-$LFB4
+	.4byte	$LCFI7-$LFB4
 	.byte	0xe
 	.byte	0x10
 	.byte	0x4
-	.4byte	$LCFI7-$LCFI6
+	.4byte	$LCFI8-$LCFI7
 	.byte	0x5
 	.byte	0x40
 	.byte	0x2
@@ -445,15 +451,15 @@ $LSFDE9:
 	.4byte	$LFB5
 	.4byte	$LFE5-$LFB5
 	.byte	0x4
-	.4byte	$LCFI8-$LFB5
+	.4byte	$LCFI9-$LFB5
 	.byte	0xe
 	.byte	0x20
 	.byte	0x4
-	.4byte	$LCFI9-$LCFI8
+	.4byte	$LCFI10-$LCFI9
 	.byte	0x90
 	.byte	0x4
 	.byte	0x4
-	.4byte	$LCFI10-$LCFI9
+	.4byte	$LCFI11-$LCFI10
 	.byte	0x5
 	.byte	0x40
 	.byte	0x2
@@ -465,11 +471,11 @@ $LSFDE11:
 	.4byte	$LFB6
 	.4byte	$LFE6-$LFB6
 	.byte	0x4
-	.4byte	$LCFI11-$LFB6
+	.4byte	$LCFI12-$LFB6
 	.byte	0xe
 	.byte	0x10
 	.byte	0x4
-	.4byte	$LCFI12-$LCFI11
+	.4byte	$LCFI13-$LCFI12
 	.byte	0x5
 	.byte	0x40
 	.byte	0x2
@@ -481,15 +487,15 @@ $LSFDE13:
 	.4byte	$LFB7
 	.4byte	$LFE7-$LFB7
 	.byte	0x4
-	.4byte	$LCFI13-$LFB7
+	.4byte	$LCFI14-$LFB7
 	.byte	0xe
 	.byte	0x20
 	.byte	0x4
-	.4byte	$LCFI14-$LCFI13
+	.4byte	$LCFI15-$LCFI14
 	.byte	0x90
 	.byte	0x4
 	.byte	0x4
-	.4byte	$LCFI15-$LCFI14
+	.4byte	$LCFI16-$LCFI15
 	.byte	0x5
 	.byte	0x40
 	.byte	0x2

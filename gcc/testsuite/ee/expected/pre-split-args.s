@@ -11,22 +11,21 @@ f1:
 	.mask	0x00000000,0
 	.fmask	0x00000000,0
 	lui	$2,%hi(gp) # high
-	lui	$3,%hi(gf) # high
-	lw	$6,%lo(gp)($2)
-	move	$8,$3
-	l.s	$f1,%lo(gf)($3)
+	lui	$9,%hi(gf) # high
+	lw	$3,%lo(gp)($2)
+	lui	$7,%hi(gi) # high
+	l.s	$f1,%lo(gf)($9)
 	lui	$2,%hi(ga) # high
-	l.s	$f0,4($6)
+	l.s	$f0,4($3)
 	addiu	$2,$2,%lo(ga) # low
 	sll	$3,$4,2
-	lui	$6,%hi(gi) # high
+	lw	$6,%lo(gi)($7)
 	mul.s	$f0,$f0,$f1
 	addu	$3,$3,$2
-	lw	$2,%lo(gi)($6)
-	ori	$7,$5,0x1
+	ori	$8,$5,0x1
+	slt	$4,$4,$6
 	cvt.w.s $f1,$f0
 	s.s	$f1,0($3)
-	slt	$4,$4,$2
 	.p2align 3
 $L6:
 	.set	noreorder
@@ -45,8 +44,8 @@ $L6:
 	nop
 	.set	reorder
 	bne	$4,$0,$L6
-	l.s	$f0,%lo(gf)($8)
-	lw	$2,%lo(gi)($6)
+	l.s	$f0,%lo(gf)($9)
+	lw	$2,%lo(gi)($7)
 	cvt.w.s $f1,$f0
 	mfc1	$4,$f1
 	.set	noreorder
@@ -62,7 +61,7 @@ $L6:
 	.set	noreorder
 	.set	nomacro
 	bne	$2,$0,$L9
-	move	$2,$7
+	move	$2,$8
 	.set	macro
 	.set	reorder
 
@@ -73,7 +72,7 @@ $L8:
 	.set	noreorder
 	.set	nomacro
 	beq	$2,$0,$L14
-	move	$2,$7
+	move	$2,$8
 	.set	macro
 	.set	reorder
 
@@ -81,14 +80,14 @@ $L9:
 	.set	noreorder
 	.set	nomacro
 	bne	$5,$0,$L14
-	move	$2,$7
+	move	$2,$8
 	.set	macro
 	.set	reorder
 
 	li.d	$3,2.50000000000000000000e-1
 	lui	$2,%hi(gd) # high
 	sd	$3,%lo(gd)($2)
-	move	$2,$7
+	move	$2,$8
 $L14:
 	j	$31
 	.end	f1

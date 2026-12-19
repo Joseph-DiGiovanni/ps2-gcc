@@ -21,7 +21,7 @@ msac:
 
 	li	$6,-1			# 0xffffffffffffffff
 	.p2align 3
-$L8:
+$L5:
 	lw	$3,0($4)
 	addu	$7,$7,-1
 	lw	$2,0($5)
@@ -30,7 +30,7 @@ $L8:
 	msac	$0,$3,$2
 	.set	noreorder
 	.set	nomacro
-	bne	$7,$6,$L8
+	bne	$7,$6,$L5
 	nop
 	.set	macro
 	.set	reorder

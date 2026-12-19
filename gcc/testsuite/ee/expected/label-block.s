@@ -11,23 +11,23 @@ f1:
 	.mask	0x80070000,-16
 	.fmask	0x00000000,0
 	subu	$sp,$sp,64
-	sd	$18,32($sp)
+	sd	$16,0($sp)
 	sd	$17,16($sp)
-	move	$18,$6
+	move	$16,$6
 	sd	$31,48($sp)
 	move	$17,$4
-	slt	$2,$18,4
+	slt	$2,$16,4
 	.set	noreorder
 	.set	nomacro
 	bne	$2,$0,$L3
-	sd	$16,0($sp)
+	sd	$18,32($sp)
 	.set	macro
 	.set	reorder
 
-	mult	$4,$18,$5
-	lui	$16,%hi(ga) # high
+	mult	$4,$16,$5
+	lui	$18,%hi(ga) # high
 	andi	$2,$17,0x7
-	addiu	$3,$16,%lo(ga) # low
+	addiu	$3,$18,%lo(ga) # low
 	sll	$2,$2,2
 	addu	$2,$2,$3
 	.set	noreorder
@@ -37,7 +37,8 @@ f1:
 	.set	macro
 	.set	reorder
 
-	addu	$7,$18,$17
+	addu	$8,$16,$17
+	slt	$4,$16,2
 	.set	noreorder
 	.set	nomacro
 	b	$L17
@@ -48,8 +49,8 @@ f1:
 	.p2align 2
 $L3:
 	andi	$3,$17,0x7
-	lui	$16,%hi(ga) # high
-	addiu	$2,$16,%lo(ga) # low
+	lui	$18,%hi(ga) # high
+	addiu	$2,$18,%lo(ga) # low
 	sll	$3,$3,2
 	addu	$2,$3,$2
 	.p2align 3
@@ -70,25 +71,22 @@ $L11:
 	b	$L11
 	.p2align 3
 $L17:
-	move	$5,$6
-	addiu	$2,$16,%lo(ga) # low
-	lw	$4,%lo(gi)($5)
-	li	$3,1			# 0x1
-	sw	$7,8($2)
+	move	$7,$6
+	addiu	$3,$18,%lo(ga) # low
+	lw	$5,%lo(gi)($7)
+	li	$2,1			# 0x1
 	.set	noreorder
 	.set	nomacro
-	bne	$4,$3,$L15
-	slt	$2,$18,2
+	bne	$5,$2,$L15
+	sw	$8,8($3)
 	.set	macro
 	.set	reorder
 
-	sw	$2,%lo(gi)($5)
+	sw	$4,%lo(gi)($7)
+	move	$5,$4
 $L15:
-	lw	$2,%lo(gi)($6)
-	#nop
-	move	$3,$2
-	addu	$2,$2,1
-	slt	$3,$3,9
+	addu	$2,$5,1
+	slt	$3,$5,9
 	.set	noreorder
 	.set	nomacro
 	bne	$3,$0,$L17
@@ -126,12 +124,12 @@ f2:
 	slt	$2,$18,$16
 	.set	noreorder
 	.set	nomacro
-	beq	$2,$0,$L21
+	beq	$2,$0,$L20
 	move	$17,$4
 	.set	macro
 	.set	reorder
 
-$L25:
+$L24:
 	.set	noreorder
 	.set	nomacro
 	jal	e1
@@ -150,14 +148,14 @@ $L25:
 
 	.set	noreorder
 	.set	nomacro
-	bnel	$2,$0,$L25
+	bnel	$2,$0,$L24
 	lw	$18,0($17)
 	.set	macro
 	.set	reorder
 
 	lui	$2,%hi(gi) # high
 	sw	$16,%lo(gi)($2)
-$L21:
+$L20:
 	addu	$2,$18,$16
 	ld	$31,48($sp)
 	ld	$18,32($sp)
@@ -191,7 +189,7 @@ f3:
 	move	$4,$0
 	.set	noreorder
 	.set	nomacro
-	beq	$18,$0,$L34
+	beq	$18,$0,$L33
 	sd	$19,48($sp)
 	.set	macro
 	.set	reorder
@@ -199,20 +197,20 @@ f3:
 	li	$2,10			# 0xa
 	.set	noreorder
 	.set	nomacro
-	beq	$18,$2,$L45
+	beq	$18,$2,$L44
 	lui	$19,%hi(gi) # high
 	.set	macro
 	.set	reorder
 
 	.set	noreorder
 	.set	nomacro
-	bne	$17,$0,$L58
+	bne	$17,$0,$L57
 	move	$2,$4
 	.set	macro
 	.set	reorder
 
 	.p2align 3
-$L61:
+$L42:
 	.set	noreorder
 	nop
 	.set	reorder
@@ -228,22 +226,22 @@ $L61:
 	.set	noreorder
 	nop
 	.set	reorder
-	beq	$4,$0,$L61
+	beq	$4,$0,$L42
 	.set	noreorder
 	.set	nomacro
-	b	$L58
+	b	$L57
 	move	$2,$4
 	.set	macro
 	.set	reorder
 
 	.p2align 2
-$L45:
+$L44:
 	li	$20,1			# 0x1
 	.p2align 3
-$L55:
+$L54:
 	.set	noreorder
 	.set	nomacro
-	bne	$18,$20,$L49
+	bne	$18,$20,$L48
 	sw	$18,%lo(gi)($19)
 	.set	macro
 	.set	reorder
@@ -253,32 +251,32 @@ $L55:
 	slt	$2,$16,$2
 	.set	noreorder
 	.set	nomacro
-	beq	$2,$0,$L64
+	beq	$2,$0,$L60
 	move	$2,$16
 	.set	macro
 	.set	reorder
 
 	.set	noreorder
 	.set	nomacro
-	b	$L66
+	b	$L62
 	ld	$31,80($sp)
 	.set	macro
 	.set	reorder
 
 	.p2align 2
-$L49:
+$L48:
 	lw	$2,0($17)
 	#nop
 	slt	$2,$16,$2
 	.set	noreorder
 	.set	nomacro
-	beq	$2,$0,$L65
+	beq	$2,$0,$L61
 	lw	$2,%lo(gi)($19)
 	.set	macro
 	.set	reorder
 
 	.p2align 3
-$L53:
+$L52:
 	.set	noreorder
 	.set	nomacro
 	jal	e1
@@ -291,27 +289,27 @@ $L53:
 	slt	$3,$16,$3
 	.set	noreorder
 	.set	nomacro
-	bne	$3,$0,$L53
+	bne	$3,$0,$L52
 	move	$4,$2
 	.set	macro
 	.set	reorder
 
-$L64:
+$L60:
 	lw	$2,%lo(gi)($19)
-$L65:
+$L61:
 	.set	noreorder
 	.set	nomacro
-	bne	$2,$0,$L53
+	bne	$2,$0,$L52
 	slt	$2,$16,$18
 	.set	macro
 	.set	reorder
 
-	bne	$2,$0,$L55
-$L34:
+	bne	$2,$0,$L54
+$L33:
 	move	$2,$4
-$L58:
+$L57:
 	ld	$31,80($sp)
-$L66:
+$L62:
 	ld	$20,64($sp)
 	ld	$19,48($sp)
 	ld	$18,32($sp)

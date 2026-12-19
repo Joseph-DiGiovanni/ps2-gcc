@@ -25,13 +25,13 @@ Successors:  1 (fallthru) 3 (crit)
 Registers live at start: 1 4 5 6 29 30
 Registers live at end: 1 4 5 7 29 30 65
 
-Basic block 1: first insn 75, last 74.
+Basic block 1: first insn 71, last 70.
 Predecessors:  0 (fallthru)
 Successors:  2 (fallthru)
 Registers live at start: 1 4 5 7 29 30 65
 Registers live at end: 1 4 5 6 7 29 30 65
 
-Basic block 2: first insn 72, last 22.
+Basic block 2: first insn 25, last 22.
 Predecessors:  2 (crit) 1 (fallthru)
 Successors:  3 (fallthru,crit) 2 (crit)
 Registers live at start: 1 4 5 6 7 29 30 65
@@ -66,11 +66,11 @@ Registers live at end: 1 29 30
 (note 6 4 58 "" NOTE_INSN_DELETED)
 
 ;; Start of basic block 0, registers live: 1 [$1] 4 [$4] 5 [$5] 6 [$6] 29 [$sp] 30 [$fp]
-(note 58 6 79 [bb 0] NOTE_INSN_BASIC_BLOCK)
+(note 58 6 75 [bb 0] NOTE_INSN_BASIC_BLOCK)
 
-(note 79 58 14 "" NOTE_INSN_PROLOGUE_END)
+(note 75 58 14 "" NOTE_INSN_PROLOGUE_END)
 
-(insn 14 79 63 (set (reg/v:SI 65 lo)
+(insn 14 75 63 (set (reg/v:SI 65 lo)
         (const_int 0)) 253 {movsi_internal2} (nil)
     (nil))
 
@@ -79,7 +79,7 @@ Registers live at end: 1 29 30
             (const_int -1))) 3 {addsi3_internal} (nil)
     (nil))
 
-(jump_insn 64 63 75 (set (pc)
+(jump_insn 64 63 71 (set (pc)
         (if_then_else (eq:SI (reg:SI 6 a2)
                 (const_int 0))
             (label_ref 65)
@@ -89,22 +89,22 @@ Registers live at end: 1 29 30
 ;; End of basic block 0
 
 ;; Start of basic block 1, registers live: 1 [$1] 4 [$4] 5 [$5] 7 [$7] 29 [$sp] 30 [$fp] 65 [lo]
-(note 75 64 74 [bb 1] NOTE_INSN_BASIC_BLOCK)
+(note 71 64 70 [bb 1] NOTE_INSN_BASIC_BLOCK)
 
-(insn 74 75 16 (set (reg/s:SI 6 a2)
+(insn 70 71 16 (set (reg/s:SI 6 a2)
         (const_int -1)) 253 {movsi_internal2} (nil)
     (expr_list:REG_EQUIV (const_int -1)
         (nil)))
 ;; End of basic block 1
 
-(note 16 74 72 "" NOTE_INSN_LOOP_BEG)
+(note 16 70 25 "" NOTE_INSN_LOOP_BEG)
 
 ;; Start of basic block 2, registers live: 1 [$1] 4 [$4] 5 [$5] 6 [$6] 7 [$7] 29 [$sp] 30 [$fp] 65 [lo]
-(code_label 72 16 69 8 "")
+(code_label 25 16 59 5 "")
 
-(note 69 72 34 [bb 2] NOTE_INSN_BASIC_BLOCK)
+(note 59 25 34 [bb 2] NOTE_INSN_BASIC_BLOCK)
 
-(note 34 69 39 "" NOTE_INSN_DELETED)
+(note 34 59 39 "" NOTE_INSN_DELETED)
 
 (note 39 34 68 "" NOTE_INSN_LOOP_CONT)
 
@@ -154,7 +154,7 @@ Registers live at end: 1 29 30
 (jump_insn 22 36 45 (set (pc)
         (if_then_else (ne:SI (reg/v:SI 7 a3)
                 (reg/s:SI 6 a2))
-            (label_ref 72)
+            (label_ref 25)
             (pc))) 364 {branch_equality} (insn_list 19 (insn_list:REG_DEP_ANTI 30 (insn_list:REG_DEP_ANTI 32 (insn_list:REG_DEP_ANTI 36 (insn_list:REG_DEP_ANTI 37 (insn_list:REG_DEP_ANTI 38 (insn_list 19 (nil))))))))
     (nil))
 ;; End of basic block 2
@@ -162,32 +162,32 @@ Registers live at end: 1 29 30
 (note 45 22 65 "" NOTE_INSN_LOOP_END)
 
 ;; Start of basic block 3, registers live: 1 [$1] 29 [$sp] 30 [$fp] 65 [lo]
-(code_label 65 45 70 7 "")
+(code_label 65 45 61 7 "")
 
-(note 70 65 49 [bb 3] NOTE_INSN_BASIC_BLOCK)
+(note 61 65 49 [bb 3] NOTE_INSN_BASIC_BLOCK)
 
-(insn 49 70 83 (set (reg/i:SI 2 v0)
+(insn 49 61 79 (set (reg/i:SI 2 v0)
         (reg/v:SI 65 lo)) 253 {movsi_internal2} (nil)
     (expr_list:REG_DEAD (reg/v:SI 65 lo)
         (nil)))
 
-(note 83 49 50 "" NOTE_INSN_EPILOGUE_BEG)
+(note 79 49 50 "" NOTE_INSN_EPILOGUE_BEG)
 
-(insn 50 83 82 (use (reg/i:SI 2 v0)) -1 (insn_list 49 (insn_list 49 (nil)))
+(insn 50 79 78 (use (reg/i:SI 2 v0)) -1 (insn_list 49 (insn_list 49 (nil)))
     (expr_list:REG_DEAD (reg/i:SI 2 v0)
         (nil)))
 
-(jump_insn 82 50 80 (return) -1 (nil)
+(jump_insn 78 50 76 (return) -1 (nil)
     (nil))
 ;; End of basic block 3
 
-(barrier 80 82 77)
+(barrier 76 78 73)
 
-(note 77 80 54 "" NOTE_INSN_DELETED)
+(note 73 76 54 "" NOTE_INSN_DELETED)
 
-(note 54 77 78 0 NOTE_INSN_BLOCK_END)
+(note 54 73 74 0 NOTE_INSN_BLOCK_END)
 
-(note 78 54 0 "" NOTE_INSN_DELETED)
+(note 74 54 0 "" NOTE_INSN_DELETED)
 
 
 ;; Function rotl5

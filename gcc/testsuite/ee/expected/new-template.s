@@ -42,8 +42,8 @@ $LEHB38:
 	.set	macro
 	.set	reorder
 
-	addu	$4,$17,-1
-	addu	$3,$2,8
+	addu	$5,$17,-1
+	addu	$4,$2,8
 	.set	noreorder
 	.set	nomacro
 	beq	$17,$0,$L40
@@ -51,21 +51,21 @@ $LEHB38:
 	.set	macro
 	.set	reorder
 
-	lui	$2,%hi(_vt$4Elem) # high
-	li	$5,-1			# 0xffffffffffffffff
-	addiu	$2,$2,%lo(_vt$4Elem) # low
+	lui	$6,%hi(_vt$4Elem) # high
+	addiu	$2,$6,%lo(_vt$4Elem) # low
 	.p2align 3
 $L53:
-	sw	$2,0($3)
-	addu	$4,$4,-1
-	addu	$3,$3,4
+	addu	$5,$5,-1
+	sw	$2,0($4)
+	li	$3,-1			# 0xffffffffffffffff
+	addu	$4,$4,4
 	.set	noreorder
+	.set	nomacro
+	bne	$5,$3,$L53
 	nop
+	.set	macro
 	.set	reorder
-	.set	noreorder
-	nop
-	.set	reorder
-	bne	$4,$5,$L53
+
 $L40:
 $LEHE38:
 	.set	noreorder
@@ -190,7 +190,7 @@ $LCFI8:
 	addiu	$16,$3,%lo(__ti4Elem) # low
 	.set	noreorder
 	.set	nomacro
-	bne	$2,$0,$L56
+	bne	$2,$0,$L55
 	sd	$31,16($sp)
 $LCFI9:
 	.set	macro
@@ -205,7 +205,7 @@ $LCFI9:
 	.set	macro
 	.set	reorder
 
-$L56:
+$L55:
 	move	$2,$16
 	ld	$31,16($sp)
 	ld	$16,0($sp)

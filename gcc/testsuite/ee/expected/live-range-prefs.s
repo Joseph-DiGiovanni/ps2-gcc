@@ -120,7 +120,7 @@ $L10:
 	move	$19,$23
 	addiu	$18,$2,%lo(ga) # low
 	.p2align 3
-$L20:
+$L14:
 	lw	$2,%lo(gp)($16)
 	addu	$19,$19,-1
 	lw	$5,%lo(si)($17)
@@ -137,7 +137,7 @@ $L20:
 	sw	$3,0($18)
 	.set	noreorder
 	.set	nomacro
-	bne	$19,$0,$L20
+	bne	$19,$0,$L14
 	addu	$18,$18,4
 	.set	macro
 	.set	reorder

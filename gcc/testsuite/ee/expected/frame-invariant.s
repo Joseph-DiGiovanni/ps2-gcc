@@ -55,7 +55,7 @@ f:
 	.set	reorder
 
 	.p2align 3
-$L9:
+$L6:
 	lw	$10,184($fp)
 	addu	$22,$23,1
 	sll	$2,$22,2
@@ -103,7 +103,7 @@ $L9:
 	lq $13,208($fp)
 	.set	noreorder
 	.set	nomacro
-	bne	$2,$0,$L9
+	bne	$2,$0,$L6
 	lq $25,256($fp)
 	.set	macro
 	.set	reorder

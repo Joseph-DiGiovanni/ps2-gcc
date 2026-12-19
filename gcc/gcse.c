@@ -516,7 +516,6 @@ static sbitmap *ae_kill, *ae_gen, *ae_in, *ae_out;
 static void compute_can_copy	  PROTO ((void));
 
 static int split_critical_edges	  PROTO ((void));
-static void split_jump_edge	  PROTO ((edge, edge));
 static char *gmalloc		  PROTO ((unsigned int));
 static char *grealloc		 PROTO ((char *, unsigned int));
 static char *gcse_alloc	       PROTO ((unsigned long));
@@ -590,6 +589,7 @@ static int pre_expr_reaches_here_p    PROTO ((int, struct expr *,
 static rtx process_insert_insn	PROTO ((struct expr *));
 static void insert_insn_end_bb	PROTO ((struct expr *, int, int));
 static void pre_insert		PROTO ((struct expr **));
+static int pre_edge_insert	PROTO ((struct edge_list *, struct expr **));
 static void pre_insert_copy_insn      PROTO ((struct expr *, rtx));
 static void pre_insert_copies	 PROTO ((void));
 static int pre_delete		 PROTO ((void));
@@ -616,8 +616,6 @@ static void free_avail_expr_mem       PROTO ((void));
 static void compute_ae_gen	    PROTO ((void));
 static int expr_killed_p	      PROTO ((rtx, int));
 static void compute_ae_kill	   PROTO ((sbitmap *, sbitmap *));
-static int compute_available	      PROTO ((sbitmap *, sbitmap *, sbitmap *,
-						sbitmap *));
 static int expr_reaches_here_p	PROTO ((struct occr *, struct expr *,
 					      int, int, char *));
 static rtx computing_insn	     PROTO ((struct expr *, rtx));
@@ -678,23 +676,33 @@ gcse_main (f, file)
 
   gcc_obstack_init (&gcse_obstack);
 
-  /* PRE inserts at the end of a block, and wants the critical edges
-     split.  Split those that need no new jump and find the blocks
-     again.  */
-  if (split_critical_edges ())
-    find_basic_blocks (f, max_gcse_regno, file);
+  if (flag_edge_lcm)
+    {
+      if (file)
+	dump_flow_info (file);
+    }
+  else
+    {
+      /* Block based LCM inserts at the end of a block, and wants the
+	 critical edges split.  Split those that need no new jump and
+	 find the blocks again.  */
+      if (split_critical_edges ())
+	find_basic_blocks (f, max_gcse_regno, file);
 
-  /* Allocate and compute predecessors/successors.  */
+      /* Allocate and compute predecessors/successors.  */
 
-  s_preds = (int_list_ptr *) alloca (n_basic_blocks * sizeof (int_list_ptr));
-  s_succs = (int_list_ptr *) alloca (n_basic_blocks * sizeof (int_list_ptr));
-  num_preds = (int *) alloca (n_basic_blocks * sizeof (int));
-  num_succs = (int *) alloca (n_basic_blocks * sizeof (int));
-  bytes_used = 4 * n_basic_blocks * sizeof (int_list_ptr);
-  compute_preds_succs (s_preds, s_succs, num_preds, num_succs);
+      s_preds = (int_list_ptr *) alloca (n_basic_blocks
+					 * sizeof (int_list_ptr));
+      s_succs = (int_list_ptr *) alloca (n_basic_blocks
+					 * sizeof (int_list_ptr));
+      num_preds = (int *) alloca (n_basic_blocks * sizeof (int));
+      num_succs = (int *) alloca (n_basic_blocks * sizeof (int));
+      bytes_used = 4 * n_basic_blocks * sizeof (int_list_ptr);
+      compute_preds_succs (s_preds, s_succs, num_preds, num_succs);
 
-  if (file)
-    dump_bb_data (file, s_preds, s_succs, 0);
+      if (file)
+	dump_bb_data (file, s_preds, s_succs, 0);
+    }
 
   /* Record where pseudo-registers are set.
      This data is kept accurate during each pass.
@@ -739,7 +747,34 @@ gcse_main (f, file)
       if (optimize_size)
 	changed |= one_classic_gcse_pass (pass + 1);
       else
-	changed |= one_pre_gcse_pass (pass + 1);
+	{
+	  /* Jump runs again only if the pass changed something: when
+	     nothing was created, a USE before a jump keeps its place until
+	     the jump pass of cse2.  Without edge based LCM only PRE's
+	     changes count.  */
+	  if (one_pre_gcse_pass (pass + 1))
+	    changed = run_jump_opt_after_gcse = 1;
+
+	  /* Edge based PRE may have just created new basic blocks on the
+	     edges it inserted on, and new registers.  Release and
+	     recompute the memory sets, which are sized on the number of
+	     basic blocks, and the register sets.  A change of cprop alone
+	     reruns jump too, which may make a register it then does not
+	     use: in `if (x == 0) x = 0;' with a double X, cprop makes the
+	     second set a constant, which jump tries to move before the
+	     branch.  */
+	  if (changed && flag_edge_lcm)
+	    {
+	      free (modify_mem_list);
+	      modify_mem_list
+		= (rtx *) gmalloc (n_basic_blocks * sizeof (rtx));
+	      bzero ((char *) modify_mem_list, n_basic_blocks * sizeof (rtx));
+	      free_reg_set_mem ();
+	      alloc_reg_set_mem (max_reg_num ());
+	      compute_sets (f);
+	      run_jump_opt_after_gcse = 1;
+	    }
+	}
 
       if (max_pass_bytes < bytes_used)
 	max_pass_bytes = bytes_used;
@@ -847,32 +882,15 @@ compute_can_copy ()
   obfree (free_point);
 }
 
-/* Give the jump of the edge E a block of its own in front of the block
-   it goes to, where the edge P falls into that one too: nothing is put
-   into the new block that the other edge may not execute.  */
-
-static void
-split_jump_edge (e, p)
-     edge e, p;
-{
-  basic_block bb;
-
-  /* Without the flag, split_edge does not add a jump around the block.  */
-  p->flags &= ~EDGE_FALLTHRU;
-  bb = split_edge (e);
-  bb->succ->flags &= ~EDGE_FALLTHRU;
-  p->flags |= EDGE_FALLTHRU;
-}
-
 /* Split the critical edges of the flow graph that can be split without
    adding a jump: a fallthru edge, or a jump to a block that nothing
-   falls into.  The new block of a jump has a new label, and jump runs
-   after gcse to clean it up.  Return nonzero if an edge was split.  */
+   falls into.  The new block of a jump has a new label, and jump must
+   run after gcse to clean it up.  Return nonzero if an edge was split.  */
 
 static int
 split_critical_edges ()
 {
-  int i, split = 0, max_uid = get_max_uid ();
+  int i, split = 0;
 
   for (i = 0; i < n_basic_blocks; i++)
     {
@@ -892,22 +910,8 @@ split_critical_edges ()
 		if (p->flags & EDGE_FALLTHRU)
 		  break;
 	      if (p)
-		{
-		  /* The block of the edge that falls into it may do: one just
-		     made for another jump, or, if E is a back edge, for a
-		     critical fallthru edge.  */
-		  int back = e->dest->index <= BASIC_BLOCK (i)->index;
-
-		  if (p->src != ENTRY_BLOCK_PTR
-		      && (INSN_UID (p->src->end) >= max_uid
-			  ? back || ! (p->src->pred->flags & EDGE_FALLTHRU)
-			  : back && (p->flags & EDGE_CRITICAL)))
-		    {
-		      split_jump_edge (e, p);
-		      split = 1;
-		    }
-		  continue;
-		}
+		continue;
+	      run_jump_opt_after_gcse = 1;
 	    }
 
 	  split_edge (e);
@@ -915,8 +919,6 @@ split_critical_edges ()
 	}
     }
 
-  if (split)
-    run_jump_opt_after_gcse = 1;
   return split;
 }
 
@@ -2942,38 +2944,6 @@ compute_ae_kill (ae_gen, ae_kill)
 	}
     }
 }
-
-/* Compute the AVIN and AVOUT vectors from the AVLOC and KILL vectors.
-   Return the number of passes we performed to iterate to a solution.  */
-
-static int
-compute_available (avloc, kill, avout, avin)
-     sbitmap *avloc, *kill, *avout, *avin;  
-{
-  int bb, changed, passes;
-  int last = n_basic_blocks - 1;
-
-  sbitmap_zero (avin[0]);
-  sbitmap_copy (avout[0] /*dst*/, avloc[0] /*src*/);
-
-  for (bb = 1; bb < n_basic_blocks; bb++)
-    sbitmap_not (avout[bb], kill[bb]);
-    
-  passes = 0;
-  changed = 1;
-  while (changed)
-    {
-      changed = 0;
-      for (bb = 1; bb < n_basic_blocks; bb++)
-        {
-          sbitmap_intersection_of_preds (avin[bb], avout, bb);
-          changed |= sbitmap_union_of_diff (avout[bb], avloc[bb],
-                                            avin[bb], kill[bb]);
-        }
-      passes++;
-    }
-  return passes;
-}
 
 /* Actually perform the Classic GCSE optimizations.  */
 
@@ -4086,6 +4056,15 @@ static sbitmap *pre_optimal;
 /* Nonzero for expressions which are redundant in a particular block.  */
 static sbitmap *pre_redundant;
 
+/* Nonzero for expressions which should be inserted on a specific edge.  */
+static sbitmap *pre_insert_map;
+
+/* Nonzero for expressions which should be deleted in a specific block.  */
+static sbitmap *pre_delete_map;
+
+/* Contains the edge_list returned by pre_edge_lcm.  */
+static struct edge_list *edge_list;
+
 static sbitmap *temp_bitmap;
 
 /* Redundant insns.  */
@@ -4102,8 +4081,19 @@ alloc_pre_mem (n_blocks, n_exprs)
   antloc = sbitmap_vector_alloc (n_blocks, n_exprs);
 
   temp_bitmap = sbitmap_vector_alloc (n_blocks, n_exprs);
-  pre_optimal = sbitmap_vector_alloc (n_blocks, n_exprs);
-  pre_redundant = sbitmap_vector_alloc (n_blocks, n_exprs);
+  pre_optimal = NULL;
+  pre_redundant = NULL;
+  pre_insert_map = NULL;
+  pre_delete_map = NULL;
+  ae_kill = NULL;
+  if (flag_edge_lcm)
+    /* pre_insert_map and pre_delete_map are allocated later.  */
+    ae_kill = sbitmap_vector_alloc (n_blocks, n_exprs);
+  else
+    {
+      pre_optimal = sbitmap_vector_alloc (n_blocks, n_exprs);
+      pre_redundant = sbitmap_vector_alloc (n_blocks, n_exprs);
+    }
   transpout = sbitmap_vector_alloc (n_blocks, n_exprs);
 }
 
@@ -4121,11 +4111,17 @@ free_pre_mem ()
     free (pre_optimal);
   if (pre_redundant)
     free (pre_redundant);
+  if (pre_insert_map)
+    free (pre_insert_map);
+  if (pre_delete_map)
+    free (pre_delete_map);
+  if (ae_kill)
+    free (ae_kill);
   free (transpout);
 
   transp = comp = antloc = temp_bitmap = NULL;
-  pre_optimal = pre_redundant = NULL;
-  transpout = NULL;
+  pre_optimal = pre_redundant = pre_insert_map = pre_delete_map = NULL;
+  transpout = ae_kill = NULL;
 }
 
 /* Top level routine to do the dataflow analysis needed by PRE.  */
@@ -4135,8 +4131,16 @@ compute_pre_data ()
 {
   compute_local_properties (transp, comp, antloc, 0);
   compute_transpout ();
-  pre_lcm (n_basic_blocks, n_exprs, s_preds, s_succs, transp,
-	   antloc, pre_redundant, pre_optimal);
+  if (flag_edge_lcm)
+    {
+      sbitmap_vector_zero (ae_kill, n_basic_blocks);
+      compute_ae_kill (comp, ae_kill);
+      edge_list = pre_edge_lcm (gcse_file, n_exprs, transp, comp, antloc,
+				ae_kill, &pre_insert_map, &pre_delete_map);
+    }
+  else
+    pre_lcm (n_basic_blocks, n_exprs, s_preds, s_succs, transp,
+	     antloc, pre_redundant, pre_optimal);
 }
 
 
@@ -4388,7 +4392,7 @@ insert_insn_end_bb (expr, bb, pre)
 }
 
 /* Insert partially redundant expressions at the ends of appropriate basic
-   blocks making them fully redundant (block based LCM).  */
+   blocks making them fully redundant (block based LCM, -fno-edge-lcm).  */
 
 static void
 pre_insert (index_map)
@@ -4450,6 +4454,95 @@ pre_insert (index_map)
     }
 }
 
+/* Insert partially redundant expressions on edges in the CFG to make
+   the expressions fully redundant.  */
+
+static int
+pre_edge_insert (edge_list, index_map)
+     struct edge_list *edge_list;
+     struct expr **index_map;
+{
+  int e, i, num_edges, set_size, did_insert = 0;
+  sbitmap *inserted;
+
+  /* Where PRE_INSERT_MAP is nonzero, we add the expression on that edge
+     if it reaches any of the deleted expressions.  */
+
+  set_size = pre_insert_map[0]->size;
+  num_edges = NUM_EDGES (edge_list);
+  inserted = sbitmap_vector_alloc (num_edges, n_exprs);
+  sbitmap_vector_zero (inserted, num_edges);
+
+  for (e = 0; e < num_edges; e++)
+    {
+      int indx;
+      basic_block pred = INDEX_EDGE_PRED_BB (edge_list, e);
+      int bb = pred->index;
+
+      for (i = indx = 0; i < set_size; i++, indx += SBITMAP_ELT_BITS)
+	{
+	  SBITMAP_ELT_TYPE insert = pre_insert_map[e]->elms[i];
+	  int j;
+
+	  for (j = indx; insert && j < n_exprs; j++, insert >>= 1)
+	    {
+	      if ((insert & 1) != 0 && index_map[j]->reaching_reg != NULL_RTX)
+		{
+		  struct expr *expr = index_map[j];
+		  struct occr *occr;
+
+		  /* Now look at each deleted occurence of this expression.  */
+		  for (occr = expr->antic_occr; occr != NULL; occr = occr->next)
+		    {
+		      if (! occr->deleted_p)
+			continue;
+
+		      /* Insert this expression on this edge if if it would
+			 reach the deleted occurence in BB.  */
+		      if (!TEST_BIT (inserted[e], j)
+			  && (bb == ENTRY_BLOCK 
+			      || pre_expr_reaches_here_p (bb, expr,
+						   BLOCK_NUM (occr->insn), 0,
+						   NULL)))
+			{
+			  rtx insn;
+			  edge eg = INDEX_EDGE (edge_list, e);
+			  /* We can't insert anything on an abnormal 
+			     and critical edge, so we insert the
+			     insn at the end of the previous block. There
+			     are several alternatives detailed in 
+			     Morgans book P277 (sec 10.5) for handling 
+			     this situation.  This one is easiest for now.  */
+
+			  if ((eg->flags & EDGE_ABNORMAL) == EDGE_ABNORMAL)
+			    {
+			      insert_insn_end_bb (index_map[j], bb, 0);
+			    }
+			  else
+			    {
+			      insn = process_insert_insn (index_map[j]);
+			      insert_insn_on_edge (insn, eg);
+			    }
+			  if (gcse_file)
+			    {
+			      fprintf (gcse_file,
+				       "PRE/HOIST: edge (%d,%d),  copying expression %d\n",
+				        bb,
+					INDEX_EDGE_SUCC_BB (edge_list, e)->index, expr->bitmap_index);
+			    }
+			  SET_BIT (inserted[e], j);
+			  did_insert = 1;
+			  gcse_create_count++;
+			}
+		    }
+		}
+	    }
+	}
+    }
+  free (inserted);
+  return did_insert;
+}
+
 /* Copy the result of INSN to REG.
    INDX is the expression number.  */
 
@@ -4493,8 +4586,9 @@ pre_insert_copies ()
 {
   int i, bb;
 
-  for (bb = 0; bb < n_basic_blocks; bb++)
-    sbitmap_a_and_b (temp_bitmap[bb], pre_optimal[bb], pre_redundant[bb]);
+  if (! flag_edge_lcm)
+    for (bb = 0; bb < n_basic_blocks; bb++)
+      sbitmap_a_and_b (temp_bitmap[bb], pre_optimal[bb], pre_redundant[bb]);
 
   /* For each available expression in the table, copy the result to
      `reaching_reg' if the expression reaches a deleted one.
@@ -4531,7 +4625,8 @@ pre_insert_copies ()
 		  rtx insn = avail->insn;
 		  int bb = BLOCK_NUM (insn);
 
-		  if (!TEST_BIT (temp_bitmap[bb], expr->bitmap_index))
+		  if (! flag_edge_lcm
+		      && !TEST_BIT (temp_bitmap[bb], expr->bitmap_index))
 		    continue;
 
 		  /* No need to handle this one if handled already.  */
@@ -4570,10 +4665,13 @@ pre_delete ()
   /* Compute the expressions which are redundant and need to be replaced by
      copies from the reaching reg to the target reg.  */
   for (bb = 0; bb < n_basic_blocks; bb++)
-    {
-      sbitmap_not (temp_bitmap[bb], pre_optimal[bb]);
-      sbitmap_a_and_b (temp_bitmap[bb], temp_bitmap[bb], pre_redundant[bb]);
-    }
+    if (flag_edge_lcm)
+      sbitmap_copy (temp_bitmap[bb], pre_delete_map[bb]);
+    else
+      {
+	sbitmap_not (temp_bitmap[bb], pre_optimal[bb]);
+	sbitmap_a_and_b (temp_bitmap[bb], temp_bitmap[bb], pre_redundant[bb]);
+      }
 
   changed = 0;
   for (i = 0; i < expr_hash_table_size; i++)
@@ -4660,7 +4758,7 @@ pre_delete ()
 static int
 pre_gcse ()
 {
-  int i;
+  int i, did_insert = 0;
   int changed;
   struct expr **index_map;
 
@@ -4689,11 +4787,19 @@ pre_gcse ()
 
   /* Insert insns in places that make partially redundant expressions
      fully redundant.  */
-  pre_insert (index_map);
+  if (flag_edge_lcm)
+    did_insert = pre_edge_insert (edge_list, index_map);
+  else
+    pre_insert (index_map);
 
   /* In other places with reaching expressions, copy the expression to the
      specially allocated pseudo-reg that reaches the redundant expression.  */
   pre_insert_copies ();
+  if (did_insert)
+    {
+      commit_edge_insertions ();
+      changed = 1;
+    }
 
   free (pre_redundant_insns);
 
@@ -4714,6 +4820,8 @@ one_pre_gcse_pass (pass)
   gcse_create_count = 0;
 
   alloc_expr_hash_table (max_cuid);
+  if (flag_edge_lcm)
+    add_noreturn_fake_exit_edges ();
   compute_expr_hash_table ();
   if (gcse_file)
     dump_hash_table (gcse_file, "Expression", expr_hash_table,
@@ -4723,8 +4831,12 @@ one_pre_gcse_pass (pass)
       alloc_pre_mem (n_basic_blocks, n_exprs);
       compute_pre_data ();
       changed |= pre_gcse ();
+      if (flag_edge_lcm)
+	free_edge_list (edge_list);
       free_pre_mem ();
     }
+  if (flag_edge_lcm)
+    remove_fake_edges ();
   free_expr_hash_table ();
 
   if (gcse_file)

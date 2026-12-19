@@ -1,5 +1,10 @@
 2026-12-19  Joseph DiGiovanni  <good.yard7176@jdigi.net>
 
+	* ee/block-lcm-edges.c, ee/gcse-dump.c: New tests.
+	* ee/expected: Update.
+
+2026-12-19  Joseph DiGiovanni  <good.yard7176@jdigi.net>
+
 	* ee/pre-libcall-const.c, ee/pre-libcall-load.c,
 	ee/pre-libcall.c: Update.
 

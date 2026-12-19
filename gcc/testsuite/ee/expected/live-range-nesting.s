@@ -49,13 +49,13 @@ $L8:
 $L3:
 	.set	noreorder
 	.set	nomacro
-	beq	$4,$0,$L20
+	beq	$4,$0,$L19
 	move	$3,$0
 	.set	macro
 	.set	reorder
 
 	.p2align 3
-$L19:
+$L14:
 	addu	$3,$3,1
 	sltu	$2,$3,$4
 	.set	noreorder
@@ -67,7 +67,7 @@ $L19:
 	.set	noreorder
 	nop
 	.set	reorder
-	bne	$2,$0,$L19
-$L20:
+	bne	$2,$0,$L14
+$L19:
 	j	$31
 	.end	f1

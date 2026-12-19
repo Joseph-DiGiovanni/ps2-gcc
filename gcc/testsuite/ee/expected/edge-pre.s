@@ -10,15 +10,24 @@ u:
 	.frame	$sp,0,$31		# vars= 0, regs= 0/0, args= 0, extra= 0
 	.mask	0x00000000,0
 	.fmask	0x00000000,0
-	move	$4,$0
 	.set	noreorder
 	.set	nomacro
-	beq	$5,$0,$L3
-	lui	$2,%hi(g) # high
+	beq	$5,$0,$L4
+	move	$4,$0
 	.set	macro
 	.set	reorder
 
+	lui	$2,%hi(g) # high
+	.set	noreorder
+	.set	nomacro
+	b	$L3
 	lw	$4,%lo(g)($2)
+	.set	macro
+	.set	reorder
+
+	.p2align 2
+$L4:
+	lui	$2,%hi(g) # high
 $L3:
 	lw	$2,%lo(g)($2)
 	lui	$3,%hi(fl) # high
@@ -41,16 +50,25 @@ v:
 	.fmask	0x00000000,0
 	.set	noreorder
 	.set	nomacro
-	beq	$4,$0,$L5
-	move	$3,$0
+	beq	$4,$0,$L7
+	move	$2,$0
 	.set	macro
 	.set	reorder
 
-	lw	$3,0($5)
-$L5:
 	lw	$2,0($5)
+	.set	noreorder
+	.set	nomacro
+	b	$L6
+	move	$5,$2
+	.set	macro
+	.set	reorder
+
+	.p2align 2
+$L7:
+	lw	$5,0($5)
+$L6:
 	li.s	$f0,2.00000000000000000000e0
-	addu	$2,$3,$2
+	addu	$2,$2,$5
 	.set	noreorder
 	.set	nomacro
 	j	$31
@@ -69,14 +87,14 @@ s:
 	move	$6,$4
 	.set	noreorder
 	.set	nomacro
-	blez	$6,$L14
+	blez	$6,$L15
 	move	$5,$0
 	.set	macro
 	.set	reorder
 
 	lui	$7,%hi(p) # high
 	.p2align 3
-$L13:
+$L12:
 	lw	$2,%lo(p)($7)
 	#nop
 	lw	$3,0($2)
@@ -87,12 +105,12 @@ $L13:
 	slt	$4,$5,$6
 	.set	noreorder
 	.set	nomacro
-	bne	$4,$0,$L13
+	bne	$4,$0,$L12
 	nop
 	.set	macro
 	.set	reorder
 
-$L14:
+$L15:
 	j	$31
 	.end	s
 	.p2align 3
@@ -102,26 +120,33 @@ t:
 	.frame	$sp,0,$31		# vars= 0, regs= 0/0, args= 0, extra= 0
 	.mask	0x00000000,0
 	.fmask	0x00000000,0
+	move	$8,$4
+	move	$9,$5
 	.set	noreorder
 	.set	nomacro
-	blez	$4,$L24
-	lui	$6,%hi(g) # high
+	blez	$8,$L23
+	move	$6,$0
 	.set	macro
 	.set	reorder
 
-	lw	$3,%lo(g)($6)
+	lui	$7,%hi(g) # high
 	.p2align 3
-$L22:
-	lw	$2,0($5)
-	addu	$4,$4,-1
-	addu	$5,$5,4
-	addu	$3,$3,$2
+$L20:
+	sll	$2,$6,2
+	lw	$3,%lo(g)($7)
+	addu	$2,$2,$9
+	addu	$6,$6,1
+	lw	$4,0($2)
+	slt	$5,$6,$8
+	addu	$3,$3,$4
 	.set	noreorder
-	nop
+	.set	nomacro
+	bne	$5,$0,$L20
+	sw	$3,%lo(g)($7)
+	.set	macro
 	.set	reorder
-	bne	$4,$0,$L22
-	sw	$3,%lo(g)($6)
-$L24:
+
+$L23:
 	j	$31
 	.end	t
 	.p2align 3
@@ -135,7 +160,6 @@ bar:
 	sd	$17,32($sp)
 	move	$17,$4
 	sd	$16,16($sp)
-	move	$16,$0
 	sd	$31,48($sp)
 	.set	noreorder
 	.set	nomacro
@@ -144,30 +168,26 @@ bar:
 	.set	macro
 	.set	reorder
 
+	move	$16,$0
 	.set	noreorder
 	.set	nomacro
-	blez	$17,$L31
-	lw	$2,4($sp)
+	blez	$17,$L30
+	move	$4,$0
 	.set	macro
 	.set	reorder
 
-	move	$4,$17
+	lw	$3,4($sp)
 	.p2align 3
-$L32:
-	addu	$16,$16,$2
-	addu	$4,$4,-1
-	.set	noreorder
-	nop
-	.set	reorder
-	.set	noreorder
-	nop
-	.set	reorder
-	.set	noreorder
-	nop
-	.set	reorder
-	bne	$4,$0,$L32
+$L28:
+	addu	$16,$16,$3
+	addu	$4,$4,1
 	sw	$16,8($sp)
-$L31:
+	slt	$2,$4,$17
+	.set	noreorder
+	nop
+	.set	reorder
+	bne	$2,$0,$L28
+$L30:
 	lw	$2,8($sp)
 	ld	$31,48($sp)
 	addu	$2,$16,$2

@@ -17,7 +17,6 @@ f1:
 	or	$5,$5,$4
 	move	$6,$4
 	sll	$5,$5,16
-	move	$8,$6
 	.set	noreorder
 	.set	nomacro
 	beq	$2,$0,$L22
@@ -25,27 +24,27 @@ f1:
 	.set	macro
 	.set	reorder
 
-	lui	$2,%hi(gp) # high
-	li	$6,-4			# 0xfffffffffffffffc
-	lw	$5,%lo(gp)($2)
+	mtc1	$6,$f1
+	cvt.s.w	$f1,$f1
+	lui	$6,%hi(gp) # high
 	.p2align 3
 $L6:
-	l.s	$f0,0($5)
-	mtc1	$8,$f1
-	cvt.s.w	$f1,$f1
-	lw	$3,4($5)
+	lw	$4,%lo(gp)($6)
+	li	$2,-4			# 0xfffffffffffffffc
+	l.s	$f0,0($4)
+	lw	$3,4($4)
 	add.s	$f0,$f0,$f0
-	and	$3,$3,$6
+	and	$3,$3,$2
 	mul.s	$f0,$f0,$f1
-	cvt.w.s $f1,$f0
-	mfc1	$2,$f1
+	cvt.w.s $f2,$f0
+	mfc1	$2,$f2
 	#nop
 	andi	$2,$2,0x3
 	or	$3,$3,$2
 	.set	noreorder
 	.set	nomacro
 	b	$L6
-	sw	$3,4($5)
+	sw	$3,4($4)
 	.set	macro
 	.set	reorder
 
@@ -59,21 +58,20 @@ $L22:
 	.set	macro
 	.set	reorder
 
-	lui	$2,%hi(gi) # high
-	lui	$3,%hi(ga) # high
-	lw	$4,%lo(gi)($2)
-	addiu	$7,$3,%lo(ga) # low
+	lui	$8,%hi(ga) # high
+	lui	$7,%hi(gi) # high
 	.p2align 3
-$L25:
-	sll	$2,$5,2
-	addu	$2,$2,$7
+$L18:
+	sll	$3,$5,2
+	addiu	$2,$8,%lo(ga) # low
+	lw	$4,%lo(gi)($7)
+	addu	$3,$3,$2
 	li	$5,2			# 0x2
-	sw	$4,0($2)
-	sltu	$3,$5,$6
+	sltu	$2,$5,$6
 	.set	noreorder
 	.set	nomacro
-	bne	$3,$0,$L25
-	nop
+	bne	$2,$0,$L18
+	sw	$4,0($3)
 	.set	macro
 	.set	reorder
 

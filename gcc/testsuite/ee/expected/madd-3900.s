@@ -89,7 +89,7 @@ dot2loop:
 
 	li	$6,-1			# 0xffffffffffffffff
 	.p2align 3
-$L10:
+$L7:
 	lw	$2,0($7)
 	addu	$9,$9,-1
 	lw	$4,0($8)
@@ -100,7 +100,7 @@ $L10:
 	addu	$7,$7,8
 	.set	noreorder
 	.set	nomacro
-	bne	$9,$6,$L10
+	bne	$9,$6,$L7
 	madd	$5,$3
 	.set	macro
 	.set	reorder

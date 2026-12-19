@@ -234,6 +234,8 @@ $LCFI7:
 	addiu	$4,$2,%lo(_vt$1A$1V) # low
 	move	$7,$5
 	lw	$6,0($8)
+	#nop
+	move	$9,$6
 	.set	noreorder
 	.set	nomacro
 	bne	$7,$0,$L11
@@ -260,9 +262,8 @@ $L11:
 	.set	macro
 	.set	reorder
 
-	lw	$3,0($8)
 	addiu	$2,$2,%lo(_vt$1V) # low
-	sw	$2,0($3)
+	sw	$2,0($9)
 $L12:
 	andi	$2,$7,0x1
 	.set	noreorder
@@ -459,6 +460,8 @@ $LCFI17:
 	addiu	$4,$2,%lo(_vt$1C$1V) # low
 	move	$11,$5
 	lw	$7,0($10)
+	#nop
+	move	$9,$7
 	.set	noreorder
 	.set	nomacro
 	bne	$11,$0,$L16
@@ -478,20 +481,19 @@ $LCFI17:
 	sw	$5,0($7)
 	sh	$3,24($sp)
 $L16:
-	lw	$9,0($10)
 	lui	$7,%hi(_vt$1A$1V) # high
-	addiu	$3,$7,%lo(_vt$1A$1V) # low
+	addu	$4,$9,-4
+	addiu	$2,$7,%lo(_vt$1A$1V) # low
+	subu	$4,$10,$4
+	sw	$2,0($9)
 	andi	$8,$11,0x2
-	sw	$3,0($9)
-	addu	$2,$9,-4
-	lhu	$4,8($3)
-	subu	$2,$10,$2
-	ld	$6,8($3)
+	lhu	$3,8($2)
+	ld	$6,8($2)
 	ld	$5,%lo(_vt$1A$1V)($7)
-	addu	$4,$4,$2
+	addu	$3,$3,$4
 	sd	$6,8($sp)
 	sd	$5,0($sp)
-	sh	$4,8($sp)
+	sh	$3,8($sp)
 	.set	noreorder
 	.set	nomacro
 	beq	$8,$0,$L20

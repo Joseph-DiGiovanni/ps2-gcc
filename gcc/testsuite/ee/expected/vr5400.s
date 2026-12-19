@@ -58,7 +58,7 @@ mscloop:
 
 	li	$6,-1			# 0xffffffffffffffff
 	.p2align 3
-$L10:
+$L7:
 	lw	$3,0($4)
 	addu	$7,$7,-1
 	lw	$2,0($5)
@@ -67,7 +67,7 @@ $L10:
 	msac	$0,$3,$2
 	.set	noreorder
 	.set	nomacro
-	bne	$7,$6,$L10
+	bne	$7,$6,$L7
 	nop
 	.set	macro
 	.set	reorder
@@ -87,14 +87,14 @@ negloop:
 	move	$2,$0
 	.set	noreorder
 	.set	nomacro
-	beq	$6,$0,$L18
+	beq	$6,$0,$L16
 	addu	$7,$6,-1
 	.set	macro
 	.set	reorder
 
 	li	$6,-1			# 0xffffffffffffffff
 	.p2align 3
-$L17:
+$L13:
 	lw	$3,0($4)
 	addu	$7,$7,-1
 	lw	$2,0($5)
@@ -103,12 +103,12 @@ $L17:
 	muls	$2,$3,$2
 	.set	noreorder
 	.set	nomacro
-	bne	$7,$6,$L17
+	bne	$7,$6,$L13
 	sw	$2,20($5)
 	.set	macro
 	.set	reorder
 
-$L18:
+$L16:
 	j	$31
 	.end	negloop
 	.p2align 3

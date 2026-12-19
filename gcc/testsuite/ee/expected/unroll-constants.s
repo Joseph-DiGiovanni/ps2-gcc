@@ -11,13 +11,14 @@ f1:
 	.frame	$sp,0,$31		# vars= 0, regs= 0/0, args= 0, extra= 0
 	.mask	0x00000000,0
 	.fmask	0x00000000,0
-	move	$4,$0
-	li	$3,2			# 0x2
-	andi	$2,$6,0xffff
+	andi	$3,$6,0xffff
+	move	$5,$0
+	li	$4,2			# 0x2
+	move	$2,$3
 	.set	noreorder
 	.set	nomacro
 	beq	$2,$0,$L14
-	sw	$3,gi
+	sw	$4,gi
 	.set	macro
 	.set	reorder
 
@@ -32,55 +33,56 @@ $L38:
 
 	.p2align 2
 $L14:
-	sltu	$2,$2,$4
+	sltu	$2,$2,$5
 	.set	noreorder
 	.set	nomacro
 	beql	$2,$0,$L24
-	sw	$3,gi
+	sw	$4,gi
 	.set	macro
 	.set	reorder
 
 $L24:
-	andi	$2,$6,0xffff
+	move	$2,$3
 	.set	noreorder
 	.set	nomacro
 	bne	$2,$0,$L38
-	sltu	$2,$2,$4
+	sltu	$2,$2,$5
 	.set	macro
 	.set	reorder
 
 	.set	noreorder
 	.set	nomacro
 	beql	$2,$0,$L30
-	sw	$3,gi
+	sw	$4,gi
 	.set	macro
 	.set	reorder
 
 $L30:
-	andi	$2,$6,0xffff
+	move	$2,$3
 	.set	noreorder
 	.set	nomacro
 	bne	$2,$0,$L38
-	sltu	$2,$2,$4
+	sltu	$2,$2,$5
 	.set	macro
 	.set	reorder
 
 	.set	noreorder
 	.set	nomacro
 	beql	$2,$0,$L36
-	sw	$3,gi
+	sw	$4,gi
 	.set	macro
 	.set	reorder
 
 $L36:
-	andi	$2,$6,0xffff
 	.set	noreorder
 	.set	nomacro
-	bne	$2,$0,$L38
+	beq	$3,$0,$L39
 	li	$2,1			# 0x1
 	.set	macro
 	.set	reorder
 
+	move	$2,$6
+$L39:
 	j	$31
 	.end	f1
 

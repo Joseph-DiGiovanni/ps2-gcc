@@ -42,30 +42,21 @@ $L6:
 	.set	reorder
 	bgez	$2,$L6
 	beq	$3,$0,$L14
+	mtc1	$5,$f0
+	cvt.s.w	$f0,$f0
+	lui	$2,%hi(gp) # high
+	lw	$3,%lo(gp)($2)
 	.set	noreorder
 	.set	nomacro
-	b	$L13
-	lui	$2,%hi(gp) # high
+	j	$31
+	s.s	$f0,4($3)
 	.set	macro
 	.set	reorder
 
 	.p2align 2
 $L3:
 	li	$2,32767			# 0x7fff
-	.set	noreorder
-	.set	nomacro
-	j	$31
 	subu	$2,$2,$4
-	.set	macro
-	.set	reorder
-
-	.p2align 2
-$L13:
-	mtc1	$5,$f0
-	cvt.s.w	$f0,$f0
-	lw	$3,%lo(gp)($2)
-	#nop
-	s.s	$f0,4($3)
 $L14:
 	j	$31
 	.end	f1

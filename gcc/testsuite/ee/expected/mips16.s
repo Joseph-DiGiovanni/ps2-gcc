@@ -200,7 +200,7 @@ d5:
 	slt	$4,$5
 	bteqz	$L12
 	li	$7,0
-$L13:
+$L10:
 	sll	$2,$3,2
 	addu	$2,$6
 	addu	$3,1
@@ -217,7 +217,7 @@ $L13:
 	#nop
 	#nop
 	addu	$4,$2
-	btnez	$L13
+	btnez	$L10
 $L12:
 	div	$0,$4,$5
 	li	$2,0
@@ -258,8 +258,8 @@ l1:
 	li	$16,0
 	sw	$4,16($17)
 	slt	$3,$4
-	bteqz	$L20
-$L21:
+	bteqz	$L19
+$L17:
 	move	$4,$16
 	.set	noreorder
 	.set	nomacro
@@ -274,8 +274,8 @@ $L21:
 	lw	$2,16($17)
 	#nop
 	slt	$16,$2
-	btnez	$L21
-$L20:
+	btnez	$L17
+$L19:
 	move	$2,$3
 	move	$sp,$17
 	ld	$7,64($sp)
@@ -303,7 +303,7 @@ l2:
 	move	$17,$sp
 	sd	$31,32($sp)
 	move	$16,$4
-	beqz	$16,$L23
+	beqz	$16,$L21
 	.set	noreorder
 	.set	nomacro
 	jal	g1
@@ -311,9 +311,9 @@ l2:
 	.set	macro
 	.set	reorder
 
-	b	$L25
+	b	$L23
 	.p2align 2
-$L23:
+$L21:
 	.set	noreorder
 	.set	nomacro
 	jal	g1
@@ -321,11 +321,11 @@ $L23:
 	.set	macro
 	.set	reorder
 
-	b	$L25
+	b	$L23
 	.p2align 2
-$L28:
+$L26:
 	addu	$16,1
-$L25:
+$L23:
 	.set	noreorder
 	.set	nomacro
 	jal	g1
@@ -333,7 +333,7 @@ $L25:
 	.set	macro
 	.set	reorder
 
-	beqz	$2,$L26
+	beqz	$2,$L24
 	.set	noreorder
 	.set	nomacro
 	jal	g1
@@ -341,8 +341,8 @@ $L25:
 	.set	macro
 	.set	reorder
 
-	beqz	$2,$L28
-$L26:
+	beqz	$2,$L26
+$L24:
 	move	$2,$16
 	move	$sp,$17
 	ld	$7,32($sp)
@@ -368,8 +368,8 @@ l3:
 	sltu	$4,6
 	sd	$17,0($sp)
 	move	$17,$sp
-	bteqz	$L31
-	la	$2,$L38
+	bteqz	$L29
+	la	$2,$L36
 	sll	$3,$4,1
 	addu	$3,$2
 	lh	$3,0($3)
@@ -379,15 +379,15 @@ l3:
 	.rdata
 	.align	4
 	.text
-$L38:
-	.half	$L32-$L38
-	.half	$L33-$L38
-	.half	$L34-$L38
-	.half	$L35-$L38
-	.half	$L36-$L38
-	.half	$L37-$L38
+$L36:
+	.half	$L30-$L36
+	.half	$L31-$L36
+	.half	$L32-$L36
+	.half	$L33-$L36
+	.half	$L34-$L36
+	.half	$L35-$L36
 	.p2align 2
-$L31:
+$L29:
 	li	$2,0
 	move	$sp,$17
 	ld	$17,0($sp)

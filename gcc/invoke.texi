@@ -2385,6 +2385,11 @@ comparison are cheap to evaluate.
 Perform a global common subexpression elimination pass.
 This pass also performs global constant and copy propagation.
 
+@item -fedge-lcm
+Do the partial redundancy elimination of @samp{-fgcse} with edge based
+lazy code motion (the default).  @samp{-fno-edge-lcm} selects the block
+based algorithm.
+
 @item -flive-range
 Split the live range of a pseudo register that is used in an innermost
 loop and live outside it: inside the loop it gets a new pseudo register,

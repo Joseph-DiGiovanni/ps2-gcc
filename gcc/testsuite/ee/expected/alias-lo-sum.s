@@ -33,31 +33,42 @@ f4:
 	li	$3,-1			# 0xffffffffffffffff
 	sd	$17,48($sp)
 	lui	$17,%hi(gN) # high
-	sd	$16,32($sp)
+	sd	$31,64($sp)
 	#.set	volatile
 	lw	$2,%lo(gN)($17)
 	#.set	novolatile
-	lui	$16,%hi(gS) # high
+	#nop
 	.set	noreorder
 	.set	nomacro
-	beq	$2,$3,$L4
-	sd	$31,64($sp)
+	beq	$2,$3,$L5
+	sd	$16,32($sp)
 	.set	macro
 	.set	reorder
 
+	lui	$16,%hi(gS) # high
 	#.set	volatile
 	lw	$2,%lo(gS)($16)
 	#.set	novolatile
 	#nop
 	.set	noreorder
 	.set	nomacro
-	bne	$2,$3,$L5
+	bne	$2,$3,$L7
 	ld	$31,64($sp)
 	.set	macro
 	.set	reorder
 
-$L4:
+	.set	noreorder
+	.set	nomacro
+	b	$L6
 	li	$2,1			# 0x1
+	.set	macro
+	.set	reorder
+
+	.p2align 2
+$L5:
+	lui	$16,%hi(gS) # high
+	li	$2,1			# 0x1
+$L6:
 	sw	$0,20($sp)
 	sw	$2,4($sp)
 	move	$4,$sp
@@ -89,7 +100,7 @@ $L4:
 	sw	$2,%lo(gC)($3)
 	#.set	novolatile
 	ld	$31,64($sp)
-$L5:
+$L7:
 	ld	$17,48($sp)
 	ld	$16,32($sp)
 	#nop

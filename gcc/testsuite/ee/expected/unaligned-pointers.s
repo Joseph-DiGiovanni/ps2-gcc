@@ -589,25 +589,26 @@ i1:
 	.frame	$sp,0,$31		# vars= 0, regs= 0/0, args= 0, extra= 0
 	.mask	0x00000000,0
 	.fmask	0x00000000,0
-	ulw	$2,0($4)
+	ulw	$3,0($4)
 	#nop
 	.set	noreorder
 	.set	nomacro
-	beq	$2,$0,$L40
+	beq	$3,$0,$L40
 	move	$5,$0
 	.set	macro
 	.set	reorder
 
 	.p2align 3
-$L41:
-	ulw	$3,0($4)
+$L38:
 	addu	$4,$4,4
-	ulw	$2,0($4)
 	addu	$5,$5,$3
+	ulw	$2,0($4)
+	#nop
+	move	$3,$2
 	.set	noreorder
 	nop
 	.set	reorder
-	bne	$2,$0,$L41
+	bne	$2,$0,$L38
 $L40:
 	.set	noreorder
 	.set	nomacro

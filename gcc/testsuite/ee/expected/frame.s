@@ -168,7 +168,7 @@ locals:
 	subu	$sp,$sp,144
 	sd	$18,112($sp)
 	sd	$17,96($sp)
-	move	$18,$4
+	sll	$18,$4,2
 	sd	$16,80($sp)
 	move	$17,$0
 	sd	$31,128($sp)
@@ -192,11 +192,10 @@ $L8:
 	.set	macro
 	.set	reorder
 
-	sll	$2,$18,2
+	addu	$3,$sp,$18
 	ld	$31,128($sp)
-	addu	$3,$sp,$2
-	ld	$18,112($sp)
 	lw	$2,0($3)
+	ld	$18,112($sp)
 	ld	$17,96($sp)
 	ld	$16,80($sp)
 	#nop

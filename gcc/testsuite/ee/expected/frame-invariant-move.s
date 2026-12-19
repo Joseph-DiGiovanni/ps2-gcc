@@ -25,21 +25,20 @@ f:
 	sd	$18,96($sp)
 	li	$22,3			# 0x3
 	sd	$17,80($sp)
-	li	$19,4			# 0x4
+	move	$18,$0
 	sd	$16,64($sp)
-	move	$17,$0
+	addu	$17,$fp,16
 	sd	$31,208($sp)
-	addu	$16,$fp,16
+	li	$19,4			# 0x4
 	sw	$4,48($fp)
 	.set	noreorder
 	.set	nomacro
 	jal	end
-	move	$4,$16
+	move	$4,$17
 	.set	macro
 	.set	reorder
 
 	sw	$0,52($fp)
-	move	$18,$16
 	.set	noreorder
 	.set	nomacro
 	b	$L3
@@ -63,7 +62,7 @@ $L5:
 	.set	macro
 	.set	reorder
 
-	addu	$17,$17,$2
+	addu	$18,$18,$2
 	.set	noreorder
 	.set	nomacro
 	jal	k
@@ -87,7 +86,7 @@ $L5:
 	.set	macro
 	.set	reorder
 
-	move	$4,$17
+	move	$4,$18
 	.set	noreorder
 	.set	nomacro
 	jal	k
@@ -101,13 +100,13 @@ $L5:
 	.set	noreorder
 	.set	nomacro
 	jal	k
-	xor	$17,$17,$3
+	xor	$18,$18,$3
 	.set	macro
 	.set	reorder
 
 	lw	$3,52($fp)
 	move	$4,$16
-	move	$5,$18
+	move	$5,$17
 	addu	$2,$2,$3
 	.set	noreorder
 	.set	nomacro
@@ -131,7 +130,7 @@ $L5:
 	.set	noreorder
 	.set	nomacro
 	jal	end
-	move	$5,$18
+	move	$5,$17
 	.set	macro
 	.set	reorder
 
@@ -148,18 +147,18 @@ $L3:
 	.set	noreorder
 	.set	nomacro
 	jal	ne
-	move	$5,$18
+	move	$5,$17
 	.set	macro
 	.set	reorder
 
 	.set	noreorder
 	.set	nomacro
 	bne	$2,$0,$L5
-	move	$4,$18
+	move	$4,$17
 	.set	macro
 	.set	reorder
 
-	addu	$2,$17,$19
+	addu	$2,$18,$19
 	addu	$3,$20,$21
 	addu	$2,$2,$3
 	addu	$4,$23,$22

@@ -16,13 +16,13 @@ swap_rows__FPUciii:
 	mult	$2,$6,$5
 	.set	noreorder
 	.set	nomacro
-	blez	$5,$L11
+	blez	$5,$L10
 	addu	$4,$2,$4
 	.set	macro
 	.set	reorder
 
 	.p2align 3
-$L10:
+$L6:
 	lw	$3,0($7)
 	addu	$5,$5,-4
 	lw	$2,0($4)
@@ -31,12 +31,12 @@ $L10:
 	addu	$4,$4,4
 	.set	noreorder
 	.set	nomacro
-	bgtz	$5,$L10
+	bgtz	$5,$L6
 	addu	$7,$7,4
 	.set	macro
 	.set	reorder
 
-$L11:
+$L10:
 	j	$31
 	.end	swap_rows__FPUciii
 $LFE1:
@@ -54,13 +54,13 @@ swap_rows_n__FPUciiii:
 	addu	$5,$5,$8
 	.set	noreorder
 	.set	nomacro
-	blez	$5,$L21
+	blez	$5,$L19
 	addu	$4,$2,$4
 	.set	macro
 	.set	reorder
 
 	.p2align 3
-$L20:
+$L15:
 	lw	$3,0($7)
 	addu	$5,$5,-4
 	lw	$2,0($4)
@@ -69,12 +69,12 @@ $L20:
 	addu	$4,$4,4
 	.set	noreorder
 	.set	nomacro
-	bgtz	$5,$L20
+	bgtz	$5,$L15
 	addu	$7,$7,4
 	.set	macro
 	.set	reorder
 
-$L21:
+$L19:
 	j	$31
 	.end	swap_rows_n__FPUciiii
 $LFE2:
@@ -101,13 +101,13 @@ div_mul__FPUciii:
 	#nop
 	.set	noreorder
 	.set	nomacro
-	blez	$4,$L31
+	blez	$4,$L28
 	mult	$6,$6,$5
 	.set	macro
 	.set	reorder
 
 	.p2align 3
-$L30:
+$L24:
 	lw	$3,0($7)
 	addu	$4,$4,-4
 	lw	$2,0($6)
@@ -116,12 +116,12 @@ $L30:
 	addu	$6,$6,4
 	.set	noreorder
 	.set	nomacro
-	bgtz	$4,$L30
+	bgtz	$4,$L24
 	addu	$7,$7,4
 	.set	macro
 	.set	reorder
 
-$L31:
+$L28:
 	j	$31
 	.end	div_mul__FPUciii
 $LFE3:
