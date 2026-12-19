@@ -887,6 +887,10 @@ gen_lowpart_common (mode, x)
 	}
     }
 
+  /* Zero is zero in the vector modes of integers too.  */
+  else if (GET_MODE_CLASS (mode) == MODE_VECTOR_INT && x == const0_rtx)
+    return x;
+
   /* The floating-point emulator can handle all conversions between
      FP and integer operands.  This simplifies reload because it
      doesn't have to deal with constructs like (subreg:DI

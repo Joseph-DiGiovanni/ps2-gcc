@@ -5778,10 +5778,13 @@ check_max_integer_computation_mode (exp)
   STRIP_NOPS (exp);
   code = TREE_CODE (exp);
 
-  /* We must allow conversions between integers.  */
+  /* We must allow conversions between integers and between integers and
+     vectors.  */
   if ((code == NOP_EXPR || code == CONVERT_EXPR)
-      && INTEGRAL_TYPE_P (TREE_TYPE (exp))
-      && INTEGRAL_TYPE_P (TREE_TYPE (TREE_OPERAND (exp, 0))))
+      && (INTEGRAL_TYPE_P (TREE_TYPE (exp))
+	  || TREE_CODE (TREE_TYPE (exp)) == VECTOR_TYPE)
+      && (INTEGRAL_TYPE_P (TREE_TYPE (TREE_OPERAND (exp, 0)))
+	  || TREE_CODE (TREE_TYPE (TREE_OPERAND (exp, 0))) == VECTOR_TYPE))
     return;
 
   /* First check the type of the overall operation.   We need only look at
@@ -6097,6 +6100,8 @@ expand_expr (exp, target, tmode, modifier)
       && TREE_CODE (exp) != INDIRECT_REF
       && TREE_CODE (exp) != CALL_EXPR
       && TREE_CODE (exp) != VAR_DECL
+      && TREE_CODE (exp) != NOP_EXPR
+      && TREE_CODE (exp) != CONVERT_EXPR
       && TREE_CODE (exp) != RTL_EXPR)
     {
       enum machine_mode mode = GET_MODE (target);
@@ -6116,6 +6121,8 @@ expand_expr (exp, target, tmode, modifier)
       && TREE_CODE (exp) != INDIRECT_REF
       && TREE_CODE (exp) != VAR_DECL
       && TREE_CODE (exp) != CALL_EXPR
+      && TREE_CODE (exp) != NOP_EXPR
+      && TREE_CODE (exp) != CONVERT_EXPR
       && TREE_CODE (exp) != RTL_EXPR
       && GET_MODE_CLASS (tmode) == MODE_INT
       && tmode > MAX_INTEGER_COMPUTATION_MODE)

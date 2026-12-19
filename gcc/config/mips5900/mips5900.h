@@ -301,6 +301,10 @@ extern int target_flags;
 
 #define OVERRIDE_OPTIONS override_options ()
 
+/* Forget the registers that the built-in functions use across insns.  */
+
+#define INIT_EXPANDERS mips_init_expanders ()
+
 /* Without an FPU its registers are not used.  The VU0 registers are used
    as far as -mvu0-use- says.  */
 
@@ -1140,8 +1144,8 @@ enum reg_class
   COP0_REGS,
   COP0_AND_GR_REGS,
   VU0_REGS,
-  VU0_Q_REG,
   VU0_ACC_REG,
+  VU0_Q_REG,
   VU0_I_REG,
   VU0_QI_REG,
   VU0_AND_I_REGS,
@@ -1184,8 +1188,8 @@ enum reg_class
   "COP0_REGS",	\
   "COP0_AND_GR_REGS",	\
   "VU0_REGS",	\
-  "VU0_Q_REG",	\
   "VU0_ACC_REG",	\
+  "VU0_Q_REG",	\
   "VU0_I_REG",	\
   "VU0_QI_REG",	\
   "VU0_AND_I_REGS",	\
@@ -1222,8 +1226,8 @@ enum reg_class
   { 0x00000000, 0x00000000, 0xffff0000, 0x0000ffff, 0x00000000 },	\
   { 0xffffffff, 0x00000000, 0xffff0000, 0x0000ffff, 0x00000000 },	\
   { 0x00000000, 0x00000000, 0x00000000, 0xffff0000, 0x0000ffff },	\
-  { 0x00000000, 0x00000000, 0x00002000, 0x00000000, 0x00000000 },	\
   { 0x00000000, 0x00000000, 0x00001000, 0x00000000, 0x00000000 },	\
+  { 0x00000000, 0x00000000, 0x00002000, 0x00000000, 0x00000000 },	\
   { 0x00000000, 0x00000000, 0x00004000, 0x00000000, 0x00000000 },	\
   { 0x00000000, 0x00000000, 0x00006000, 0x00000000, 0x00000000 },	\
   { 0x00000000, 0x00000000, 0x00004000, 0xffff0000, 0x0000ffff },	\
@@ -1259,11 +1263,12 @@ extern const enum reg_class mips_regno_to_class[];
   18, 19, 20, 21, 22, 23, 24, 25, 30, 0, 1, 26, 27, 28, 29, 31,	\
   32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47,	\
   48, 49, 50, 51, 52, 53, 54, 55, 56, 57, 58, 59, 60, 61, 62, 63,	\
-  64, 65, 66, 67, 68, 69, 70, 71, 72, 73, 74, 75, 76, 77, 78, 79,	\
-  80, 81, 82, 83, 84, 85, 86, 87, 88, 89, 90, 91, 92, 93, 94, 95,	\
-  96, 97, 98, 99, 100, 101, 102, 103, 104, 105, 106, 107, 108, 109, 110, 111,	\
+  64, 65, 66, 67, 68, 69, 70, 71, 72, 73, 74, 75,	\
   112, 113, 114, 115, 116, 117, 118, 119, 120, 121, 122, 123, 124, 125, 126, 127,	\
-  128, 129, 130, 131, 132, 133, 134, 135, 136, 137, 138, 139, 140, 141, 142, 143	\
+  128, 129, 130, 131, 132, 133, 134, 135, 136, 137, 138, 139, 140, 141, 142, 143,	\
+  76, 77, 78, 79,	\
+  80, 81, 82, 83, 84, 85, 86, 87, 88, 89, 90, 91, 92, 93, 94, 95,	\
+  96, 97, 98, 99, 100, 101, 102, 103, 104, 105, 106, 107, 108, 109, 110, 111	\
 }
 
 /* REGISTER AND CONSTANT CLASSES */
@@ -2070,7 +2075,12 @@ while (0)
 
 #define PREDICATE_CODES \
      {"gen_reg_rtx_operand", {SUBREG, REG}},  \
-     {"reg_or_short_cint_operand", {SUBREG, REG, CONST_INT}},
+     {"reg_or_short_cint_operand", {SUBREG, REG, CONST_INT}},  \
+     {"vector_operand", {SUBREG, REG, CONST_INT, CONST_VECTOR}},  \
+     {"register_or_int_operand", {SUBREG, REG, CONST_INT}},  \
+     {"vu0_float_operand", {SUBREG, REG, CONST_DOUBLE}},  \
+     {"vu0_dest_operand", {CONST_INT}},  \
+     {"vu0_field_operand", {CONST_INT}},
 
 /* A list of predicates that do special things with modes, and so
    should not elicit warnings for VOIDmode match_operand.  */

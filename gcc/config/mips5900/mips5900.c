@@ -39,6 +39,7 @@ Boston, MA 02111-1307, USA.  */
 #include "tree.h"
 #include "function.h"
 #include "expr.h"
+#include "optabs.h"
 #include "flags.h"
 #include "reload.h"
 #include "tm_p.h"
@@ -97,18 +98,29 @@ static void mips_parse_vu0_registers		PARAMS ((void));
 static int mips_issue_rate			PARAMS ((void));
 static int mips_hi1_p			PARAMS ((rtx *, void *));
 static int mips_sched_pipes			PARAMS ((rtx));
+static int mips_vu0_acc_use_p			PARAMS ((rtx, rtx));
 static int mips_adjust_cost			PARAMS ((rtx, rtx, rtx, int));
 static void mips_sched_init			PARAMS ((FILE *, int, int));
 static int mips_sched_hilo_p			PARAMS ((rtx));
-static int mips_sched_product_p			PARAMS ((rtx));
+static int mips_sched_acc_used_p		PARAMS ((rtx, rtx));
+static int mips_sched_product_pairs		PARAMS ((rtx));
+static int mips_sched_product_conflict_p	PARAMS ((rtx));
 static int mips_sched_product_uses		PARAMS ((rtx, rtx));
 static int mips_sched_variable_issue		PARAMS ((FILE *, int, rtx, int));
 static int mips_sched_delay_insn		PARAMS ((rtx));
-static int mips_fp_memory_insn_p		PARAMS ((rtx));
+static int mips_fp_move_insn_p		PARAMS ((rtx));
+static void mips_print_vu0_fields		PARAMS ((FILE *, rtx, int));
+static int mips_sched_simd_p			PARAMS ((rtx));
+static int mips_sched_vu0_p			PARAMS ((rtx));
+static int mips_sched_fp_p			PARAMS ((rtx));
 static int mips_sched_pair_p			PARAMS ((rtx, rtx));
 static int mips_sched_reorder			PARAMS ((FILE *, int, rtx *,
 							 int *, int));
 static int mips_base_reg_p			PARAMS ((rtx, int));
+static void mips5900_init_builtins		PARAMS ((void));
+static rtx mips5900_expand_builtin		PARAMS ((tree, rtx, rtx,
+							 enum machine_mode,
+							 int));
 
 /* Global variables for machine-dependent things.  */
 
@@ -264,15 +276,19 @@ char mips_reg_names[][8] =
  "$f16", "$f17", "$f18", "$f19", "$f20", "$f21", "$f22", "$f23",
  "$f24", "$f25", "$f26", "$f27", "$f28", "$f29", "$f30", "$f31",
  "hi",   "lo",   "hi1",  "lo1",  "$fcc", "$rap", "$ap",  "$facc",
- "sa",   "nr2",  "nr3",  "nr4",  "ACC",  "Q",    "I",    "R",
- "$0",   "$1",   "$2",   "$3",   "$4",   "$5",   "$6",   "$7",
- "$8",   "$9",   "$10",  "$11",  "$12",  "$13",  "$14",  "$15",
- "$16",  "$17",  "$18",  "$19",  "$20",  "$21",  "$22",  "$23",
- "$24",  "$25",  "$26",  "$27",  "$28",  "$29",  "$30",  "$31",
- "$vf0", "$vf1", "$vf2", "$vf3", "$vf4", "$vf5", "$vf6", "$vf7",
- "$vf8", "$vf9", "$vf10", "$vf11", "$vf12", "$vf13", "$vf14", "$vf15",
- "$vf16", "$vf17", "$vf18", "$vf19", "$vf20", "$vf21", "$vf22", "$vf23",
- "$vf24", "$vf25", "$vf26", "$vf27", "$vf28", "$vf29", "$vf30", "$vf31",
+ "nr1",  "nr2",  "nr3",  "nr4",  "ACC",  "Q",    "I",    "R",
+ "$c0r0", "$c0r1", "$c0r2", "$c0r3",
+ "$c0r4", "$c0r5", "$c0r6", "$c0r7",
+ "$c0r8", "$c0r9", "$c0r10", "$c0r11",
+ "$c0r12", "$c0r13", "$c0r14", "$c0r15",
+ "$c0r16", "$c0r17", "$c0r18", "$c0r19",
+ "$c0r20", "$c0r21", "$c0r22", "$c0r23",
+ "$c0r24", "$c0r25", "$c0r26", "$c0r27",
+ "$c0r28", "$c0r29", "$c0r30", "$c0r31",
+ "vf0", "vf1", "vf2", "vf3", "vf4", "vf5", "vf6", "vf7",
+ "vf8", "vf9", "vf10", "vf11", "vf12", "vf13", "vf14", "vf15",
+ "vf16", "vf17", "vf18", "vf19", "vf20", "vf21", "vf22", "vf23",
+ "vf24", "vf25", "vf26", "vf27", "vf28", "vf29", "vf30", "vf31",
 };
 
 /* Mips software names for the registers, used to overwrite the
@@ -289,15 +305,19 @@ static const char mips_sw_reg_names[][8] =
   "$f16", "$f17", "$f18", "$f19", "$f20", "$f21", "$f22", "$f23",
   "$f24", "$f25", "$f26", "$f27", "$f28", "$f29", "$f30", "$f31",
  "hi",   "lo",   "hi1",  "lo1",  "$fcc", "$rap", "$ap",  "$facc",
- "sa",   "nr2",  "nr3",  "nr4",  "ACC",  "Q",    "I",    "R",
- "$0",   "$1",   "$2",   "$3",   "$4",   "$5",   "$6",   "$7",
- "$8",   "$9",   "$10",  "$11",  "$12",  "$13",  "$14",  "$15",
- "$16",  "$17",  "$18",  "$19",  "$20",  "$21",  "$22",  "$23",
- "$24",  "$25",  "$26",  "$27",  "$28",  "$29",  "$30",  "$31",
- "$vf0", "$vf1", "$vf2", "$vf3", "$vf4", "$vf5", "$vf6", "$vf7",
- "$vf8", "$vf9", "$vf10", "$vf11", "$vf12", "$vf13", "$vf14", "$vf15",
- "$vf16", "$vf17", "$vf18", "$vf19", "$vf20", "$vf21", "$vf22", "$vf23",
- "$vf24", "$vf25", "$vf26", "$vf27", "$vf28", "$vf29", "$vf30", "$vf31",
+ "nr1",  "nr2",  "nr3",  "nr4",  "ACC",  "Q",    "I",    "R",
+ "$c0r0", "$c0r1", "$c0r2", "$c0r3",
+ "$c0r4", "$c0r5", "$c0r6", "$c0r7",
+ "$c0r8", "$c0r9", "$c0r10", "$c0r11",
+ "$c0r12", "$c0r13", "$c0r14", "$c0r15",
+ "$c0r16", "$c0r17", "$c0r18", "$c0r19",
+ "$c0r20", "$c0r21", "$c0r22", "$c0r23",
+ "$c0r24", "$c0r25", "$c0r26", "$c0r27",
+ "$c0r28", "$c0r29", "$c0r30", "$c0r31",
+ "vf0", "vf1", "vf2", "vf3", "vf4", "vf5", "vf6", "vf7",
+ "vf8", "vf9", "vf10", "vf11", "vf12", "vf13", "vf14", "vf15",
+ "vf16", "vf17", "vf18", "vf19", "vf20", "vf21", "vf22", "vf23",
+ "vf24", "vf25", "vf26", "vf27", "vf28", "vf29", "vf30", "vf31",
 };
 
 /* Map hard register number to register class */
@@ -369,6 +389,11 @@ enum reg_class mips_char_to_class[256];
 #define TARGET_SCHED_VARIABLE_ISSUE mips_sched_variable_issue
 #undef TARGET_SCHED_DELAY_INSN
 #define TARGET_SCHED_DELAY_INSN mips_sched_delay_insn
+
+#undef TARGET_INIT_BUILTINS
+#define TARGET_INIT_BUILTINS mips5900_init_builtins
+#undef TARGET_EXPAND_BUILTIN
+#define TARGET_EXPAND_BUILTIN mips5900_expand_builtin
 
 struct gcc_target targetm = TARGET_INITIALIZER;
 
@@ -1528,6 +1553,9 @@ mips_move_1word (operands, insn, unsignedp)
 	      else if (FP_REG_P (regno1))
 		ret = "mfc1\t%0,%1";
 
+	      else if (VU_REG_P (regno1))
+		ret = "qmfc2\t%0,%1";
+
 	      else if (regno1 == FPSW_REGNUM)
 		ret = "cfc1\t%0,$31";
 
@@ -1540,6 +1568,12 @@ mips_move_1word (operands, insn, unsignedp)
 
 	      else if (FP_REG_P (regno1))
 		ret = "mov.s\t%0,%1";
+	    }
+
+	  else if (VU_REG_P (regno0))
+	    {
+	      if (GP_REG_P (regno1))
+		ret = "qmtc2\t%1,%0";
 	    }
 
 	  else if (MD_REG_P (regno0))
@@ -1651,6 +1685,9 @@ mips_move_1word (operands, insn, unsignedp)
 
 	      else if (regno0 == VUI_REGNUM)
 		ret = "ctc2\t%.,$vi21\n\tvnop";
+
+	      else if (VU_REG_P (regno0))
+		ret = "qmtc2\t%.,%0";
 
 	      else if (FP_REG_P (regno0))
 		{
@@ -1984,6 +2021,9 @@ mips_move_4words (operands, insn)
 	  if (register_operand (op1, VOIDmode)
 	      && GP_REG_P (true_regnum (op1)))
 	    return "por %0,$0,%1";
+	  if (register_operand (op1, VOIDmode)
+	      && VU_REG_P (true_regnum (op1)))
+	    return "qmfc2 %0,%1";
 	  if (GET_CODE (op1) == CONST_INT
 	      && ! CONST_OK_FOR_LETTER_P (INTVAL (op1), 'N'))
 	    {
@@ -1995,7 +2035,9 @@ mips_move_4words (operands, insn)
 	      return "por\t%0,$0,$0\n\tdli\t%0,%1 \t\t\t# general li macro";
 	    }
 	  if (GET_CODE (op1) == CONST_INT)
-	    return "dli\t%0,%1\n\tdsra32\t%0,%0,31\n\tpcpyld\t%0,%0,$0\n\tdli\t%0,%1";
+	    return (GET_MODE (op0) == TImode
+		    ? "dli\t%0,%1\n\tdsra32\t%0,%0,31\n\tpcpyld\t%0,%0,$0\n\tdli\t%0,%1"
+		    : "dli\t%0,%1\n\tpcpyld\t%0,%0,$0\n\tdli\t%0,%1");
 	  if (GET_CODE (op1) == CONST_DOUBLE)
 	    {
 	      rtx xoperands[3];
@@ -2003,17 +2045,45 @@ mips_move_4words (operands, insn)
 	      xoperands[0] = op0;
 	      xoperands[1] = GEN_INT (CONST_DOUBLE_HIGH (op1));
 	      xoperands[2] = GEN_INT (CONST_DOUBLE_LOW (op1));
-	      output_asm_insn ("dli\t%0,%X1\n\tdsra32\t%0,%0,31\n\tpcpyld\t%0,%0,$0\n\tdli\t%0,%X2",
+	      output_asm_insn ((GET_MODE (op0) == TImode
+				? "dli\t%0,%X1\n\tdsra32\t%0,%0,31\n\tpcpyld\t%0,%0,$0\n\tdli\t%0,%X2"
+				: "dli\t%0,%X1\n\tpcpyld\t%0,%0,$0\n\tdli\t%0,%X2"),
 			       xoperands);
 	      return "";
 	    }
 	}
+
+      else if (VU_REG_P (regno0))
+	{
+	  int regno1 = (register_operand (op1, VOIDmode)
+			? true_regnum (op1) : -1);
+
+	  if (GET_CODE (op1) == MEM)
+	    return "lqc2 %0,%1";
+	  if (op1 == const0_rtx || op1 == CONST0_RTX (GET_MODE (op0)))
+	    return "qmtc2 $0,%0";
+	  if (GP_REG_P (regno1))
+	    return "qmtc2 %1,%0";
+	  if (VU_REG_P (regno1))
+	    return "vmove %0,%1";
+	  if (regno1 == VUACC_REGNUM)
+	    return "vmaddx %0,vf0,vf0x";
+	}
+
+      else if (regno0 == VUACC_REGNUM)
+	return "vaddax %0,%1,vf0x";
+
+      /* The first field of a vector as a float, for asm statements.  */
+      else if (FP_REG_P (regno0))
+	return "mtc1 %1,%0";
     }
 
   else if (GET_CODE (op0) == MEM)
     {
       if (register_operand (op1, VOIDmode) && GP_REG_P (true_regnum (op1)))
 	return "sq %1,%0";
+      if (register_operand (op1, VOIDmode) && VU_REG_P (true_regnum (op1)))
+	return "sqc2 %1,%0";
       if (op1 == CONST0_RTX (GET_MODE (op0)))
 	return "sq $0,%0";
     }
@@ -2116,9 +2186,10 @@ mips_register_move_cost (mode, from, to)
     {
       if (MD_CLASS_P (from))
 	return GET_MODE_SIZE (mode) > UNITS_PER_WORD / 2 ? 12 : 2;
-      if (from == FP_REGS || from == FP_STATUS_REG || from == VU0_REGS
-	  || from == VU0_R_REG
-	  || reg_class_subset_p (GR_REGS, from))
+      if (from == FP_STATUS_REG || from == VU0_R_REG
+	  || reg_class_subset_p (GR_REGS, from)
+	  || reg_class_subset_p (FP_REGS, from)
+	  || reg_class_subset_p (VU0_REGS, from))
 	return 4;
     }
   else if (from == FP_REGS)
@@ -2132,6 +2203,11 @@ mips_register_move_cost (mode, from, to)
     }
   else if (from == FP_ACC_REG && to == FP_REGS)
     return 5;
+  /* Not 2, for which reload would take it for granted that SFmode moves
+     directly.  */
+  else if ((from == VU0_REGS && (to == VU0_REGS || to == VU0_ACC_REG))
+	   || (from == VU0_ACC_REG && to == VU0_REGS))
+    return 3;
   return 16;
 }
 
@@ -3685,8 +3761,10 @@ mips_conditional_register_usage ()
       fixed_regs[FPSW_REGNUM] = call_used_regs[FPSW_REGNUM] = 1;
     }
 
+  /* vf0 holds a constant.  */
   for (regno = VU_REG_FIRST; regno <= VU_REG_LAST; regno++)
-    if (regno < VU_REG_FIRST + mips_vu0_first
+    if (regno == VU_REG_FIRST
+	|| regno < VU_REG_FIRST + mips_vu0_first
 	|| regno > VU_REG_FIRST + mips_vu0_last)
       fixed_regs[regno] = call_used_regs[regno] = 1;
 }
@@ -3727,6 +3805,36 @@ mips_debugger_offset (addr, offset)
   return offset;
 }
 
+/* Subroutine of print_operand for %v and %u, which are LETTER.  */
+
+static void
+mips_print_vu0_fields (file, op, letter)
+     FILE *file;
+     rtx op;
+     int letter;
+{
+  int mask = GET_CODE (op) == CONST_INT ? (int) INTVAL (op) : -1;
+  int fields = mask;
+  int i;
+
+  if ((unsigned int) mask > 15)
+    fields = (mask >> (letter == 'v' ? 8 : 4)) & 15;
+
+  if (letter == 'v')
+    {
+      for (i = 0; i < 4; i++)
+	if (fields == 0 || (fields & (1 << i)))
+	  putc ("xyzw"[i], file);
+    }
+  else if (fields > 8)
+    {
+      output_operand_lossage ("invalid use of %%u or %%v");
+      fprintf (stderr, "%x\n", mask);
+    }
+  else if (fields != 0)
+    putc ("xy?z???w"[fields - 1], file);
+}
+
 /* A C compound statement to output to stdio stream STREAM the
    assembler syntax for an instruction operand X.  X is an RTL
    expression.
@@ -3765,7 +3873,16 @@ mips_debugger_offset (addr, offset)
    'b'  print 'n' for EQ, 'z' for NE
    'T'  print 'f' for EQ, 't' for NE
    't'  print 't' for EQ, 'f' for NE
-   'Z'  print register and a comma, but print nothing for $fcc0
+   'v'  X is a mask of VU0 fields, print the fields, or all of them for zero.
+	The mask may also be in bits 8 to 11.
+   'u'  X is a mask with a single VU0 field, print it.  The mask may also be
+	in bits 4 to 7.
+   'f'  print the letter for a VU0 instruction whose float operand is X: q or
+	i for Q and I, a for ACC, x for the vector registers and zero, w for
+	one.
+   'R'  like %f, but print nothing for the vector registers.
+   'G'  print the register of an operand printed with %f, vf0 for zero and
+	one.
    '('	Turn on .set noreorder
    ')'	Turn on .set reorder
    '['	Turn on .set noat
@@ -3990,6 +4107,46 @@ print_operand (file, op, letter)
       assemble_name (file, buffer);
     }
 
+  else if (letter == 'G'
+	   && (op == CONST0_RTX (SFmode) || op == CONST1_RTX (SFmode)))
+    fputs (reg_names[VU_REG_FIRST], file);
+
+  else if (letter == 'f' || letter == 'R')
+    {
+      int regno = -1;
+
+      if (op == CONST0_RTX (SFmode))
+	putc ('x', file);
+      else if (op == CONST1_RTX (SFmode))
+	putc ('w', file);
+      else if (register_operand (op, VOIDmode))
+	regno = true_regnum (op);
+
+      if (regno == VUQ_REGNUM)
+	putc ('q', file);
+      else if (regno == VUI_REGNUM)
+	putc ('i', file);
+      else if (regno == VUACC_REGNUM)
+	putc ('a', file);
+      else if (letter == 'f' && VU_REG_P (regno))
+	putc ('x', file);
+    }
+
+  else if (letter == 'H')
+    {
+      if (code == REG
+	  && (REGNO (op) == HI1_REGNUM || REGNO (op) == LO1_REGNUM))
+	putc ('1', file);
+    }
+  /* These print the same for every operand.  */
+  else if (letter == 'U')
+    ;
+  else if (letter == 'Z')
+    output_operand_lossage ("invalid use of %%Z");
+
+  else if (letter == 'z' && op == CONST0_RTX (GET_MODE (op)))
+    fputs (reg_names[GP_REG_FIRST], file);
+
   else if (code == REG || code == SUBREG)
     {
       register int regnum;
@@ -4025,6 +4182,9 @@ print_operand (file, op, letter)
       fprintf (file, s);
     }
 
+  else if (letter == 'v' || letter == 'u')
+    mips_print_vu0_fields (file, op, letter);
+
   else if (letter == 'x' && GET_CODE (op) == CONST_INT)
     fprintf (file, HOST_WIDE_INT_PRINT_HEX, 0xffff & INTVAL(op));
 
@@ -4033,9 +4193,6 @@ print_operand (file, op, letter)
 
   else if (letter == 'd' && GET_CODE(op) == CONST_INT)
     fprintf (file, HOST_WIDE_INT_PRINT_DEC, (INTVAL(op)));
-
-  else if (letter == 'z' && GET_CODE (op) == CONST_INT && INTVAL (op) == 0)
-    fputs (reg_names[GP_REG_FIRST], file);
 
   else if (letter == 'd' || letter == 'x' || letter == 'X')
     output_operand_lossage ("invalid use of %%d, %%x, or %%X");
@@ -4409,7 +4566,13 @@ mips_note_ti_register (x, asm_p, maskp)
     return;
 
   reg = GET_CODE (x) == SET ? SET_DEST (x) : XEXP (x, 0);
-  if (GET_CODE (reg) != REG || ! GP_REG_P (REGNO (reg)))
+
+  /* During reload a register may still be in a SUBREG.  */
+  if (GET_CODE (reg) == SUBREG
+      && GET_MODE_SIZE (GET_MODE (reg)) == GET_MODE_SIZE (TImode))
+    reg = SUBREG_REG (reg);
+  if (GET_CODE (reg) != REG || ! GP_REG_P (REGNO (reg))
+      || REGNO (reg) == GP_REG_FIRST + 31)
     return;
 
   bit = 1L << (REGNO (reg) - GP_REG_FIRST);
@@ -4667,8 +4830,9 @@ mips_emit_frame_related_store (mem, reg, offset)
 {
   rtx dwarf_expr;
 
-  /* The upper halves of 128-bit registers have their own column.  */
-  if (GET_MODE_SIZE (GET_MODE (reg)) > UNITS_PER_WORD)
+  /* The upper halves of 128-bit registers have their own column.  That of a
+     vector is not described.  */
+  if (GET_MODE (reg) == TImode)
     dwarf_expr
       = gen_rtx_PARALLEL (VOIDmode,
 			  gen_rtvec (2,
@@ -5323,6 +5487,12 @@ mips_preferred_reload_class (x, class)
   if (GET_MODE (x) == SFmode && reg_class_subset_p (FP_REGS, class))
     return FP_REGS;
 
+  /* The first field of a vector in a VU0 register becomes a float by way of a
+     general register, which can be the source of the move itself.  */
+  if (class == FP_REGS && GET_MODE (x) == V4SFmode
+      && GET_CODE (x) == REG && VU_REG_P (true_regnum (x)))
+    return GR_REGS;
+
   if (reg_class_subset_p (GR_REGS, class))
     return GR_REGS;
 
@@ -5342,7 +5512,9 @@ mips_class_max_nregs (class, mode)
   if (class == FP_REGS
       || (MD_CLASS_P (class) && class != HI_REG && class != HI1_REG))
     return (size + UNITS_PER_FPREG - 1) / UNITS_PER_FPREG;
-  if (MODE_IN_ONE_GP_REG_P (mode))
+  if (MODE_IN_ONE_GP_REG_P (mode)
+      && class != HI_REG && class != HI1_REG
+      && class != VU0_AND_I_REGS && class != VU0_AND_QI_REGS)
     return 1;
   return (size + UNITS_PER_WORD - 1) / UNITS_PER_WORD;
 }
@@ -5402,6 +5574,9 @@ mips_secondary_reload_class (class, mode, x, in_p)
     case FP_ACC_REG:
       return FP_REG_P (regno) ? NO_REGS : FP_REGS;
 
+    case VU0_ACC_REG:
+      return VU_REG_P (regno) ? NO_REGS : VU0_REGS;
+
     case FP_REGS:
       return (gp_reg_p || FP_REG_P (regno) || regno == FPACC_REGNUM
 	      ? NO_REGS : GR_REGS);
@@ -5416,9 +5591,15 @@ mips_secondary_reload_class (class, mode, x, in_p)
     case HILO_REGS:
     case COP0_REGS:
     case VU0_REGS:
+      if (VU_REG_P (regno))
+	return NO_REGS;
+      /* FALLTHRU */
     case VU0_Q_REG:
     case VU0_I_REG:
     case VU0_R_REG:
+    case VU0_QI_REG:
+    case VU0_AND_I_REGS:
+    case VU0_AND_QI_REGS:
       return gp_reg_p ? NO_REGS : GR_REGS;
 
     default:
@@ -5665,8 +5846,46 @@ mips_issue_rate ()
   return 2;
 }
 
+/* Return nonzero if INSN adds to REG as the VU0 accumulator or copies it from
+   there.  */
+
+static int
+mips_vu0_acc_use_p (insn, reg)
+     rtx insn, reg;
+{
+  int i;
+  rtx op;
+
+  if (recog_memoized (insn) < 0)
+    return 0;
+
+  if (GET_CODE (reg) == REG && REGNO (reg) == VUACC_REGNUM)
+    {
+      op = single_set (insn);
+      if (op != 0
+	  && GET_CODE (SET_SRC (op)) == REG
+	  && REGNO (SET_SRC (op)) == VUACC_REGNUM)
+	return 1;
+    }
+
+  extract_insn (insn);
+  for (i = 0; i < recog_data.n_operands; i++)
+    if (recog_data.constraints[i][0] == 'Z')
+      {
+	op = recog_data.operand[i];
+	if (rtx_equal_p (op, reg)
+	    || (GET_CODE (op) == REG
+		&& GET_CODE (reg) == REG
+		&& REGNO (op) == REGNO (reg)))
+	  return 1;
+      }
+
+  return 0;
+}
+
 /* Implement TARGET_SCHED_ADJUST_COST.  The result of a multiply in HI and LO
-   takes four cycles, but the next one can add to it after one cycle.  */
+   takes four cycles, but the next one can add to it after one cycle.  The same
+   is true of VU0 and its accumulator.  */
 
 static int
 mips_adjust_cost (insn, link, dep_insn, cost)
@@ -5687,6 +5906,12 @@ mips_adjust_cost (insn, link, dep_insn, cost)
 	  || get_attr_type (insn) != TYPE_IMADD)
 	return 4;
     }
+
+  if (recog_memoized (dep_insn) >= 0
+      && get_attr_type (dep_insn) == TYPE_VFMAC)
+    return (REG_NOTE_KIND (link) == 0
+	    && mips_vu0_acc_use_p (insn, SET_DEST (single_set (dep_insn)))
+	    ? 1 : 4);
 
   return cost;
 }
@@ -5753,6 +5978,7 @@ mips_sched_pipes (insn)
     case TYPE_LOAD:
     case TYPE_STORE:
     case TYPE_XFER:
+    case TYPE_VXFER:
       return 2;
 
     case TYPE_FMOVE:
@@ -5768,6 +5994,13 @@ mips_sched_pipes (insn)
     case TYPE_FRSQRT:
     case TYPE_FACC:
     case TYPE_SIMD:
+    case TYPE_SIMDMUL:
+    case TYPE_SIMDDIV:
+    case TYPE_SA:
+    case TYPE_VFMAC:
+    case TYPE_VDIV:
+    case TYPE_VRSQRT:
+    case TYPE_VU0:
       return 1;
 
     case TYPE_MULTI:
@@ -5785,15 +6018,89 @@ mips_sched_pipes (insn)
     }
 }
 
-/* Return nonzero if INSN loads or stores a floating point value.  */
+/* Return nonzero if INSN moves a floating point value to or from a floating
+   point register, or stores a floating point constant.  */
 
 static int
-mips_fp_memory_insn_p (insn)
+mips_fp_move_insn_p (insn)
      rtx insn;
 {
   rtx set = single_set (insn);
+  rtx dest, src;
 
-  return set != 0 && GET_MODE (SET_DEST (set)) == SFmode;
+  if (set == 0 || GET_MODE (SET_DEST (set)) != SFmode)
+    return 0;
+
+  dest = SET_DEST (set);
+  src = SET_SRC (set);
+  return ((GET_CODE (dest) == REG && FP_REG_P (REGNO (dest)))
+	  || (GET_CODE (src) == REG
+	      ? FP_REG_P (REGNO (src)) : GET_CODE (dest) == MEM));
+}
+
+/* Return nonzero if INSN is a 128-bit register operation.  */
+
+static int
+mips_sched_simd_p (insn)
+     rtx insn;
+{
+  switch (get_attr_type (insn))
+    {
+    case TYPE_SIMD:
+    case TYPE_SIMDMUL:
+    case TYPE_SIMDDIV:
+      return 1;
+
+    default:
+      return 0;
+    }
+}
+
+/* Return nonzero if INSN uses VU0.  */
+
+static int
+mips_sched_vu0_p (insn)
+     rtx insn;
+{
+  switch (get_attr_type (insn))
+    {
+    case TYPE_VFMAC:
+    case TYPE_VDIV:
+    case TYPE_VRSQRT:
+    case TYPE_VU0:
+    case TYPE_VXFER:
+      return 1;
+
+    default:
+      return 0;
+    }
+}
+
+/* Return nonzero if INSN is a floating point operation.  */
+
+static int
+mips_sched_fp_p (insn)
+     rtx insn;
+{
+  switch (get_attr_type (insn))
+    {
+    case TYPE_FMOVE:
+    case TYPE_FADD:
+    case TYPE_FMUL:
+    case TYPE_FMADD:
+    case TYPE_FDIV:
+    case TYPE_FABS:
+    case TYPE_FNEG:
+    case TYPE_FCMP:
+    case TYPE_FCVT:
+    case TYPE_FSQRT:
+    case TYPE_FRSQRT:
+    case TYPE_FACC:
+      return 1;
+
+    default:
+      return 0;
+    }
 }
 
 /* Return nonzero if insns A and B can be issued in the same cycle after
@@ -5811,36 +6118,46 @@ mips_sched_pair_p (a, b)
 
   /* 128-bit register operations need both integer units.  */
   if (((pipes_a == 3 || mips_sched_hilo_p (a))
-       && get_attr_type (b) == TYPE_SIMD)
+       && mips_sched_simd_p (b))
       || ((pipes_b == 3 || mips_sched_hilo_p (b))
-	  && get_attr_type (a) == TYPE_SIMD))
+	  && mips_sched_simd_p (a)))
     return 0;
 
-  /* A floating point register is also accessed through pipeline 0, unless
-     that has a 128-bit register operation or a multiply.  */
+  if (mips_sched_vu0_p (a) && mips_sched_vu0_p (b))
+    return 0;
+
+  /* A floating point register is also accessed through pipeline 0 if that has
+     a floating point operation.  */
   if (pipes_a + pipes_b == 3
-      && get_attr_type (pipes_a == 2 ? b : a) != TYPE_SIMD
-      && ! mips_sched_hilo_p (pipes_a == 2 ? b : a)
-      && mips_fp_memory_insn_p (pipes_a == 2 ? a : b))
+      && mips_sched_fp_p (pipes_a == 2 ? b : a)
+      && mips_fp_move_insn_p (pipes_a == 2 ? a : b))
     return 0;
 
   return pipes_a != pipes_b || pipes_a == 3;
 }
 
 /* Before reload, the 64-bit products that are in HI and LO or in HI1 and LO1,
-   as far as they have uses in the block, and the number of these uses that
-   are not scheduled yet.  When both register pairs are taken, no further
-   multiply is scheduled until both products are used, or if a use needs that
-   multiply, until it has waited for MAX_PRODUCT_WAIT cycles in which nothing
-   was scheduled.  */
+   as far as they have uses in the block, the number of these register pairs,
+   and the number of uses that are not scheduled yet.  The result of a 128-bit
+   multiply or divide takes both register pairs.  When there are not enough of
+   them, no further multiply or divide is scheduled until all products are
+   used, or if a use needs that insn, until it has waited for MAX_PRODUCT_WAIT
+   cycles in which nothing was scheduled.  */
 
 #define MAX_PRODUCT_WAIT 42
 
 static rtx mips_sched_products[2];
 static int mips_sched_n_products;
+static int mips_sched_n_pairs;
 static int mips_sched_n_uses;
 
-/* The multiplies that wait, and for how long.  */
+/* The VU0 insn that left a result that is used from the accumulator, if no
+   such use is scheduled yet.  No other insn like it is scheduled before one,
+   unless it has waited as long.  */
+
+static rtx mips_sched_acc_insn;
+
+/* The insns that wait, and for how long.  */
 
 static struct mips_sched_wait
 {
@@ -5858,17 +6175,56 @@ mips_sched_init (file, verbose, max_ready)
      int verbose ATTRIBUTE_UNUSED;
      int max_ready ATTRIBUTE_UNUSED;
 {
-  mips_sched_n_products = mips_sched_n_uses = mips_sched_n_waits = 0;
+  mips_sched_n_products = mips_sched_n_pairs = 0;
+  mips_sched_n_uses = mips_sched_n_waits = 0;
+  mips_sched_acc_insn = NULL_RTX;
 }
 
-/* Return nonzero if INSN leaves a 64-bit product or sum of products in HI and
-   LO.  */
+/* Return nonzero if an insn of the region uses the result of INSN as the VU0
+   accumulator.  If USER is not 0 it must be USER.  */
 
 static int
-mips_sched_product_p (insn)
+mips_sched_acc_used_p (insn, user)
+     rtx insn, user;
+{
+  rtx link;
+
+  if (recog_memoized (insn) < 0 || get_attr_type (insn) != TYPE_VFMAC)
+    return 0;
+
+  for (link = INSN_DEPEND (insn); link; link = XEXP (link, 1))
+    if (REG_NOTE_KIND (link) == 0
+	&& (user == 0 || XEXP (link, 0) == user)
+	&& mips_vu0_acc_use_p (XEXP (link, 0),
+			       SET_DEST (single_set (insn))))
+      return 1;
+
+  return 0;
+}
+
+/* Return the number of register pairs in which INSN leaves a product, a sum of
+   products or a quotient: one for 64 bits in HI and LO, two for a 128-bit
+   operation, and none for other insns.  */
+
+static int
+mips_sched_product_pairs (insn)
      rtx insn;
 {
-  return recog_memoized (insn) >= 0 && get_attr_type (insn) == TYPE_IMADD;
+  if (recog_memoized (insn) < 0)
+    return 0;
+
+  switch (get_attr_type (insn))
+    {
+    case TYPE_IMADD:
+      return 1;
+
+    case TYPE_SIMDMUL:
+    case TYPE_SIMDDIV:
+      return 2;
+
+    default:
+      return 0;
+    }
 }
 
 /* Return the number of insns of the region that use the result of INSN, or if
@@ -5889,7 +6245,8 @@ mips_sched_product_uses (insn, user)
   return n;
 }
 
-/* Implement TARGET_SCHED_VARIABLE_ISSUE.  */
+/* Implement TARGET_SCHED_VARIABLE_ISSUE.  Before reload nothing is issued
+   after a 128-bit multiply or divide in the same cycle.  */
 
 static int
 mips_sched_variable_issue (file, verbose, insn, more)
@@ -5898,32 +6255,71 @@ mips_sched_variable_issue (file, verbose, insn, more)
      rtx insn;
      int more;
 {
-  int i, uses;
+  int i, pairs, uses;
 
-  if (! reload_completed)
+  if (reload_completed)
+    return more - 1;
+
+  mips_sched_n_waits = 0;
+  for (i = 0; i < mips_sched_n_products; i++)
+    mips_sched_n_uses -= mips_sched_product_uses (mips_sched_products[i],
+						  insn);
+  if (mips_sched_n_uses == 0)
+    mips_sched_n_products = mips_sched_n_pairs = 0;
+
+  if (mips_sched_acc_used_p (insn, NULL_RTX))
+    mips_sched_acc_insn = insn;
+  else if (mips_sched_acc_insn != 0
+	   && mips_sched_acc_used_p (mips_sched_acc_insn, insn))
+    mips_sched_acc_insn = NULL_RTX;
+
+  pairs = mips_sched_product_pairs (insn);
+  if (pairs != 0
+      && (uses = mips_sched_product_uses (insn, NULL_RTX)) != 0)
     {
-      mips_sched_n_waits = 0;
-      for (i = 0; i < mips_sched_n_products; i++)
-	mips_sched_n_uses -= mips_sched_product_uses (mips_sched_products[i],
-						      insn);
-      if (mips_sched_n_uses == 0)
-	mips_sched_n_products = 0;
-
-      if (mips_sched_product_p (insn)
-	  && (uses = mips_sched_product_uses (insn, NULL_RTX)) != 0)
-	{
-	  if (mips_sched_n_products == (int) ARRAY_SIZE (mips_sched_products))
-	    mips_sched_n_products = mips_sched_n_uses = 0;
-	  mips_sched_products[mips_sched_n_products++] = insn;
-	  mips_sched_n_uses += uses;
-	}
+      if (mips_sched_n_pairs + pairs > (int) ARRAY_SIZE (mips_sched_products))
+	mips_sched_n_products = mips_sched_n_pairs = mips_sched_n_uses = 0;
+      mips_sched_products[mips_sched_n_products++] = insn;
+      mips_sched_n_pairs += pairs;
+      mips_sched_n_uses += uses;
     }
 
-  return more - 1;
+  return pairs == 2 ? 0 : more - 1;
 }
 
-/* Implement TARGET_SCHED_DELAY_INSN.  A multiply-add uses one of the products
-   and does not wait.  */
+/* Return nonzero if the products in HI and LO keep INSN from being scheduled.
+   A multiply-add in HI and LO uses one of the products and does not wait.  A
+   128-bit one waits for the other uses of the product.  */
+
+static int
+mips_sched_product_conflict_p (insn)
+     rtx insn;
+{
+  int i, pairs, uses;
+
+  if (recog_memoized (insn) < 0)
+    return 0;
+
+  pairs = mips_sched_product_pairs (insn);
+  if (pairs == 2)
+    {
+      uses = mips_sched_n_uses;
+      for (i = 0; i < mips_sched_n_products; i++)
+	uses -= mips_sched_product_uses (mips_sched_products[i], insn);
+      if (uses == 0)
+	return 0;
+    }
+  else if (mips_sched_n_pairs != (int) ARRAY_SIZE (mips_sched_products)
+	   || (get_attr_type (insn) != TYPE_IMUL
+	       && get_attr_type (insn) != TYPE_IDIV
+	       && (pairs == 0
+		   || GET_CODE (SET_SRC (single_set (insn))) != MULT)))
+    return 0;
+
+  return 1;
+}
+
+/* Implement TARGET_SCHED_DELAY_INSN.  */
 
 static int
 mips_sched_delay_insn (insn)
@@ -5931,11 +6327,10 @@ mips_sched_delay_insn (insn)
 {
   int i;
 
-  if (mips_sched_n_products != (int) ARRAY_SIZE (mips_sched_products)
-      || recog_memoized (insn) < 0
-      || (get_attr_type (insn) != TYPE_IMUL
-	  && (! mips_sched_product_p (insn)
-	      || GET_CODE (SET_SRC (single_set (insn))) != MULT)))
+  if ((mips_sched_n_pairs == 0 || ! mips_sched_product_conflict_p (insn))
+      && (mips_sched_acc_insn == 0
+	  || ! mips_sched_acc_used_p (insn, NULL_RTX)
+	  || mips_sched_acc_used_p (mips_sched_acc_insn, insn)))
     return 0;
 
   for (i = 0; i < mips_sched_n_waits; i++)
@@ -6063,4 +6458,425 @@ mips_hard_regno_nregs (regno, mode)
       || (mode != VOIDmode && mode != BLKmode && MODE_IN_ONE_GP_REG_P (mode)))
     return 1;
   return ((GET_MODE_SIZE (mode) + UNITS_PER_WORD - 1) / UNITS_PER_WORD);
+}
+
+/* Return nonzero if OP is an operand of a multimedia instruction: a register
+   or zero, for which $0 is used.  */
+
+int
+vector_operand (op, mode)
+     rtx op;
+     enum machine_mode mode;
+{
+  return (register_operand (op, mode)
+	  || op == const0_rtx
+	  || op == CONST0_RTX (mode));
+}
+
+/* Return nonzero if OP is a source operand for a move of 16 bytes that are not
+   floats.  Any integer constant is one, though the wide ones come from memory
+   at first.  */
+
+int
+wide_move_operand (op, mode)
+     rtx op;
+     enum machine_mode mode;
+{
+  return (general_operand (op, mode)
+	  || GET_CODE (op) == CONST_INT
+	  || (GET_CODE (op) == CONST_DOUBLE && GET_MODE (op) == VOIDmode));
+}
+
+/* Return nonzero if OP is a register or any integer constant.  */
+
+int
+register_or_int_operand (op, mode)
+     rtx op;
+     enum machine_mode mode;
+{
+  return GET_CODE (op) == CONST_INT || register_operand (op, mode);
+}
+
+/* Return nonzero if OP is a float operand of a VU0 instruction: a register or
+   zero, for which vf0 is used.  */
+
+int
+vu0_float_operand (op, mode)
+     rtx op;
+     enum machine_mode mode;
+{
+  return register_operand (op, mode) || op == CONST0_RTX (mode);
+}
+
+/* Return nonzero if OP is a destination mask of a VU0 instruction.  */
+
+int
+vu0_dest_operand (op, mode)
+     rtx op;
+     enum machine_mode mode ATTRIBUTE_UNUSED;
+{
+  return (GET_CODE (op) == CONST_INT
+	  && (unsigned HOST_WIDE_INT) INTVAL (op) < 16);
+}
+
+/* Return nonzero if OP is a mask with a single field.  */
+
+int
+vu0_field_operand (op, mode)
+     rtx op;
+     enum machine_mode mode;
+{
+  return (vu0_dest_operand (op, mode)
+	  && exact_log2 (INTVAL (op)) >= 0);
+}
+
+/* Built-in functions for the multimedia and the VU0 instructions.  */
+
+/* How a built-in function is expanded.  Its types are the modes of the
+   operands of its insn.  */
+
+enum mips5900_builtin_kind
+{
+  /* The result is operand 0, the arguments are the other operands.  */
+  B_VALUE,
+  /* There is no result, the arguments are the operands.  */
+  B_VOID,
+  /* Like B_VALUE, but the first argument is a destination mask, and the last
+     one has the fields that it leaves out.  */
+  B_MASK,
+  /* The insn sets HI and LO, operand 0, from the arguments.  */
+  B_MD_SET,
+  /* The insn sets a part of HI and LO, operand 0, from the argument.  The
+     last operand is their former value.  */
+  B_MD_WRITE,
+  /* The result is operand 0, made from HI and LO, operand 1.  */
+  B_MD_READ,
+  /* The result is operand 0, the arguments are the next two.  Operand 3 is HI
+     and LO, which the insn sets.  */
+  B_MD_MULT,
+  /* Likewise, but the insn also uses HI and LO as operand 4.  */
+  B_MD_MADD,
+  /* Like B_VALUE, but not supported.  */
+  B_ERROR
+};
+
+static const struct mips5900_builtin
+{
+  const char *name;
+  enum insn_code icode;
+  enum mips5900_builtin_kind kind;
+} mips5900_builtins[] =
+{
+#define BUILTIN(NAME, KIND) \
+  { "__builtin_mips5900_" #NAME, CODE_FOR_mips5900_##NAME, KIND }
+
+  BUILTIN (pabsh, B_VALUE),
+  BUILTIN (pabsw, B_VALUE),
+  BUILTIN (paddb, B_VALUE),
+  BUILTIN (paddh, B_VALUE),
+  BUILTIN (paddsb, B_VALUE),
+  BUILTIN (paddsh, B_VALUE),
+  BUILTIN (paddsw, B_VALUE),
+  BUILTIN (paddub, B_VALUE),
+  BUILTIN (padduh, B_VALUE),
+  BUILTIN (padduw, B_VALUE),
+  BUILTIN (paddw, B_VALUE),
+  BUILTIN (padsbh, B_VALUE),
+  BUILTIN (pand, B_VALUE),
+  BUILTIN (pceqb, B_VALUE),
+  BUILTIN (pceqh, B_VALUE),
+  BUILTIN (pceqw, B_VALUE),
+  BUILTIN (pcgtb, B_VALUE),
+  BUILTIN (pcgth, B_VALUE),
+  BUILTIN (pcgtw, B_VALUE),
+  BUILTIN (pcpyh, B_VALUE),
+  BUILTIN (pcpyld, B_VALUE),
+  BUILTIN (pcpyud, B_VALUE),
+  BUILTIN (pdivbw, B_MD_SET),
+  BUILTIN (pdivuw, B_MD_SET),
+  BUILTIN (pdivw, B_MD_SET),
+  BUILTIN (pexch, B_VALUE),
+  BUILTIN (pexcw, B_VALUE),
+  BUILTIN (pexeh, B_VALUE),
+  BUILTIN (pexew, B_VALUE),
+  BUILTIN (pext5, B_VALUE),
+  BUILTIN (pextlb, B_VALUE),
+  BUILTIN (pextlh, B_VALUE),
+  BUILTIN (pextlw, B_VALUE),
+  BUILTIN (pextub, B_VALUE),
+  BUILTIN (pextuh, B_VALUE),
+  BUILTIN (pextuw, B_VALUE),
+  BUILTIN (phmadh, B_MD_MULT),
+  BUILTIN (phmsbh, B_MD_MULT),
+  BUILTIN (pinteh, B_VALUE),
+  BUILTIN (pinth, B_VALUE),
+  BUILTIN (plzcw, B_VALUE),
+  BUILTIN (pmaddh, B_MD_MADD),
+  BUILTIN (pmadduw, B_MD_MADD),
+  BUILTIN (pmaddw, B_MD_MADD),
+  BUILTIN (pmaxh, B_VALUE),
+  BUILTIN (pmaxw, B_VALUE),
+  BUILTIN (pmfhi, B_MD_READ),
+  BUILTIN (pmfhl_lh, B_MD_READ),
+  BUILTIN (pmfhl_lw, B_MD_READ),
+  BUILTIN (pmfhl_sh, B_MD_READ),
+  BUILTIN (pmfhl_slw, B_MD_READ),
+  BUILTIN (pmfhl_uw, B_MD_READ),
+  BUILTIN (pmflo, B_MD_READ),
+  BUILTIN (pminh, B_VALUE),
+  BUILTIN (pminw, B_VALUE),
+  BUILTIN (pmsubh, B_MD_MADD),
+  BUILTIN (pmsubw, B_MD_MADD),
+  BUILTIN (pmthi, B_MD_WRITE),
+  BUILTIN (pmthl_lw, B_MD_WRITE),
+  BUILTIN (pmtlo, B_MD_WRITE),
+  BUILTIN (pmulth, B_MD_MULT),
+  BUILTIN (pmultuw, B_MD_MULT),
+  BUILTIN (pmultw, B_MD_MULT),
+  BUILTIN (pnor, B_VALUE),
+  BUILTIN (por, B_VALUE),
+  BUILTIN (ppac5, B_VALUE),
+  BUILTIN (ppacb, B_VALUE),
+  BUILTIN (ppach, B_VALUE),
+  BUILTIN (ppacw, B_VALUE),
+  BUILTIN (prevh, B_VALUE),
+  BUILTIN (prot3w, B_VALUE),
+  BUILTIN (psllh, B_VALUE),
+  BUILTIN (psllvw, B_VALUE),
+  BUILTIN (psllw, B_VALUE),
+  BUILTIN (psrah, B_VALUE),
+  BUILTIN (psravw, B_VALUE),
+  BUILTIN (psraw, B_VALUE),
+  BUILTIN (psrlh, B_VALUE),
+  BUILTIN (psrlvw, B_VALUE),
+  BUILTIN (psrlw, B_VALUE),
+  BUILTIN (psubb, B_VALUE),
+  BUILTIN (psubh, B_VALUE),
+  BUILTIN (psubsb, B_VALUE),
+  BUILTIN (psubsh, B_VALUE),
+  BUILTIN (psubsw, B_VALUE),
+  BUILTIN (psubub, B_VALUE),
+  BUILTIN (psubuh, B_VALUE),
+  BUILTIN (psubuw, B_VALUE),
+  BUILTIN (psubw, B_VALUE),
+  BUILTIN (pxor, B_VALUE),
+  BUILTIN (mfsa, B_VALUE),
+  BUILTIN (mtsa, B_VOID),
+  BUILTIN (mtsab, B_VOID),
+  BUILTIN (mtsah, B_VOID),
+  BUILTIN (qfsrv, B_VALUE)
+
+#undef BUILTIN
+};
+
+/* The pseudo that has HI and LO after the last insn of a built-in function
+   that sets them, or 0.  The insns follow each other in the order in which
+   they are expanded, whatever the control flow is.  */
+
+static rtx mips5900_md_reg;
+
+/* Implement INIT_EXPANDERS.  */
+
+void
+mips_init_expanders ()
+{
+  mips5900_md_reg = 0;
+}
+
+/* Return the number of arguments of the built-in function D, and set *FIRST
+   to the operand that is the first one.  */
+
+static int
+mips5900_builtin_args (d, first)
+     const struct mips5900_builtin *d;
+     int *first;
+{
+  int n = insn_data[(int) d->icode].n_operands;
+
+  *first = d->kind != B_VOID;
+  switch (d->kind)
+    {
+    case B_VOID:
+      return n;
+
+    case B_VALUE:
+    case B_MASK:
+    case B_MD_SET:
+    case B_ERROR:
+      return n - 1;
+
+    case B_MD_READ:
+    case B_MD_WRITE:
+    case B_MD_MULT:
+      return n - 2;
+
+    case B_MD_MADD:
+      return n - 3;
+    }
+
+  abort ();
+}
+
+/* Implement TARGET_INIT_BUILTINS.  */
+
+static void
+mips5900_init_builtins ()
+{
+  size_t i;
+
+  ggc_add_rtx_root (&mips5900_md_reg, 1);
+
+  for (i = 0; i < ARRAY_SIZE (mips5900_builtins); i++)
+    {
+      const struct mips5900_builtin *d = &mips5900_builtins[i];
+      const struct insn_operand_data *operand;
+      tree args = void_list_node;
+      tree result = void_type_node;
+      int first, n;
+
+      n = mips5900_builtin_args (d, &first);
+      operand = insn_data[(int) d->icode].operand;
+      while (--n >= 0)
+	args = tree_cons (NULL_TREE,
+			  type_for_mode (operand[first + n].mode, 0), args);
+      if (d->kind != B_VOID && d->kind != B_MD_SET && d->kind != B_MD_WRITE)
+	result = type_for_mode (operand[0].mode, 0);
+
+      builtin_function (d->name, build_function_type (result, args), i,
+			BUILT_IN_MD, NULL);
+    }
+}
+
+/* Return the pseudo that has HI and LO.  */
+
+static rtx
+mips5900_current_md_reg ()
+{
+  if (mips5900_md_reg == 0)
+    {
+      warning ("hilo register being used uninitialized.");
+      mips5900_md_reg = gen_reg_rtx (V4SImode);
+    }
+
+  return mips5900_md_reg;
+}
+
+/* Implement TARGET_EXPAND_BUILTIN.  */
+
+static rtx
+mips5900_expand_builtin (exp, target, subtarget, mode, ignore)
+     tree exp;
+     rtx target;
+     rtx subtarget ATTRIBUTE_UNUSED;
+     enum machine_mode mode ATTRIBUTE_UNUSED;
+     int ignore ATTRIBUTE_UNUSED;
+{
+  tree fndecl = TREE_OPERAND (TREE_OPERAND (exp, 0), 0);
+  const struct mips5900_builtin *d
+    = &mips5900_builtins[DECL_FUNCTION_CODE (fndecl)];
+  const struct insn_operand_data *operand
+    = insn_data[(int) d->icode].operand;
+  tree args = TREE_OPERAND (exp, 1);
+  rtx op[7];
+  rtx result = const0_rtx;
+  rtx pat;
+  int first, n, i;
+
+  if (d->kind == B_ERROR)
+    {
+      error ("`%s' is not supported", d->name);
+      return const0_rtx;
+    }
+
+  /* All arguments are expanded before one is loaded into a register.  */
+  n = mips5900_builtin_args (d, &first);
+  for (i = first; i < first + n; i++, args = TREE_CHAIN (args))
+    op[i] = expand_expr (TREE_VALUE (args), NULL_RTX, VOIDmode, 0);
+
+  if (d->kind == B_MASK && op[1] == GEN_INT (15))
+    {
+      /* No fields are left out.  */
+      op[1] = const0_rtx;
+      op[n] = gen_rtx_REG (V4SFmode, VU_REG_FIRST);
+    }
+
+  switch (d->kind)
+    {
+    case B_VALUE:
+    case B_MASK:
+      if (target == 0
+	  || GET_MODE (target) != operand[0].mode
+	  || ! (*operand[0].predicate) (target, operand[0].mode))
+	target = gen_reg_rtx (operand[0].mode);
+      op[0] = result = target;
+      break;
+
+    case B_MD_WRITE:
+      op[2] = mips5900_md_reg ? mips5900_md_reg : const0_rtx;
+      /* FALLTHRU */
+
+    case B_MD_SET:
+      op[0] = mips5900_md_reg = gen_reg_rtx (V4SImode);
+      break;
+
+    case B_MD_READ:
+      op[1] = mips5900_current_md_reg ();
+      op[0] = result = gen_reg_rtx (operand[0].mode);
+      break;
+
+    case B_MD_MULT:
+      op[0] = result = gen_reg_rtx (operand[0].mode);
+      op[3] = mips5900_md_reg = gen_reg_rtx (V4SImode);
+      break;
+
+    case B_MD_MADD:
+      op[3] = op[4] = mips5900_current_md_reg ();
+      op[0] = result = gen_reg_rtx (operand[0].mode);
+      break;
+
+    default:
+      /* vnop has no operands, but it takes the number of a pseudo.  */
+      if (n == 0)
+	gen_reg_rtx (SImode);
+      break;
+    }
+
+  for (i = first; i < first + n; i++)
+    if (! (*operand[i].predicate) (op[i], operand[i].mode))
+      op[i] = copy_to_mode_reg (operand[i].mode, op[i]);
+
+  switch (insn_data[(int) d->icode].n_operands)
+    {
+    case 0:
+      pat = GEN_FCN (d->icode) (NULL_RTX);
+      break;
+    case 1:
+      pat = GEN_FCN (d->icode) (op[0]);
+      break;
+    case 2:
+      pat = GEN_FCN (d->icode) (op[0], op[1]);
+      break;
+    case 3:
+      pat = GEN_FCN (d->icode) (op[0], op[1], op[2]);
+      break;
+    case 4:
+      pat = GEN_FCN (d->icode) (op[0], op[1], op[2], op[3]);
+      break;
+    case 5:
+      pat = GEN_FCN (d->icode) (op[0], op[1], op[2], op[3], op[4]);
+      break;
+    case 6:
+      pat = GEN_FCN (d->icode) (op[0], op[1], op[2], op[3], op[4], op[5]);
+      break;
+    case 7:
+      pat = GEN_FCN (d->icode) (op[0], op[1], op[2], op[3], op[4], op[5],
+				op[6]);
+      break;
+    default:
+      abort ();
+    }
+
+  if (pat)
+    emit_insn (pat);
+  return result;
 }

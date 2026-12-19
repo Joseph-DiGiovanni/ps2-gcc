@@ -3539,8 +3539,9 @@ subst (x, from, to, in_dest, unique_copy)
 		  x = simplify_subreg (GET_MODE (x), new,
 				       GET_MODE (SUBREG_REG (x)),
 				       SUBREG_BYTE (x));
+		  /* There may be no constant of a vector mode.  */
 		  if (! x)
-		    abort ();
+		    return gen_rtx_CLOBBER (VOIDmode, const0_rtx);
 		}
 	      else if (GET_CODE (new) == CONST_INT
 		       && GET_CODE (x) == ZERO_EXTEND)
