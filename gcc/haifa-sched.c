@@ -1749,6 +1749,9 @@ schedule_block (b, rgn_n_insns)
 	  rtx insn = ready_remove_first (&ready);
 	  int cost = actual_hazard (insn_unit (insn), insn, clock_var, 0);
 
+	  if (cost < 1 && targetm.sched.delay_insn)
+	    cost = (*targetm.sched.delay_insn) (insn);
+
 	  if (cost >= 1)
 	    {
 	      queue_insn (insn, cost);

@@ -5441,6 +5441,13 @@ can issue this cycle; normally this is just @code{issue_rate}.  See also
 @samp{TARGET_SCHED_REORDER2}.
 @end deftypefn
 
+@deftypefn {Target Hook} int TARGET_SCHED_DELAY_INSN (rtx @var{insn})
+This hook returns the number of cycles that @var{insn}, which is about to
+be scheduled, has to wait although its function units are free, or zero if
+it can be scheduled now.  The hook is called again after that number of
+cycles.  The default is not to wait.
+@end deftypefn
+
 @deftypefn {Target Hook} int TARGET_SCHED_REORDER2 (FILE *@var{file}, int @var{verbose}, rtx *@var{ready}, int *@var{n_ready}, @var{clock})
 Like @samp{TARGET_SCHED_REORDER}, but called at a different time.  That
 function is called whenever the scheduler starts a new cycle.  This one

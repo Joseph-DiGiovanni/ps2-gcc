@@ -118,7 +118,11 @@ struct gcc_target
     /* Calculate how much this insn affects how many more insns we
        can emit this cycle.  Default is they all cost the same.  */
     int (* variable_issue) PARAMS ((FILE *, int, rtx, int));
-    
+
+    /* Return how many cycles INSN has to wait although its function units
+       are free.  The default is not to wait.  */
+    int (* delay_insn) PARAMS ((rtx));
+
     /* Initialize machine-dependent scheduling code.  */
     void (* md_init) PARAMS ((FILE *, int, int));
 

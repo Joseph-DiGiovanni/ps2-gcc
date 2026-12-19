@@ -1,5 +1,12 @@
 2026-12-19  Joseph DiGiovanni  <good.yard7176@jdigi.net>
 
+	* target.h (struct gcc_target): Add sched.delay_insn.
+	* target-def.h (TARGET_SCHED_DELAY_INSN): New.
+	* haifa-sched.c (schedule_block): Use it.
+	* doc/tm.texi (TARGET_SCHED_DELAY_INSN): Document.
+
+2026-12-19  Joseph DiGiovanni  <good.yard7176@jdigi.net>
+
 	* c-parse.y, c-parse.c, tradcif.c: New files, generated.
 
 2010-05-27  Jason Merrill  <jason@redhat.com>
