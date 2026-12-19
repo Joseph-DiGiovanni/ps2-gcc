@@ -305,6 +305,10 @@ extern int flag_relax_128;
 
 extern int flag_default_single_float;
 
+/* -frel-stabs.  */
+
+extern int flag_rel_stabs;
+
 /* -fcompiler-id.  */
 
 extern int flag_compiler_id;

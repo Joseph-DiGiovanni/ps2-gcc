@@ -599,6 +599,11 @@ int flag_relax_128;
 
 int flag_default_single_float;
 
+/* Nonzero means line notes are counted from the function's own line
+   (-frel-stabs).  */
+
+int flag_rel_stabs;
+
 /* -fcompiler-id is accepted, but changes nothing in the output.  */
 
 int flag_compiler_id;
@@ -953,6 +958,8 @@ lang_independent_options f_options[] =
    "128 bit maths will be allowed.  This will not work when the upper 64 bits are used" },
   {"byte-bool", &flag_byte_bool, 1,
    "byte sized bool type" },
+  {"rel-stabs", &flag_rel_stabs, 1,
+   "release mode (i.e. no source) stabs debug info" },
   {"branch-count-reg",&flag_branch_on_count_reg, 1,
    "Replace add,compare,branch with branch on count reg"},
   {"pic", &flag_pic, 1,
