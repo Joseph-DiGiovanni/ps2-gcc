@@ -41,6 +41,7 @@ Boston, MA 02111-1307, USA.  */
 #include "expr.h"
 #include "optabs.h"
 #include "flags.h"
+#include "basic-block.h"
 #include "reload.h"
 #include "tm_p.h"
 #include "ggc.h"
@@ -49,7 +50,6 @@ Boston, MA 02111-1307, USA.  */
 #include "debug.h"
 #include "target.h"
 #include "target-def.h"
-#include "basic-block.h"
 #include "sched-int.h"
 
 /* Enumeration for all of the relational tests, so that we can build
@@ -4549,6 +4549,37 @@ mips_declare_object (stream, name, init_string, final_string, size)
    mips_ti_register_mask returned is saved.  */
 static enum machine_mode mips_ti_modes[GP_REG_NUM];
 
+/* The mask of the general registers that are reload registers for 128-bit
+   values, and their modes.  */
+static long mips_ti_reload_mask;
+static enum machine_mode mips_ti_reload_modes[GP_REG_NUM];
+
+/* Implement SELECTED_RELOAD_REGS.  Set mips_ti_reload_mask.  The insns that
+   set these registers are not made yet when the frame size is needed.  */
+
+void
+mips_selected_reload_regs (chain)
+     struct insn_chain *chain;
+{
+  int i;
+
+  mips_ti_reload_mask = 0;
+  for (; chain != 0; chain = chain->next_need_reload)
+    for (i = 0; i < chain->n_reloads; i++)
+      {
+	int regno = chain->rld[i].regno;
+
+	if (regno >= 0
+	    && GP_REG_P (regno)
+	    && MODE_IN_ONE_GP_REG_P (chain->rld[i].mode)
+	    && GET_MODE_SIZE (chain->rld[i].mode) == GET_MODE_SIZE (TImode))
+	  {
+	    mips_ti_reload_mask |= 1L << (regno - GP_REG_FIRST);
+	    mips_ti_reload_modes[regno - GP_REG_FIRST] = chain->rld[i].mode;
+	  }
+      }
+}
+
 /* Subroutine of mips_ti_register_mask.  X is SET or CLOBBER in an insn; ASM_P
    is nonzero for asm.  Note a general register that X sets in a 128-bit mode
    in MASKP.  An asm that clobbers a register may use all of it.  */
@@ -4630,7 +4661,11 @@ mips_ti_register_mask ()
 	  mips_note_ti_register (pat, 0, &mask);
       }
 
-  return mask;
+  for (i = 0; i < GP_REG_NUM; i++)
+    if (mips_ti_reload_mask & ~mask & (1L << i))
+      mips_ti_modes[i] = mips_ti_reload_modes[i];
+
+  return mask | mips_ti_reload_mask;
 }
 
 /* Return the bytes needed to compute the frame pointer from the current
@@ -6664,7 +6699,56 @@ static const struct mips5900_builtin
   BUILTIN (mtsa, B_VOID),
   BUILTIN (mtsab, B_VOID),
   BUILTIN (mtsah, B_VOID),
-  BUILTIN (qfsrv, B_VALUE)
+  BUILTIN (qfsrv, B_VALUE),
+  BUILTIN (vabs, B_MASK),
+  BUILTIN (vadd, B_MASK),
+  BUILTIN (vaddbc, B_MASK),
+  BUILTIN (vaddf, B_MASK),
+  BUILTIN (vclip, B_VOID),
+  BUILTIN (vdiv, B_VALUE),
+  BUILTIN (vftoi0, B_MASK),
+  BUILTIN (vftoi4, B_MASK),
+  BUILTIN (vftoi12, B_MASK),
+  BUILTIN (vftoi15, B_MASK),
+  BUILTIN (vitof0, B_VALUE),
+  BUILTIN (vitof4, B_VALUE),
+  BUILTIN (vitof12, B_VALUE),
+  BUILTIN (vitof15, B_VALUE),
+  BUILTIN (vmadd, B_MASK),
+  BUILTIN (vmaddbc, B_MASK),
+  BUILTIN (vmaddf, B_MASK),
+  BUILTIN (vmax, B_MASK),
+  BUILTIN (vmaxbc, B_MASK),
+  BUILTIN (vmaxf, B_MASK),
+  BUILTIN (vmini, B_MASK),
+  BUILTIN (vminibc, B_MASK),
+  BUILTIN (vminif, B_MASK),
+  BUILTIN (vmove, B_MASK),
+  BUILTIN (vmr32, B_MASK),
+  BUILTIN (vmsub, B_MASK),
+  BUILTIN (vmsubbc, B_MASK),
+  BUILTIN (vmsubf, B_MASK),
+  BUILTIN (vmul, B_MASK),
+  BUILTIN (vmulbc, B_MASK),
+  BUILTIN (vmulf, B_MASK),
+  BUILTIN (vnop, B_VOID),
+  BUILTIN (vopmula, B_VALUE),
+  BUILTIN (vopmsub, B_VALUE),
+  BUILTIN (vrget, B_MASK),
+  BUILTIN (vrinit, B_VALUE),
+  BUILTIN (vrnext, B_MASK),
+  BUILTIN (vrsqrt, B_VALUE),
+  BUILTIN (vsqrt, B_VALUE),
+  BUILTIN (vsub, B_MASK),
+  BUILTIN (vsubbc, B_MASK),
+  BUILTIN (vsubf, B_MASK),
+  BUILTIN (vwaitq, B_VALUE),
+  BUILTIN (vgetf, B_VALUE),
+  BUILTIN (vpromotef, B_VALUE),
+
+  /* This changes R, but does not have its value as an argument.  Its types are
+     those of vrinit.  */
+  { "__builtin_mips5900_vrxor", CODE_FOR_mips5900_vrinit, B_ERROR }
 
 #undef BUILTIN
 };
@@ -6681,6 +6765,7 @@ void
 mips_init_expanders ()
 {
   mips5900_md_reg = 0;
+  mips_ti_reload_mask = 0;
 }
 
 /* Return the number of arguments of the built-in function D, and set *FIRST

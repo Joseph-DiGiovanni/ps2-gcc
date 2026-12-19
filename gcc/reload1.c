@@ -1856,6 +1856,11 @@ select_reload_regs ()
   for (chain = insns_need_reload; chain != 0;
        chain = chain->next_need_reload)
     find_reload_regs (chain);
+
+#ifdef SELECTED_RELOAD_REGS
+  if (! failure)
+    SELECTED_RELOAD_REGS (insns_need_reload);
+#endif
 }
 
 /* Delete all insns that were inserted by emit_caller_save_insns during

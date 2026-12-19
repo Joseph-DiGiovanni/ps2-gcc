@@ -2370,6 +2370,15 @@ smaller class.
 Don't define this macro unless the target machine has limitations which
 require the macro to do something nontrivial.
 
+@findex SELECTED_RELOAD_REGS
+@item SELECTED_RELOAD_REGS (@var{chain})
+A C statement that is executed when the registers for all reloads have
+been selected, before the reload insns are made.  @var{chain} is the
+@code{struct insn_chain} of the first insn with reloads, and the others
+are linked by @code{next_need_reload}.  This may happen several times for
+a function; the last time counts.  Define this macro if
+@code{INITIAL_ELIMINATION_OFFSET} depends on how the registers are used.
+
 @findex SECONDARY_RELOAD_CLASS
 @findex SECONDARY_INPUT_RELOAD_CLASS
 @findex SECONDARY_OUTPUT_RELOAD_CLASS

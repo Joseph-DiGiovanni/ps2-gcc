@@ -81,6 +81,8 @@ extern const char      *output_block_move PARAMS ((rtx, rtx *, int,
 						   enum block_move_type));
 extern void		override_options PARAMS ((void));
 extern void		mips_init_expanders PARAMS ((void));
+struct insn_chain;
+extern void		mips_selected_reload_regs PARAMS ((struct insn_chain *));
 extern void		print_operand_address PARAMS ((FILE *, rtx));
 extern void		print_operand PARAMS ((FILE *, rtx, int));
 extern int		double_memory_operand PARAMS ((rtx,enum machine_mode));

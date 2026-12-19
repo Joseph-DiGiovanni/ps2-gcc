@@ -6103,6 +6103,68 @@ void __builtin_mips5900_mtsah (int, int)
 ti __builtin_mips5900_qfsrv (ti, ti)
 @end smallexample
 
+The following functions are for the macro mode of VU0.  They need the
+option @option{-mvu0-use-vf@var{n}-vf@var{m}}, which gives the
+registers that the compiler may use.
+
+A first argument of type @code{int} is a constant mask of the fields that
+the instruction writes: 1 for @code{x}, 2 for @code{y}, 4 for @code{z}
+and 8 for @code{w}; 15 stands for all of them.  The last argument then is
+the vector from which the other fields are taken.  Other arguments of type
+@code{int} are constants that select a single field, with the same
+values.  Functions for instructions that add to the accumulator have its
+value as an argument.  The names that end in @code{bc} use one field
+of a vector for all fields, and those that end in @code{f} a floating
+point number.
+
+@smallexample
+v4sf __builtin_mips5900_vabs (int, v4sf, v4sf)
+v4sf __builtin_mips5900_vadd (int, v4sf, v4sf, v4sf)
+v4sf __builtin_mips5900_vaddbc (int, v4sf, v4sf, int, v4sf)
+v4sf __builtin_mips5900_vaddf (int, v4sf, float, v4sf)
+void __builtin_mips5900_vclip (v4sf, v4sf)
+float __builtin_mips5900_vdiv (v4sf, int, v4sf, int)
+v4sf __builtin_mips5900_vftoi0 (int, v4sf, v4sf)
+v4sf __builtin_mips5900_vftoi4 (int, v4sf, v4sf)
+v4sf __builtin_mips5900_vftoi12 (int, v4sf, v4sf)
+v4sf __builtin_mips5900_vftoi15 (int, v4sf, v4sf)
+v4sf __builtin_mips5900_vitof0 (int, v4sf, v4sf)
+v4sf __builtin_mips5900_vitof4 (int, v4sf, v4sf)
+v4sf __builtin_mips5900_vitof12 (int, v4sf, v4sf)
+v4sf __builtin_mips5900_vitof15 (int, v4sf, v4sf)
+v4sf __builtin_mips5900_vmadd (int, v4sf, v4sf, v4sf, v4sf)
+v4sf __builtin_mips5900_vmaddbc (int, v4sf, v4sf, v4sf, int, v4sf)
+v4sf __builtin_mips5900_vmaddf (int, v4sf, v4sf, float, v4sf)
+v4sf __builtin_mips5900_vmax (int, v4sf, v4sf, v4sf)
+v4sf __builtin_mips5900_vmaxbc (int, v4sf, v4sf, int, v4sf)
+v4sf __builtin_mips5900_vmaxf (int, v4sf, float, v4sf)
+v4sf __builtin_mips5900_vmini (int, v4sf, v4sf, v4sf)
+v4sf __builtin_mips5900_vminibc (int, v4sf, v4sf, int, v4sf)
+v4sf __builtin_mips5900_vminif (int, v4sf, float, v4sf)
+v4sf __builtin_mips5900_vmove (int, v4sf, v4sf)
+v4sf __builtin_mips5900_vmr32 (int, v4sf, v4sf)
+v4sf __builtin_mips5900_vmsub (int, v4sf, v4sf, v4sf, v4sf)
+v4sf __builtin_mips5900_vmsubbc (int, v4sf, v4sf, v4sf, int, v4sf)
+v4sf __builtin_mips5900_vmsubf (int, v4sf, v4sf, float, v4sf)
+v4sf __builtin_mips5900_vmul (int, v4sf, v4sf, v4sf)
+v4sf __builtin_mips5900_vmulbc (int, v4sf, v4sf, int, v4sf)
+v4sf __builtin_mips5900_vmulf (int, v4sf, float, v4sf)
+void __builtin_mips5900_vnop (void)
+v4sf __builtin_mips5900_vopmula (v4sf, v4sf)
+v4sf __builtin_mips5900_vopmsub (v4sf, v4sf, v4sf)
+v4sf __builtin_mips5900_vrget (int, float, v4sf)
+float __builtin_mips5900_vrinit (v4sf, int)
+v4sf __builtin_mips5900_vrnext (int, float, v4sf)
+float __builtin_mips5900_vrsqrt (v4sf, int, v4sf, int)
+float __builtin_mips5900_vsqrt (v4sf, int)
+v4sf __builtin_mips5900_vsub (int, v4sf, v4sf, v4sf)
+v4sf __builtin_mips5900_vsubbc (int, v4sf, v4sf, int, v4sf)
+v4sf __builtin_mips5900_vsubf (int, v4sf, float, v4sf)
+float __builtin_mips5900_vwaitq (float)
+float __builtin_mips5900_vgetf (v4sf, int)
+v4sf __builtin_mips5900_vpromotef (float)
+@end smallexample
+
 @node Pragmas
 @section Pragmas Accepted by GCC
 @cindex pragmas

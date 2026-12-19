@@ -1369,6 +1369,10 @@ extern enum reg_class mips_char_to_class[256];
 
 #define PREFERRED_RELOAD_CLASS(X,CLASS)	mips_preferred_reload_class (X, CLASS)
 
+/* The size of the frame depends on the modes of the reload registers.  */
+
+#define SELECTED_RELOAD_REGS(CHAIN)	mips_selected_reload_regs (CHAIN)
+
 /* Integers do not move between the general and the floating point
    registers directly.  */
 
