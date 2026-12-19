@@ -339,17 +339,6 @@ struct expr
      The value is the newly created pseudo-reg to record a copy of the
      expression in all the places that reach the redundant copy.  */
   rtx reaching_reg;
-  /* If a library call was the first to compute the expression, the first
-     insn of it, and the address of the function if a register holds it.
-     The insns stay linked to each other after they are deleted.  */
-  rtx libcall;
-  rtx libcall_address;
-  /* Nonzero if a copy of the library call uses the register that it took
-     the high part of an address, a constant argument, or the address of the
-     function from.  */
-  int libcall_keep_high;
-  int libcall_keep_const;
-  int libcall_keep_address;
 };
 
 /* Occurrence of an expression.
@@ -599,16 +588,6 @@ static void compute_pre_data	  PROTO ((void));
 static int pre_expr_reaches_here_p    PROTO ((int, struct expr *,
 					      int, int, char *));
 static rtx process_insert_insn	PROTO ((struct expr *));
-static rtx libcall_reg_set		PROTO ((rtx, rtx));
-static rtx libcall_split_mem		PROTO ((rtx, rtx));
-static int libcall_operand_p		PROTO ((rtx, rtx, rtx));
-static rtx libcall_expr		PROTO ((rtx));
-static rtx libcall_address_reg		PROTO ((rtx));
-static rtx libcall_address		PROTO ((rtx));
-static int libcall_load_deleted_p	PROTO ((rtx, rtx, int *));
-static int libcall_movable_p		PROTO ((struct expr *));
-static void copy_libcall		PROTO ((struct expr *));
-static rtx delete_libcall		PROTO ((rtx, rtx));
 static void insert_insn_end_bb	PROTO ((struct expr *, int, int));
 static void pre_insert		PROTO ((struct expr **));
 static void pre_insert_copy_insn      PROTO ((struct expr *, rtx));
@@ -1814,7 +1793,6 @@ insert_expr_in_table (x, mode, insn, antic_p, avail_p)
   unsigned int hash;
   struct expr *cur_expr, *last_expr = NULL;
   struct occr *antic_occr, *avail_occr;
-  rtx note;
 
   hash = hash_expr (x, mode, &do_not_record_p, expr_hash_table_size);
 
@@ -1852,11 +1830,6 @@ insert_expr_in_table (x, mode, insn, antic_p, avail_p)
       /* Set the fields of the expr element.  */ 
       cur_expr->expr = x;
       cur_expr->bitmap_index = n_exprs++;
-      note = find_reg_note (insn, REG_RETVAL, NULL_RTX);
-      cur_expr->libcall = note ? XEXP (note, 0) : NULL_RTX;
-      cur_expr->libcall_address = note ? libcall_address (insn) : NULL_RTX;
-      cur_expr->libcall_keep_high = 0;
-      cur_expr->libcall_keep_const = 0;
       cur_expr->next_same_hash = NULL;
       cur_expr->antic_occr = NULL;
       cur_expr->avail_occr = NULL;
@@ -2012,180 +1985,6 @@ insert_set_in_table (x, insn)
     }
 }
 
-/* Return the insn that sets REG, which insn P uses, or 0 if there is none
-   between P and the label before it.  */
-
-static rtx
-libcall_reg_set (reg, p)
-     rtx reg, p;
-{
-  for (p = PREV_INSN (p); p && GET_CODE (p) != CODE_LABEL; p = PREV_INSN (p))
-    if (GET_RTX_CLASS (GET_CODE (p)) == 'i' && reg_set_p (reg, p))
-      return GET_CODE (PATTERN (p)) == SET ? p : 0;
-
-  return 0;
-}
-
-/* If ARG, which an insn of a library call loads, is the memory operand
-   of X with its address split in a HIGH and a LO_SUM, return that
-   operand.  */
-
-static rtx
-libcall_split_mem (arg, x)
-     rtx arg, x;
-{
-  int i;
-
-  if (GET_CODE (arg) == MEM && GET_CODE (XEXP (arg, 0)) == LO_SUM)
-    for (i = 0; i < GET_RTX_LENGTH (GET_CODE (x)); i++)
-      if (GET_RTX_FORMAT (GET_CODE (x))[i] == 'e'
-	  && GET_CODE (XEXP (x, i)) == MEM
-	  && GET_MODE (XEXP (x, i)) == GET_MODE (arg)
-	  && rtx_equal_p (XEXP (XEXP (x, i), 0), XEXP (XEXP (arg, 0), 1)))
-	return XEXP (x, i);
-
-  return 0;
-}
-
-/* Return the register that holds the address of the function that the
-   call INSN calls, or 0 if it is a constant.  */
-
-static rtx
-libcall_address_reg (insn)
-     rtx insn;
-{
-  rtx call = PATTERN (insn);
-
-  if (GET_CODE (call) == PARALLEL)
-    call = XVECEXP (call, 0, 0);
-  if (GET_CODE (call) == SET)
-    call = SET_SRC (call);
-  if (GET_CODE (call) == CALL && GET_CODE (XEXP (XEXP (call, 0), 0)) == REG)
-    return XEXP (XEXP (call, 0), 0);
-
-  return 0;
-}
-
-/* Return the address of the function that is called in the library call
-   whose last insn is INSN as the insn that loads it has it, or 0 if it is
-   a constant.  */
-
-static rtx
-libcall_address (insn)
-     rtx insn;
-{
-  rtx reg, set;
-
-  while (GET_CODE (insn) != CALL_INSN)
-    insn = PREV_INSN (insn);
-
-  reg = libcall_address_reg (insn);
-  set = reg ? libcall_reg_set (reg, insn) : 0;
-  return set ? SET_SRC (PATTERN (set)) : 0;
-}
-
-/* Return nonzero if X, which the library call whose last insn is INSN
-   computes, has the operand ARG, or a register that is a copy of it.  */
-
-static int
-libcall_operand_p (arg, x, insn)
-     rtx arg, x, insn;
-{
-  int i;
-
-  for (i = 0; i < GET_RTX_LENGTH (GET_CODE (x)); i++)
-    if (GET_RTX_FORMAT (GET_CODE (x))[i] == 'e')
-      {
-	rtx op = XEXP (x, i), set;
-
-	if (rtx_equal_p (arg, op))
-	  return 1;
-	if (GET_CODE (op) == REG)
-	  {
-	    set = libcall_reg_set (op, insn);
-	    if (set && rtx_equal_p (arg, SET_SRC (PATTERN (set))))
-	      return 1;
-	  }
-      }
-
-  return 0;
-}
-
-/* Return the expression that the library call whose last insn is INSN
-   computes, or 0 if its operands are not the arguments of the call.
-
-   Record what the insns before the call load for it: the address of the
-   function, and from the last argument to the first the constants and the
-   registers that the expression has instead of the arguments.  */
-
-static rtx
-libcall_expr (insn)
-     rtx insn;
-{
-  rtx first = XEXP (find_reg_note (insn, REG_RETVAL, NULL_RTX), 0);
-  rtx note = find_reg_note (insn, REG_EQUAL, NULL_RTX);
-  rtx x, p, reg, set;
-
-  if (note == 0)
-    return 0;
-  x = XEXP (note, 0);
-
-  for (p = PREV_INSN (insn); p != PREV_INSN (first); p = PREV_INSN (p))
-    if (GET_CODE (p) == CALL_INSN)
-      {
-	/* The insn that loads the address of the function has to be after
-	   the last label.  */
-	reg = libcall_address_reg (p);
-	if (reg)
-	  {
-	    set = libcall_reg_set (reg, p);
-	    if (set == 0)
-	      return 0;
-	    hash_scan_set (PATTERN (set), set, 0);
-	  }
-      }
-    else if (GET_CODE (p) == INSN)
-      {
-	rtx arg, value;
-
-	if (GET_CODE (PATTERN (p)) != SET)
-	  return 0;
-	arg = SET_SRC (PATTERN (p));
-	/* Copy propagation has put a constant here for an operand.  */
-	if (CONSTANT_P (arg))
-	  continue;
-
-	note = find_reg_note (p, REG_EQUAL, NULL_RTX);
-	if (GET_CODE (arg) != REG || (note == 0 && reg_mentioned_p (arg, x)))
-	  {
-	    if (! libcall_operand_p (arg, x, insn) && ! libcall_split_mem (arg, x))
-	      return 0;
-	    continue;
-	  }
-
-	set = libcall_reg_set (arg, p);
-	if (set == 0)
-	  return 0;
-	value = SET_SRC (PATTERN (set));
-	if (note == 0 && ! libcall_operand_p (arg, x, insn)
-	    && ! libcall_operand_p (value, x, insn))
-	  return 0;
-
-	/* A constant can be the result of another library call.  */
-	if (note && find_reg_note (set, REG_RETVAL, NULL_RTX))
-	  value = XEXP (note, 0);
-	if (note ? GET_CODE (value) == CONST_DOUBLE
-	    : ((GET_CODE (value) == REG || CONSTANT_P (value))
-	       && ! find_reg_note (set, REG_RETVAL, NULL_RTX)))
-	  insert_expr_in_table (value, GET_MODE (SET_DEST (PATTERN (set))),
-				set, oprs_anticipatable_p (value, set), 0);
-	else
-	  hash_scan_set (PATTERN (set), set, 0);
-      }
-
-  return x;
-}
-
 /* Scan pattern PAT of INSN and add an entry to the hash table.
    If SET_P is non-zero, this is for the assignment hash table,
    otherwise it is for the expression hash table.  */
@@ -2200,17 +1999,6 @@ hash_scan_set (pat, insn, set_p)
 
   if (GET_CODE (src) == CALL)
     hash_scan_call (src, insn);
-
-  /* The expression of a library call is that of the note on its last
-     insn.  Only PRE can move one.  */
-  if (! set_p && ! optimize_size
-      && find_reg_note (insn, REG_RETVAL, NULL_RTX))
-    {
-      rtx x = libcall_expr (insn);
-
-      if (x)
-	src = x;
-    }
 
   if (GET_CODE (dest) == REG)
     {
@@ -4424,210 +4212,6 @@ pre_expr_reaches_here_p (occr_bb, expr, bb, check_pre_comp, visited)
   return 0;
 }
 
-/* Return nonzero if the insns that compute X are deleted.  Set *KEEP if
-   SET is not the first of them.  */
-
-static int
-libcall_load_deleted_p (x, set, keep)
-     rtx x, set;
-     int *keep;
-{
-  struct expr *e = lookup_expr (x);
-
-  if (e == 0 || e->antic_occr == 0
-      || ! TEST_BIT (temp_bitmap[BLOCK_NUM (e->antic_occr->insn)],
-		     e->bitmap_index))
-    return 0;
-
-  *keep = e->antic_occr->insn != set;
-  return 1;
-}
-
-/* Return nonzero if the library call that computes EXPR can be moved.  What
-   the insns before the call load for it has to move as well: the address of
-   the function, constants, and the high part of the address of an argument
-   in memory.  Copies of the call then use the new register, or that of the
-   call if another insn is the first to load the value.  */
-
-static int
-libcall_movable_p (expr)
-     struct expr *expr;
-{
-  rtx p;
-
-  expr->libcall_keep_high = expr->libcall_keep_const = 0;
-  expr->libcall_keep_address = 0;
-
-  for (p = expr->libcall; ! find_reg_note (p, REG_RETVAL, NULL_RTX);
-       p = NEXT_INSN (p))
-    if (GET_CODE (p) == CALL_INSN)
-      {
-	rtx reg = libcall_address_reg (p);
-
-	if (reg
-	    && (expr->libcall_address == 0
-		|| ! libcall_load_deleted_p (expr->libcall_address,
-					     libcall_reg_set (reg, p),
-					     &expr->libcall_keep_address)))
-	  return 0;
-      }
-    else if (GET_CODE (p) == INSN)
-      {
-	rtx arg = SET_SRC (PATTERN (p));
-	rtx mem = libcall_split_mem (arg, expr->expr);
-	rtx note, set;
-
-	if (mem)
-	  {
-	    if (! libcall_load_deleted_p (gen_rtx_HIGH (Pmode, XEXP (mem, 0)),
-					  libcall_reg_set (XEXP (XEXP (arg, 0), 0), p),
-					  &expr->libcall_keep_high))
-	      return 0;
-	  }
-	else if (GET_CODE (arg) == REG && ! reg_mentioned_p (arg, expr->expr))
-	  {
-	    /* The constant has to be loaded as such, not known to be in
-	       memory or the result of another library call.  */
-	    note = find_reg_note (p, REG_EQUAL, NULL_RTX);
-	    set = libcall_reg_set (arg, p);
-	    if (note == 0 || set == 0
-		|| GET_CODE (SET_SRC (PATTERN (set))) == MEM
-		|| find_reg_note (set, REG_RETVAL, NULL_RTX)
-		|| ! libcall_load_deleted_p (XEXP (note, 0), set,
-					     &expr->libcall_keep_const))
-	      return 0;
-	  }
-      }
-
-  return 1;
-}
-
-/* Emit a copy of the library call that computes EXPR, with the result in
-   its reaching register.  */
-
-static void
-copy_libcall (expr)
-     struct expr *expr;
-{
-  rtx p, first_new = 0, new;
-
-  for (p = expr->libcall; ; p = NEXT_INSN (p))
-    {
-      if (GET_RTX_CLASS (GET_CODE (p)) != 'i')
-	continue;
-
-      if (find_reg_note (p, REG_RETVAL, NULL_RTX))
-	break;
-
-      if (GET_CODE (p) == CALL_INSN)
-	{
-	  rtx reg = libcall_address_reg (p);
-	  rtx call = copy_rtx (PATTERN (p));
-
-	  if (reg && ! expr->libcall_keep_address)
-	    {
-	      struct expr *e = lookup_expr (expr->libcall_address);
-
-	      if (e && e->reaching_reg)
-		call = replace_rtx (call, reg, e->reaching_reg);
-	    }
-	  new = emit_call_insn (call);
-	  CALL_INSN_FUNCTION_USAGE (new)
-	    = copy_rtx (CALL_INSN_FUNCTION_USAGE (p));
-	}
-      else
-	{
-	  /* A constant that is loaded before the call has moved too.  */
-	  rtx arg = SET_SRC (PATTERN (p));
-
-	  rtx mem = libcall_split_mem (arg, expr->expr);
-
-	  if (mem)
-	    {
-	      /* So has the high part of an address.  */
-	      rtx symbol = XEXP (mem, 0);
-	      struct expr *e = lookup_expr (gen_rtx_HIGH (Pmode, symbol));
-	      rtx reg;
-
-	      if (expr->libcall_keep_high)
-		reg = XEXP (XEXP (arg, 0), 0);
-	      else if (e && e->reaching_reg)
-		reg = e->reaching_reg;
-	      else
-		{
-		  reg = gen_reg_rtx (Pmode);
-		  new = emit_insn (gen_rtx_SET (VOIDmode, reg,
-						gen_rtx_HIGH (Pmode, symbol)));
-		}
-	      arg = copy_rtx (mem);
-	      XEXP (arg, 0) = gen_rtx_LO_SUM (Pmode, reg, symbol);
-	    }
-	  else if (GET_CODE (arg) == REG
-		   && ! expr->libcall_keep_const
-		   && ! reg_mentioned_p (arg, expr->expr)
-		   && find_reg_note (p, REG_EQUAL, NULL_RTX))
-	    {
-	      struct expr *e
-		= lookup_expr (XEXP (find_reg_note (p, REG_EQUAL, NULL_RTX), 0));
-
-	      if (e && e->reaching_reg)
-		arg = e->reaching_reg;
-	    }
-	  new = emit_insn (gen_rtx_SET (VOIDmode,
-					copy_rtx (SET_DEST (PATTERN (p))),
-					copy_rtx (arg)));
-	}
-      if (first_new == 0)
-	first_new = new;
-      if (REG_NOTES (p))
-	REG_NOTES (new) = copy_rtx (REG_NOTES (p));
-    }
-
-  /* Take the value from where this last insn takes it: that is another
-     register than the call's if cse knew one.  */
-  new = emit_move_insn (expr->reaching_reg,
-			copy_rtx (SET_SRC (PATTERN (p))));
-  REG_NOTES (new)
-    = gen_rtx_INSN_LIST (REG_RETVAL, first_new,
-			 gen_rtx_EXPR_LIST (REG_EQUAL,
-					    copy_rtx (XEXP (find_reg_note (p, REG_EQUAL, NULL_RTX), 0)),
-					    NULL_RTX));
-  XEXP (find_reg_note (first_new, REG_LIBCALL, NULL_RTX), 0) = new;
-}
-
-/* Replace the library call whose last insn is INSN with a copy of REG to
-   its result.  Return the new insn.  */
-
-static rtx
-delete_libcall (insn, reg)
-     rtx insn, reg;
-{
-  rtx p = XEXP (find_reg_note (insn, REG_RETVAL, NULL_RTX), 0), next, new;
-  int bb = BLOCK_NUM (insn);
-
-  new = emit_insn_after (gen_rtx_SET (VOIDmode, SET_DEST (single_set (insn)),
-				      reg), insn);
-  REG_NOTES (new)
-    = gen_rtx_EXPR_LIST (REG_EQUAL,
-			 XEXP (find_reg_note (insn, REG_EQUAL, NULL_RTX), 0),
-			 NULL_RTX);
-  set_block_num (new, bb);
-  /* Insns that are put at the end of the block go before the copy.  */
-  if (BLOCK_END (bb) == insn)
-    BLOCK_END (bb) = BLOCK_HEAD (bb) == p ? new : PREV_INSN (p);
-  if (BLOCK_HEAD (bb) == p)
-    BLOCK_HEAD (bb) = new;
-
-  for (; p != new; p = next)
-    {
-      next = NEXT_INSN (p);
-      if (GET_RTX_CLASS (GET_CODE (p)) == 'i')
-	delete_insn (p);
-    }
-
-  return new;
-}
-
 /* Given an expr, generate RTL which we can insert at the end of a BB,
    or on an edge.  Set the block number of any insns generated to 
    the value of BB.  */
@@ -4639,15 +4223,6 @@ process_insert_insn (expr)
   rtx reg = expr->reaching_reg;
   rtx pat, copied_expr;
   rtx first_new_insn;
-
-  if (expr->libcall)
-    {
-      start_sequence ();
-      copy_libcall (expr);
-      pat = gen_sequence ();
-      end_sequence ();
-      return pat;
-    }
 
   start_sequence ();
   copied_expr = copy_rtx (expr->expr);
@@ -4971,12 +4546,8 @@ pre_insert_copies ()
 						 1, NULL))
 		    continue;
 
-		  /* Copy the result of avail to reaching_reg; a library call
-		     is computed again at the end of the block instead.  */
-		  if (expr->libcall)
-		    insert_insn_end_bb (expr, bb, 0);
-		  else
-		    pre_insert_copy_insn (expr, insn);
+		  /* Copy the result of avail to reaching_reg.  */
+		  pre_insert_copy_insn (expr, insn);
 		  avail->copied_p = 1;
 		}
 	    }
@@ -5020,7 +4591,7 @@ pre_delete ()
 	  for (occr = expr->antic_occr; occr != NULL; occr = occr->next)
 	    {
 	      rtx insn = occr->insn;
-	      rtx set, note;
+	      rtx set;
 	      int bb = BLOCK_NUM (insn);
 
 	      if (TEST_BIT (temp_bitmap[bb], indx))
@@ -5036,22 +4607,6 @@ pre_delete ()
 		    expr->reaching_reg
 		      = gen_reg_rtx (GET_MODE (SET_DEST (set)));
 
-		  /* A library call is replaced as a whole.  The first one is
-		     the model for the places where the expression is
-		     inserted.  */
-		  if (find_reg_note (insn, REG_RETVAL, NULL_RTX)
-		      && (note = find_reg_note (insn, REG_EQUAL, NULL_RTX)) != 0
-		      && expr_equiv_p (XEXP (note, 0), expr->expr))
-		    {
-		      if (! libcall_movable_p (expr))
-			continue;
-		      occr->deleted_p = 1;
-		      SET_BIT (pre_redundant_insns, INSN_CUID (insn));
-		      changed = 1;
-		      gcse_subst_count++;
-		      insn = delete_libcall (insn, expr->reaching_reg);
-		    }
-
 		  /* In theory this should never fail since we're creating
 		     a reg->reg copy.
 
@@ -5059,7 +4614,7 @@ pre_delete ()
 		     contain clobbers of scratch regs.  This may cause the
 		     insn created by validate_change to not match any pattern
 		     and thus cause validate_change to fail.   */
-		  else if (validate_change (insn, &SET_SRC (set),
+		  if (validate_change (insn, &SET_SRC (set),
 				       expr->reaching_reg, 0))
 		    {
 		      occr->deleted_p = 1;

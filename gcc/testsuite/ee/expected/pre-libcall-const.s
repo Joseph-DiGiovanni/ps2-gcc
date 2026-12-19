@@ -16,17 +16,17 @@ f1:
 	.mask	0x803f0000,-16
 	.fmask	0x00000000,0
 	subu	$sp,$sp,128
-	sd	$16,16($sp)
-	move	$16,$5
 	sd	$19,64($sp)
-	move	$19,$4
-	move	$5,$0
 	sd	$18,48($sp)
-	move	$4,$16
-	move	$18,$5
+	move	$19,$4
+	sd	$16,16($sp)
+	move	$18,$0
+	move	$16,$5
 	sd	$31,112($sp)
 	sd	$21,96($sp)
+	move	$4,$16
 	sd	$20,80($sp)
+	move	$5,$18
 	.set	noreorder
 	.set	nomacro
 	jal	dpcmp
@@ -165,7 +165,7 @@ $L10:
 	.set	macro
 	.set	reorder
 
-	move	$4,$18
+	move	$4,$0
 	.set	noreorder
 	.set	nomacro
 	jal	dpsub
@@ -219,56 +219,46 @@ $L22:
 	.globl	f2
 	.ent	f2
 f2:
-	.frame	$sp,96,$31		# vars= 16, regs= 10/0, args= 0, extra= 0
-	.mask	0x800f0000,-16
+	.frame	$sp,80,$31		# vars= 16, regs= 8/0, args= 0, extra= 0
+	.mask	0x80070000,-16
 	.fmask	0x00000000,0
-	subu	$sp,$sp,96
-	sd	$16,16($sp)
-	sd	$19,64($sp)
-	sd	$17,32($sp)
-	move	$19,$5
-	li.d	$16,3.00000000000000000000e2
-	move	$17,$4
+	subu	$sp,$sp,80
 	sd	$18,48($sp)
-	sd	$31,80($sp)
+	sd	$16,16($sp)
+	move	$18,$5
+	move	$16,$4
+	li.d	$5,3.00000000000000000000e2
+	sd	$17,32($sp)
+	sd	$31,64($sp)
 	.set	noreorder
 	.set	nomacro
 	jal	dpsub
-	move	$5,$16
+	move	$17,$0
 	.set	macro
 	.set	reorder
 
-	move	$18,$0
 	move	$4,$2
 	.set	noreorder
 	.set	nomacro
 	jal	dpcmp
-	move	$5,$18
+	move	$5,$17
 	.set	macro
 	.set	reorder
 
 	.set	noreorder
 	.set	nomacro
-	bne	$2,$0,$L26
-	move	$5,$16
-	.set	macro
-	.set	reorder
-
-	.set	noreorder
-	.set	nomacro
-	b	$L27
+	bnel	$2,$0,$L26
 	sd	$17,0($sp)
 	.set	macro
 	.set	reorder
 
-	.p2align 2
+	sd	$16,0($sp)
 $L26:
-	sd	$18,0($sp)
-$L27:
+	li.d	$5,3.00000000000000000000e2
 	.set	noreorder
 	.set	nomacro
 	jal	dpsub
-	move	$4,$19
+	move	$4,$18
 	.set	macro
 	.set	reorder
 
@@ -284,7 +274,7 @@ $L27:
 	.set	noreorder
 	.set	nomacro
 	b	$L29
-	sd	$19,8($sp)
+	sd	$18,8($sp)
 	.set	macro
 	.set	reorder
 
@@ -294,8 +284,7 @@ $L28:
 	#nop
 	sd	$2,8($sp)
 $L29:
-	ld	$31,80($sp)
-	ld	$19,64($sp)
+	ld	$31,64($sp)
 	ld	$18,48($sp)
 	ld	$17,32($sp)
 	ld	$16,16($sp)
@@ -303,7 +292,7 @@ $L29:
 	.set	noreorder
 	.set	nomacro
 	j	$31
-	addu	$sp,$sp,96
+	addu	$sp,$sp,80
 	.set	macro
 	.set	reorder
 

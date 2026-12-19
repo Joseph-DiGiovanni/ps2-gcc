@@ -7,31 +7,36 @@ __gnu_compiled_c:
 	.file	2 "pre-libcall-load.c"
 	.ent	f1
 f1:
-	.frame	$sp,96,$31		# vars= 0, regs= 10/1, args= 0, extra= 0
-	.mask	0x800f0000,-32
+	.frame	$sp,80,$31		# vars= 0, regs= 8/1, args= 0, extra= 0
+	.mask	0x80070000,-32
 	.fmask	0x00100000,-16
-	subu	$sp,$sp,96
+	subu	$sp,$sp,80
+	move	$6,$4
 	sd	$17,16($sp)
 	move	$17,$5
-	sd	$31,64($sp)
-	sd	$19,48($sp)
-	move	$5,$4
+	sd	$31,48($sp)
 	sd	$18,32($sp)
 	andi	$2,$17,0x1
 	sd	$16,0($sp)
 	.set	noreorder
 	.set	nomacro
 	beq	$2,$0,$L3
-	s.s	$f20,80($sp)
+	s.s	$f20,64($sp)
 	.set	macro
 	.set	reorder
 
 	li.d	$4,3.25000000000000000000e0
+	.set	noreorder
+	.set	nomacro
 	jal	dpsub
+	move	$5,$6
+	.set	macro
+	.set	reorder
+
 	lui	$4,%hi(gi) # high
 	li	$3,-2			# 0xfffffffffffffffe
 	sw	$3,%lo(gi)($4)
-	move	$5,$2
+	move	$6,$2
 $L3:
 	.set	noreorder
 	.set	nomacro
@@ -41,7 +46,6 @@ $L3:
 	.set	reorder
 
 	lui	$2,%hi(gfa) # high
-	li.d	$19,3.25000000000000000000e0
 	li.s	$f20,3.00000000000000000000e0
 	addiu	$18,$2,%lo(gfa) # low
 	addu	$16,$3,1
@@ -63,11 +67,11 @@ $L11:
 	.set	macro
 	.set	reorder
 
-	move	$4,$5
+	li.d	$5,3.25000000000000000000e0
 	.set	noreorder
 	.set	nomacro
 	jal	dpdiv
-	move	$5,$19
+	move	$4,$6
 	.set	macro
 	.set	reorder
 
@@ -79,7 +83,7 @@ $L11:
 	.set	reorder
 
 	move	$3,$16
-	move	$5,$2
+	move	$6,$2
 	slt	$2,$3,$17
 	.set	noreorder
 	.set	nomacro
@@ -89,18 +93,17 @@ $L11:
 	.set	reorder
 
 $L14:
-	ld	$31,64($sp)
-	move	$2,$5
-	ld	$19,48($sp)
+	ld	$31,48($sp)
+	move	$2,$6
 	ld	$18,32($sp)
 	ld	$17,16($sp)
 	ld	$16,0($sp)
-	l.s	$f20,80($sp)
+	l.s	$f20,64($sp)
 	#nop
 	.set	noreorder
 	.set	nomacro
 	j	$31
-	addu	$sp,$sp,96
+	addu	$sp,$sp,80
 	.set	macro
 	.set	reorder
 
@@ -109,23 +112,21 @@ $L14:
 	.globl	f2
 	.ent	f2
 f2:
-	.frame	$sp,160,$31		# vars= 0, regs= 20/0, args= 0, extra= 0
-	.mask	0xc0ff0000,-16
+	.frame	$sp,128,$31		# vars= 0, regs= 16/0, args= 0, extra= 0
+	.mask	0x807f0000,-16
 	.fmask	0x00000000,0
-	subu	$sp,$sp,160
-	sd	$20,64($sp)
+	subu	$sp,$sp,128
+	sd	$17,16($sp)
 	sd	$19,48($sp)
-	move	$20,$6
+	move	$17,$6
 	sd	$18,32($sp)
 	move	$19,$5
-	sd	$31,144($sp)
+	sd	$31,112($sp)
 	move	$18,$4
-	sd	$fp,128($sp)
-	andi	$2,$20,0x4
-	sd	$23,112($sp)
 	sd	$22,96($sp)
+	andi	$2,$17,0x4
 	sd	$21,80($sp)
-	sd	$17,16($sp)
+	sd	$20,64($sp)
 	.set	noreorder
 	.set	nomacro
 	beq	$2,$0,$L19
@@ -137,49 +138,33 @@ f2:
 	lui	$2,%hi(gd) # high
 	sd	$3,%lo(gd)($2)
 $L19:
+	.set	noreorder
+	.set	nomacro
+	blez	$17,$L31
+	move	$16,$0
+	.set	macro
+	.set	reorder
+
+	andi	$20,$17,0x1
+	lui	$22,%hi(gd) # high
+	lui	$21,%hi(gfa) # high
+	.p2align 3
+$L33:
+	beq	$20,$0,$L24
 	li.d	$5,3.25000000000000000000e0
-	move	$4,$19
 	.set	noreorder
 	.set	nomacro
 	jal	dpmul
-	move	$17,$0
-	.set	macro
-	.set	reorder
-
-	slt	$16,$17,$20
 	move	$4,$19
-	move	$21,$2
-	.set	noreorder
-	.set	nomacro
-	jal	dpdiv
-	move	$5,$22
 	.set	macro
 	.set	reorder
 
-	.set	noreorder
-	.set	nomacro
-	beq	$16,$0,$L31
-	move	$19,$2
-	.set	macro
-	.set	reorder
-
-	andi	$22,$20,0x1
-	lui	$fp,%hi(gd) # high
-	lui	$23,%hi(gfa) # high
-	.p2align 3
-$L33:
-	.set	noreorder
-	.set	nomacro
-	bnel	$22,$0,$L24
-	sd	$21,%lo(gd)($fp)
-	.set	macro
-	.set	reorder
-
+	sd	$2,%lo(gd)($22)
 $L24:
 	li.s	$f0,3.00000000000000000000e0
-	addu	$16,$17,1
+	addu	$16,$16,1
 	move	$4,$0
-	addiu	$5,$23,%lo(gfa) # low
+	addiu	$5,$21,%lo(gfa) # low
 	.p2align 3
 $L28:
 	andi	$2,$4,0x7
@@ -195,37 +180,60 @@ $L28:
 	.set	macro
 	.set	reorder
 
+	li.d	$5,3.25000000000000000000e0
+	.set	noreorder
+	.set	nomacro
+	jal	dpdiv
 	move	$4,$19
+	.set	macro
+	.set	reorder
+
 	.set	noreorder
 	.set	nomacro
 	jal	ed
-	move	$17,$16
-	.set	macro
-	.set	reorder
-
-	move	$18,$2
-	slt	$2,$17,$20
-	bne	$2,$0,$L33
-$L31:
-	move	$4,$18
-	.set	noreorder
-	.set	nomacro
-	jal	dpadd
-	move	$5,$19
-	.set	macro
-	.set	reorder
-
-	move	$5,$21
-	.set	noreorder
-	.set	nomacro
-	jal	dpadd
 	move	$4,$2
 	.set	macro
 	.set	reorder
 
-	ld	$31,144($sp)
-	ld	$fp,128($sp)
-	ld	$23,112($sp)
+	move	$18,$2
+	slt	$2,$16,$17
+	bne	$2,$0,$L33
+$L31:
+	li.d	$17,3.25000000000000000000e0
+	move	$4,$19
+	.set	noreorder
+	.set	nomacro
+	jal	dpdiv
+	move	$5,$17
+	.set	macro
+	.set	reorder
+
+	move	$4,$18
+	.set	noreorder
+	.set	nomacro
+	jal	dpadd
+	move	$5,$2
+	.set	macro
+	.set	reorder
+
+	move	$16,$2
+	move	$4,$19
+	.set	noreorder
+	.set	nomacro
+	jal	dpmul
+	move	$5,$17
+	.set	macro
+	.set	reorder
+
+	move	$4,$16
+	.set	noreorder
+	.set	nomacro
+	jal	dpadd
+	move	$5,$2
+	.set	macro
+	.set	reorder
+
+	ld	$31,112($sp)
 	ld	$22,96($sp)
 	ld	$21,80($sp)
 	ld	$20,64($sp)
@@ -237,7 +245,7 @@ $L31:
 	.set	noreorder
 	.set	nomacro
 	j	$31
-	addu	$sp,$sp,160
+	addu	$sp,$sp,128
 	.set	macro
 	.set	reorder
 
@@ -312,17 +320,18 @@ $L40:
 	.globl	f4
 	.ent	f4
 f4:
-	.frame	$sp,96,$31		# vars= 0, regs= 12/0, args= 0, extra= 0
-	.mask	0x801f0000,-16
+	.frame	$sp,112,$31		# vars= 0, regs= 14/0, args= 0, extra= 0
+	.mask	0x803f0000,-16
 	.fmask	0x00000000,0
-	subu	$sp,$sp,96
+	subu	$sp,$sp,112
 	sd	$19,48($sp)
 	sd	$17,16($sp)
 	move	$19,$4
 	sd	$16,0($sp)
 	move	$17,$5
-	sd	$31,80($sp)
+	sd	$31,96($sp)
 	addu	$16,$6,-1
+	sd	$21,80($sp)
 	sd	$20,64($sp)
 	.set	noreorder
 	.set	nomacro
@@ -331,31 +340,23 @@ f4:
 	.set	macro
 	.set	reorder
 
-	lui	$20,%hi(gl) # high
+	lui	$21,%hi(gl) # high
 	andi	$2,$16,0x8
 	.p2align 3
 $L64:
 	.set	noreorder
 	.set	nomacro
 	beq	$2,$0,$L47
-	move	$4,$19
-	.set	macro
-	.set	reorder
-
-	.set	noreorder
-	.set	nomacro
-	jal	__divdi3
-	dli	$5,0x7		# 7
+	dli	$4,0x5		# 5
 	.set	macro
 	.set	reorder
 
 	addu	$16,$16,-1
-	move	$5,$2
 	slt	$2,$16,3
 	.set	noreorder
 	.set	nomacro
 	bne	$2,$0,$L59
-	lui	$6,%hi(gl) # high
+	lui	$20,%hi(gl) # high
 	.set	macro
 	.set	reorder
 
@@ -375,16 +376,25 @@ $L60:
 	beq	$2,$0,$L60
 	sw	$3,%lo(gi)($4)
 $L59:
-	move	$17,$5
-	ld	$4,%lo(gl)($6)
+	move	$4,$19
 	.set	noreorder
 	.set	nomacro
-	jal	__muldi3
-	addu	$18,$16,-1
+	jal	__divdi3
+	dli	$5,0x7		# 7
 	.set	macro
 	.set	reorder
 
+	addu	$18,$16,-1
+	move	$17,$2
+	ld	$4,%lo(gl)($20)
+	move	$5,$17
+	.set	noreorder
+	.set	nomacro
+	jal	__muldi3
 	lui	$16,%hi(gi) # high
+	.set	macro
+	.set	reorder
+
 	move	$19,$2
 	.p2align 3
 $L55:
@@ -410,7 +420,6 @@ $L55:
 
 	.p2align 2
 $L47:
-	dli	$4,0x5		# 5
 	.set	noreorder
 	.set	nomacro
 	jal	__moddi3
@@ -419,7 +428,7 @@ $L47:
 	.set	reorder
 
 	addu	$18,$16,-1
-	sd	$2,%lo(gl)($20)
+	sd	$2,%lo(gl)($21)
 	move	$16,$18
 $L63:
 	.set	noreorder
@@ -431,7 +440,8 @@ $L63:
 
 $L58:
 	move	$2,$17
-	ld	$31,80($sp)
+	ld	$31,96($sp)
+	ld	$21,80($sp)
 	ld	$20,64($sp)
 	ld	$19,48($sp)
 	ld	$18,32($sp)
@@ -441,7 +451,7 @@ $L58:
 	.set	noreorder
 	.set	nomacro
 	j	$31
-	addu	$sp,$sp,96
+	addu	$sp,$sp,112
 	.set	macro
 	.set	reorder
 
@@ -456,10 +466,10 @@ $LC0:
 	.globl	f5
 	.ent	f5
 f5:
-	.frame	$sp,112,$31		# vars= 0, regs= 14/0, args= 0, extra= 0
-	.mask	0x803f0000,-16
+	.frame	$sp,96,$31		# vars= 0, regs= 12/0, args= 0, extra= 0
+	.mask	0x801f0000,-16
 	.fmask	0x00000000,0
-	subu	$sp,$sp,112
+	subu	$sp,$sp,96
 	sd	$19,48($sp)
 	sd	$18,32($sp)
 	sd	$17,16($sp)
@@ -467,14 +477,13 @@ f5:
 	li.d	$19,2.00000000000000000000e0
 	move	$17,$4
 	sd	$16,0($sp)
-	sd	$31,96($sp)
+	sd	$31,80($sp)
 	move	$16,$6
-	sd	$21,80($sp)
-	move	$5,$19
+	sd	$20,64($sp)
 	.set	noreorder
 	.set	nomacro
 	jal	dpcmp
-	sd	$20,64($sp)
+	move	$5,$19
 	.set	macro
 	.set	reorder
 
@@ -495,25 +504,16 @@ f5:
 	lui	$3,%hi(gd) # high
 	sd	$2,%lo(gd)($3)
 $L66:
-	move	$5,$19
-	.set	noreorder
-	.set	nomacro
-	jal	dpsub
-	move	$4,$17
-	.set	macro
-	.set	reorder
-
 	addu	$16,$16,-1
 	.set	noreorder
 	.set	nomacro
 	blez	$16,$L75
-	move	$19,$2
+	lui	$2,%hi(gda) # high
 	.set	macro
 	.set	reorder
 
-	lui	$2,%hi(gda) # high
-	lui	$21,%hi($LC0) # high
-	addiu	$20,$2,%lo(gda) # low
+	lui	$20,%hi($LC0) # high
+	addiu	$19,$2,%lo(gda) # low
 	.p2align 3
 $L78:
 	addu	$16,$16,-1
@@ -521,7 +521,7 @@ $L78:
 	.set	noreorder
 	.set	nomacro
 	bne	$2,$0,$L80
-	ld	$4,%lo($LC0)($21)
+	ld	$4,%lo($LC0)($20)
 	.set	macro
 	.set	reorder
 
@@ -557,7 +557,7 @@ $L77:
 	.set	reorder
 	beq	$2,$0,$L77
 	sd	$3,%lo(gd)($18)
-	ld	$4,%lo($LC0)($21)
+	ld	$4,%lo($LC0)($20)
 $L80:
 	move	$5,$17
 	.set	noreorder
@@ -570,14 +570,20 @@ $L80:
 	.set	noreorder
 	.set	nomacro
 	bgtz	$16,$L78
-	sd	$2,8($20)
+	sd	$2,8($19)
 	.set	macro
 	.set	reorder
 
 $L75:
-	move	$2,$19
-	ld	$31,96($sp)
-	ld	$21,80($sp)
+	li.d	$5,2.00000000000000000000e0
+	.set	noreorder
+	.set	nomacro
+	jal	dpsub
+	move	$4,$17
+	.set	macro
+	.set	reorder
+
+	ld	$31,80($sp)
 	ld	$20,64($sp)
 	ld	$19,48($sp)
 	ld	$18,32($sp)
@@ -587,7 +593,7 @@ $L75:
 	.set	noreorder
 	.set	nomacro
 	j	$31
-	addu	$sp,$sp,112
+	addu	$sp,$sp,96
 	.set	macro
 	.set	reorder
 

@@ -1,5 +1,17 @@
 2026-12-19  Joseph DiGiovanni  <good.yard7176@jdigi.net>
 
+	* gcse.c (struct expr): Remove libcall, libcall_address,
+	libcall_keep_high, libcall_keep_const and libcall_keep_address.
+	(insert_expr_in_table): Do not set them.
+	(libcall_reg_set, libcall_split_mem, libcall_address_reg)
+	(libcall_address, libcall_operand_p, libcall_expr)
+	(libcall_load_deleted_p, libcall_movable_p, copy_libcall)
+	(delete_libcall): Remove.
+	(hash_scan_set, process_insert_insn, pre_insert_copies)
+	(pre_delete): No library calls.
+
+2026-12-19  Joseph DiGiovanni  <good.yard7176@jdigi.net>
+
 	* expr.c (expand_expr, case MINUS_EXPR): If the type has no
 	signed version, leave the constant to expand_binop.
 

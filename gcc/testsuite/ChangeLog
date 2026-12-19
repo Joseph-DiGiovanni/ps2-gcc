@@ -1,5 +1,10 @@
 2026-12-19  Joseph DiGiovanni  <good.yard7176@jdigi.net>
 
+	* ee/pre-libcall-const.c, ee/pre-libcall-load.c,
+	ee/pre-libcall.c: Update.
+
+2026-12-19  Joseph DiGiovanni  <good.yard7176@jdigi.net>
+
 	* ee/const-base-init.cc, ee/new-array-size.cc,
 	ee/ptr-minus-const.cc: Update.
 
