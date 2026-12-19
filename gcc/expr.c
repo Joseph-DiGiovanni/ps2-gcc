@@ -5778,9 +5778,10 @@ check_max_integer_computation_mode (exp)
   STRIP_NOPS (exp);
   code = TREE_CODE (exp);
 
-  /* We must allow conversions of constants to MAX_INTEGER_COMPUTATION_MODE.  */
-  if (code == NOP_EXPR
-      && TREE_CODE (TREE_OPERAND (exp, 0)) == INTEGER_CST)
+  /* We must allow conversions between integers.  */
+  if ((code == NOP_EXPR || code == CONVERT_EXPR)
+      && INTEGRAL_TYPE_P (TREE_TYPE (exp))
+      && INTEGRAL_TYPE_P (TREE_TYPE (TREE_OPERAND (exp, 0))))
     return;
 
   /* First check the type of the overall operation.   We need only look at
