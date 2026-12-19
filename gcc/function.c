@@ -6868,6 +6868,15 @@ expand_function_end (filename, line, end_bindings)
   if (return_label)
     emit_label (return_label);
 
+  /* Write out the arc counts when the program returns from main, for
+     targets without atexit.  */
+  if (profile_arc_flag
+      && DECL_NAME (current_function_decl)
+      && MAIN_NAME_P (DECL_NAME (current_function_decl))
+      && DECL_CONTEXT (current_function_decl) == NULL_TREE)
+    emit_library_call (gen_rtx_SYMBOL_REF (Pmode, "__bb_exit_func"),
+		       LCT_NORMAL, VOIDmode, 0);
+
   /* C++ uses this.  */
   if (end_bindings)
     expand_end_bindings (0, 0, 0);

@@ -1,5 +1,10 @@
 2026-12-19  Joseph DiGiovanni  <good.yard7176@jdigi.net>
 
+	* function.c (expand_function_end): Call __bb_exit_func in main with
+	-fprofile-arcs.
+
+2026-12-19  Joseph DiGiovanni  <good.yard7176@jdigi.net>
+
 	* profile.c (gen_edge_profiler): Use the insn profiler_edge_inc if
 	the target has it.
 	* rtlanal.c (KEEP_PSEUDO_WITH_CALL_P): Define if the target does not.
