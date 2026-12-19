@@ -1702,6 +1702,15 @@ extern tree unsave_expr_now		PROTO((tree));
 
 extern int safe_for_unsave		PROTO((tree));
 
+/* If non-null, a language specific version of safe_for_unsave.  It
+   returns -1 for an expression it leaves to safe_for_unsave.  */
+
+extern int (*lang_safe_for_unsave)	PROTO((tree));
+
+/* If non-null, a language specific helper for unsave_expr_now. */
+
+extern void (*lang_unsave_expr_now)      PROTO((tree));
+  
 /* Return 1 if EXP contains a PLACEHOLDER_EXPR; i.e., if it represents a size
    or offset that depends on a field within a record.
 

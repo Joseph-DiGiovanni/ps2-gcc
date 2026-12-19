@@ -7,16 +7,25 @@ __gnu_compiled_cplusplus:
 	.file	2 "unsave-args.cc"
 	.ent	h1__Fv
 h1__Fv:
-	.frame	$sp,48,$31		# vars= 32, regs= 2/0, args= 0, extra= 0
-	.mask	0x80000000,-16
+	.frame	$sp,64,$31		# vars= 32, regs= 4/0, args= 0, extra= 0
+	.mask	0x80010000,-16
 	.fmask	0x00000000,0
-	subu	$sp,$sp,48
-	move	$4,$sp
-	sd	$31,32($sp)
+	subu	$sp,$sp,64
+	sd	$16,32($sp)
+	addu	$16,$sp,16
+	sd	$31,48($sp)
+	.set	noreorder
+	.set	nomacro
+	jal	ft__Fv
+	move	$4,$16
+	.set	macro
+	.set	reorder
+
+	move	$5,$16
 	.set	noreorder
 	.set	nomacro
 	jal	conv__FRC1T
-	addu	$5,$sp,16
+	move	$4,$sp
 	.set	macro
 	.set	reorder
 
@@ -27,12 +36,13 @@ h1__Fv:
 	.set	macro
 	.set	reorder
 
-	ld	$31,32($sp)
+	ld	$31,48($sp)
+	ld	$16,32($sp)
 	#nop
 	.set	noreorder
 	.set	nomacro
 	j	$31
-	addu	$sp,$sp,48
+	addu	$sp,$sp,64
 	.set	macro
 	.set	reorder
 
@@ -46,13 +56,20 @@ h2__Fv:
 	.fmask	0x00000000,0
 	subu	$sp,$sp,64
 	sd	$16,32($sp)
-	move	$4,$sp
 	addu	$16,$sp,16
 	sd	$31,48($sp)
 	.set	noreorder
 	.set	nomacro
-	jal	dc__FRC1D
+	jal	fd__Fv
+	move	$4,$16
+	.set	macro
+	.set	reorder
+
 	move	$5,$16
+	.set	noreorder
+	.set	nomacro
+	jal	dc__FRC1D
+	move	$4,$sp
 	.set	macro
 	.set	reorder
 
@@ -86,16 +103,25 @@ h2__Fv:
 	.globl	h3__Fv
 	.ent	h3__Fv
 h3__Fv:
-	.frame	$sp,48,$31		# vars= 32, regs= 2/0, args= 0, extra= 0
-	.mask	0x80000000,-16
+	.frame	$sp,64,$31		# vars= 32, regs= 4/0, args= 0, extra= 0
+	.mask	0x80010000,-16
 	.fmask	0x00000000,0
-	subu	$sp,$sp,48
-	move	$4,$sp
-	sd	$31,32($sp)
+	subu	$sp,$sp,64
+	sd	$16,32($sp)
+	addu	$16,$sp,16
+	sd	$31,48($sp)
+	.set	noreorder
+	.set	nomacro
+	jal	__1T
+	move	$4,$16
+	.set	macro
+	.set	reorder
+
+	move	$5,$16
 	.set	noreorder
 	.set	nomacro
 	jal	conv__FRC1T
-	addu	$5,$sp,16
+	move	$4,$sp
 	.set	macro
 	.set	reorder
 
@@ -106,12 +132,13 @@ h3__Fv:
 	.set	macro
 	.set	reorder
 
-	ld	$31,32($sp)
+	ld	$31,48($sp)
+	ld	$16,32($sp)
 	#nop
 	.set	noreorder
 	.set	nomacro
 	j	$31
-	addu	$sp,$sp,48
+	addu	$sp,$sp,64
 	.set	macro
 	.set	reorder
 
@@ -120,42 +147,83 @@ h3__Fv:
 	.globl	h4__FP1V
 	.ent	h4__FP1V
 h4__FP1V:
-	.frame	$sp,80,$31		# vars= 64, regs= 2/0, args= 0, extra= 0
-	.mask	0x80000000,-16
+	.frame	$sp,160,$31		# vars= 80, regs= 10/0, args= 0, extra= 0
+	.mask	0x800f0000,-16
 	.fmask	0x00000000,0
-	subu	$sp,$sp,80
-	move	$5,$4
-	sd	$31,64($sp)
-	move	$4,$sp
-	lw	$2,16($sp)
-	move	$6,$sp
-	lw	$7,0($5)
-	sw	$2,0($sp)
-	lh	$2,8($7)
-	lw	$3,12($7)
+	subu	$sp,$sp,160
+	sd	$19,128($sp)
+	sd	$16,80($sp)
+	addu	$19,$sp,48
+	move	$16,$4
+	sd	$18,112($sp)
+	sd	$17,96($sp)
+	addu	$18,$sp,16
+	addu	$17,$sp,32
+	sd	$31,144($sp)
+	.set	noreorder
+	.set	nomacro
+	jal	ft__Fv
+	move	$4,$19
+	.set	macro
+	.set	reorder
+
+	lw	$2,48($sp)
+	move	$4,$17
+	lw	$3,0($16)
+	addu	$6,$sp,64
+	sw	$2,64($sp)
+	lh	$5,8($3)
+	lw	$2,12($3)
 	#nop
 	.set	noreorder
 	.set	nomacro
-	jal	$31,$3
-	addu	$5,$5,$2
+	jal	$31,$2
+	addu	$5,$16,$5
 	.set	macro
 	.set	reorder
 
-	lw	$2,0($sp)
-	addu	$4,$sp,48
+	move	$4,$18
+	.set	noreorder
+	.set	nomacro
+	jal	conv__FRC1T
+	move	$5,$17
+	.set	macro
+	.set	reorder
+
+	lw	$2,16($sp)
+	move	$4,$sp
+	lw	$3,0($16)
+	move	$6,$sp
+	sw	$2,0($sp)
+	lh	$5,8($3)
+	lw	$2,12($3)
+	#nop
+	.set	noreorder
+	.set	nomacro
+	jal	$31,$2
+	addu	$5,$16,$5
+	.set	macro
+	.set	reorder
+
+	lw	$3,0($sp)
+	move	$4,$19
 	.set	noreorder
 	.set	nomacro
 	jal	gt__FG1T
-	sw	$2,48($sp)
+	sw	$3,48($sp)
 	.set	macro
 	.set	reorder
 
-	ld	$31,64($sp)
+	ld	$31,144($sp)
+	ld	$19,128($sp)
+	ld	$18,112($sp)
+	ld	$17,96($sp)
+	ld	$16,80($sp)
 	#nop
 	.set	noreorder
 	.set	nomacro
 	j	$31
-	addu	$sp,$sp,80
+	addu	$sp,$sp,160
 	.set	macro
 	.set	reorder
 
@@ -164,35 +232,47 @@ h4__FP1V:
 	.globl	h5__Fi
 	.ent	h5__Fi
 h5__Fi:
-	.frame	$sp,80,$31		# vars= 48, regs= 4/0, args= 0, extra= 0
-	.mask	0x80010000,-16
+	.frame	$sp,96,$31		# vars= 48, regs= 6/0, args= 0, extra= 0
+	.mask	0x80030000,-16
 	.fmask	0x00000000,0
-	subu	$sp,$sp,80
+	subu	$sp,$sp,96
 	sd	$16,48($sp)
-	addu	$5,$sp,32
-	addu	$16,$sp,16
-	sd	$31,64($sp)
+	move	$16,$4
+	sd	$17,64($sp)
+	addu	$17,$sp,16
+	sd	$31,80($sp)
+	.set	noreorder
+	.set	nomacro
+	jal	__1T
+	move	$4,$sp
+	.set	macro
+	.set	reorder
+
+	sw	$16,32($sp)
+	move	$4,$17
+	sw	$16,0($sp)
 	.set	noreorder
 	.set	nomacro
 	jal	conv__FRC1T
-	move	$4,$16
+	addu	$5,$sp,32
 	.set	macro
 	.set	reorder
 
 	.set	noreorder
 	.set	nomacro
 	jal	gt__FG1T
-	move	$4,$16
+	move	$4,$17
 	.set	macro
 	.set	reorder
 
-	ld	$31,64($sp)
+	ld	$31,80($sp)
+	ld	$17,64($sp)
 	ld	$16,48($sp)
 	#nop
 	.set	noreorder
 	.set	nomacro
 	j	$31
-	addu	$sp,$sp,80
+	addu	$sp,$sp,96
 	.set	macro
 	.set	reorder
 

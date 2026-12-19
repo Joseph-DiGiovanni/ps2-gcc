@@ -1,5 +1,16 @@
 2026-12-18  Joseph DiGiovanni  <good.yard7176@jdigi.net>
 
+	Backport from the mainline (Gavin Romig-Koch, 1999-08-13):
+	* tree.c (lang_unsave_expr_now): New.
+	(unsave_expr_now): Call lang_unsave_expr_now.
+	* tree.h (lang_unsave_expr_now): New.
+
+	* tree.c (lang_safe_for_unsave): New.
+	(safe_for_unsave): Call it.
+	* tree.h (lang_safe_for_unsave): Declare.
+
+2026-12-18  Joseph DiGiovanni  <good.yard7176@jdigi.net>
+
 	* jump.c (jump_optimize_1): Do not clear can_reach_end once set.
 
 2026-12-18  Joseph DiGiovanni  <good.yard7176@jdigi.net>

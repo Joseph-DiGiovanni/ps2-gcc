@@ -1,3 +1,16 @@
+2026-12-18  Joseph DiGiovanni  <good.yard7176@jdigi.net>
+
+	Backport from the mainline (Gavin Romig-Koch, 1999-08-13):
+	* cp-tree.h (init_cplus_unsave): New.
+	(cplus_unsave_expr_now): New.
+	* lex.c (init_parse): Call init_cplus_unsave.
+	* tree.c (init_cplus_unsave): New.
+	(cplus_unsave_expr_now): New.
+
+	* tree.c (cplus_safe_for_unsave): New.
+	(init_cplus_unsave): Set lang_safe_for_unsave.
+	* cp-tree.h (cplus_safe_for_unsave): Declare.
+
 2026-12-17  Joseph DiGiovanni  <good.yard7176@jdigi.net>
 
 	* lex.c (finish_parse): Count cpplib's errors.
