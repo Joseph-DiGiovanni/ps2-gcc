@@ -1919,6 +1919,7 @@ enum tree_index
 
   TI_UV4SF_TYPE,
   TI_UV4SI_TYPE,
+  TI_UV2DI_TYPE,
   TI_UV8HI_TYPE,
   TI_UV8QI_TYPE,
   TI_UV4HI_TYPE,
@@ -1929,11 +1930,13 @@ enum tree_index
   TI_V4SF_TYPE,
   TI_V16SF_TYPE,
   TI_V4SI_TYPE,
+  TI_V2DI_TYPE,
   TI_V8HI_TYPE,
   TI_V8QI_TYPE,
   TI_V4HI_TYPE,
   TI_V2SI_TYPE,
   TI_V2SF_TYPE,
+  TI_V2DF_TYPE,
   TI_V16QI_TYPE,
 
   TI_MAIN_IDENTIFIER,
@@ -1997,6 +2000,7 @@ extern tree global_trees[TI_MAX];
 
 #define unsigned_V16QI_type_node	global_trees[TI_UV16QI_TYPE]
 #define unsigned_V4SI_type_node		global_trees[TI_UV4SI_TYPE]
+#define unsigned_V2DI_type_node		global_trees[TI_UV2DI_TYPE]
 #define unsigned_V8QI_type_node		global_trees[TI_UV8QI_TYPE]
 #define unsigned_V8HI_type_node		global_trees[TI_UV8HI_TYPE]
 #define unsigned_V4HI_type_node		global_trees[TI_UV4HI_TYPE]
@@ -2005,11 +2009,13 @@ extern tree global_trees[TI_MAX];
 #define V16QI_type_node			global_trees[TI_V16QI_TYPE]
 #define V4SF_type_node			global_trees[TI_V4SF_TYPE]
 #define V4SI_type_node			global_trees[TI_V4SI_TYPE]
+#define V2DI_type_node			global_trees[TI_V2DI_TYPE]
 #define V8QI_type_node			global_trees[TI_V8QI_TYPE]
 #define V8HI_type_node			global_trees[TI_V8HI_TYPE]
 #define V4HI_type_node			global_trees[TI_V4HI_TYPE]
 #define V2SI_type_node			global_trees[TI_V2SI_TYPE]
 #define V2SF_type_node			global_trees[TI_V2SF_TYPE]
+#define V2DF_type_node			global_trees[TI_V2DF_TYPE]
 #define V16SF_type_node			global_trees[TI_V16SF_TYPE]
 
 /* An enumeration of the standard C integer types.  These must be
