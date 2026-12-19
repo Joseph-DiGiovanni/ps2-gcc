@@ -1,5 +1,9 @@
 2026-12-19  Joseph DiGiovanni  <good.yard7176@jdigi.net>
 
+	* ee/gcse-dump.c, ee/load-motion.c: Update.
+
+2026-12-19  Joseph DiGiovanni  <good.yard7176@jdigi.net>
+
 	* ee/block-move.c, ee/dead-loop-eh.cc, ee/deferred-cleanup.cc,
 	ee/eh-reeval.cc, ee/frame-invariant-move.c, ee/label-block.c,
 	ee/live-range-again.c, ee/live-range-bounds.c,

@@ -448,8 +448,11 @@ extern int flag_argument_noalias;
 extern int flag_strict_aliasing;
 
 /* Nonzero means global cse does its partial redundancy elimination with
-   edge based lazy code motion (-fedge-lcm).  */
+   edge based lazy code motion (-fedge-lcm), and also moves loads
+   (-fedge-lm) and stores (-fedge-sm).  */
 extern int flag_edge_lcm;
+extern int flag_edge_lm;
+extern int flag_edge_sm;
 
 /* Accepted, without an effect on the code; see toplev.c.  */
 extern int flag_peephole2;

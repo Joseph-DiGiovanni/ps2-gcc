@@ -1,5 +1,23 @@
 2026-12-19  Joseph DiGiovanni  <good.yard7176@jdigi.net>
 
+	* gcse.c (struct ls_expr, pre_ldst_mems): New.
+	(ldst_entry, free_ldst_mems, print_ldst_list, find_rtx_in_ldst)
+	(simple_mem, invalidate_any_buried_refs, compute_ld_motion_mems)
+	(trim_ld_motion_mems, update_ld_motion_stores): New.
+	(mems_conflict_for_gcse_p): A store to the load itself does not
+	conflict when the load is in the load motion list.
+	(pre_delete): Update the stores of a load motion expression.
+	(one_pre_gcse_pass): Compute, trim and free the load motion list
+	with -fedge-lm.
+	(store_motion): New.
+	(gcse_main): Call it with -fedge-sm.
+	* flags.h (flag_edge_lm, flag_edge_sm): Declare.
+	* toplev.c (flag_edge_lm, flag_edge_sm): New.
+	(f_options): Add edge-lm and edge-sm.
+	* invoke.texi: Document -fedge-lm and -fedge-sm.
+
+2026-12-19  Joseph DiGiovanni  <good.yard7176@jdigi.net>
+
 	Backport from the mainline (Bernd Schmidt, 1999-04-17):
 	* gcse.c (compute_local_properties): If setp is nonzero, clear
 	TRANSP instead of setting it to all ones.

@@ -14,22 +14,22 @@ f:
 	.set	noreorder
 	.set	nomacro
 	blez	$4,$L11
-	move	$5,$0
+	move	$7,$0
 	.set	macro
 	.set	reorder
 
-	slt	$6,$4,5
-	lw	$2,a
+	lw	$6,a
+	slt	$8,$4,5
+	lw	$5,b
+	addu	$6,$6,1
 	.p2align 3
 $L10:
-	lw	$3,b
-	addu	$2,$2,1
-	addu	$3,$3,2
-	sw	$2,a
+	addu	$5,$5,2
+	sw	$6,a
 	.set	noreorder
 	.set	nomacro
-	bne	$6,$0,$L5
-	sw	$3,b
+	bne	$8,$0,$L5
+	sw	$5,b
 	.set	macro
 	.set	reorder
 
@@ -39,12 +39,12 @@ $L10:
 	addu	$2,$2,$3
 	sw	$2,c
 $L5:
-	addu	$5,$5,1
-	slt	$2,$5,$4
+	addu	$7,$7,1
+	slt	$2,$7,$4
 	.set	noreorder
 	.set	nomacro
 	bne	$2,$0,$L10
-	lw	$2,a
+	addu	$6,$6,1
 	.set	macro
 	.set	reorder
 
@@ -67,8 +67,8 @@ f2:
 	.set	macro
 	.set	reorder
 
-	sw	$4,a
 	move	$3,$4
+	sw	$3,a
 $L13:
 	.set	noreorder
 	.set	nomacro
