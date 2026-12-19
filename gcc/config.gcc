@@ -250,6 +250,9 @@ m680[012]0-*-*)
 m68k-*-*)
 	extra_headers=math-68881.h
 	;;
+mips64r5900*-*-*)
+	cpu_type=mips5900
+	;;
 mips*-*-*)
 	cpu_type=mips
 	;;
@@ -2529,6 +2532,11 @@ mipsel-*-elf*)
 mips-*-elf*)
 	tm_file="mips/elf.h"
 	tmake_file=mips/t-elf
+	;;
+mips64r5900el-*-elf*)
+	tmake_file=mips5900/t-mips5900
+	gas=yes
+	gnu_ld=yes
 	;;
 mips64el-*-elf*)
 	tm_file="mips/elfl64.h"

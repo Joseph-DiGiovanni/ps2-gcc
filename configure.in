@@ -954,6 +954,20 @@ case "${target}" in
   mips*-*-linux*)
     noconfigdirs="$noconfigdirs target-libffi"
     ;;
+  mips64r5900*-*-*)
+    # The compilers alone: no target libraries or programs, no
+    # documentation tools.
+    noconfigdirs="$noconfigdirs gprof texinfo etc "`echo ${target_libs} ${target_tools}`
+    # C and C++, unless --enable-languages says otherwise.
+    if test x"${enable_languages+set}" != xset; then
+      enable_languages=c,c++
+      withoptions="${withoptions} --enable-languages=c,c++"
+    fi
+    # Shift-JIS, EUC and JIS text, unless --disable-c-mbchar.
+    if test x"${enable_c_mbchar+set}" != xset; then
+      withoptions="${withoptions} --enable-c-mbchar"
+    fi
+    ;;
   mips*-*-*)
     noconfigdirs="$noconfigdirs gprof ${libgcj}"
     ;;

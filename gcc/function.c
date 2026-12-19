@@ -6603,7 +6603,7 @@ expand_function_start (subr, parms_have_cleanups)
     }
 
 #ifdef PROFILE_HOOK
-  if (current_function_profile)
+  if (profile_flag)
     PROFILE_HOOK (profile_label_no);
 #endif
 

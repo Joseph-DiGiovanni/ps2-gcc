@@ -1,3 +1,11 @@
+2026-12-19  Joseph DiGiovanni  <good.yard7176@jdigi.net>
+
+	* config.sub (ee): New alias for mips64r5900el-scei-elf.
+	(mips64r5900, mips64r5900el): Accept.
+	* configure.in (mips64r5900*-*-*): Configure no target libraries or
+	programs, and no gprof, texinfo or etc.  Default to C and C++, and
+	to --enable-c-mbchar.
+
 2002-03-15  Alexandre Oliva  <aoliva@redhat.com>
 
 	* ltmain.sh (taglist): Initialized.  Don't let `CC' tag out of it.

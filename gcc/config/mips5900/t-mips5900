@@ -1,0 +1,13 @@
+# Only the compilers are built and installed.  The run-time library comes
+# with the ee libraries.
+LIBGCC =
+INSTALL_LIBGCC =
+
+# There are no system headers to fix.
+STMP_FIXINC =
+STMP_FIXPROTO =
+
+# The ee libraries come in two flavours only: the default (single
+# float, little endian, MIPS III) and soft float.
+MULTILIB_OPTIONS = msoft-float
+MULTILIB_DIRNAMES = soft-float

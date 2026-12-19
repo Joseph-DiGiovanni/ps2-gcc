@@ -1,5 +1,21 @@
 2026-12-19  Joseph DiGiovanni  <good.yard7176@jdigi.net>
 
+	* config.gcc (mips64r5900*-*-*, mips64r5900el-*-elf*): New.
+	* config/mips5900/mips5900.c, config/mips5900/mips5900.h,
+	config/mips5900/mips5900.md, config/mips5900/mips5900-protos.h,
+	config/mips5900/t-mips5900: New files.
+	* rtl.def (DEFINE_CPU_UNIT, DEFINE_QUERY_CPU_UNIT, EXCLUSION_SET)
+	(PRESENCE_SET, FINAL_PRESENCE_SET, ABSENCE_SET, FINAL_ABSENCE_SET)
+	(DEFINE_BYPASS, DEFINE_AUTOMATON, AUTOMATA_OPTION)
+	(DEFINE_RESERVATION, DEFINE_INSN_RESERVATION): New codes.
+	* gcc.c (cpp_unique_options): Do not delete the file of -MD after an
+	error.
+	(cc1_options): Pass -attr-info* and -offset-info*.
+	* function.c (expand_function_start): Use PROFILE_HOOK for all
+	functions.
+
+2026-12-19  Joseph DiGiovanni  <good.yard7176@jdigi.net>
+
 	* function.c (expand_function_end): Call __bb_exit_func in main with
 	-fprofile-arcs.
 
