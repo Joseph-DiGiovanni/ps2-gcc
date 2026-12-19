@@ -7,15 +7,13 @@ __gnu_compiled_c:
 	.file	2 "live-range-again.c"
 	.ent	f1
 f1:
-	.frame	$sp,16,$31		# vars= 16, regs= 0/0, args= 0, extra= 0
+	.frame	$sp,0,$31		# vars= 0, regs= 0/0, args= 0, extra= 0
 	.mask	0x00000000,0
 	.fmask	0x00000000,0
 	sll	$4,$4,24
-	subu	$sp,$sp,16
-	sra	$4,$4,24
 	slt	$2,$2,3
-	or	$5,$5,$4
-	move	$6,$4
+	sra	$6,$4,24
+	or	$5,$5,$6
 	sll	$5,$5,16
 	.set	noreorder
 	.set	nomacro
@@ -26,10 +24,10 @@ f1:
 
 	mtc1	$6,$f1
 	cvt.s.w	$f1,$f1
-	lui	$6,%hi(gp) # high
+	lui	$5,%hi(gp) # high
 	.p2align 3
 $L6:
-	lw	$4,%lo(gp)($6)
+	lw	$4,%lo(gp)($5)
 	li	$2,-4			# 0xfffffffffffffffc
 	l.s	$f0,0($4)
 	lw	$3,4($4)
@@ -50,10 +48,10 @@ $L6:
 
 	.p2align 3
 $L22:
-	bne	$5,$0,$L13
+	bne	$5,$0,$L24
 	.set	noreorder
 	.set	nomacro
-	beq	$6,$0,$L13
+	beq	$6,$0,$L24
 	move	$5,$0
 	.set	macro
 	.set	reorder
@@ -75,12 +73,6 @@ $L18:
 	.set	macro
 	.set	reorder
 
-$L13:
-	.set	noreorder
-	.set	nomacro
+$L24:
 	j	$31
-	addu	$sp,$sp,16
-	.set	macro
-	.set	reorder
-
 	.end	f1

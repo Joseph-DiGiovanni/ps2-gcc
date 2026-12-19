@@ -52,11 +52,11 @@ f3:
 	subu	$sp,$sp,80
 	sd	$19,48($sp)
 	sd	$18,32($sp)
-	move	$19,$4
+	move	$19,$0
 	sd	$17,16($sp)
-	move	$18,$5
+	move	$18,$4
 	sd	$16,0($sp)
-	move	$17,$0
+	move	$17,$5
 	sd	$31,64($sp)
 	move	$16,$0
 	.p2align 3
@@ -64,7 +64,7 @@ $L8:
 	.set	noreorder
 	.set	nomacro
 	jal	e1
-	or	$4,$16,$17
+	move	$4,$16
 	.set	macro
 	.set	reorder
 
@@ -73,14 +73,14 @@ $L8:
 	bne	$2,$0,$L8
 	.set	noreorder
 	.set	nomacro
-	beq	$18,$0,$L10
+	beq	$17,$0,$L10
 	li	$2,160			# 0xa0
 	.set	macro
 	.set	reorder
 
-	mult	$3,$17,$17
-	mult	$4,$18,$2
-	addu	$2,$4,$19
+	mult	$3,$19,$19
+	mult	$4,$17,$2
+	addu	$2,$4,$18
 	sw	$3,12($2)
 $L10:
 	ld	$31,64($sp)

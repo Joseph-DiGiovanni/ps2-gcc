@@ -328,20 +328,18 @@ $L21:
 	.globl	r3
 	.ent	r3
 r3:
-	.frame	$sp,112,$31		# vars= 0, regs= 14/0, args= 0, extra= 0
-	.mask	0x803f0000,-16
+	.frame	$sp,96,$31		# vars= 0, regs= 12/0, args= 0, extra= 0
+	.mask	0x801f0000,-16
 	.fmask	0x00000000,0
-	subu	$sp,$sp,112
-	sd	$21,80($sp)
+	subu	$sp,$sp,96
 	sd	$20,64($sp)
-	li	$21,1			# 0x1
 	sd	$19,48($sp)
-	lui	$20,%hi(h) # high
+	li	$20,1			# 0x1
 	sd	$18,32($sp)
 	li	$19,4			# 0x4
 	sd	$17,16($sp)
 	move	$18,$4
-	sd	$31,96($sp)
+	sd	$31,80($sp)
 	li	$17,3			# 0x3
 	sd	$16,0($sp)
 	.p2align 3
@@ -355,7 +353,7 @@ $L24:
 
 	.set	noreorder
 	.set	nomacro
-	bne	$2,$21,$L27
+	bne	$2,$20,$L27
 	li	$4,1			# 0x1
 	.set	macro
 	.set	reorder
@@ -363,7 +361,7 @@ $L24:
 	.set	noreorder
 	.set	nomacro
 	jal	foo
-	move	$16,$20
+	lui	$16,%hi(h) # high
 	.set	macro
 	.set	reorder
 
@@ -502,11 +500,12 @@ $L43:
 	.globl	r7
 	.ent	r7
 r7:
-	.frame	$sp,48,$31		# vars= 0, regs= 6/0, args= 0, extra= 0
-	.mask	0x80030000,-16
+	.frame	$sp,64,$31		# vars= 0, regs= 8/0, args= 0, extra= 0
+	.mask	0x80070000,-16
 	.fmask	0x00000000,0
-	subu	$sp,$sp,48
-	sd	$31,32($sp)
+	subu	$sp,$sp,64
+	sd	$31,48($sp)
+	sd	$18,32($sp)
 	sd	$17,16($sp)
 	.set	noreorder
 	.set	nomacro
@@ -526,11 +525,12 @@ r7:
 	.set	noreorder
 	.set	nomacro
 	jal	foo
-	li	$16,3			# 0x3
+	lui	$17,%hi(h) # high
 	.set	macro
 	.set	reorder
 
-	lui	$17,%hi(h) # high
+	li	$16,3			# 0x3
+	move	$18,$17
 	sw	$16,%lo(h)($17)
 	.set	noreorder
 	.set	nomacro
@@ -547,10 +547,11 @@ r7:
 	.set	macro
 	.set	reorder
 
+	li	$2,4			# 0x4
 	.set	noreorder
 	.set	nomacro
-	b	$L54
-	li	$2,4			# 0x4
+	b	$L49
+	sw	$2,%lo(h)($17)
 	.set	macro
 	.set	reorder
 
@@ -562,8 +563,8 @@ $L47:
 	jal	abort
 	.p2align 3
 $L51:
-$L54:
-	sw	$2,%lo(h)($17)
+	sw	$2,%lo(h)($18)
+$L49:
 	.set	noreorder
 	.set	nomacro
 	jal	r
@@ -578,15 +579,16 @@ $L54:
 	.set	macro
 	.set	reorder
 
-	ld	$31,32($sp)
+	ld	$31,48($sp)
 	li	$4,6			# 0x6
+	ld	$18,32($sp)
 	ld	$17,16($sp)
 	ld	$16,0($sp)
 	#nop
 	.set	noreorder
 	.set	nomacro
 	j	foo
-	addu	$sp,$sp,48
+	addu	$sp,$sp,64
 	.set	macro
 	.set	reorder
 

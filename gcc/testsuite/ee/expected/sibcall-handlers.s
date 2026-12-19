@@ -868,8 +868,6 @@ $LCFI30:
 	addiu	$4,$2,%lo(_vt$1B$1V) # low
 	move	$7,$5
 	lw	$6,0($8)
-	#nop
-	move	$9,$6
 	.set	noreorder
 	.set	nomacro
 	bne	$7,$0,$L15
@@ -897,7 +895,7 @@ $L15:
 	.set	reorder
 
 	addiu	$2,$2,%lo(_vt$1V) # low
-	sw	$2,0($9)
+	sw	$2,0($6)
 $L16:
 	andi	$2,$7,0x1
 	.set	noreorder
@@ -993,8 +991,6 @@ $LCFI35:
 	addiu	$4,$2,%lo(_vt$1A$1V) # low
 	move	$7,$5
 	lw	$6,0($8)
-	#nop
-	move	$9,$6
 	.set	noreorder
 	.set	nomacro
 	bne	$7,$0,$L9
@@ -1022,7 +1018,7 @@ $L9:
 	.set	reorder
 
 	addiu	$2,$2,%lo(_vt$1V) # low
-	sw	$2,0($9)
+	sw	$2,0($6)
 $L10:
 	andi	$2,$7,0x1
 	.set	noreorder

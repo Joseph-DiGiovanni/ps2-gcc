@@ -1,5 +1,13 @@
 2026-12-19  Joseph DiGiovanni  <good.yard7176@jdigi.net>
 
+	Backport from the mainline (Bernd Schmidt, 1999-04-17):
+	* gcse.c (compute_local_properties): If setp is nonzero, clear
+	TRANSP instead of setting it to all ones.
+
+	* gcse.c (cprop_insn): Do not look at an unconditional jump.
+
+2026-12-19  Joseph DiGiovanni  <good.yard7176@jdigi.net>
+
 	Backport from the mainline (Andrew MacLeod, 1999-10-17):
 	* basic-block.h (struct edge_list, EDGE_INDEX_NO_EDGE)
 	(EDGE_INDEX, INDEX_EDGE_PRED_BB, INDEX_EDGE_SUCC_BB, INDEX_EDGE)

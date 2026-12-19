@@ -1,5 +1,15 @@
 2026-12-19  Joseph DiGiovanni  <good.yard7176@jdigi.net>
 
+	* ee/block-move.c, ee/dead-loop-eh.cc, ee/deferred-cleanup.cc,
+	ee/eh-reeval.cc, ee/frame-invariant-move.c, ee/label-block.c,
+	ee/live-range-again.c, ee/live-range-bounds.c,
+	ee/madd-frame-address.c, ee/new-template.cc, ee/pre-libcall-const.c,
+	ee/product-combine.c, ee/sibcall-clean.cc, ee/sibcall-handlers.cc,
+	ee/unroll-constants.c: Update.
+	* ee/cprop-jump-2.c: New test.
+
+2026-12-19  Joseph DiGiovanni  <good.yard7176@jdigi.net>
+
 	* ee/block-lcm-edges.c, ee/gcse-dump.c: New tests.
 	* ee/expected: Update.
 

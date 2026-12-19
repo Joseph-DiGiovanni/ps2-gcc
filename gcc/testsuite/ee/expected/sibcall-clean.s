@@ -220,15 +220,14 @@ $LCFI10:
 	sd	$17,32($sp)
 $LCFI11:
 	li	$4,4			# 0x4
-	sd	$16,16($sp)
+	sd	$18,48($sp)
 $LCFI12:
 	addiu	$17,$2,%lo(_vt$1G) # low
-	sd	$18,48($sp)
-$LCFI13:
-	lui	$16,%hi(_vt$1E) # high
 	sd	$31,64($sp)
+$LCFI13:
+	lui	$18,%hi(_vt$1E) # high
+	sd	$16,16($sp)
 $LCFI14:
-	move	$18,$16
 	.set	noreorder
 	.set	nomacro
 	jal	__eh_alloc
@@ -270,7 +269,7 @@ $L104:
 	jal	__throw
 	.p2align 2
 $L89:
-	addiu	$2,$16,%lo(_vt$1E) # low
+	addiu	$2,$18,%lo(_vt$1E) # low
 	.set	noreorder
 	.set	nomacro
 	b	$L90
@@ -708,17 +707,17 @@ $LSFDE5:
 	.byte	0x6
 	.byte	0x4
 	.4byte	$LCFI12-$LCFI11
-	.byte	0x90
-	.byte	0x8
-	.byte	0x4
-	.4byte	$LCFI13-$LCFI12
 	.byte	0x92
 	.byte	0x4
 	.byte	0x4
-	.4byte	$LCFI14-$LCFI13
+	.4byte	$LCFI13-$LCFI12
 	.byte	0x5
 	.byte	0x40
 	.byte	0x2
+	.byte	0x4
+	.4byte	$LCFI14-$LCFI13
+	.byte	0x90
+	.byte	0x8
 	.align	2
 $LEFDE5:
 	.4byte	$LEFDE7-$LSFDE7

@@ -21,8 +21,8 @@ $L18:
 	.p2align 3
 $L14:
 	addu	$6,$3,3
+	andi	$2,$5,0x10
 	move	$3,$5
-	andi	$2,$3,0x10
 	.set	noreorder
 	nop
 	.set	reorder
@@ -40,7 +40,7 @@ $L14:
 	.set	reorder
 
 	lh	$2,8($4)
-	xor	$6,$6,$3
+	xor	$6,$6,$5
 	.set	noreorder
 	.set	nomacro
 	j	$31

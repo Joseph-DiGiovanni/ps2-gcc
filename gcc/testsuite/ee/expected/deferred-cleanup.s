@@ -234,8 +234,6 @@ $LCFI7:
 	addiu	$4,$2,%lo(_vt$1A$1V) # low
 	move	$7,$5
 	lw	$6,0($8)
-	#nop
-	move	$9,$6
 	.set	noreorder
 	.set	nomacro
 	bne	$7,$0,$L11
@@ -263,7 +261,7 @@ $L11:
 	.set	reorder
 
 	addiu	$2,$2,%lo(_vt$1V) # low
-	sw	$2,0($9)
+	sw	$2,0($6)
 $L12:
 	andi	$2,$7,0x1
 	.set	noreorder

@@ -8,19 +8,16 @@ $LFB1:
 	.file	2 "dead-loop-eh.cc"
 	.ent	f__FUl
 f__FUl:
-	.frame	$sp,32,$31		# vars= 0, regs= 4/0, args= 0, extra= 0
-	.mask	0x80010000,-16
+	.frame	$sp,16,$31		# vars= 0, regs= 2/0, args= 0, extra= 0
+	.mask	0x80000000,-16
 	.fmask	0x00000000,0
-	subu	$sp,$sp,32
+	subu	$sp,$sp,16
 $LCFI0:
-	sd	$16,0($sp)
-$LCFI1:
-	sd	$31,16($sp)
-$LCFI2:
 	.set	noreorder
 	.set	nomacro
 	bltz	$4,$L4
-	li	$16,-1			# 0xffffffffffffffff
+	sd	$31,0($sp)
+$LCFI1:
 	.set	macro
 	.set	reorder
 
@@ -28,7 +25,7 @@ $LCFI2:
 	.set	noreorder
 	.set	nomacro
 	b	$L15
-	slt	$2,$16,2
+	li	$2,-1			# 0xffffffffffffffff
 	.set	macro
 	.set	reorder
 
@@ -44,57 +41,16 @@ $L4:
 	.set	reorder
 
 	add.s	$f0,$f0,$f0
-	slt	$2,$16,2
+	li	$2,-1			# 0xffffffffffffffff
 $L15:
 	cvt.w.s $f1,$f0
 	mfc1	$4,$f1
-	.set	noreorder
-	.set	nomacro
-	beq	$2,$0,$L17
-	lui	$3,%hi(gp) # high
-	.set	macro
-	.set	reorder
-
-	.set	noreorder
-	.set	nomacro
-	bltz	$16,$L17
-	slt	$2,$16,4
-	.set	macro
-	.set	reorder
-
-	lui	$3,%hi(gp) # high
-$L8:
-	.set	noreorder
-	nop
-	.set	reorder
-	.set	noreorder
-	nop
-	.set	reorder
-	.set	noreorder
-	nop
-	.set	reorder
-	.set	noreorder
-	nop
-	.set	reorder
-	.set	noreorder
-	nop
-	.set	reorder
-	beq	$2,$0,$L8
-	.set	noreorder
-	.set	nomacro
-	b	$L16
-	lw	$2,%lo(gp)($3)
-	.set	macro
-	.set	reorder
-
-	.p2align 2
-$L17:
-	#nop
-	lw	$2,%lo(gp)($3)
-$L16:
-	ld	$31,16($sp)
+	slt	$2,$2,2
+	lui	$2,%hi(gp) # high
+	lw	$2,%lo(gp)($2)
+	ld	$31,0($sp)
 	lw	$3,4($2)
-	ld	$16,0($sp)
+	#nop
 	lh	$2,0($3)
 	#nop
 	addu	$2,$4,$2
@@ -102,7 +58,7 @@ $L16:
 	.set	noreorder
 	.set	nomacro
 	j	$31
-	addu	$sp,$sp,32
+	addu	$sp,$sp,16
 	.set	macro
 	.set	reorder
 
@@ -138,13 +94,9 @@ $LSFDE1:
 	.byte	0x4
 	.4byte	$LCFI0-$LFB1
 	.byte	0xe
-	.byte	0x20
+	.byte	0x10
 	.byte	0x4
 	.4byte	$LCFI1-$LCFI0
-	.byte	0x90
-	.byte	0x4
-	.byte	0x4
-	.4byte	$LCFI2-$LCFI1
 	.byte	0x5
 	.byte	0x40
 	.byte	0x2

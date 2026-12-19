@@ -8,19 +8,17 @@ $LFB1:
 	.file	2 "new-template.cc"
 	.ent	main
 main:
-	.frame	$sp,64,$31		# vars= 0, regs= 8/0, args= 0, extra= 0
-	.mask	0x80070000,-16
+	.frame	$sp,48,$31		# vars= 0, regs= 6/0, args= 0, extra= 0
+	.mask	0x80030000,-16
 	.fmask	0x00000000,0
-	subu	$sp,$sp,64
+	subu	$sp,$sp,48
 $LCFI0:
-	sd	$18,32($sp)
-$LCFI1:
 	sd	$17,16($sp)
-$LCFI2:
+$LCFI1:
 	sd	$16,0($sp)
+$LCFI2:
+	sd	$31,32($sp)
 $LCFI3:
-	sd	$31,48($sp)
-$LCFI4:
 	jal	__main
 	.set	noreorder
 	.set	nomacro
@@ -29,12 +27,11 @@ $LCFI4:
 	.set	macro
 	.set	reorder
 
-	move	$16,$2
+	move	$17,$2
 $LEHB38:
-	move	$18,$16
-	lw	$17,0($16)
+	lw	$16,0($17)
 	#nop
-	sll	$4,$17,2
+	sll	$4,$16,2
 	.set	noreorder
 	.set	nomacro
 	jal	__builtin_vec_new
@@ -42,12 +39,12 @@ $LEHB38:
 	.set	macro
 	.set	reorder
 
-	addu	$5,$17,-1
+	addu	$5,$16,-1
 	addu	$4,$2,8
 	.set	noreorder
 	.set	nomacro
-	beq	$17,$0,$L40
-	sw	$17,0($2)
+	beq	$16,$0,$L45
+	sw	$16,0($2)
 	.set	macro
 	.set	reorder
 
@@ -66,12 +63,11 @@ $L53:
 	.set	macro
 	.set	reorder
 
-$L40:
 $LEHE38:
 	.set	noreorder
 	.set	nomacro
-	b	$L45
-	move	$2,$18
+	b	$L52
+	lw	$2,0($17)
 	.set	macro
 	.set	reorder
 
@@ -83,7 +79,7 @@ $L45:
 	.set	noreorder
 	.set	nomacro
 	b	$L52
-	lw	$2,0($2)
+	lw	$2,0($17)
 	.set	macro
 	.set	reorder
 
@@ -93,7 +89,7 @@ $L38:
 	.set	noreorder
 	.set	nomacro
 	jal	__builtin_delete
-	move	$4,$16
+	move	$4,$17
 	.set	macro
 	.set	reorder
 
@@ -104,15 +100,14 @@ $L49:
 	jal	terminate__Fv
 	.p2align 2
 $L52:
-	ld	$31,48($sp)
-	ld	$18,32($sp)
+	ld	$31,32($sp)
 	ld	$17,16($sp)
 	ld	$16,0($sp)
 	#nop
 	.set	noreorder
 	.set	nomacro
 	j	$31
-	addu	$sp,$sp,64
+	addu	$sp,$sp,48
 	.set	macro
 	.set	reorder
 
@@ -141,10 +136,10 @@ _$_4Elem:
 	.fmask	0x00000000,0
 	lui	$2,%hi(_vt$4Elem) # high
 	subu	$sp,$sp,16
-$LCFI5:
+$LCFI4:
 	addiu	$2,$2,%lo(_vt$4Elem) # low
 	sd	$31,0($sp)
-$LCFI6:
+$LCFI5:
 	andi	$5,$5,0x1
 	.set	noreorder
 	.set	nomacro
@@ -182,17 +177,17 @@ __tf4Elem:
 	.mask	0x80010000,-16
 	.fmask	0x00000000,0
 	subu	$sp,$sp,32
-$LCFI7:
+$LCFI6:
 	lui	$3,%hi(__ti4Elem) # high
 	sd	$16,0($sp)
-$LCFI8:
+$LCFI7:
 	lw	$2,%lo(__ti4Elem)($3)
 	addiu	$16,$3,%lo(__ti4Elem) # low
 	.set	noreorder
 	.set	nomacro
 	bne	$2,$0,$L55
 	sd	$31,16($sp)
-$LCFI9:
+$LCFI8:
 	.set	macro
 	.set	reorder
 
@@ -266,21 +261,17 @@ $LSFDE1:
 	.byte	0x4
 	.4byte	$LCFI0-$LFB1
 	.byte	0xe
-	.byte	0x40
+	.byte	0x30
 	.byte	0x4
 	.4byte	$LCFI1-$LCFI0
-	.byte	0x92
+	.byte	0x91
 	.byte	0x4
 	.byte	0x4
 	.4byte	$LCFI2-$LCFI1
-	.byte	0x91
+	.byte	0x90
 	.byte	0x6
 	.byte	0x4
 	.4byte	$LCFI3-$LCFI2
-	.byte	0x90
-	.byte	0x8
-	.byte	0x4
-	.4byte	$LCFI4-$LCFI3
 	.byte	0x5
 	.byte	0x40
 	.byte	0x2
@@ -292,11 +283,11 @@ $LSFDE3:
 	.4byte	$LFB2
 	.4byte	$LFE2-$LFB2
 	.byte	0x4
-	.4byte	$LCFI5-$LFB2
+	.4byte	$LCFI4-$LFB2
 	.byte	0xe
 	.byte	0x10
 	.byte	0x4
-	.4byte	$LCFI6-$LCFI5
+	.4byte	$LCFI5-$LCFI4
 	.byte	0x5
 	.byte	0x40
 	.byte	0x2
@@ -308,15 +299,15 @@ $LSFDE5:
 	.4byte	$LFB3
 	.4byte	$LFE3-$LFB3
 	.byte	0x4
-	.4byte	$LCFI7-$LFB3
+	.4byte	$LCFI6-$LFB3
 	.byte	0xe
 	.byte	0x20
 	.byte	0x4
-	.4byte	$LCFI8-$LCFI7
+	.4byte	$LCFI7-$LCFI6
 	.byte	0x90
 	.byte	0x4
 	.byte	0x4
-	.4byte	$LCFI9-$LCFI8
+	.4byte	$LCFI8-$LCFI7
 	.byte	0x5
 	.byte	0x40
 	.byte	0x2

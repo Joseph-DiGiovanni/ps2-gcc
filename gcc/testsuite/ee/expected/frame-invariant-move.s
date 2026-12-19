@@ -31,6 +31,7 @@ f:
 	sd	$31,208($sp)
 	li	$19,4			# 0x4
 	sw	$4,48($fp)
+	sw	$0,52($fp)
 	.set	noreorder
 	.set	nomacro
 	jal	end
@@ -38,7 +39,6 @@ f:
 	.set	macro
 	.set	reorder
 
-	sw	$0,52($fp)
 	.set	noreorder
 	.set	nomacro
 	b	$L3
@@ -154,7 +154,7 @@ $L3:
 	.set	noreorder
 	.set	nomacro
 	bne	$2,$0,$L5
-	move	$4,$17
+	addu	$4,$fp,16
 	.set	macro
 	.set	reorder
 
