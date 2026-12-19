@@ -1,5 +1,17 @@
 2026-12-18  Joseph DiGiovanni  <good.yard7176@jdigi.net>
 
+	* version.c (version_string): 2.95.3 SN BUILD 1.14 for Playstation2.
+	* cccp.c (cpp_version_string): New variable, the preprocessor's own
+	version.
+	(main, special_symbol, initialize_builtins): Use it instead of
+	version_string.
+	* testsuite/ee/cpp/builtins-c.out, testsuite/ee/cpp/builtins-trad.out,
+	testsuite/ee/cpp/builtins.out, testsuite/ee/cpp/verbose-cxx.log,
+	testsuite/ee/cpp/verbose-nostdinc.log, testsuite/ee/cpp/verbose.log:
+	Update.
+
+2026-12-18  Joseph DiGiovanni  <good.yard7176@jdigi.net>
+
 	* cccp.c (main): On _WIN32 and with WIN32_COMPAT, take the program
 	name after the last `/' of argv[0], or if there is none the last
 	`\'.

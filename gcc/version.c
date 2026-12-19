@@ -1,1 +1,1 @@
-char *version_string = "2.95.3 SN BUILD v1.07 for Playstation2";
+char *version_string = "2.95.3 SN BUILD 1.14 for Playstation2";
