@@ -309,6 +309,10 @@ extern int flag_default_single_float;
 
 extern int flag_rel_stabs;
 
+/* -fopt-stabs.  */
+
+extern int flag_opt_stabs;
+
 /* -fcompiler-id.  */
 
 extern int flag_compiler_id;

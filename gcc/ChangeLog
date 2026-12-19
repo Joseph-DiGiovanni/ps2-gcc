@@ -1,5 +1,35 @@
 2026-12-18  Joseph DiGiovanni  <good.yard7176@jdigi.net>
 
+	* toplev.c (flag_opt_stabs): New variable.
+	(f_options): Add -fopt-stabs.
+	* flags.h (flag_opt_stabs): Declare.
+	* dbxout.c (struct typeinfo): New fields opt_stab, opt_named and
+	opt_used.
+	(struct opt_stab, struct opt_link): New.
+	(opt_stabs, n_opt_stabs, opt_stabs_alloc, opt_links, n_opt_links)
+	(opt_links_alloc, current_opt_stab): New variables.
+	(CONTIN): Continue no stab with -fopt-stabs.
+	(dbxout_new_type_number): New function, from dbxout_type.
+	(opt_stab_begin, opt_stab_add, opt_stab_dep, opt_stab_xref)
+	(opt_stab_type, opt_stab_need, opt_stab_need_type, opt_stab_turn)
+	(opt_stabs_finish): New functions.
+	(dbxout_finish): Call opt_stabs_finish.
+	(dbxout_type): Use dbxout_new_type_number.  Call opt_stab_type and
+	opt_stab_xref.
+	(dbxout_symbol): Call opt_stab_begin to start the stab of a type
+	name.
+	(dbxout_symbol_name): Start the stab with a blank.
+	(dbxout_finish_symbol): Reset current_opt_stab.
+	* testsuite/ee/cc1/opt-stabs-error.c, testsuite/ee/cc1/opt-stabs.c,
+	testsuite/ee/cc1plus/opt-stabs.c: New tests.
+	* testsuite/ee/cc1/stabs.c, testsuite/ee/cc1plus/stabs.c: Adjust.
+	* testsuite/ee/cc1/prologue-line-note.out, testsuite/ee/cc1/stabs.out,
+	testsuite/ee/cc1/vu-stabs.out,
+	testsuite/ee/cc1plus/array-typedef-stabs.out,
+	testsuite/ee/cc1plus/stabs.out: Update.
+
+2026-12-18  Joseph DiGiovanni  <good.yard7176@jdigi.net>
+
 	* toplev.c (flag_rel_stabs): New variable.
 	(f_options): Add -frel-stabs.
 	* flags.h (flag_rel_stabs): Declare.

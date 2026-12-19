@@ -1,6 +1,6 @@
 /* ARGS: -quiet -O0 -g */
-/* -g output: `#@stabs' after .file; the stabs of
-   types, tags, variables, locals, functions and parameters;
+/* -g output: `#@stabs' after .file; a space before the .stabs
+   of types, tags, variables and locals (not functions or parameters);
    a line note for the function's line before its label; a line note
    for the end of a while loop's body before the jump back.  */
 int gv = 1;

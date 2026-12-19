@@ -604,6 +604,11 @@ int flag_default_single_float;
 
 int flag_rel_stabs;
 
+/* Nonzero means the stabs of the types no other stab needs are
+   commented out (-fopt-stabs).  */
+
+int flag_opt_stabs;
+
 /* -fcompiler-id is accepted, but changes nothing in the output.  */
 
 int flag_compiler_id;
@@ -958,6 +963,8 @@ lang_independent_options f_options[] =
    "128 bit maths will be allowed.  This will not work when the upper 64 bits are used" },
   {"byte-bool", &flag_byte_bool, 1,
    "byte sized bool type" },
+  {"opt-stabs", &flag_opt_stabs, 1,
+   "optimise stabs debug info" },
   {"rel-stabs", &flag_rel_stabs, 1,
    "release mode (i.e. no source) stabs debug info" },
   {"branch-count-reg",&flag_branch_on_count_reg, 1,
