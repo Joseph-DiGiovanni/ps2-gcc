@@ -3932,6 +3932,12 @@ expand_decl (decl)
 
       mark_user_reg (DECL_RTL (decl));
 
+      /* An integer wider than a word may be set one word at a time.  Say
+	 that all of it is dead before.  */
+      if (GET_MODE_CLASS (reg_mode) == MODE_INT
+	  && GET_MODE_SIZE (reg_mode) > UNITS_PER_WORD)
+	emit_insn (gen_rtx_CLOBBER (VOIDmode, DECL_RTL (decl)));
+
       if (POINTER_TYPE_P (type))
 	mark_reg_pointer (DECL_RTL (decl),
 			  TYPE_ALIGN (TREE_TYPE (TREE_TYPE (decl))));
