@@ -73,7 +73,8 @@ static cpp_hashnode *parse_identifier PARAMS ((cpp_reader *));
 static cpp_hashnode *parse_identifier_slow PARAMS ((cpp_reader *,
 						    const U_CHAR *));
 static void parse_number PARAMS ((cpp_reader *, cpp_string *, cppchar_t, int));
-static int unescaped_terminator_p PARAMS ((cpp_reader *, const U_CHAR *));
+static int unescaped_terminator_p PARAMS ((cpp_reader *, const U_CHAR *,
+					   const U_CHAR *));
 static void parse_string PARAMS ((cpp_reader *, cpp_token *, cppchar_t));
 static void unterminated PARAMS ((cpp_reader *, int));
 static bool trigraph_p PARAMS ((cpp_reader *));
@@ -613,19 +614,19 @@ unterminated (pfile, term)
     }
 }
 
-/* Subroutine of parse_string.  */
+/* Subroutine of parse_string.  Return nonzero if a terminator after the
+   characters up to DEST ends the string.  Backslashes before START do not
+   count: they are part of a multibyte character.  */
 static int
-unescaped_terminator_p (pfile, dest)
+unescaped_terminator_p (pfile, start, dest)
      cpp_reader *pfile;
-     const unsigned char *dest;
+     const unsigned char *start, *dest;
 {
-  const unsigned char *start, *temp;
+  const unsigned char *temp;
 
   /* In #include-style directives, terminators are not escapeable.  */
   if (pfile->state.angled_headers)
     return 1;
-
-  start = BUFF_FRONT (pfile->u_buff);
 
   /* An odd number of consecutive backslashes represents an escaped
      terminator.  */
@@ -653,6 +654,9 @@ parse_string (pfile, token, terminator)
   unsigned char *dest, *limit;
   cppchar_t c;
   bool warned_nulls = false, warned_multi = false;
+  /* The length of the string up to the end of its last multibyte
+     character.  */
+  size_t mb_end = 0;
 #ifdef MULTIBYTE_CHARS
   wchar_t wc;
   int char_len;
@@ -700,7 +704,9 @@ parse_string (pfile, token, terminator)
 
       if (c == terminator)
 	{
-	  if (unescaped_terminator_p (pfile, dest))
+	  if (unescaped_terminator_p (pfile,
+				      BUFF_FRONT (pfile->u_buff) + mb_end,
+				      dest))
 	    break;
 	}
       else if (is_vspace (c))
@@ -758,7 +764,8 @@ parse_string (pfile, token, terminator)
       if (char_len > 1)
 	{
 	  for ( ; char_len > 0; --char_len)
-	    *dest++ = (*buffer->cur - char_len);
+	    *dest++ = *(buffer->cur - char_len);
+	  mb_end = dest - BUFF_FRONT (pfile->u_buff);
 	}
       else
 #endif
