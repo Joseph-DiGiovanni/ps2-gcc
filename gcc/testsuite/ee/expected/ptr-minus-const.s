@@ -19,9 +19,7 @@ $LCFI1:
 $LCFI2:
 	sw	$4,0($fp)
 	lw	$2,0($fp)
-	li	$4,4294901760			# 0xffff0000
-	ori	$4,$4,0xfff0
-	addu	$3,$2,$4
+	addu	$3,$2,-16
 	move	$2,$3
 	b	$L2
 	b	$L3
@@ -51,9 +49,7 @@ $LCFI4:
 $LCFI5:
 	sw	$4,0($fp)
 	lw	$2,0($fp)
-	li	$4,4294901760			# 0xffff0000
-	ori	$4,$4,0xfff0
-	addu	$3,$2,$4
+	addu	$3,$2,-16
 	move	$2,$3
 	b	$L4
 	b	$L5
@@ -82,10 +78,8 @@ $LCFI7:
 	move	$fp,$sp
 $LCFI8:
 	sw	$4,0($fp)
-	lw	$2,0($fp)
-	li	$3,4294901760			# 0xffff0000
-	ori	$3,$3,0xfff0
-	addu	$2,$2,$3
+	lw	$3,0($fp)
+	addu	$2,$3,-16
 	lb	$3,0($2)
 	move	$2,$3
 	b	$L6

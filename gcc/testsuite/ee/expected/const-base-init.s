@@ -42,9 +42,10 @@ _GLOBAL_$I$dp:
 	.frame	$sp,0,$31		# vars= 0, regs= 0/0, args= 0, extra= 0
 	.mask	0x00000000,0
 	.fmask	0x00000000,0
-	lui	$2,%hi(bb+4294967292) # high
+	lui	$2,%hi(bb) # high
 	lui	$3,%hi(dp) # high
-	addiu	$2,$2,%lo(bb+4294967292) # low
+	addiu	$2,$2,%lo(bb) # low
+	addu	$2,$2,-4
 	.set	noreorder
 	.set	nomacro
 	j	$31
