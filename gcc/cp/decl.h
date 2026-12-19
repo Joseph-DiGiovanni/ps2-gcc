@@ -26,7 +26,7 @@ enum decl_context
   CATCHPARM,			/* Declaration of catch parm */
   FIELD,			/* Declaration inside struct or union */
   BITFIELD,			/* Likewise but with specified width */
-  TYPENAME,			/* Typename (inside cast or sizeof)  */
+  TYPENAME_CONTEXT,			/* Typename (inside cast or sizeof)  */
   MEMFUNCDEF			/* Member function definition */
 };
 

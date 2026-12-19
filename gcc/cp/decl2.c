@@ -1713,7 +1713,7 @@ tree
 grokoptypename (declspecs, declarator)
      tree declspecs, declarator;
 {
-  tree t = grokdeclarator (declarator, declspecs, TYPENAME, 0, NULL);
+  tree t = grokdeclarator (declarator, declspecs, TYPENAME_CONTEXT, 0, NULL);
   return mangle_conv_op_name_for_type (t);
 }
 

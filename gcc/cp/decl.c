@@ -7189,7 +7189,7 @@ groktypename (typename)
     return typename;
   split_specs_attrs (TREE_PURPOSE (typename), &specs, &attrs);
   type = grokdeclarator (TREE_VALUE (typename), specs,
-			 TYPENAME, 0, &attrs);
+			 TYPENAME_CONTEXT, 0, &attrs);
   if (attrs)
     cplus_decl_attributes (&type, attrs, 0);
   return type;
@@ -9623,7 +9623,7 @@ check_special_function_return_type (sfk, type, optype)
      PARM for a parameter declaration (either within a function prototype
       or before a function body).  Make a PARM_DECL, or return void_type_node.
      CATCHPARM for a parameter declaration before a catch clause.
-     TYPENAME if for a typename (in a cast or sizeof).
+     TYPENAME_CONTEXT if for a typename (in a cast or sizeof).
       Don't make a DECL node; just return the ..._TYPE node.
      FIELD for a struct or union field; make a FIELD_DECL.
      BITFIELD for a field with specified width.
@@ -9633,7 +9633,7 @@ check_special_function_return_type (sfk, type, optype)
    if there are none; *ATTRLIST may be modified if attributes from inside
    the declarator should be applied to the declaration.
 
-   In the TYPENAME case, DECLARATOR is really an abstract declarator.
+   In the TYPENAME_CONTEXT case, DECLARATOR is really an abstract declarator.
    It may also be so in the PARM case, for a prototype where the
    argument type is specified but not the name.
 
@@ -10453,7 +10453,7 @@ grokdeclarator (declarator, declspecs, decl_context, initialized, attrlist)
     }
 
   /* Static anonymous unions are dealt with here.  */
-  if (staticp && decl_context == TYPENAME
+  if (staticp && decl_context == TYPENAME_CONTEXT
       && TREE_CODE (declspecs) == TREE_LIST
       && ANON_AGGR_TYPE_P (TREE_VALUE (declspecs)))
     decl_context = FIELD;
@@ -11153,7 +11153,7 @@ grokdeclarator (declarator, declspecs, decl_context, initialized, attrlist)
 	  error ("non-member `%s' cannot be declared `mutable'", name);
           RIDBIT_RESET (RID_MUTABLE, specbits);
         }
-      else if (decl_context == TYPENAME || RIDBIT_SETP (RID_TYPEDEF, specbits))
+      else if (decl_context == TYPENAME_CONTEXT || RIDBIT_SETP (RID_TYPEDEF, specbits))
 	{
 	  error ("non-object member `%s' cannot be declared `mutable'", name);
 	  RIDBIT_RESET (RID_MUTABLE, specbits);
@@ -11193,7 +11193,7 @@ grokdeclarator (declarator, declspecs, decl_context, initialized, attrlist)
 
   /* If this is declaring a typedef name, return a TYPE_DECL.  */
 
-  if (RIDBIT_SETP (RID_TYPEDEF, specbits) && decl_context != TYPENAME)
+  if (RIDBIT_SETP (RID_TYPEDEF, specbits) && decl_context != TYPENAME_CONTEXT)
     {
       tree decl;
 
@@ -11314,14 +11314,14 @@ grokdeclarator (declarator, declspecs, decl_context, initialized, attrlist)
   /* If this is a type name (such as, in a cast or sizeof),
      compute the type and return it now.  */
 
-  if (decl_context == TYPENAME)
+  if (decl_context == TYPENAME_CONTEXT)
     {
       /* Note that the grammar rejects storage classes
 	 in typenames, fields or parameters.  */
       if (type_quals != TYPE_UNQUALIFIED)
 	type_quals = TYPE_UNQUALIFIED;
 
-      /* Special case: "friend class foo" looks like a TYPENAME context.  */
+      /* Special case: "friend class foo" looks like a TYPENAME_CONTEXT context.  */
       if (friendp)
 	{
 	  if (type_quals != TYPE_UNQUALIFIED)

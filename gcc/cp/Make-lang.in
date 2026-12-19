@@ -125,7 +125,8 @@ $(srcdir)/cp/parse.c: $(srcdir)/cp/parse.y
 	if $(BISON) $(BISONFLAGS) -d -o p$$$$.c parse.y; then \
 	  grep '^#define[ 	]*YYEMPTY' p$$$$.c >> p$$$$.h ; \
 	  test -f p$$$$.output && mv -f p$$$$.output parse.output ; \
-	  mv -f p$$$$.c parse.c ; mv -f p$$$$.h parse.h ; \
+	  sed '/^#include/s/p'$$$$'\.h/parse.h/' p$$$$.c > parse.c ; \
+	  rm -f p$$$$.c ; mv -f p$$$$.h parse.h ; \
 	else \
 	  rm -f p$$$$.* ; \
 	  false ; \
