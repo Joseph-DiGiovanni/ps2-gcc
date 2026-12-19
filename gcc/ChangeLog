@@ -1,3 +1,7 @@
+2026-12-19  Joseph DiGiovanni  <good.yard7176@jdigi.net>
+
+	* c-parse.y, c-parse.c, tradcif.c: New files, generated.
+
 2010-05-27  Jason Merrill  <jason@redhat.com>
 
 	* system.h: Don't poison malloc.
