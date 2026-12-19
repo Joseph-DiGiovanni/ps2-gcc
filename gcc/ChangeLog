@@ -1,5 +1,9 @@
 2026-12-18  Joseph DiGiovanni  <good.yard7176@jdigi.net>
 
+	* jump.c (jump_optimize_1): Do not clear can_reach_end once set.
+
+2026-12-18  Joseph DiGiovanni  <good.yard7176@jdigi.net>
+
 	* config/mips/mips.c (r5900_short_loop_count)
 	(mips_r5900_pad_short_loops): New.
 	(machine_dependent_reorg): Pad the R5900's short loops.

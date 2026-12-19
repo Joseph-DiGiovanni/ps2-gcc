@@ -217,7 +217,8 @@ jump_optimize_1 (f, cross_jump, noop_moves, after_regscan, minimal)
 
   if (!optimize)
     {
-      can_reach_end = calculate_can_reach_end (last_insn, 1, 0);
+      if (calculate_can_reach_end (last_insn, 1, 0))
+	can_reach_end = 1;
 
       /* Zero the "deleted" flag of all the "deleted" insns.  */
       for (insn = f; insn; insn = NEXT_INSN (insn))
@@ -2141,7 +2142,8 @@ jump_optimize_1 (f, cross_jump, noop_moves, after_regscan, minimal)
      pass's minimal jump pass deletes NOTE_INSN_FUNCTION_END, and the
      later passes must not clear what it found.  The front end clears
      it before compiling each function.  */
-  can_reach_end = calculate_can_reach_end (last_insn, 0, 1);
+  if (calculate_can_reach_end (last_insn, 0, 1))
+    can_reach_end = 1;
 
   /* Show JUMP_CHAIN no longer valid.  */
   jump_chain = 0;
