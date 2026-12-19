@@ -11,9 +11,9 @@ v1:
 	.mask	0x80000000,-16
 	.fmask	0x00000000,0
 	subu	$sp,$sp,16
-	lui	$5,%hi(x) # high
-	sd	$31,0($sp)
 	move	$4,$0
+	sd	$31,0($sp)
+	lui	$5,%hi(x) # high
 	move	$3,$0
 	lw	$2,%lo(x)($5)
 	.p2align 3
@@ -35,10 +35,10 @@ $L9:
 	.set	macro
 	.set	reorder
 
-	addu	$4,$4,-1
+	addu	$4,$4,1
 	.set	noreorder
 	.set	nomacro
-	bgezl	$4,$L16
+	blezl	$4,$L16
 	move	$3,$0
 	.set	macro
 	.set	reorder

@@ -1,5 +1,9 @@
 2026-12-19  Joseph DiGiovanni  <good.yard7176@jdigi.net>
 
+	* ee/loop-reverse.c: Update.
+
+2026-12-19  Joseph DiGiovanni  <good.yard7176@jdigi.net>
+
 	* ee/gcse-dump.c, ee/load-motion.c: Update.
 
 2026-12-19  Joseph DiGiovanni  <good.yard7176@jdigi.net>

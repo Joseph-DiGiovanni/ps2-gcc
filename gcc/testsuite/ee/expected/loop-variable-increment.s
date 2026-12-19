@@ -10,10 +10,11 @@ f1:
 	.frame	$sp,0,$31		# vars= 0, regs= 0/0, args= 0, extra= 0
 	.mask	0x00000000,0
 	.fmask	0x00000000,0
-	li	$2,86			# 0x56
+	move	$3,$0
 	.p2align 3
 $L8:
-	addu	$2,$2,-86
+	addu	$3,$3,$4
+	slt	$2,$3,100
 	.set	noreorder
 	nop
 	.set	reorder
@@ -23,14 +24,11 @@ $L8:
 	.set	noreorder
 	nop
 	.set	reorder
-	.set	noreorder
-	nop
-	.set	reorder
-	bgez	$2,$L8
+	bne	$2,$0,$L8
 	.set	noreorder
 	.set	nomacro
 	b	$L8
-	li	$2,86			# 0x56
+	move	$3,$0
 	.set	macro
 	.set	reorder
 
@@ -42,11 +40,11 @@ f2:
 	.frame	$sp,0,$31		# vars= 0, regs= 0/0, args= 0, extra= 0
 	.mask	0x00000000,0
 	.fmask	0x00000000,0
-	move	$2,$4
-	li	$3,84			# 0x54
+	move	$3,$0
 	.p2align 3
 $L15:
-	addu	$3,$3,-84
+	addu	$3,$3,$4
+	slt	$2,$3,100
 	.set	noreorder
 	nop
 	.set	reorder
@@ -56,9 +54,12 @@ $L15:
 	.set	noreorder
 	nop
 	.set	reorder
+	bne	$2,$0,$L15
 	.set	noreorder
-	nop
-	.set	reorder
-	bgez	$3,$L15
+	.set	nomacro
 	j	$31
+	move	$2,$4
+	.set	macro
+	.set	reorder
+
 	.end	f2

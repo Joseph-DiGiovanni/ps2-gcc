@@ -1,5 +1,26 @@
 2026-12-19  Joseph DiGiovanni  <good.yard7176@jdigi.net>
 
+	Backport from the mainline (Joern Rennecke, 1999-03-26 to
+	1999-08-18):
+	* loop.c (strength_reduce): No loop improvements on constants.
+	Fix up the REG_EQUAL note of the biv->giv conversion.  Insert
+	sets of derived givs at every biv increment.
+	(combine_givs): Fix index into can_combine.
+	(maybe_eliminate_biv): Skip to the end of libcalls that set a
+	giv.
+	(loop_insn_first_p): Handle notes.
+	(recombine_givs): Set ix field after sorting.
+	(record_biv): Print a space after `const ='.
+
+	Backport from the mainline (Zack Weinberg, 1999-08-31):
+	* loop.c (check_dbra_loop): Look at the value of bl->biv->add_val
+	only if it is a CONST_INT.
+
+	Backport from the mainline (Bernd Schmidt, 1999-12-14):
+	* loop.c (check_dbra_loop): Skip bivs with maybe_multiple set.
+
+2026-12-19  Joseph DiGiovanni  <good.yard7176@jdigi.net>
+
 	* gcse.c (struct ls_expr, pre_ldst_mems): New.
 	(ldst_entry, free_ldst_mems, print_ldst_list, find_rtx_in_ldst)
 	(simple_mem, invalidate_any_buried_refs, compute_ld_motion_mems)
