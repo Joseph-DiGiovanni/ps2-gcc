@@ -3716,6 +3716,12 @@ compiled.
 The definition of @code{LIBRARY_VALUE} need not be concerned aggregate
 data types, because none of the library functions returns such types.
 
+@findex KEEP_PSEUDO_WITH_CALL_P
+@item KEEP_PSEUDO_WITH_CALL_P (@var{regno})
+A C expression that is nonzero if an insn that sets the pseudo register
+@var{regno} right after a call is to stay with the call when
+@option{-fprofile-arcs} adds code after it.  The default is zero.
+
 @findex FUNCTION_VALUE_REGNO_P
 @item FUNCTION_VALUE_REGNO_P (@var{regno})
 A C expression that is nonzero if @var{regno} is the number of a hard

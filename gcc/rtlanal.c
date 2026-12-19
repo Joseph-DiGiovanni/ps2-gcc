@@ -3147,6 +3147,12 @@ find_first_parameter_load (call_insn, boundary)
   return before;
 }
 
+/* Nonzero if a set of pseudo register REGNO right after a call should stay
+   with the call.  */
+#ifndef KEEP_PSEUDO_WITH_CALL_P
+#define KEEP_PSEUDO_WITH_CALL_P(REGNO) 0
+#endif
+
 /* Return true if we should avoid inserting code between INSN and preceeding
    call instruction.  */
 
@@ -3159,7 +3165,9 @@ keep_with_call_p (insn)
   if (INSN_P (insn) && (set = single_set (insn)) != NULL)
     {
       if (GET_CODE (SET_DEST (set)) == REG
-	  && fixed_regs[REGNO (SET_DEST (set))]
+	  && (REGNO (SET_DEST (set)) < FIRST_PSEUDO_REGISTER
+	      ? fixed_regs[REGNO (SET_DEST (set))]
+	      : KEEP_PSEUDO_WITH_CALL_P (REGNO (SET_DEST (set))))
 	  && general_operand (SET_SRC (set), VOIDmode))
 	return true;
       if (GET_CODE (SET_SRC (set)) == REG

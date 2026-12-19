@@ -1,5 +1,15 @@
 2026-12-19  Joseph DiGiovanni  <good.yard7176@jdigi.net>
 
+	* profile.c (gen_edge_profiler): Use the insn profiler_edge_inc if
+	the target has it.
+	* rtlanal.c (KEEP_PSEUDO_WITH_CALL_P): Define if the target does not.
+	(keep_with_call_p): Use it for pseudos.
+	* final.c (end_final): Do not require long and pointers to have the
+	same size.
+	* doc/tm.texi (KEEP_PSEUDO_WITH_CALL_P): Document.
+
+2026-12-19  Joseph DiGiovanni  <good.yard7176@jdigi.net>
+
 	* target.h (struct gcc_target): Add sched.delay_insn.
 	* target-def.h (TARGET_SCHED_DELAY_INSN): New.
 	* haifa-sched.c (schedule_block): Use it.

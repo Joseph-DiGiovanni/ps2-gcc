@@ -1091,6 +1091,20 @@ gen_edge_profiler (edgeno)
 
   tmp = force_reg (Pmode, profiler_label);
   tmp = plus_constant (tmp, GCOV_TYPE_SIZE / BITS_PER_UNIT * edgeno);
+
+#ifdef HAVE_profiler_edge_inc
+  if (HAVE_profiler_edge_inc)
+    {
+      rtx addr = gen_reg_rtx (Pmode);
+
+      emit_insn (gen_rtx_SET (Pmode, addr, tmp));
+      emit_insn (gen_profiler_edge_inc (addr));
+      sequence = gen_sequence ();
+      end_sequence ();
+      return sequence;
+    }
+#endif
+
   mem_ref = validize_mem (gen_rtx_MEM (mode, tmp));
 
   tmp = expand_simple_binop (mode, PLUS, mem_ref, const1_rtx,
