@@ -724,6 +724,9 @@ int flag_schedule_insns = 0;
 int flag_live_range = 0;
 int flag_live_range_gdb = 1;
 
+/* This option is accepted, and listed among the options in effect.  */
+
+int flag_gcse_libcall = 1;
 
 /* Nonzero means recompute the basic blocks and the lifetime of the registers
    before the first scheduling pass.  */
@@ -738,6 +741,7 @@ int flag_unaligned_pointers;
    that contains it.  */
 
 int flag_delay_postincrement = 1;
+
 /* Nonzero means bit-fields are accessed in the narrowest mode that holds
    them, which needs no more alignment than they have.  */
 
@@ -1178,6 +1182,8 @@ static const lang_independent_options f_options[] =
    N_("Report on permanent memory allocation at end of run") },
   { "trapv", &flag_trapv, 1,
    N_("Trap for signed overflow in addition / subtraction / multiplication") },
+  {"gcse-libcall", &flag_gcse_libcall, 1,
+   N_("Consider libcall blocks during global subexpression elimination") },
   {"rcsp", &flag_rcsp, 1,
    N_("Run resource-constrained software pipelining") },
   {"optimize-comparisons", &flag_optimize_comparisons, 1,
@@ -1491,6 +1497,11 @@ int warn_missing_noreturn;
 
 int warn_deprecated_decl = 1;
 
+/* The warning about variables that longjmp might clobber is one of those of
+   -W.  */
+
+int warn_longjmp_clobbers;
+
 /* Likewise for -W.  */
 
 static const lang_independent_options W_options[] =
@@ -1529,6 +1540,8 @@ static const lang_independent_options W_options[] =
    N_("Warn when padding is required to align struct members") },
   {"disabled-optimization", &warn_disabled_optimization, 1,
    N_("Warn when an optimization pass is disabled") },
+  {"longjmp-clobbers", &warn_longjmp_clobbers, 1,
+   N_("Warn about variables that setjmp() might invalidate") },
   {"deprecated-declarations", &warn_deprecated_decl, 1,
    N_("Warn about uses of __attribute__((deprecated)) declarations") },
   {"missing-noreturn", &warn_missing_noreturn, 1,
@@ -3710,6 +3723,7 @@ display_help ()
     }
 
   printf (_("  -aux-info <file>        Emit declaration info into <file>\n"));
+  printf (_("  -offset-info <file>     Emit structure member offsets into <file>.s\n"));
   printf (_("  -quiet                  Do not display functions compiled or elapsed time\n"));
   printf (_("  -version                Display the compiler's version\n"));
   printf (_("  -d[letters]             Enable dumps from specific passes of the compiler\n"));

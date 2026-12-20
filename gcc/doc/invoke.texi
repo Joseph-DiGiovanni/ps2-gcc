@@ -225,7 +225,7 @@ in the following sections.
 -Wmain  -Wmissing-braces  -Wmissing-declarations @gol
 -Wmissing-format-attribute  -Wmissing-noreturn @gol
 -Wno-multichar  -Wno-format-extra-args  -Wno-format-y2k @gol
--Wno-import  -Wpacked  -Wpadded @gol
+-Wno-import  -Wpacked  -Wlongjmp-clobbers  -Wpadded @gol
 -Wparentheses  -Wpointer-arith  -Wredundant-decls @gol
 -Wreturn-type  -Wsequence-point  -Wshadow @gol
 -Wsign-compare  -Wswitch  -Wsystem-headers @gol
@@ -280,7 +280,7 @@ in the following sections.
 -frerun-cse-after-loop  -frerun-loop-opt @gol
 -frcsp  -fschedule-insns  -fschedule-insns2 @gol
 -flive-range  -fno-live-range-gdb  -foptimize-comparisons @gol
--funaligned-pointers  -funaligned-struct-hack @gol
+-fgcse-libcall  -funaligned-pointers  -funaligned-struct-hack @gol
 -fsingle-precision-constant  -fssa -fssa-ccp -fssa-dce @gol
 -fstrength-reduce  -fstrict-aliasing  -fthread-jumps  -ftrapv @gol
 -funroll-all-loops  -funroll-loops  @gol
@@ -2611,6 +2611,11 @@ the warning messages, use @option{-Wno-long-long}.  Flags
 @option{-Wlong-long} and @option{-Wno-long-long} are taken into account
 only when @option{-pedantic} flag is used.
 
+@item -Wlongjmp-clobbers
+@opindex Wlongjmp-clobbers
+This option is accepted, but does nothing.  The warning about variables
+that might be changed by @code{longjmp} is one of those of @option{-W}.
+
 @item -Wdisabled-optimization
 @opindex Wdisabled-optimization
 Warn if a requested optimization pass is disabled.  This warning does
@@ -3587,8 +3592,10 @@ Access a bit-field in the narrowest mode that contains it, instead of the
 widest one that the alignment of the structure allows.
 
 @item -fgcse-libcall
+@opindex fgcse-libcall
 This option is accepted and listed among the options in effect, but has no
 effect on the code.
+
 @item -fno-delay-postincrement
 @opindex fno-delay-postincrement
 Store the new value of the operand of a postincrement or postdecrement
