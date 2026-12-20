@@ -143,9 +143,9 @@ static void check_field_decl PARAMS ((tree, tree, int *, int *, int *, int *));
 static void check_field_decls PARAMS ((tree, tree *, int *, int *, int *, 
 				     int *));
 static bool build_base_field PARAMS ((record_layout_info, tree, int *,
-				     splay_tree, tree));
+				     splay_tree, tree, tree *));
 static bool build_base_fields PARAMS ((record_layout_info, int *,
-				      splay_tree, tree));
+				      splay_tree, tree, tree *));
 static void check_methods PARAMS ((tree));
 static void remove_zero_width_bit_fields PARAMS ((tree));
 static void check_bases PARAMS ((tree, int *, int *, int *));
@@ -3812,12 +3812,13 @@ layout_empty_base (binfo, eoc, offsets, t)
    nearly-empty. */
 
 static bool
-build_base_field (rli, binfo, empty_p, offsets, t)
+build_base_field (rli, binfo, empty_p, offsets, t, fields)
      record_layout_info rli;
      tree binfo;
      int *empty_p;
      splay_tree offsets;
      tree t;
+     tree *fields;
 {
   tree basetype = BINFO_TYPE (binfo);
   tree decl;
@@ -3846,6 +3847,8 @@ build_base_field (rli, binfo, empty_p, offsets, t)
 	 have a hard time placing the field without putting two
 	 objects of the same type at the same address.  */
       layout_nonempty_base_or_field (rli, decl, binfo, offsets, t);
+      TREE_CHAIN (decl) = *fields;
+      *fields = decl;
     }
   else
     {
@@ -3871,11 +3874,12 @@ build_base_field (rli, binfo, empty_p, offsets, t)
    non-zero if the type cannot be nearly empty.  */
 
 static bool
-build_base_fields (rli, empty_p, offsets, t)
+build_base_fields (rli, empty_p, offsets, t, fields)
      record_layout_info rli;
      int *empty_p;
      splay_tree offsets;
      tree t;
+     tree *fields;
 {
   /* Chain to hold all the new FIELD_DECLs which stand in for base class
      subobjects.  */
@@ -3887,7 +3891,7 @@ build_base_fields (rli, empty_p, offsets, t)
   /* The primary base class is always allocated first.  */
   if (CLASSTYPE_HAS_PRIMARY_BASE_P (rec))
     build_base_field (rli, CLASSTYPE_PRIMARY_BINFO (rec), 
-		      empty_p, offsets, t);
+		      empty_p, offsets, t, fields);
 
   /* Now allocate the rest of the bases.  */
   for (i = 0; i < n_baseclasses; ++i)
@@ -3908,7 +3912,8 @@ build_base_fields (rli, empty_p, offsets, t)
 	  && !BINFO_PRIMARY_P (base_binfo))
 	continue;
 
-      atend |= build_base_field (rli, base_binfo, empty_p, offsets, t);
+      atend |= build_base_field (rli, base_binfo, empty_p, offsets, t,
+				 fields);
     }
   return atend;
 }
@@ -4816,6 +4821,7 @@ layout_class_type (t, empty_p, vfuns_p,
 {
   tree non_static_data_members;
   tree field;
+  tree base_fields;
   tree vptr;
   record_layout_info rli;
   unsigned HOST_WIDE_INT eoc;
@@ -4847,7 +4853,8 @@ layout_class_type (t, empty_p, vfuns_p,
   /* Build FIELD_DECLs for all of the non-virtual base-types.  */
   empty_base_offsets = splay_tree_new (splay_tree_compare_integer_csts, 
 				       NULL, NULL);
-  if (build_base_fields (rli, empty_p, empty_base_offsets, t))
+  base_fields = NULL_TREE;
+  if (build_base_fields (rli, empty_p, empty_base_offsets, t, &base_fields))
     CLASSTYPE_NEARLY_EMPTY_P (t) = 0;
   
   /* Layout the non-static data members.  */
@@ -4949,8 +4956,12 @@ layout_class_type (t, empty_p, vfuns_p,
      have only included non-virtual base-classes; we will lay out the
      virtual base classes later.  So, the TYPE_SIZE/TYPE_ALIGN after
      this call are not necessarily correct; they are just the size and
-     alignment when no virtual base clases are used.  */
+     alignment when no virtual base clases are used.  The fields of the
+     base classes have a part in the mode of the type.  */
+  field = TYPE_FIELDS (t);
+  TYPE_FIELDS (t) = chainon (base_fields, field);
   finish_record_layout (rli);
+  TYPE_FIELDS (t) = field;
 
   /* Delete all zero-width bit-fields from the list of fields.  Now
      that the type is laid out they are no longer important.  */

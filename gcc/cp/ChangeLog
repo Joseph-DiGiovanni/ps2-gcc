@@ -1,5 +1,11 @@
 2026-12-19  Joseph DiGiovanni  <good.yard7176@jdigi.net>
 
+	* class.c (build_base_field, build_base_fields): Chain the fields of
+	the base classes that are not empty.
+	(layout_class_type): Let them take part in the mode of the class.
+
+2026-12-19  Joseph DiGiovanni  <good.yard7176@jdigi.net>
+
 	* pt.c (tsubst_copy): Substitute the operands of binary and
 	conditional expressions in order.
 	* decl2.c (build_expr_from_tree): Build them in order.
