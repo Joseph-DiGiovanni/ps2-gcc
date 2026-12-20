@@ -725,6 +725,11 @@ int flag_live_range = 0;
 int flag_live_range_gdb = 1;
 
 
+/* Nonzero means recompute the basic blocks and the lifetime of the registers
+   before the first scheduling pass.  */
+
+int flag_rcsp;
+
 /* Nonzero means what a pointer points to may be unaligned.  */
 
 int flag_unaligned_pointers;
@@ -1173,6 +1178,8 @@ static const lang_independent_options f_options[] =
    N_("Report on permanent memory allocation at end of run") },
   { "trapv", &flag_trapv, 1,
    N_("Trap for signed overflow in addition / subtraction / multiplication") },
+  {"rcsp", &flag_rcsp, 1,
+   N_("Run resource-constrained software pipelining") },
   {"optimize-comparisons", &flag_optimize_comparisons, 1,
    N_("Make some comparison operations sequence optimizations") },
   {"unaligned-struct-hack", &flag_unaligned_struct_hack, 1,
@@ -3168,6 +3175,20 @@ rest_of_compilation (decl)
   if (optimize > 0 && flag_schedule_insns)
     {
       open_dump_file (DFI_sched, decl);
+
+      /* Compute the basic blocks and the lifetime information again, so
+	 that the counts of references are those of the current insns.  */
+      if (flag_rcsp)
+	{
+	  struct loops loops;
+
+	  find_basic_blocks (insns, max_reg_num (), rtl_dump_file);
+	  cleanup_cfg (0);
+	  flow_loops_find (&loops, LOOP_TREE);
+	  flow_loops_free (&loops);
+	  life_analysis (insns, rtl_dump_file,
+			 PROP_DEATH_NOTES | PROP_REG_INFO);
+	}
 
       /* Do control and data sched analysis,
 	 and write some of the results to dump file.  */

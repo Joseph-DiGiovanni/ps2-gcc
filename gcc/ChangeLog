@@ -1,5 +1,13 @@
 2026-12-20  Joseph DiGiovanni  <good.yard7176@jdigi.net>
 
+	* toplev.c (flag_rcsp): New.
+	(f_options): Add rcsp.
+	(rest_of_compilation): Recompute the flow graph and the lifetime
+	information before the first scheduling pass with -frcsp.
+	* doc/invoke.texi: Document -frcsp.
+
+2026-12-20  Joseph DiGiovanni  <good.yard7176@jdigi.net>
+
 	* toplev.c (flag_delay_postincrement): New.
 	(f_options): Add delay-postincrement.
 	* flags.h (flag_delay_postincrement): Declare.

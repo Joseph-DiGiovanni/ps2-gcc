@@ -278,8 +278,8 @@ in the following sections.
 -foptimize-sibling-calls  -fprefetch-loop-arrays @gol
 -freduce-all-givs -fregmove  -frename-registers @gol
 -frerun-cse-after-loop  -frerun-loop-opt @gol
+-frcsp  -fschedule-insns  -fschedule-insns2 @gol
 -flive-range  -fno-live-range-gdb  -foptimize-comparisons @gol
--fschedule-insns  -fschedule-insns2 @gol
 -funaligned-pointers  -funaligned-struct-hack @gol
 -fsingle-precision-constant  -fssa -fssa-ccp -fssa-dce @gol
 -fstrength-reduce  -fstrict-aliasing  -fthread-jumps  -ftrapv @gol
@@ -3593,6 +3593,12 @@ effect on the code.
 @opindex fno-delay-postincrement
 Store the new value of the operand of a postincrement or postdecrement
 before the expression that contains it is evaluated, not after it.
+
+@item -frcsp
+@opindex frcsp
+Recompute the basic blocks and the lifetime of the registers before the
+first instruction scheduling pass.  This makes a difference only with
+@option{-fschedule-insns}.
 
 @item -funaligned-pointers
 @opindex funaligned-pointers
