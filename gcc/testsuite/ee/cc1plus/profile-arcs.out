@@ -165,6 +165,7 @@ $L8:
 
 	.end	loop__Fi
 $LFE2:
+	.section .gnu.linkonce.t.twice__H1Zi_X01_X01,"ax",@progbits
 	.align	3
 	.weak	twice__H1Zi_X01_X01
 $LFB3:
@@ -190,6 +191,7 @@ twice__H1Zi_X01_X01:
 
 	.end	twice__H1Zi_X01_X01
 $LFE3:
+	.section .gnu.linkonce.t.twice__H1Zf_X01_X01,"ax",@progbits
 	.align	3
 	.weak	twice__H1Zf_X01_X01
 $LFB4:
@@ -235,6 +237,7 @@ $L18:
 
 	.end	twice__H1Zf_X01_X01
 $LFE4:
+	.section .gnu.linkonce.t.sq__Fi,"ax",@progbits
 	.align	3
 	.weak	sq__Fi
 $LFB5:
@@ -261,6 +264,7 @@ sq__Fi:
 
 	.end	sq__Fi
 $LFE5:
+	.text
 	.align	3
 	.globl	_GLOBAL_$I$profile_arcs.c@@@@@@GCOV
 $LFB6:
@@ -306,11 +310,11 @@ $LFE6:
 
 	.data
 	.align	2
-	.globl	_GLOBAL_$F$profile_arcs.c@@@@@@
-_GLOBAL_$F$profile_arcs.c@@@@@@:
-__FRAME_BEGIN__:
-	.4byte	$LECIE1-$LSCIE1
-$LSCIE1:
+	.globl	_GLOBAL_$F$0profile_arcs.c@@@@@@
+_GLOBAL_$F$0profile_arcs.c@@@@@@:
+__FRAME_BEGIN__0:
+	.4byte	$LECIE0-$LSCIE0
+$LSCIE0:
 	.4byte	0x0
 	.byte	0x1
 	.byte	0x0
@@ -324,10 +328,10 @@ $LSCIE1:
 	.byte	0x40
 	.byte	0x1f
 	.align	2
-$LECIE1:
+$LECIE0:
 	.4byte	$LEFDE1-$LSFDE1
 $LSFDE1:
-	.4byte	$LSFDE1-__FRAME_BEGIN__
+	.4byte	$LSFDE1-__FRAME_BEGIN__0
 	.4byte	$LFB1
 	.4byte	$LFE1-$LFB1
 	.byte	0x4
@@ -355,35 +359,14 @@ $LSFDE1:
 $LEFDE1:
 	.4byte	$LEFDE3-$LSFDE3
 $LSFDE3:
-	.4byte	$LSFDE3-__FRAME_BEGIN__
+	.4byte	$LSFDE3-__FRAME_BEGIN__0
 	.4byte	$LFB2
 	.4byte	$LFE2-$LFB2
 	.align	2
 $LEFDE3:
-	.4byte	$LEFDE5-$LSFDE5
-$LSFDE5:
-	.4byte	$LSFDE5-__FRAME_BEGIN__
-	.4byte	$LFB3
-	.4byte	$LFE3-$LFB3
-	.align	2
-$LEFDE5:
-	.4byte	$LEFDE7-$LSFDE7
-$LSFDE7:
-	.4byte	$LSFDE7-__FRAME_BEGIN__
-	.4byte	$LFB4
-	.4byte	$LFE4-$LFB4
-	.align	2
-$LEFDE7:
-	.4byte	$LEFDE9-$LSFDE9
-$LSFDE9:
-	.4byte	$LSFDE9-__FRAME_BEGIN__
-	.4byte	$LFB5
-	.4byte	$LFE5-$LFB5
-	.align	2
-$LEFDE9:
 	.4byte	$LEFDE11-$LSFDE11
 $LSFDE11:
-	.4byte	$LSFDE11-__FRAME_BEGIN__
+	.4byte	$LSFDE11-__FRAME_BEGIN__0
 	.4byte	$LFB6
 	.4byte	$LFE6-$LFB6
 	.byte	0x4
@@ -399,6 +382,100 @@ $LSFDE11:
 $LEFDE11:
 	.4byte	0x0
 	.align	0
+
+	.section .gnu.linkonce.d.twice__H1Zi_X01_X01,"a",@progbits
+	.align	2
+	.globl	_GLOBAL_$F$1profile_arcs.c@@@@@@
+_GLOBAL_$F$1profile_arcs.c@@@@@@:
+__FRAME_BEGIN__1:
+	.4byte	$LECIE1-$LSCIE1
+$LSCIE1:
+	.4byte	0x0
+	.byte	0x1
+	.byte	0x0
+	.byte	0x1
+	.byte	0x78
+	.byte	0x40
+	.byte	0xc
+	.byte	0x1d
+	.byte	0x0
+	.byte	0x9
+	.byte	0x40
+	.byte	0x1f
+	.align	2
+$LECIE1:
+	.4byte	$LEFDE5-$LSFDE5
+$LSFDE5:
+	.4byte	$LSFDE5-__FRAME_BEGIN__1
+	.4byte	$LFB3
+	.4byte	$LFE3-$LFB3
+	.align	2
+$LEFDE5:
+	.4byte	0x0
+	.align	0
+
+	.section .gnu.linkonce.d.twice__H1Zf_X01_X01,"a",@progbits
+	.align	2
+	.globl	_GLOBAL_$F$2profile_arcs.c@@@@@@
+_GLOBAL_$F$2profile_arcs.c@@@@@@:
+__FRAME_BEGIN__2:
+	.4byte	$LECIE2-$LSCIE2
+$LSCIE2:
+	.4byte	0x0
+	.byte	0x1
+	.byte	0x0
+	.byte	0x1
+	.byte	0x78
+	.byte	0x40
+	.byte	0xc
+	.byte	0x1d
+	.byte	0x0
+	.byte	0x9
+	.byte	0x40
+	.byte	0x1f
+	.align	2
+$LECIE2:
+	.4byte	$LEFDE7-$LSFDE7
+$LSFDE7:
+	.4byte	$LSFDE7-__FRAME_BEGIN__2
+	.4byte	$LFB4
+	.4byte	$LFE4-$LFB4
+	.align	2
+$LEFDE7:
+	.4byte	0x0
+	.align	0
+
+	.section .gnu.linkonce.d.sq__Fi,"a",@progbits
+	.align	2
+	.globl	_GLOBAL_$F$3profile_arcs.c@@@@@@
+_GLOBAL_$F$3profile_arcs.c@@@@@@:
+__FRAME_BEGIN__3:
+	.4byte	$LECIE3-$LSCIE3
+$LSCIE3:
+	.4byte	0x0
+	.byte	0x1
+	.byte	0x0
+	.byte	0x1
+	.byte	0x78
+	.byte	0x40
+	.byte	0xc
+	.byte	0x1d
+	.byte	0x0
+	.byte	0x9
+	.byte	0x40
+	.byte	0x1f
+	.align	2
+$LECIE3:
+	.4byte	$LEFDE9-$LSFDE9
+$LSFDE9:
+	.4byte	$LSFDE9-__FRAME_BEGIN__3
+	.4byte	$LFB5
+	.4byte	$LFE5-$LFB5
+	.align	2
+$LEFDE9:
+	.4byte	0x0
+	.align	0
+	.data
 	.align	4
 $LPBX0:
 	.dword	0x0

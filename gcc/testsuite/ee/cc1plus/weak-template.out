@@ -67,6 +67,7 @@ call__FP1S:
 	.set	reorder
 
 	.end	call__FP1S
+	.section .gnu.linkonce.t.twice__H1Zi_X01_X01,"ax",@progbits
 	.align	3
 	.weak	twice__H1Zi_X01_X01
 	.ent	twice__H1Zi_X01_X01
@@ -82,6 +83,7 @@ twice__H1Zi_X01_X01:
 	.set	reorder
 
 	.end	twice__H1Zi_X01_X01
+	.section .gnu.linkonce.t.twice__H1Zf_X01_X01,"ax",@progbits
 	.align	3
 	.weak	twice__H1Zf_X01_X01
 	.ent	twice__H1Zf_X01_X01
@@ -98,7 +100,7 @@ twice__H1Zf_X01_X01:
 
 	.end	twice__H1Zf_X01_X01
 	.weak	_vt$1D
-	.rdata
+	.section .gnu.linkonce.d._vt$1D,"aw",@progbits
 	.align	3
 	.type	 _vt$1D,@object
 	.size	 _vt$1D,32
@@ -113,7 +115,7 @@ _vt$1D:
 	.half	0
 	.word	g__1S
 	.space	8
-	.text
+	.section .gnu.linkonce.t.f__1D,"ax",@progbits
 	.align	3
 	.weak	f__1D
 	.ent	f__1D
