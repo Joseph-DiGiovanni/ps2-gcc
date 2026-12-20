@@ -1238,10 +1238,6 @@ internal_error VPARAMS ((const char *msgid, ...))
   report_diagnostic (&dc);
   VA_CLOSE (ap);
 
-  fnotice (stderr,
-"Please submit a full bug report,\n\
-with preprocessed source if appropriate.\n\
-See %s for instructions.\n", GCCBUGURL);
   exit (FATAL_EXIT_CODE);
 }
 

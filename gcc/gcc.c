@@ -2858,12 +2858,8 @@ execute ()
 		    ;
 		  else
 #endif
-		    fatal ("\
-Internal error: %s (program %s)\n\
-Please submit a full bug report.\n\
-See %s for instructions.",
-			   strsignal (WTERMSIG (status)), commands[j].prog,
-			   GCCBUGURL);
+		    fatal ("Internal error: %s (program %s)",
+			   strsignal (WTERMSIG (status)), commands[j].prog);
 		  signal_count++;
 		  ret_code = -1;
 		}
@@ -6008,12 +6004,7 @@ main (argc, argv)
       display_help ();
 
       if (! verbose_flag)
-	{
-	  printf (_("\nFor bug reporting instructions, please see:\n"));
-	  printf ("%s.\n", GCCBUGURL);
-
-	  return (0);
-	}
+	return (0);
 
       /* We do not exit here.  Instead we have created a fake input file
 	 called 'help-dummy' which needs to be compiled, and we pass this
@@ -6181,12 +6172,6 @@ main (argc, argv)
   if (error_count)
     delete_failure_queue ();
   delete_temp_files ();
-
-  if (print_help_list)
-    {
-      printf (("\nFor bug reporting instructions, please see:\n"));
-      printf ("%s\n", GCCBUGURL);
-    }
 
   return (signal_count != 0 ? 2
 	  : error_count > 0 ? (pass_exit_codes ? greatest_status : 1)
