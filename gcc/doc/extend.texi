@@ -392,6 +392,7 @@ extensions, accepted by GCC in C89 mode and in C++.
 * Long Long::		Double-word integers---@code{long long int}.
 * Complex::             Data types for complex numbers.
 * Hex Floats::          Hexadecimal floating-point constants.
+* Binary Constants::    Integer constants to the base 2.
 * Zero Length::         Zero-length arrays.
 * Variable Length::     Arrays whose length is computed at run time.
 * Variadic Macros::	Macros with a variable number of arguments.
@@ -1208,6 +1209,15 @@ is always required in the hexadecimal notation.  Otherwise the compiler
 would not be able to resolve the ambiguity of, e.g., @code{0x1.f}.  This
 could mean @code{1.0f} or @code{1.9375} since @samp{f} is also the
 extension for floating-point constants of type @code{float}.
+
+@node Binary Constants
+@section Binary Constants
+@cindex binary constants
+
+As a GNU extension, integer constants can be written to the base 2:
+@samp{0b} or @samp{0B}, followed by the digits @samp{0} and @samp{1} and
+the usual suffixes.  Thus @code{0b1010} is the same as @code{10}.  The
+preprocessor does not know these constants.
 
 @node Zero Length
 @section Arrays of Length Zero

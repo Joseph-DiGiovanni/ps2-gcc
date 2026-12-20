@@ -1,5 +1,10 @@
 2026-12-19  Joseph DiGiovanni  <good.yard7176@jdigi.net>
 
+	* c-lex.c (lex_number): Accept binary constants.
+	* doc/extend.texi (Binary Constants): New section.
+
+2026-12-19  Joseph DiGiovanni  <good.yard7176@jdigi.net>
+
 	* c-parse.in (reswords): Add _asm.
 
 2026-12-19  Joseph DiGiovanni  <good.yard7176@jdigi.net>

@@ -867,6 +867,11 @@ lex_number (str, len)
       base = 16;
       p = str + 2;
     }
+  else if (len > 2 && str[0] == '0' && (str[1] == 'b' || str[1] == 'B'))
+    {
+      base = 2;
+      p = str + 2;
+    }
   /* The ISDIGIT check is so we are not confused by a suffix on 0.  */
   else if (str[0] == '0' && ISDIGIT (str[1]))
     {
