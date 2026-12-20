@@ -7,44 +7,44 @@ __gnu_compiled_cplusplus:
 	.file	2 "live-range-prefs.cc"
 	.ent	f1__FsUi
 f1__FsUi:
-	.frame	$sp,160,$31		# vars= 0, regs= 20/0, args= 0, extra= 0
+	.frame	$sp,176,$31		# vars= 16, regs= 20/0, args= 0, extra= 0
 	.mask	0xc0ff0000,-16
 	.fmask	0x00000000,0
-	subu	$sp,$sp,160
 	sll	$4,$4,16
-	sd	$22,96($sp)
+	subu	$sp,$sp,176
+	sra	$4,$4,16
+	sd	$fp,144($sp)
+	sd	$22,112($sp)
 	lui	$2,%hi(ga) # high
-	sd	$fp,128($sp)
-	lui	$22,%hi(gs) # high
-	sd	$23,112($sp)
-	addiu	$fp,$22,%lo(gs) # low
-	sd	$21,80($sp)
-	sra	$23,$4,16
-	sd	$20,64($sp)
-	li	$21,36			# 0x24
-	sd	$19,48($sp)
-	addiu	$20,$2,%lo(ga) # low
-	sd	$18,32($sp)
+	sd	$21,96($sp)
+	lui	$fp,%hi(gs) # high
+	sd	$19,64($sp)
+	addiu	$21,$2,%lo(ga) # low
+	sd	$18,48($sp)
 	lui	$19,%hi(si) # high
-	sd	$17,16($sp)
+	sd	$17,32($sp)
 	lui	$18,%hi(gp) # high
-	sd	$16,0($sp)
+	sd	$16,16($sp)
 	move	$17,$5
-	sd	$31,144($sp)
+	sd	$31,160($sp)
 	li	$16,-7			# 0xfffffffffffffff9
+	sd	$23,128($sp)
+	li	$22,36			# 0x24
+	sd	$20,80($sp)
+	sw	$4,0($sp)
 	.p2align 3
 $L6:
 	lw	$4,%lo(si)($19)
 	addu	$2,$17,$16
-	lw	$3,0($20)
+	lw	$3,0($21)
 	ori	$2,$2,0x100
 	or	$2,$2,$4
-	lw	$5,%lo(gs)($22)
+	lw	$5,%lo(gs)($fp)
 	addu	$3,$3,$2
 	.set	noreorder
 	.set	nomacro
 	bne	$5,$0,$L7
-	sw	$3,0($20)
+	sw	$3,0($21)
 	.set	macro
 	.set	reorder
 
@@ -57,12 +57,13 @@ $L6:
 	.set	macro
 	.set	reorder
 
-	#nop
-	lw	$4,8($fp)
+	lui	$3,%hi(gs) # high
+	move	$5,$2
+	addiu	$3,$3,%lo(gs) # low
 	.set	noreorder
 	.set	nomacro
 	jal	h
-	move	$5,$2
+	lw	$4,8($3)
 	.set	macro
 	.set	reorder
 
@@ -78,18 +79,17 @@ $L7:
 	ori	$2,$16,0x134
 $L8:
 	sll	$2,$2,16
-	addu	$20,$20,8
-	addu	$21,$21,-2
+	addu	$21,$21,8
+	addu	$22,$22,-2
 	.set	noreorder
 	.set	nomacro
-	bgez	$21,$L6
+	bgez	$22,$L6
 	sra	$16,$2,16
 	.set	macro
 	.set	reorder
 
-	move	$16,$18
-	move	$21,$17
-	lw	$3,%lo(gp)($16)
+	lw	$3,%lo(gp)($18)
+	move	$23,$17
 	move	$20,$16
 	lbu	$2,4($3)
 	#nop
@@ -110,14 +110,18 @@ $L8:
 
 	.p2align 2
 $L10:
+	#nop
+	lw	$2,0($sp)
+	#nop
 	.set	noreorder
 	.set	nomacro
-	blez	$23,$L19
-	lui	$2,%hi(ga) # high
+	blez	$2,$L19
+	move	$16,$18
 	.set	macro
 	.set	reorder
 
-	move	$19,$23
+	lui	$2,%hi(ga) # high
+	lw	$19,0($sp)
 	addiu	$18,$2,%lo(ga) # low
 	.p2align 3
 $L14:
@@ -151,7 +155,7 @@ $L19:
 	.set	macro
 	.set	reorder
 
-	move	$4,$21
+	move	$4,$23
 	.set	noreorder
 	.set	nomacro
 	jal	h
@@ -160,21 +164,21 @@ $L19:
 	.set	reorder
 
 $L18:
-	ld	$31,144($sp)
-	ld	$fp,128($sp)
-	ld	$23,112($sp)
-	ld	$22,96($sp)
-	ld	$21,80($sp)
-	ld	$20,64($sp)
-	ld	$19,48($sp)
-	ld	$18,32($sp)
-	ld	$17,16($sp)
-	ld	$16,0($sp)
+	ld	$31,160($sp)
+	ld	$fp,144($sp)
+	ld	$23,128($sp)
+	ld	$22,112($sp)
+	ld	$21,96($sp)
+	ld	$20,80($sp)
+	ld	$19,64($sp)
+	ld	$18,48($sp)
+	ld	$17,32($sp)
+	ld	$16,16($sp)
 	#nop
 	.set	noreorder
 	.set	nomacro
 	j	$31
-	addu	$sp,$sp,160
+	addu	$sp,$sp,176
 	.set	macro
 	.set	reorder
 

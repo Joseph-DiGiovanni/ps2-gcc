@@ -1458,7 +1458,6 @@ range_rebuild_blocks (f, ranges, old_live, old_to_new)
 {
   regset live = ALLOCA_REG_SET ();
   int old_n_blocks = n_basic_blocks;
-  int known = 0;
   rtx insn;
   int i, b;
 
@@ -1485,7 +1484,11 @@ range_rebuild_blocks (f, ranges, old_live, old_to_new)
     }
   range_printf ("\n");
 
+  /* Keep the blocks as they are, even a copy out of a range that ends in
+     a jump, which no path reaches.  */
+  clean_basic_blocks = 0;
   find_basic_blocks (f, max_reg_num (), range_file);
+  clean_basic_blocks = 1;
   free_basic_block_vars (1);
   range_compute_blocks ();
 
@@ -1498,19 +1501,12 @@ range_rebuild_blocks (f, ranges, old_live, old_to_new)
     }
 
   /* The registers live at the start of each new block are those of the
-     note before it, updated by the insns in between.  If there are as
-     many blocks as before, a block that starts with the copies out of a
-     range, before the note, gets none: only
-     the copies are in it.  */
+     note before it, updated by the insns in between.  */
   b = 0;
   for (insn = f; insn; insn = NEXT_INSN (insn))
     {
       if (b < n_basic_blocks && insn == BASIC_BLOCK (b)->head)
-	{
-	  if (known || n_basic_blocks != old_n_blocks)
-	    COPY_REG_SET (BASIC_BLOCK (b)->global_live_at_start, live);
-	  b++;
-	}
+	COPY_REG_SET (BASIC_BLOCK (b++)->global_live_at_start, live);
 
       if (GET_CODE (insn) == NOTE)
 	{
@@ -1525,7 +1521,6 @@ range_rebuild_blocks (f, ranges, old_live, old_to_new)
 	      old_to_new[i] = x ? RANGE_BLOCK (x)->index : n_basic_blocks;
 	      range_printf ("Old basic block #%d is now %d.\n",
 			    i, old_to_new[i]);
-	      known = 1;
 	      COPY_REG_SET (live, RANGE_LIVE_BITMAP (info));
 	      NOTE_LIVE_INFO (insn) = NULL_RTX;
 	      break;
@@ -1549,10 +1544,7 @@ range_rebuild_blocks (f, ranges, old_live, old_to_new)
 	    }
 	}
       else if (GET_RTX_CLASS (GET_CODE (insn)) == 'i')
-	{
-	  range_update_live (insn, live);
-	  known = 0;
-	}
+	range_update_live (insn, live);
     }
 
   FREE_REG_SET (live);
@@ -1746,9 +1738,6 @@ live_range (f, file)
 {
   range_loop ranges, r;
   int nregs = max_reg_num ();
-  int n_old_blocks = n_basic_blocks;
-  int max_uid = get_max_uid ();
-  int started;
   int nranges = 0;
   int new_block = 0;
   int i;
@@ -1861,18 +1850,13 @@ live_range (f, file)
     }
 
   /* Give the registers their new names in the blocks that start within
-     a range, after its first insn, which follows the copies, and up to
-     its end note.  The rebuild may have deleted or moved that insn.  */
+     a range, after its first insn and up to its end note.  */
   for (r = ranges; r; r = r->next)
     if (r->info)
-      for (started = 0, insn = RANGE_INFO_NOTE_START (r->info);
+      for (insn = NEXT_INSN (r->start);
 	   insn != RANGE_INFO_NOTE_END (r->info);
 	   insn = NEXT_INSN (insn))
-	if (! started)
-	  started = (insn == r->start
-		     || (GET_CODE (insn) != NOTE
-			 && INSN_UID (insn) < max_uid));
-	else if (RANGE_BLOCK (insn) && RANGE_BLOCK (insn)->head == insn)
+	if (RANGE_BLOCK (insn) && RANGE_BLOCK (insn)->head == insn)
 	  {
 	    regset live = RANGE_BLOCK (insn)->global_live_at_start;
 	    int j;
@@ -1896,12 +1880,6 @@ live_range (f, file)
   for (r = ranges; r; r = r->next)
     if (r->info)
       range_update_regs (r);
-
-  /* If the number of blocks has changed, the numbers of sets are no
-     longer accurate: forget them.  */
-  if (n_basic_blocks != n_old_blocks)
-    for (i = FIRST_PSEUDO_REGISTER; i < max_regno; i++)
-      REG_N_SETS (i) = 0;
 
   range_print_blocks (DECL_INITIAL (current_function_decl), 0);
   range_printf ("\n");

@@ -1,5 +1,13 @@
 2026-12-20  Joseph DiGiovanni  <good.yard7176@jdigi.net>
 
+	* range.c (range_rebuild_blocks): Clear clean_basic_blocks around
+	find_basic_blocks.  Keep the live registers of the blocks that
+	start with copies out of a range.
+	(live_range): Do not clear REG_N_SETS.  Start a range at its first
+	insn.
+
+2026-12-20  Joseph DiGiovanni  <good.yard7176@jdigi.net>
+
 	* flow.c (merge_blocks): When the label between two blocks cannot be
 	deleted, leave the notes in front of it as well.
 
