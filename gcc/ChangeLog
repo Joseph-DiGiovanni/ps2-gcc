@@ -1,5 +1,13 @@
 2026-12-20  Joseph DiGiovanni  <good.yard7176@jdigi.net>
 
+	* testsuite/ee/cc1plus/inline-static-data.c,
+	testsuite/ee/cc1plus/template-static-data-g.c,
+	testsuite/ee/cc1plus/template-static-data.c: New tests.
+	* testsuite/ee/cc1plus/force-link-once.out,
+	testsuite/ee/cc1plus/profile-arcs.out: Update.
+
+2026-12-20  Joseph DiGiovanni  <good.yard7176@jdigi.net>
+
 	* config/mips/ee.h (MAKE_DECL_ONE_ONLY, UNIQUE_SECTION_P): Do not
 	undefine.
 	(SUPPORTS_ONE_ONLY): Define: only without stabs or COFF debugging

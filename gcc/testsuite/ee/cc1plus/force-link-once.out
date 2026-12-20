@@ -30,12 +30,8 @@ $Ltext0:
  .stabs "void:t22=22",128,0,0,0
  .stabs "__wchar_t:t23=r1;00000000000000000000000000000000020000000000;00000000000000000000000000000000017777777777;",128,0,0,0
  .stabs "__vtbl_ptr_type:t24=s8__delta:8,0,16;__index:8,16,16;__pfn:25=*22,32,32;__delta2:8,32,16;;",128,0,0,0
-	.section	.bss
-	.size	 cnt.3,4
-cnt.3:
-	.align	2
-	.space	4
-	.previous
+
+	.comm	_8il__Fi.0$cnt,4,4
  .stabs "V<int>:T26=s8t:1,0,32;$vf26:27=*24,32;__as::28=##29=&26;:t1V1ZiRCt1V1Zi;2A.;V::30=##31=*26;:__t1V1ZiRCt1V1Zi;2A.32=##31;:__t1V1Zi;2A.33=#26,22,31,1,22;:_$_t1V1Zi;2A*1;26;;get::34=##1;:t1V1Zi;2A*2;26;;;~%26;",128,0,0,0
  .stabs "V<int>:Tt26",128,0,3,0
 	.align	3
@@ -223,15 +219,15 @@ il__Fi:
 $LBB8:
 $LM13:
 	.stabn 68,0,4,$LM13
-	lui	$3,%hi(cnt.3) # high
-	lw	$5,%lo(cnt.3)($3)
+	lui	$3,%hi(_8il__Fi.0$cnt) # high
+	lw	$5,%lo(_8il__Fi.0$cnt)($3)
 	#nop
 	addu	$2,$4,$5
 	addu	$5,$5,1
 	.set	noreorder
 	.set	nomacro
 	j	$31
-	sw	$5,%lo(cnt.3)($3)
+	sw	$5,%lo(_8il__Fi.0$cnt)($3)
 	.set	macro
 	.set	reorder
 
@@ -240,7 +236,7 @@ $LBE8:
 $LFE4:
 .stabs "il__Fi:F1",36,0,4,il__Fi
 .stabs "x:P1",64,0,4,4
- .stabs "cnt:V1",40,0,4,cnt.3
+ .stabs "_8il__Fi.0$cnt:G1",32,0,4,0
 .stabn 192,0,0,$LBB8
 .stabn 224,0,0,$LBE8
 $Lscope3:
