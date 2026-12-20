@@ -68,6 +68,11 @@ Software Foundation, 59 Temple Place - Suite 330, Boston, MA
 #include "target.h"
 #include "debug.h"
 #include "expr.h"
+#include "range.h"
+
+#ifdef DBX_DEBUGGING_INFO
+#include "dbxout.h"
+#endif
 
 #ifdef XCOFF_DEBUGGING_INFO
 #include "xcoffout.h"		/* Needed for external data
@@ -1852,6 +1857,14 @@ final_scan_insn (insn, file, optimize, prescan, nopeepholes)
 	case NOTE_INSN_REPEATED_LINE_NUMBER:
 	case NOTE_INSN_LIVE:
 	case NOTE_INSN_EXPECTED_VALUE:
+	  break;
+
+	case NOTE_INSN_RANGE_BEG:
+	case NOTE_INSN_RANGE_END:
+#ifdef DBX_DEBUGGING_INFO
+	  if (LIVE_RANGE_GDB_P)
+	    dbxout_live_range (insn);
+#endif
 	  break;
 
 	case NOTE_INSN_BASIC_BLOCK:

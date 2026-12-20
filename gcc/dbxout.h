@@ -22,3 +22,6 @@ extern int dbxout_symbol		PARAMS ((tree, int));
 extern void dbxout_parms		PARAMS ((tree));
 extern void dbxout_reg_parms		PARAMS ((tree));
 extern int dbxout_syms			PARAMS ((tree));
+#ifdef RTX_CODE
+extern void dbxout_live_range		PARAMS ((rtx));
+#endif

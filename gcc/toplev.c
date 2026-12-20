@@ -53,6 +53,7 @@ Software Foundation, 59 Temple Place - Suite 330, Boston, MA
 #include "except.h"
 #include "function.h"
 #include "toplev.h"
+#include "range.h"
 #include "expr.h"
 #include "basic-block.h"
 #include "intl.h"
@@ -230,6 +231,7 @@ enum dump_file_index
   DFI_ce,
   DFI_regmove,
   DFI_sched,
+  DFI_range,
   DFI_lreg,
   DFI_greg,
   DFI_postreload,
@@ -277,6 +279,7 @@ static struct dump_file_info dump_file[DFI_MAX] =
   { "ce",	'C', 1, 0, 0 },
   { "regmove",	'N', 1, 0, 0 },
   { "sched",	'S', 1, 0, 0 },
+  { "range",	'K', 1, 0, 0 },
   { "lreg",	'l', 1, 0, 0 },
   { "greg",	'g', 1, 0, 0 },
   { "postreload", 'o', 1, 0, 0 },
@@ -714,6 +717,13 @@ int flag_pedantic_errors = 0;
    global_alloc.  */
 
 int flag_schedule_insns = 0;
+
+/* Nonzero means split the live ranges of registers at innermost loops, and
+   describe the split ranges to the debugger with GNU extensions.  */
+
+int flag_live_range = 0;
+int flag_live_range_gdb = 1;
+
 /* Nonzero means bit-fields are accessed in the narrowest mode that holds
    them, which needs no more alignment than they have.  */
 
@@ -1151,6 +1161,10 @@ static const lang_independent_options f_options[] =
    N_("Trap for signed overflow in addition / subtraction / multiplication") },
   {"unaligned-struct-hack", &flag_unaligned_struct_hack, 1,
    N_("Assume structure fields may be unaligned") },
+  {"live-range", &flag_live_range, 1,
+   N_("Enable live range splitting") },
+  {"live-range-gdb", &flag_live_range_gdb, 1,
+   N_("Use GDB extensions to denote live ranges") },
 };
 
 /* Table of language-specific options.  */
@@ -3149,6 +3163,20 @@ rest_of_compilation (decl)
 #endif
   timevar_pop (TV_SCHED);
 
+  if (optimize > 0 && flag_live_range)
+    {
+      /* Split live ranges, and compute the basic blocks and the lifetime
+	 information again.  */
+      timevar_push (TV_LIVE_RANGE);
+      open_dump_file (DFI_range, decl);
+
+      live_range (insns, rtl_dump_file);
+
+      close_dump_file (DFI_range, print_rtl_with_bb, insns);
+      timevar_pop (TV_LIVE_RANGE);
+      register_life_up_to_date = 1;
+    }
+
   ggc_collect ();
 
   /* Determine if the current function is a leaf before running reload
@@ -4695,6 +4723,7 @@ parse_options_and_default_flags (argc, argv)
       flag_schedule_insns = 1;
       flag_schedule_insns_after_reload = 1;
 #endif
+      flag_live_range = 1;
       flag_regmove = 1;
       flag_strict_aliasing = 1;
       flag_delete_null_pointer_checks = 1;

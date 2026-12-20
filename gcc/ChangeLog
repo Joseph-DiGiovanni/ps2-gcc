@@ -1,5 +1,41 @@
 2026-12-20  Joseph DiGiovanni  <good.yard7176@jdigi.net>
 
+	* range.c, range.h: New files.
+	* Makefile.in (OBJS): Add range.o.
+	(range.o): New rule.
+	(toplev.o, global.o, final.o): Depend on range.h.
+	* toplev.c (flag_live_range, flag_live_range_gdb): New.
+	(enum dump_file_index, dump_file): Add the .range dump, -dK.
+	(f_options): Add live-range and live-range-gdb.
+	(rest_of_compilation): Split live ranges.
+	(parse_options_and_default_flags): Do it at -O2.
+	* flags.h (flag_live_range, flag_live_range_gdb): Declare.
+	* timevar.def (TV_LIVE_RANGE): New.
+	* regs.h (reg_info_def): Add live_range.
+	(REG_LIVE_RANGE, REG_LIVE_RANGE_COPY, REG_LIVE_RANGE_CANDIDATE): New.
+	* global.c (CLEAR_CONFLICT, live_range_infos, live_range_old_regs)
+	(n_live_ranges, live_range_copy_info, live_range_copy_index)
+	(local_reg_taken): New.
+	(live_range_map, live_range_free, live_range_conflicts)
+	(live_range_unallocated, live_range_original, live_range_reg_free):
+	New functions.
+	(global_alloc): Map the live ranges.  Undo them if a copy was not
+	allocated, and allocate again.  Go through the allocnos once more if
+	pseudos lost their hard register.
+	(find_reg): Prefer the hard registers of the original pseudo and of
+	its other copies.  Set local_reg_taken.
+	* dbxout.c (next_live_range_label, next_live_range_marker): New.
+	(dbxout_live_range, dbxout_live_range_regs, dbxout_live_range_parm):
+	New functions.
+	(dbxout_symbol_location): Describe split variables.
+	(dbxout_parms): Count split parameters.
+	* dbxout.h (dbxout_live_range): Declare.
+	* final.c (final_scan_insn): Mark live ranges.
+	* doc/invoke.texi: Document -flive-range, -flive-range-gdb and -dK.
+	Renumber the dumps after it.
+
+2026-12-20  Joseph DiGiovanni  <good.yard7176@jdigi.net>
+
 	* sched-deps.c (sched_analyze_insn): Add the dependencies of a
 	scheduling barrier on the registers that it uses, sets and clobbers
 	like those of other insns, and those on the other registers as

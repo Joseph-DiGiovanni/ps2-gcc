@@ -656,6 +656,12 @@ extern int flag_zero_initialized_in_bss;
 #define HONOR_SIGN_DEPENDENT_ROUNDING(MODE) \
   (MODE_HAS_SIGN_DEPENDENT_ROUNDING (MODE) && !flag_unsafe_math_optimizations)
 
+/* Nonzero means split the live ranges of registers at innermost loops.  */
+extern int flag_live_range;
+
+/* Nonzero means describe the split live ranges to the debugger.  */
+extern int flag_live_range_gdb;
+
 /* Nonzero means bit-fields are accessed in the narrowest mode that holds
    them, which needs no more alignment than they have.  */
 

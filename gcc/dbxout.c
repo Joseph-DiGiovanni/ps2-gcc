@@ -152,6 +152,16 @@ static int have_used_extensions = 0;
 
 #if defined (DBX_DEBUGGING_INFO) && !defined (DBX_OUTPUT_SOURCE_FILENAME)
 static int source_label_number = 1;
+
+/* Live range splitting can give a variable a different register within
+   each of its live ranges.  The start and the end of each range is marked
+   by a label LRn, and by a stab that defines a marker number "#k" for it.
+   Stabs "NAME:rT;l(#start,#end)" after the stab of the variable give its
+   register in each range.  The marker numbers count over the whole
+   file.  */
+
+static int next_live_range_label;
+static int next_live_range_marker = 1;
 #endif
 
 #ifdef DEBUG_SYMS_TEXT
@@ -308,6 +318,8 @@ static void print_int_cst_octal		PARAMS ((tree));
 static void print_octal			PARAMS ((unsigned HOST_WIDE_INT, int));
 static void print_wide_int		PARAMS ((HOST_WIDE_INT));
 static void dbxout_type_name		PARAMS ((tree));
+static void dbxout_live_range_regs	PARAMS ((tree, tree));
+static void dbxout_live_range_parm	PARAMS ((tree));
 static int dbxout_symbol_location	PARAMS ((tree, tree, const char *, rtx));
 static void dbxout_symbol_name		PARAMS ((tree, const char *, int));
 static void dbxout_prepare_symbol	PARAMS ((tree));
@@ -2338,6 +2350,8 @@ dbxout_symbol_location (decl, type, suffix, home)
   dbxout_symbol_name (decl, suffix, letter);
   dbxout_type (type, 0);
   dbxout_finish_symbol (decl);
+  if (suffix == 0)
+    dbxout_live_range_regs (decl, type);
 
 #ifdef DBX_STATIC_BLOCK_END
   DBX_STATIC_BLOCK_END (asmfile, current_sym_code);
@@ -2345,6 +2359,76 @@ dbxout_symbol_location (decl, type, suffix, home)
   return 1;
 }
 
+/* Output the label and the stab marking NOTE, the start or the end of a
+   live range, and record the marker number in the range.  */
+
+void
+dbxout_live_range (note)
+     rtx note;
+{
+  rtx info = NOTE_RANGE_INFO (note);
+  char buf[20];
+
+  ASM_GENERATE_INTERNAL_LABEL (buf, "LR", next_live_range_label);
+  ASM_OUTPUT_INTERNAL_LABEL (asmfile, "LR", next_live_range_label);
+  next_live_range_label++;
+
+  fprintf (asmfile, "%s \"#%d=\",%d,0,0,", ASM_STABS_OP,
+	   next_live_range_marker, N_SLINE);
+  assemble_name (asmfile, buf);
+  putc ('\n', asmfile);
+
+  if (NOTE_LINE_NUMBER (note) == NOTE_INSN_RANGE_BEG)
+    RANGE_INFO_MARKER_START (info) = next_live_range_marker++;
+  else
+    RANGE_INFO_MARKER_END (info) = next_live_range_marker++;
+}
+
+/* Output the stabs giving the register of the variable DECL, of type
+   TYPE, in each of its live ranges.  */
+
+static void
+dbxout_live_range_regs (decl, type)
+     tree decl, type;
+{
+  rtx x;
+
+  for (x = DECL_LIVE_RANGE_RTL (decl); x; x = XEXP (x, 1))
+    {
+      rtx info = NOTE_RANGE_INFO (XEXP (x, 0));
+      int i;
+
+      for (i = 0; i < (int) RANGE_INFO_NUM_REGS (info); i++)
+	if (RANGE_REG_SYMBOL_NODE (info, i) == decl)
+	  {
+	    rtx reg = regno_reg_rtx[RANGE_REG_COPY (info, i)];
+
+	    if (GET_CODE (reg) != REG || REGNO (reg) >= FIRST_PSEUDO_REGISTER)
+	      break;
+
+	    current_sym_code = N_RSYM;
+	    current_sym_value = DBX_REGISTER_NUMBER (REGNO (reg));
+	    dbxout_symbol_name (decl, NULL, 'r');
+	    dbxout_type (type, 0);
+	    fprintf (asmfile, ";l(#%d,#%d)", RANGE_INFO_MARKER_START (info),
+		     RANGE_INFO_MARKER_END (info));
+	    dbxout_finish_symbol (NULL_TREE);
+	    break;
+	  }
+    }
+}
+
+/* Take the marker number of the parameter PARM if it was given registers
+   of its own in live ranges.  */
+
+static void
+dbxout_live_range_parm (parm)
+     tree parm;
+{
+  if (DECL_LIVE_RANGE_RTL (parm))
+    next_live_range_marker++;
+}
+
 /* Output the symbol name of DECL for a stabs, with suffix SUFFIX.
    Then output LETTER to indicate the kind of location the symbol has.  */
 
@@ -2474,6 +2558,7 @@ dbxout_parms (parms)
 	    current_sym_code = N_PSYM;
 	    current_sym_addr = 0;
 
+	    dbxout_live_range_parm (parms);
 	    FORCE_TEXT;
 	    if (DECL_NAME (parms))
 	      {
@@ -2540,6 +2625,7 @@ dbxout_parms (parms)
 	      }
 	    current_sym_value = DBX_REGISTER_NUMBER (REGNO (best_rtl));
 
+	    dbxout_live_range_parm (parms);
 	    FORCE_TEXT;
 	    if (DECL_NAME (parms))
 	      {

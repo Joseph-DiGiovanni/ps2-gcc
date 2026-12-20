@@ -60,9 +60,19 @@ typedef struct reg_info_def
   int basic_block;		/* # of basic blocks (REG n) is used in */
   char changes_mode;		/* whether (SUBREG (REG n)) exists and 
 				   is illegal.  */
+				/* field set by live range splitting */
+  char live_range;		/* whether (REG n) was split or is a copy */
 } reg_info;
 
 extern varray_type reg_n_info;
+
+/* Indexed by n, tells if live range splitting split (REG n), or made it
+   as the copy of a register in a range.  */
+
+#define REG_LIVE_RANGE(N) (VARRAY_REG (reg_n_info, N)->live_range)
+
+#define REG_LIVE_RANGE_COPY 1
+#define REG_LIVE_RANGE_CANDIDATE 2
 
 /* Indexed by n, gives number of times (REG n) is used or set.  */
 
