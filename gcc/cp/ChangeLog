@@ -1,5 +1,11 @@
 2026-12-19  Joseph DiGiovanni  <good.yard7176@jdigi.net>
 
+	* typeck.c (get_member_function_from_ptrfunc): Scale idx down to an
+	index into the vtable_entry array regardless of
+	TARGET_PTRMEMFUNC_VBIT_LOCATION.
+
+2026-12-19  Joseph DiGiovanni  <good.yard7176@jdigi.net>
+
 	* lex.c (reswords): Add _asm.
 
 2026-12-19  Joseph DiGiovanni  <good.yard7176@jdigi.net>
