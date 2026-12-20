@@ -714,6 +714,11 @@ int flag_pedantic_errors = 0;
    global_alloc.  */
 
 int flag_schedule_insns = 0;
+/* Nonzero means bit-fields are accessed in the narrowest mode that holds
+   them, which needs no more alignment than they have.  */
+
+int flag_unaligned_struct_hack;
+
 int flag_schedule_insns_after_reload = 0;
 
 /* The following flags have effect only for scheduling before register
@@ -1144,6 +1149,8 @@ static const lang_independent_options f_options[] =
    N_("Report on permanent memory allocation at end of run") },
   { "trapv", &flag_trapv, 1,
    N_("Trap for signed overflow in addition / subtraction / multiplication") },
+  {"unaligned-struct-hack", &flag_unaligned_struct_hack, 1,
+   N_("Assume structure fields may be unaligned") },
 };
 
 /* Table of language-specific options.  */

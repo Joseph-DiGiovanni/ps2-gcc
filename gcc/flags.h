@@ -656,4 +656,9 @@ extern int flag_zero_initialized_in_bss;
 #define HONOR_SIGN_DEPENDENT_ROUNDING(MODE) \
   (MODE_HAS_SIGN_DEPENDENT_ROUNDING (MODE) && !flag_unsafe_math_optimizations)
 
+/* Nonzero means bit-fields are accessed in the narrowest mode that holds
+   them, which needs no more alignment than they have.  */
+
+extern int flag_unaligned_struct_hack;
+
 #endif /* ! GCC_FLAGS_H */

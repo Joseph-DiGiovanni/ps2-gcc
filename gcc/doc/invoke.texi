@@ -279,6 +279,7 @@ in the following sections.
 -freduce-all-givs -fregmove  -frename-registers @gol
 -frerun-cse-after-loop  -frerun-loop-opt @gol
 -fschedule-insns  -fschedule-insns2 @gol
+-funaligned-struct-hack @gol
 -fsingle-precision-constant  -fssa -fssa-ccp -fssa-dce @gol
 -fstrength-reduce  -fstrict-aliasing  -fthread-jumps  -ftrapv @gol
 -funroll-all-loops  -funroll-loops  @gol
@@ -3557,6 +3558,11 @@ eliminate execution stalls due to required data being unavailable.  This
 helps machines that have slow floating point or memory load instructions
 by allowing other instructions to be issued until the result of the load
 or floating point instruction is required.
+
+@item -funaligned-struct-hack
+@opindex funaligned-struct-hack
+Access a bit-field in the narrowest mode that contains it, instead of the
+widest one that the alignment of the structure allows.
 
 @item -fschedule-insns2
 @opindex fschedule-insns2
