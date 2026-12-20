@@ -983,7 +983,12 @@ default_conversion (exp)
   orig_exp = exp;
   while (TREE_CODE (exp) == NON_LVALUE_EXPR
 	 || (TREE_CODE (exp) == NOP_EXPR
-	     && TREE_TYPE (TREE_OPERAND (exp, 0)) == TREE_TYPE (exp)))
+	     && TREE_TYPE (TREE_OPERAND (exp, 0)) == TREE_TYPE (exp)
+	     /* A bit-field with a cast has the declared type; do not promote
+		it according to its width.  */
+	     && ! (TREE_CODE (TREE_OPERAND (exp, 0)) == COMPONENT_REF
+		   && DECL_C_BIT_FIELD (TREE_OPERAND (TREE_OPERAND (exp, 0),
+						      1)))))
     exp = TREE_OPERAND (exp, 0);
 
   /* Preserve the original expression code.  */
@@ -3631,6 +3636,12 @@ build_c_cast (type, expr)
 	      || TREE_CODE (type) == UNION_TYPE)
 	    pedwarn ("ISO C forbids casting nonscalar to the same type");
 	}
+
+      /* Keep the cast of a bit-field, which would be promoted according to
+	 its width otherwise.  */
+      if (TREE_CODE (value) == COMPONENT_REF
+	  && DECL_C_BIT_FIELD (TREE_OPERAND (value, 1)))
+	value = build1 (NOP_EXPR, type, value);
     }
   else if (TREE_CODE (type) == UNION_TYPE)
     {

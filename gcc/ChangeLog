@@ -1,5 +1,13 @@
 2026-12-19  Joseph DiGiovanni  <good.yard7176@jdigi.net>
 
+	* c-convert.c: Include c-common.h.
+	(convert): Keep the conversion of a bit-field.
+	* c-typeck.c (build_c_cast): Likewise.
+	(default_conversion): Do not strip one.
+	* Makefile.in (c-convert.o): Update dependencies.
+
+2026-12-19  Joseph DiGiovanni  <good.yard7176@jdigi.net>
+
 	* c-lex.c (lex_number): Accept binary constants.
 	* doc/extend.texi (Binary Constants): New section.
 

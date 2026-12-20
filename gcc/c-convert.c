@@ -29,6 +29,7 @@ Software Foundation, 59 Temple Place - Suite 330, Boston, MA
 #include "tree.h"
 #include "flags.h"
 #include "convert.h"
+#include "c-common.h"
 #include "toplev.h"
 
 /* Change of width--truncation and extension of integers or reals--
@@ -63,6 +64,13 @@ convert (type, expr)
 {
   tree e = expr;
   enum tree_code code = TREE_CODE (type);
+
+  /* Keep the conversion of a bit-field to its declared type, so that a
+     narrowing conversion may fetch the field in a narrower mode.  */
+  if (type == TREE_TYPE (expr)
+      && TREE_CODE (expr) == COMPONENT_REF
+      && DECL_C_BIT_FIELD (TREE_OPERAND (expr, 1)))
+    return build1 (NOP_EXPR, type, expr);
 
   if (type == TREE_TYPE (expr)
       || TREE_CODE (expr) == ERROR_MARK
