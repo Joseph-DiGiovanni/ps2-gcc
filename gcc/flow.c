@@ -2319,16 +2319,12 @@ merge_blocks (e, b, c)
     }
 
   /* If a label still appears somewhere and we cannot delete the label,
-     then we cannot merge the blocks.  Delete the notes between them that
-     can be deleted; a merge leaves them.  */
+     then we cannot merge the blocks.  The edge was tidied already.  */
   {
     rtx insn, stop = NEXT_INSN (c->head);
     for (insn = NEXT_INSN (b->end); insn != stop; insn = NEXT_INSN (insn))
       if (GET_CODE (insn) == CODE_LABEL && !can_delete_label_p (insn))
-	{
-	  tidy_fallthru_edge (e, b, c);
-	  return 0;
-	}
+	return 0;
   }
 
   merge_blocks_nomove (b, c);

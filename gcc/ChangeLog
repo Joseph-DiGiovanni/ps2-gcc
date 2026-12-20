@@ -1,3 +1,8 @@
+2026-12-20  Joseph DiGiovanni  <good.yard7176@jdigi.net>
+
+	* flow.c (merge_blocks): When the label between two blocks cannot be
+	deleted, leave the notes in front of it as well.
+
 2026-12-19  Joseph DiGiovanni  <good.yard7176@jdigi.net>
 
 	* reload1.c (reload): With a frame pointer, eliminate registers in
