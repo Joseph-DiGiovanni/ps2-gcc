@@ -1,5 +1,15 @@
 2026-12-19  Joseph DiGiovanni  <good.yard7176@jdigi.net>
 
+	Backport from the mainline (J"orn Rennecke, 2000-05-25):
+	* rtl.h (loc_mentioned_in_p): Declare.
+	* reload.c (loc_mentioned_in_p): Move from here...
+	* rtlanal.c (loc_mentioned_in_p): ...to here.  No longer static.
+	Fix loop increment for 'E' handling.
+	* loop.c (strength_reduce): When doing biv->giv conversion, take
+	multi-insn biv increments into account.
+
+2026-12-19  Joseph DiGiovanni  <good.yard7176@jdigi.net>
+
 	Backport from the mainline (Joern Rennecke, 1999-03-26 to
 	1999-08-18):
 	* loop.c (strength_reduce): No loop improvements on constants.

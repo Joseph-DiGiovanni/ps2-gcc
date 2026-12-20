@@ -341,7 +341,6 @@ static void find_reloads_address_part PROTO((rtx, rtx *, enum reg_class,
 static rtx find_reloads_subreg_address PROTO((rtx, int, int, enum reload_type,
 					      int, rtx));
 static int find_inc_amount	PROTO((rtx, rtx));
-static int loc_mentioned_in_p	PROTO((rtx *, rtx));
 
 #ifdef HAVE_SECONDARY_RELOADS
 
@@ -1607,32 +1606,6 @@ remove_address_replacements (in_rtx)
 	}
     }
   return something_changed;
-}
-
-/* Return non-zero if IN contains a piece of rtl that has the address LOC */
-static int
-loc_mentioned_in_p (loc, in)
-     rtx *loc, in;
-{
-  enum rtx_code code = GET_CODE (in);
-  char *fmt = GET_RTX_FORMAT (code);
-  int i, j;
-
-  for (i = GET_RTX_LENGTH (code) - 1; i >= 0; i--)
-    {
-      if (loc == &XEXP (in, i))
-	return 1;
-      if (fmt[i] == 'e')
-        {
-	  if (loc_mentioned_in_p (loc, XEXP (in, i)))
-	    return 1;
-        }
-      else if (fmt[i] == 'E')
-	for (j = XVECLEN (in, i) - 1; i >= 0; i--)
-	  if (loc_mentioned_in_p (loc, XVECEXP (in, i, j)))
-	    return 1;
-    }
-  return 0;
 }
 
 /* If there is only one output reload, and it is not for an earlyclobber

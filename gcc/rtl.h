@@ -1052,6 +1052,7 @@ typedef int (*rtx_function)             PROTO((rtx *, void *));
 extern int for_each_rtx                 PROTO((rtx *, rtx_function, void *));
 extern rtx regno_use_in			PROTO((int, rtx));
 extern int auto_inc_p			PROTO((rtx));
+extern int loc_mentioned_in_p		PROTO ((rtx *, rtx));
 
 /* flow.c */
 
