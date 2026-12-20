@@ -1,5 +1,12 @@
 2026-12-19  Joseph DiGiovanni  <good.yard7176@jdigi.net>
 
+	* reload1.c (reload): With a frame pointer, eliminate registers in
+	the invariants of reg_equiv_constant.
+	(eliminate_regs, case REG): Not here then.
+	(eliminate_regs, case SET): But for the source of a move.
+
+2026-12-19  Joseph DiGiovanni  <good.yard7176@jdigi.net>
+
 	Backport from the mainline (Andrew Haley, 1999-11-04):
 	* reload1.c (reload_reg_free_for_value_p): Don't use a register
 	that is in reload_reg_used.

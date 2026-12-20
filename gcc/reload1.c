@@ -878,6 +878,15 @@ reload (first, global, dumpfile)
       set_initial_elim_offsets ();
       set_initial_label_offsets ();
 
+      /* With a frame pointer the invariants that pseudos are equivalent to
+	 keep their values: eliminate their registers once and use them
+	 like constants, but in moves.  */
+      if (frame_pointer_needed && num_eliminable_invariants)
+	for (i = FIRST_PSEUDO_REGISTER; i < max_regno; i++)
+	  if (reg_equiv_constant[i] && ! CONSTANT_P (reg_equiv_constant[i]))
+	    reg_equiv_constant[i]
+	      = eliminate_regs (reg_equiv_constant[i], 0, NULL_RTX);
+
       /* For each pseudo register that has an equivalent location defined,
 	 try to eliminate any eliminable registers (such as the frame pointer)
 	 assuming initial offsets for the replacement register, which
@@ -2767,7 +2776,8 @@ eliminate_regs (x, mem_mode, insn)
 	      }
 
 	}
-      else if (reg_renumber[regno] < 0 && reg_equiv_constant
+      else if (! frame_pointer_needed
+	       && reg_renumber[regno] < 0 && reg_equiv_constant
 	       && reg_equiv_constant[regno]
 	       && ! CONSTANT_P (reg_equiv_constant[regno]))
 	return eliminate_regs (copy_rtx (reg_equiv_constant[regno]),
@@ -3159,6 +3169,16 @@ eliminate_regs (x, mem_mode, insn)
       {
 	rtx new0 = eliminate_regs (SET_DEST (x), 0, insn);
 	rtx new1 = eliminate_regs (SET_SRC (x), 0, insn);
+
+	/* A move of a pseudo that is equivalent to an invariant computes
+	   the invariant, also with a frame pointer.  */
+	if (frame_pointer_needed
+	    && GET_CODE (new1) == REG
+	    && (regno = REGNO (new1)) >= FIRST_PSEUDO_REGISTER
+	    && reg_renumber[regno] < 0 && reg_equiv_constant
+	    && reg_equiv_constant[regno]
+	    && ! CONSTANT_P (reg_equiv_constant[regno]))
+	  new1 = copy_rtx (reg_equiv_constant[regno]);
 
 	/* If SET_DEST changed from a REG to a MEM and INSN is an insn,
 	   write a CLOBBER insn.  */

@@ -56,33 +56,32 @@ f:
 
 	.p2align 3
 $L6:
-	lw	$10,184($fp)
 	addu	$22,$23,1
-	sll	$2,$22,2
+	lw	$10,184($fp)
+	addu	$4,$fp,16
 	sll	$3,$23,2
-	move	$4,$10
-	addu	$2,$2,$fp
-	subu	$4,$4,$13
+	sll	$2,$22,2
+	addu	$3,$4,$3
+	addu	$2,$4,$2
 	lw	$6,180($fp)
-	sw	$4,184($fp)
-	addu	$2,$2,16
-	addu	$3,$3,$fp
+	move	$4,$10
 	move	$11,$13
-	lw	$5,0($2)
-	addu	$3,$3,16
+	subu	$4,$4,$13
+	move	$7,$25
+	sw	$4,184($fp)
+	addu	$13,$13,$12
 	lw	$4,0($3)
+	move	$8,$15
+	lw	$5,0($2)
+	move	$9,$14
 	move	$2,$6
 	sw	$12,0($sp)
 	addu	$2,$2,$25
-	addu	$13,$13,$12
-	move	$7,$25
 	xor	$12,$12,$23
 	xor	$25,$25,$15
-	move	$8,$15
-	move	$9,$14
 	sw	$2,180($fp)
-	move	$23,$22
 	sq $12,192($fp)
+	move	$23,$22
 	sq $13,208($fp)
 	sq $14,224($fp)
 	sq $15,240($fp)
