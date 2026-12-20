@@ -62,6 +62,15 @@ static void decode		PARAMS ((HOST_WIDE_INT *,
 static tree negate_expr		PARAMS ((tree));
 static tree split_tree		PARAMS ((tree, enum tree_code, tree *, tree *,
 					 tree *, int));
+/* The largest number of operands of a tree that balance_trees changes.  */
+#define MAX_BALANCED_OPERANDS 8
+
+static int count_operands	PARAMS ((tree, enum tree_code, tree, int));
+static int merge_operands	PARAMS ((tree *, int *, tree *, int *, int,
+					 tree *, int *, int));
+static int collect_operands	PARAMS ((tree, enum tree_code, tree, tree *,
+					 int *));
+static int balance_trees	PARAMS ((enum tree_code, tree, tree *, tree *));
 static tree associate_trees	PARAMS ((tree, tree, enum tree_code, tree));
 static tree int_const_binop	PARAMS ((enum tree_code, tree, tree, int));
 static void const_binop_1	PARAMS ((PTR));
@@ -973,6 +982,151 @@ split_tree (in, code, conp, litp, minus_litp, negate_p)
     }
 
   return var;
+}
+
+/* T is a tree of CODE operations of type TYPE.  Return the number of its
+   operands, or a number larger than LIMIT if it has more of them than
+   that.  */
+
+static int
+count_operands (t, code, type, limit)
+     tree t;
+     enum tree_code code;
+     tree type;
+     int limit;
+{
+  int n;
+
+  if (TREE_CODE (t) != code || TREE_TYPE (t) != type)
+    return 1;
+  if (limit < 2)
+    return limit + 1;
+
+  n = count_operands (TREE_OPERAND (t, 0), code, type, limit - 1);
+  return n + count_operands (TREE_OPERAND (t, 1), code, type, limit - n);
+}
+
+/* Merge the N0 operands OPERANDS0, which are in the order of their places
+   PLACES0, and the N1 operands OPERANDS1 at PLACES1 into OPERANDS and PLACES.
+   At equal places the first ones come first.  Return their number.  */
+
+static int
+merge_operands (operands, places, operands0, places0, n0, operands1, places1,
+		n1)
+     tree *operands;
+     int *places;
+     tree *operands0;
+     int *places0;
+     int n0;
+     tree *operands1;
+     int *places1;
+     int n1;
+{
+  int i = 0, j = 0;
+
+  while (i < n0 || j < n1)
+    if (j == n1 || (i < n0 && places0[i] <= places1[j]))
+      {
+	operands[i + j] = operands0[i];
+	places[i + j] = places0[i];
+	i++;
+      }
+    else
+      {
+	operands[i + j] = operands1[j];
+	places[i + j] = places1[j];
+	j++;
+      }
+
+  return n0 + n1;
+}
+
+/* Store the operands of T, a tree of CODE operations of type TYPE, in OPERANDS
+   and their places in PLACES, in the order of these places.  Return their
+   number.
+
+   The first operand of T has place 0.  An operand at place P of the second
+   operand of an operation has place P + 1 in it, and one at place P > 0 of
+   the first operand has place 2 * P + 2.  */
+
+static int
+collect_operands (t, code, type, operands, places)
+     tree t;
+     enum tree_code code;
+     tree type;
+     tree *operands;
+     int *places;
+{
+  tree operands0[MAX_BALANCED_OPERANDS], operands1[MAX_BALANCED_OPERANDS];
+  int places0[MAX_BALANCED_OPERANDS], places1[MAX_BALANCED_OPERANDS];
+  int n0, n1, i;
+
+  if (TREE_CODE (t) != code || TREE_TYPE (t) != type)
+    {
+      operands[0] = convert (type, t);
+      places[0] = 0;
+      return 1;
+    }
+
+  n0 = collect_operands (TREE_OPERAND (t, 0), code, type, operands0, places0);
+  n1 = collect_operands (TREE_OPERAND (t, 1), code, type, operands1, places1);
+  for (i = 0; i < n0; i++)
+    if (places0[i] > 0)
+      places0[i] = 2 * places0[i] + 2;
+  for (i = 0; i < n1; i++)
+    places1[i]++;
+
+  return merge_operands (operands, places, operands1, places1, n1,
+			 operands0, places0, n0);
+}
+
+/* CODE is an associative and commutative operation of type TYPE on *ARG0 and
+   *ARG1.  If these contain more of the same operations, balance the tree, so
+   that two of its operations can be executed at the same time.  Return
+   nonzero if *ARG0 and *ARG1 have been changed.
+
+   The operands at the same place in both trees become neighbours.  Large
+   trees are left alone.  */
+
+static int
+balance_trees (code, type, arg0, arg1)
+     enum tree_code code;
+     tree type;
+     tree *arg0, *arg1;
+{
+  tree operands[MAX_BALANCED_OPERANDS];
+  tree operands0[MAX_BALANCED_OPERANDS], operands1[MAX_BALANCED_OPERANDS];
+  int places[MAX_BALANCED_OPERANDS];
+  int places0[MAX_BALANCED_OPERANDS], places1[MAX_BALANCED_OPERANDS];
+  int i, n, n0, n1;
+
+  n = count_operands (*arg0, code, type, MAX_BALANCED_OPERANDS - 1);
+  n += count_operands (*arg1, code, type, MAX_BALANCED_OPERANDS - n);
+  if (n < 4 || n > MAX_BALANCED_OPERANDS)
+    return 0;
+
+  n0 = collect_operands (*arg0, code, type, operands0, places0);
+  n1 = collect_operands (*arg1, code, type, operands1, places1);
+  merge_operands (operands, places, operands0, places0, n0,
+		  operands1, places1, n1);
+
+  /* An operand may be a balanced tree of another operation; fold it again.  */
+  for (i = 0; i < n; i++)
+    operands[i] = fold (operands[i]);
+
+  /* Combine neighbours until two trees are left.  */
+  while (n > 2)
+    {
+      for (i = 0; i < n / 2; i++)
+	operands[i] = build (code, type, operands[2 * i], operands[2 * i + 1]);
+      if (n % 2)
+	operands[i++] = operands[n - 1];
+      n = i;
+    }
+
+  *arg0 = operands[0];
+  *arg1 = operands[1];
+  return 1;
 }
 
 /* Re-associate trees split by the above function.  T1 and T2 are either
@@ -5137,6 +5291,16 @@ fold (expr)
 	{
 	  tree var0, con0, lit0, minus_lit0;
 	  tree var1, con1, lit1, minus_lit1;
+
+	  if (flag_schedule_insns && code != MINUS_EXPR)
+	    {
+	      if (! balance_trees (code, type, &arg0, &arg1))
+		{
+		  arg0 = convert (type, arg0);
+		  arg1 = convert (type, arg1);
+		}
+	      t = build (code, type, arg0, arg1);
+	    }
 
 	  /* Split both trees into variables, constants, and literals.  Then
 	     associate each group together, the constants with literals,

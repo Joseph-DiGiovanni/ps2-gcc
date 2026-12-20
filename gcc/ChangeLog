@@ -1,5 +1,14 @@
 2026-12-20  Joseph DiGiovanni  <good.yard7176@jdigi.net>
 
+	* fold-const.c (MAX_BALANCED_OPERANDS): New.
+	(count_operands, collect_operands, merge_operands, balance_trees):
+	New functions.
+	(fold): Call balance_trees with -fschedule-insns.  Do not look
+	through conversions of the operands then, and convert the operands
+	of an expression that is not balanced again.
+
+2026-12-20  Joseph DiGiovanni  <good.yard7176@jdigi.net>
+
 	* stor-layout.c (get_best_mode): Do not look for a wider mode with
 	-funaligned-struct-hack.
 
