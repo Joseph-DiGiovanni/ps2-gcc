@@ -319,7 +319,7 @@ duplicate_loop_exit_test (loop_start)
      this restriction should not be necessary, copying an insn with
      ASM_OPERANDS can confuse asm_noperands in some cases.
 
-     Also, don't do this if the exit code is more than 20 insns.  */
+     Also, don't do this if the exit code is more than 30 insns.  */
 
   for (insn = exitcode;
        insn
@@ -362,7 +362,7 @@ duplicate_loop_exit_test (loop_start)
 	     so get rid of them here.  */
 	  while ((p = find_reg_note (insn, REG_WAS_0, NULL_RTX)) != 0)
 	    remove_note (insn, p);
-	  if (++num_insns > 20
+	  if (++num_insns > 30
 	      || find_reg_note (insn, REG_RETVAL, NULL_RTX)
 	      || find_reg_note (insn, REG_LIBCALL, NULL_RTX))
 	    return 0;
