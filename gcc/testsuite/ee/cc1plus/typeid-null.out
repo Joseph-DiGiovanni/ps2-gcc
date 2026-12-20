@@ -14,13 +14,14 @@ f__FP1A:
 	subu	$sp,$sp,16
 $LCFI0:
 	lw	$3,0($4)
-	sq $31,0($sp)
+	sd	$31,0($sp)
 $LCFI1:
 	lw	$2,4($3)
 	#nop
 	jal	$31,$2
 	lw	$2,0($2)
-	lq $31,0($sp)
+	ld	$31,0($sp)
+	#nop
 	.set	noreorder
 	.set	nomacro
 	j	$31
@@ -42,13 +43,14 @@ w__C1A:
 	subu	$sp,$sp,16
 $LCFI2:
 	lw	$3,0($4)
-	sq $31,0($sp)
+	sd	$31,0($sp)
 $LCFI3:
 	lw	$2,4($3)
 	#nop
 	jal	$31,$2
 	lw	$2,0($2)
-	lq $31,0($sp)
+	ld	$31,0($sp)
+	#nop
 	.set	noreorder
 	.set	nomacro
 	j	$31
@@ -70,13 +72,14 @@ g__FR1A:
 	subu	$sp,$sp,16
 $LCFI4:
 	lw	$3,0($4)
-	sq $31,0($sp)
+	sd	$31,0($sp)
 $LCFI5:
 	lw	$2,4($3)
 	#nop
 	jal	$31,$2
 	lw	$2,0($2)
-	lq $31,0($sp)
+	ld	$31,0($sp)
+	#nop
 	.set	noreorder
 	.set	nomacro
 	j	$31
@@ -97,7 +100,7 @@ k__Fv:
 	.fmask	0x00000000,0
 	subu	$sp,$sp,16
 $LCFI6:
-	sq $31,0($sp)
+	sd	$31,0($sp)
 $LCFI7:
 	jal	h__Fv
 	lw	$3,0($2)
@@ -106,7 +109,8 @@ $LCFI7:
 	#nop
 	jal	$31,$2
 	lw	$2,0($2)
-	lq $31,0($sp)
+	ld	$31,0($sp)
+	#nop
 	.set	noreorder
 	.set	nomacro
 	j	$31

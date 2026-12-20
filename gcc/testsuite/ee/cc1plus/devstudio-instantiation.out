@@ -12,9 +12,9 @@ main:
 	.fmask	0x00000000,0
 	subu	$sp,$sp,48
 $LCFI0:
-	sq $31,32($sp)
+	sq $fp,32($sp)
 $LCFI1:
-	sq $fp,16($sp)
+	sd	$31,16($sp)
 $LCFI2:
 	move	$fp,$sp
 $LCFI3:
@@ -28,8 +28,8 @@ $LCFI3:
 	.p2align 2
 $L2:
 	move	$sp,$fp
-	lq $31,32($sp)
-	lq $fp,16($sp)
+	lq $fp,32($sp)
+	ld	$31,16($sp)
 	addu	$sp,$sp,48
 	j	$31
 	.end	main
@@ -93,12 +93,12 @@ $LSFDE1:
 	.byte	0x30
 	.byte	0x4
 	.4byte	$LCFI1-$LCFI0
-	.byte	0x5
-	.byte	0x40
+	.byte	0x9e
 	.byte	0x2
 	.byte	0x4
 	.4byte	$LCFI2-$LCFI1
-	.byte	0x9e
+	.byte	0x5
+	.byte	0x40
 	.byte	0x4
 	.byte	0x4
 	.4byte	$LCFI3-$LCFI2

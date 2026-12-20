@@ -12,12 +12,13 @@ f__FPv:
 	.fmask	0x00000000,0
 	subu	$sp,$sp,16
 $LCFI0:
-	sq $31,0($sp)
+	sd	$31,0($sp)
 $LCFI1:
 	jal	LoadVf__H1i31_PCv_v
 	jal	Wait__H1i1_v_v
 	jal	ReadVi__H1i2_v_Ui
-	lq $31,0($sp)
+	ld	$31,0($sp)
+	#nop
 	.set	noreorder
 	.set	nomacro
 	j	$31

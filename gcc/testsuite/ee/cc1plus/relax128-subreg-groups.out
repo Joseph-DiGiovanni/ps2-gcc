@@ -35,7 +35,7 @@ shl__Fxi:
 	subu	$sp,$sp,16
 $LCFI0:
 	dsll	$5,$5,32
-	sq $31,0($sp)
+	sd	$31,0($sp)
 $LCFI1:
 	.set	noreorder
 	.set	nomacro
@@ -44,7 +44,8 @@ $LCFI1:
 	.set	macro
 	.set	reorder
 
-	lq $31,0($sp)
+	ld	$31,0($sp)
+	#nop
 	.set	noreorder
 	.set	nomacro
 	j	$31

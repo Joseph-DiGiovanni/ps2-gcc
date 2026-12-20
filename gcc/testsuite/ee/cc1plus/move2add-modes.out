@@ -12,9 +12,9 @@ f__FP1S:
 	.fmask	0x00000000,0
 	subu	$sp,$sp,32
 $LCFI0:
-	sq $16,0($sp)
+	sq $16,16($sp)
 $LCFI1:
-	sq $31,16($sp)
+	sd	$31,0($sp)
 $LCFI2:
 	.set	noreorder
 	.set	nomacro
@@ -42,8 +42,8 @@ $LCFI2:
 	#nop
 	.set	noreorder
 	.set	nomacro
-	beq	$2,$3,$L6
-	lq $31,16($sp)
+	beql	$2,$3,$L6
+	lq $16,16($sp)
 	.set	macro
 	.set	reorder
 
@@ -55,9 +55,10 @@ $L4:
 	.set	macro
 	.set	reorder
 
-	lq $31,16($sp)
+	lq $16,16($sp)
 $L6:
-	lq $16,0($sp)
+	ld	$31,0($sp)
+	#nop
 	.set	noreorder
 	.set	nomacro
 	j	$31
@@ -101,12 +102,12 @@ $LSFDE1:
 	.byte	0x4
 	.4byte	$LCFI1-$LCFI0
 	.byte	0x90
-	.byte	0x4
+	.byte	0x2
 	.byte	0x4
 	.4byte	$LCFI2-$LCFI1
 	.byte	0x5
 	.byte	0x40
-	.byte	0x2
+	.byte	0x4
 	.align	2
 $LEFDE1:
 	.4byte	0x0

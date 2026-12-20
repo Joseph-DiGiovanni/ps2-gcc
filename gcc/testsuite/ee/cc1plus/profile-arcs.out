@@ -18,19 +18,20 @@ use__Fi:
 	subu	$sp,$sp,64
 $LCFI0:
 	lui	$3,%hi($LPBX2) # high
-	sq $31,48($sp)
+	sq $16,48($sp)
 $LCFI1:
 	addiu	$3,$3,%lo($LPBX2) # low
-	sq $18,32($sp)
+	sq $17,32($sp)
 $LCFI2:
-	sq $17,16($sp)
-$LCFI3:
-	move	$18,$4
-	sq $16,0($sp)
-$LCFI4:
 	lui	$16,%hi(sq__Fi) # high
-	ld	$2,0($3)
+	sq $18,16($sp)
+$LCFI3:
 	addiu	$16,$16,%lo(sq__Fi) # low
+	sd	$31,0($sp)
+$LCFI4:
+	move	$18,$4
+	ld	$2,0($3)
+	#nop
 	daddu	$2,$2,1
 	.set	noreorder
 	.set	nomacro
@@ -74,11 +75,11 @@ $LCFI4:
 	addu	$17,$17,$16
 	ld	$3,0($4)
 	addu	$2,$17,$2
-	lq $31,48($sp)
+	lq $16,48($sp)
 	daddu	$3,$3,1
-	lq $18,32($sp)
-	lq $17,16($sp)
-	lq $16,0($sp)
+	lq $17,32($sp)
+	lq $18,16($sp)
+	ld	$31,0($sp)
 	sd	$3,0($4)
 	.set	noreorder
 	.set	nomacro
@@ -270,7 +271,7 @@ _GLOBAL_$I$use__FiGCOV:
 	subu	$sp,$sp,16
 $LCFI5:
 	lui	$5,%hi($LPBX2+96) # high
-	sq $31,0($sp)
+	sd	$31,0($sp)
 $LCFI6:
 	addiu	$5,$5,%lo($LPBX2+96) # low
 	lui	$6,%hi($LPBX2+104) # high
@@ -290,7 +291,8 @@ $LCFI6:
 	.set	macro
 	.set	reorder
 
-	lq $31,0($sp)
+	ld	$31,0($sp)
+	#nop
 	.set	noreorder
 	.set	nomacro
 	j	$31
@@ -333,20 +335,20 @@ $LSFDE1:
 	.byte	0x40
 	.byte	0x4
 	.4byte	$LCFI1-$LCFI0
-	.byte	0x5
-	.byte	0x40
+	.byte	0x90
 	.byte	0x2
 	.byte	0x4
 	.4byte	$LCFI2-$LCFI1
-	.byte	0x92
+	.byte	0x91
 	.byte	0x4
 	.byte	0x4
 	.4byte	$LCFI3-$LCFI2
-	.byte	0x91
+	.byte	0x92
 	.byte	0x6
 	.byte	0x4
 	.4byte	$LCFI4-$LCFI3
-	.byte	0x90
+	.byte	0x5
+	.byte	0x40
 	.byte	0x8
 	.align	2
 $LEFDE1:

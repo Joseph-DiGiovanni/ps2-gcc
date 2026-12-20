@@ -25,7 +25,7 @@ $LCFI0:
 	addu	$4,$4,$3
 	lw	$2,%lo(f+12)($7)
 	daddu	$4,$4,$5
-	sq $31,0($sp)
+	sd	$31,0($sp)
 $LCFI1:
 	.set	noreorder
 	.set	nomacro
@@ -39,7 +39,7 @@ $LCFI1:
 	cvt.s.w	$f3,$f3
 	lb	$2,j+1
 	add.s	$f0,$f0,$f2
-	lq $31,0($sp)
+	ld	$31,0($sp)
 	mtc1	$2,$f1
 	cvt.s.w	$f1,$f1
 	add.s	$f0,$f0,$f3

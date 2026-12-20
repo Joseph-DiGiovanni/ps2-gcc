@@ -211,7 +211,7 @@ g__Fv:
 	subu	$sp,$sp,16
 $LCFI0:
 	lui	$4,%hi(g_list) # high
-	sq $31,0($sp)
+	sd	$31,0($sp)
 $LCFI1:
 	li	$5,128			# 0x80
 	.set	noreorder
@@ -221,7 +221,8 @@ $LCFI1:
 	.set	macro
 	.set	reorder
 
-	lq $31,0($sp)
+	ld	$31,0($sp)
+	#nop
 	.set	noreorder
 	.set	nomacro
 	j	$31

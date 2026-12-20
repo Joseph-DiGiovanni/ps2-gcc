@@ -54,10 +54,11 @@ c4__Ff:
 	.fmask	0x00000000,0
 	subu	$sp,$sp,16
 $LCFI0:
-	sq $31,0($sp)
+	sd	$31,0($sp)
 $LCFI1:
 	jal	fptoui
-	lq $31,0($sp)
+	ld	$31,0($sp)
+	#nop
 	.set	noreorder
 	.set	nomacro
 	j	$31

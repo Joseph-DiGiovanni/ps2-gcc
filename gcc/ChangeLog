@@ -1,3 +1,17 @@
+2026-12-20  Joseph DiGiovanni  <good.yard7176@jdigi.net>
+
+	* config/mips/mips.c (save_restore_insns): Save the general
+	registers lowest number first, from the top of the save area, when
+	they are saved in TImode.  Save $31 in DImode then.
+	(compute_frame_size): Count two words per general register saved
+	in TImode in num_gp; do not count the $gp that -mabicalls saves.
+	(mips_expand_prologue): Start with a deleted note.
+	* testsuite/ee/cc1/abicalls-regs.c,
+	testsuite/ee/cc1/prologue-note-O0.c, testsuite/ee/cc1/prologue-note.c,
+	testsuite/ee/cc1/save-order.c: New tests.
+	* testsuite/ee/cc1/gp32-subreg-offset.c: Remove.
+	* testsuite/ee/cc1/*.out, testsuite/ee/cc1plus/*.out: Update.
+
 2026-12-18  Joseph DiGiovanni  <good.yard7176@jdigi.net>
 
 	* version.c (version_string): 2.95.3 SN BUILD 1.14 for Playstation2.

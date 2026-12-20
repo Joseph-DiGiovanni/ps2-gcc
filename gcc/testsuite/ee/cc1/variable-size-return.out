@@ -29,9 +29,10 @@ f:
 	lui	$2,%hi(q) # high
 	subu	$sp,$sp,16
 	lw	$4,%lo(q)($2)
-	sq $31,0($sp)
+	sd	$31,0($sp)
 	jal	g
-	lq $31,0($sp)
+	ld	$31,0($sp)
+	#nop
 	.set	noreorder
 	.set	nomacro
 	j	$31

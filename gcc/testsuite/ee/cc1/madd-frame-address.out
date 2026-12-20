@@ -10,29 +10,29 @@ f:
 	.mask	0xc0ff0000,-32
 	.fmask	0x00100000,-16
 	subu	$sp,$sp,1008
-	sq $fp,960($sp)
+	sq $18,944($sp)
 	addu	$7,$sp,752
-	sq $22,928($sp)
-	move	$fp,$4
-	sq $18,864($sp)
+	sq $22,880($sp)
+	move	$18,$5
+	sq $fp,848($sp)
 	move	$22,$6
 	s.s	$f20,992($sp)
-	move	$18,$5
-	sq $23,944($sp)
+	move	$fp,$4
+	sq $16,976($sp)
 	move	$4,$sp
-	sq $21,912($sp)
+	sq $17,960($sp)
 	addu	$5,$sp,176
-	sq $17,848($sp)
+	sq $21,896($sp)
 	addu	$6,$sp,704
-	sq $16,832($sp)
+	sq $23,864($sp)
 	mov.s	$f20,$f12
-	sq $31,976($sp)
-	move	$16,$0
-	sq $20,896($sp)
+	sq $19,928($sp)
+	sq $20,912($sp)
+	sd	$31,832($sp)
 	.set	noreorder
 	.set	nomacro
 	jal	g
-	sq $19,880($sp)
+	move	$16,$0
 	.set	macro
 	.set	reorder
 
@@ -93,23 +93,23 @@ $L4:
 	sll	$2,$16,2
 	li	$6,48			# 0x30
 	addu	$2,$22,$2
-	lq $31,976($sp)
+	lq $16,976($sp)
 	sw	$fp,152($2)
 	mtc1	$7,$f0
 	cvt.s.w	$f0,$f0
 	addu	$5,$3,$22
-	lq $fp,960($sp)
+	lq $19,928($sp)
 	mult	$3,$18,$4
-	lq $23,944($sp)
-	lq $22,928($sp)
-	lq $20,896($sp)
-	lq $19,880($sp)
+	lq $20,912($sp)
+	lq $18,944($sp)
+	lq $22,880($sp)
+	lq $23,864($sp)
 	addu	$4,$3,$21
-	lq $18,864($sp)
+	lq $fp,848($sp)
 	move	$3,$0
-	lq $21,912($sp)
+	lq $21,896($sp)
 	mult	$2,$3,$6
-	lq $16,832($sp)
+	ld	$31,832($sp)
 	l.s	$f20,992($sp)
 	addu	$2,$2,$sp
 	addu	$2,$2,752
@@ -118,7 +118,7 @@ $L4:
 	s.s	$f0,0($4)
 	addu	$2,$17,$2
 	sw	$17,0($3)
-	lq $17,848($sp)
+	lq $17,960($sp)
 	.set	noreorder
 	.set	nomacro
 	j	$31

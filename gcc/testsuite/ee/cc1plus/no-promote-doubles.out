@@ -12,7 +12,7 @@ f__Ff:
 	.fmask	0x00000000,0
 	subu	$sp,$sp,16
 $LCFI0:
-	sq $31,0($sp)
+	sd	$31,0($sp)
 $LCFI1:
 	jal	fptodp
 	li.d	$5,2.50000000000000000000e0
@@ -30,7 +30,8 @@ $LCFI1:
 	.set	macro
 	.set	reorder
 
-	lq $31,0($sp)
+	ld	$31,0($sp)
+	#nop
 	.set	noreorder
 	.set	nomacro
 	j	$31

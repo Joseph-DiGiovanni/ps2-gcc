@@ -10,18 +10,18 @@ f1:
 	.mask	0x800f0000,-16
 	.fmask	0x00000000,0
 	subu	$sp,$sp,80
-	sq $19,48($sp)
+	sq $17,48($sp)
 	sq $18,32($sp)
-	move	$19,$5
-	sq $17,16($sp)
-	move	$18,$4
 	lui	$17,%hi(dpcmp) # high
-	sq $31,64($sp)
+	sq $19,16($sp)
+	move	$18,$4
+	sq $16,64($sp)
+	sd	$31,0($sp)
 	addiu	$17,$17,%lo(dpcmp) # low
 	.set	noreorder
 	.set	nomacro
 	jal	$31,$17
-	sq $16,0($sp)
+	move	$19,$5
 	.set	macro
 	.set	reorder
 
@@ -43,11 +43,12 @@ f1:
 	movn	$16,$0,$2
 	lui	$3,%hi(gj) # high
 	sw	$16,%lo(gj)($3)
-	lq $31,64($sp)
-	lq $19,48($sp)
+	lq $16,64($sp)
+	lq $17,48($sp)
 	lq $18,32($sp)
-	lq $17,16($sp)
-	lq $16,0($sp)
+	lq $19,16($sp)
+	ld	$31,0($sp)
+	#nop
 	.set	noreorder
 	.set	nomacro
 	j	$31
@@ -64,18 +65,18 @@ f2:
 	.mask	0x800f0000,-16
 	.fmask	0x00000000,0
 	subu	$sp,$sp,80
-	sq $19,48($sp)
+	sq $17,48($sp)
 	sq $18,32($sp)
-	move	$19,$4
-	sq $17,16($sp)
-	move	$18,$5
 	lui	$17,%hi(dpcmp) # high
-	sq $31,64($sp)
+	sq $19,16($sp)
+	move	$18,$5
+	sq $16,64($sp)
+	sd	$31,0($sp)
 	addiu	$17,$17,%lo(dpcmp) # low
 	.set	noreorder
 	.set	nomacro
 	jal	$31,$17
-	sq $16,0($sp)
+	move	$19,$4
 	.set	macro
 	.set	reorder
 
@@ -95,13 +96,14 @@ f2:
 	.set	reorder
 
 	slt	$2,$2,1
-	lq $31,64($sp)
+	lq $17,48($sp)
 	movn	$16,$0,$2
-	lq $19,48($sp)
+	lq $19,16($sp)
 	sw	$16,%lo(gj)($18)
+	lq $16,64($sp)
 	lq $18,32($sp)
-	lq $17,16($sp)
-	lq $16,0($sp)
+	ld	$31,0($sp)
+	#nop
 	.set	noreorder
 	.set	nomacro
 	j	$31
@@ -119,9 +121,9 @@ f3:
 	.fmask	0x00000000,0
 	subu	$sp,$sp,48
 	lui	$2,%hi(dpcmp) # high
-	sq $16,0($sp)
+	sq $16,32($sp)
 	sq $17,16($sp)
-	sq $31,32($sp)
+	sd	$31,0($sp)
 	addiu	$17,$2,%lo(dpcmp) # low
 	.set	noreorder
 	.set	nomacro
@@ -155,9 +157,10 @@ f3:
 $L9:
 	li	$2,2			# 0x2
 $L11:
-	lq $31,32($sp)
+	lq $16,32($sp)
 	lq $17,16($sp)
-	lq $16,0($sp)
+	ld	$31,0($sp)
+	#nop
 	.set	noreorder
 	.set	nomacro
 	j	$31
@@ -174,17 +177,17 @@ f4:
 	.mask	0x803f0000,-16
 	.fmask	0x00000000,0
 	subu	$sp,$sp,112
-	sq $20,64($sp)
-	sq $17,16($sp)
-	move	$20,$4
-	sq $21,80($sp)
+	sq $17,80($sp)
+	sq $20,32($sp)
 	lui	$17,%hi(dpadd) # high
+	sq $21,16($sp)
+	move	$20,$4
 	move	$21,$6
-	sq $31,96($sp)
-	sq $19,48($sp)
+	sq $16,96($sp)
+	sq $18,64($sp)
 	addiu	$17,$17,%lo(dpadd) # low
-	sq $18,32($sp)
-	sq $16,0($sp)
+	sq $19,48($sp)
+	sd	$31,0($sp)
 	.set	noreorder
 	.set	nomacro
 	jal	$31,$17
@@ -219,13 +222,14 @@ f4:
 	.set	reorder
 
 	sw	$2,%lo(gj)($19)
-	lq $31,96($sp)
-	lq $21,80($sp)
-	lq $20,64($sp)
+	lq $16,96($sp)
+	lq $17,80($sp)
+	lq $18,64($sp)
 	lq $19,48($sp)
-	lq $18,32($sp)
-	lq $17,16($sp)
-	lq $16,0($sp)
+	lq $20,32($sp)
+	lq $21,16($sp)
+	ld	$31,0($sp)
+	#nop
 	.set	noreorder
 	.set	nomacro
 	j	$31

@@ -157,10 +157,11 @@ m11__Fll:
 	.fmask	0x00000000,0
 	subu	$sp,$sp,16
 $LCFI0:
-	sq $31,0($sp)
+	sd	$31,0($sp)
 $LCFI1:
 	jal	__muldi3
-	lq $31,0($sp)
+	ld	$31,0($sp)
+	#nop
 	.set	noreorder
 	.set	nomacro
 	j	$31
@@ -424,10 +425,11 @@ ld1__Fll:
 	.fmask	0x00000000,0
 	subu	$sp,$sp,16
 $LCFI2:
-	sq $31,0($sp)
+	sd	$31,0($sp)
 $LCFI3:
 	jal	__divdi3
-	lq $31,0($sp)
+	ld	$31,0($sp)
+	#nop
 	.set	noreorder
 	.set	nomacro
 	j	$31
@@ -447,7 +449,7 @@ ld7__Fl:
 	.fmask	0x00000000,0
 	subu	$sp,$sp,16
 $LCFI4:
-	sq $31,0($sp)
+	sd	$31,0($sp)
 $LCFI5:
 	.set	noreorder
 	.set	nomacro
@@ -456,7 +458,8 @@ $LCFI5:
 	.set	macro
 	.set	reorder
 
-	lq $31,0($sp)
+	ld	$31,0($sp)
+	#nop
 	.set	noreorder
 	.set	nomacro
 	j	$31

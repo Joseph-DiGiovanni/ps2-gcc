@@ -13,7 +13,7 @@ a1__Fiii:
 	mult	$3,$4,$5	 # 37	mulsi3_mult3_r5900/1	[length = 1]
 	.set	noreorder
 	.set	nomacro
-	j	$31	 # 42	return	[length = 1]
+	j	$31	 # 43	return	[length = 1]
 	addu	$2,$3,$6	 # 38	addsi3_internal	[length = 1]
 	.set	macro
 	.set	reorder
@@ -44,7 +44,7 @@ a2__Fiiii:
 $L7:
 	.set	noreorder
 	.set	nomacro
-	j	$31	 # 68	return	[length = 1]
+	j	$31	 # 69	return	[length = 1]
 	addu	$2,$6,$4	 # 64	addsi3_internal	[length = 1]
 	.set	macro
 	.set	reorder
@@ -63,7 +63,7 @@ b1__Fiiii:
 	addu	$2,$6,$7	 # 18	addsi3_internal	[length = 1]
 	.set	noreorder
 	.set	nomacro
-	j	$31	 # 45	return	[length = 1]
+	j	$31	 # 46	return	[length = 1]
 	addu	$2,$4,$2	 # 25	addsi3_internal	[length = 1]
 	.set	macro
 	.set	reorder
@@ -82,7 +82,7 @@ b2__FiiPi:
 	lw	$2,0($6)	 # 18	movsi_internal2/5	[length = 1]
 	.set	noreorder
 	.set	nomacro
-	j	$31	 # 42	return	[length = 1]
+	j	$31	 # 43	return	[length = 1]
 	addu	$2,$4,$2	 # 22	addsi3_internal	[length = 1]
 	.set	macro
 	.set	reorder
@@ -101,7 +101,7 @@ b3__Fiiii:
 	mult	$2,$6,$7	 # 20	mulsi3_mult3_r5900/1	[length = 1]
 	.set	noreorder
 	.set	nomacro
-	j	$31	 # 44	return	[length = 1]
+	j	$31	 # 45	return	[length = 1]
 	addu	$2,$4,$2	 # 24	addsi3_internal	[length = 1]
 	.set	macro
 	.set	reorder
@@ -121,7 +121,7 @@ b4__FiiiiPi:
 	sw	$6,0($8)	 # 25	movsi_internal2/7	[length = 1]
 	.set	noreorder
 	.set	nomacro
-	j	$31	 # 55	return	[length = 1]
+	j	$31	 # 56	return	[length = 1]
 	addu	$2,$3,$6	 # 51	addsi3_internal	[length = 1]
 	.set	macro
 	.set	reorder
@@ -143,7 +143,7 @@ c1__Fiiii:
 	mult	$3,$2,$7	 # 44	mulsi3_mult3_r5900/1	[length = 1]
 	.set	noreorder
 	.set	nomacro
-	j	$31	 # 49	return	[length = 1]
+	j	$31	 # 50	return	[length = 1]
 	addu	$2,$3,$4	 # 45	addsi3_internal	[length = 1]
 	.set	macro
 	.set	reorder
@@ -163,7 +163,7 @@ d1__FiiiPi:
 	move	$2,$0	 # 27	movsi_internal2/3	[length = 1]
 	.set	noreorder
 	.set	nomacro
-	j	$31	 # 49	return	[length = 1]
+	j	$31	 # 50	return	[length = 1]
 	sw	$4,0($7)	 # 24	movsi_internal2/7	[length = 1]
 	.set	macro
 	.set	reorder
@@ -183,7 +183,7 @@ d2__FiiiPi:
 	sw	$4,4($7)	 # 27	movsi_internal2/7	[length = 1]
 	.set	noreorder
 	.set	nomacro
-	j	$31	 # 46	return	[length = 1]
+	j	$31	 # 47	return	[length = 1]
 	sw	$4,0($7)	 # 24	movsi_internal2/7	[length = 1]
 	.set	macro
 	.set	reorder
@@ -199,14 +199,14 @@ d3__FiiPi:
 	.mask	0x00000000,0
 	.fmask	0x00000000,0
 	mult	$2,$4,$5	 # 37	mulsi3_mult3_r5900/1	[length = 1]
-	subu	$sp,$sp,16	 # 40	subsi3_internal	[length = 1]
+	subu	$sp,$sp,16	 # 41	subsi3_internal	[length = 1]
 $LCFI0:
 	addu	$4,$2,$sp	 # 38	addsi3_internal	[length = 1]
 	sw	$4,0($6)	 # 23	movsi_internal2/7	[length = 1]
 	.set	noreorder
 	.set	nomacro
-	j	$31	 # 46	return_internal	[length = 1]
-	addu	$sp,$sp,16	 # 45	addsi3_internal	[length = 1]
+	j	$31	 # 47	return_internal	[length = 1]
+	addu	$sp,$sp,16	 # 46	addsi3_internal	[length = 1]
 	.set	macro
 	.set	reorder
 

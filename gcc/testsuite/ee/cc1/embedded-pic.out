@@ -11,10 +11,11 @@ f1:
 	.fmask	0x00000000,0
 	subu	$sp,$sp,16
 	addu	$2,$4,1
-	sq $31,0($sp)
+	sd	$31,0($sp)
 	sw	$2,s1
 	jal	h
-	lq $31,0($sp)
+	ld	$31,0($sp)
+	#nop
 	.set	noreorder
 	.set	nomacro
 	j	$31
@@ -32,10 +33,11 @@ f2:
 	.fmask	0x00000000,0
 	subu	$sp,$sp,16
 	addu	$2,$4,1
-	sq $31,0($sp)
+	sd	$31,0($sp)
 	sw	$2,g1
 	jal	h
-	lq $31,0($sp)
+	ld	$31,0($sp)
+	#nop
 	.set	noreorder
 	.set	nomacro
 	j	$31
@@ -56,14 +58,15 @@ f4:
 	.set	noreorder
 	.set	nomacro
 	bne	$4,$0,$L6
-	sq $31,0($sp)
+	sd	$31,0($sp)
 	.set	macro
 	.set	reorder
 
 	jal	k
 	l.s	$f0,sf
 $L6:
-	lq $31,0($sp)
+	ld	$31,0($sp)
+	#nop
 	.set	noreorder
 	.set	nomacro
 	j	$31
@@ -80,7 +83,7 @@ f5:
 	.mask	0x80000000,-16
 	.fmask	0x00000000,0
 	subu	$sp,$sp,16
-	sq $31,0($sp)
+	sd	$31,0($sp)
 	jal	m
 	bne	$2,$0,$L8
 	.set	noreorder
@@ -102,7 +105,8 @@ f5:
 $L8:
 	lw	$2,s1
 $L9:
-	lq $31,0($sp)
+	ld	$31,0($sp)
+	#nop
 	.set	noreorder
 	.set	nomacro
 	j	$31
@@ -122,7 +126,7 @@ f6:
 	.set	noreorder
 	.set	nomacro
 	b	$L11
-	sq $31,0($sp)
+	sd	$31,0($sp)
 	.set	macro
 	.set	reorder
 
@@ -137,7 +141,7 @@ $L11:
 	.set	noreorder
 	.set	nomacro
 	bne	$2,$0,$L13
-	lq $31,0($sp)
+	ld	$31,0($sp)
 	.set	macro
 	.set	reorder
 

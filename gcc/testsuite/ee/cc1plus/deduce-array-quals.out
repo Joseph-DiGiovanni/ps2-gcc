@@ -17,16 +17,16 @@ g__Fv:
 	subu	$sp,$sp,48
 $LCFI0:
 	lui	$4,%hi($LC0) # high
-	sq $31,32($sp)
+	sq $16,32($sp)
 $LCFI1:
-	addiu	$4,$4,%lo($LC0) # low
 	sq $17,16($sp)
 $LCFI2:
+	sd	$31,0($sp)
+$LCFI3:
 	.set	noreorder
 	.set	nomacro
 	jal	f__H1ZA3_Cc_RCX01_v
-	sq $16,0($sp)
-$LCFI3:
+	addiu	$4,$4,%lo($LC0) # low
 	.set	macro
 	.set	reorder
 
@@ -116,9 +116,10 @@ $LCFI3:
 	.set	macro
 	.set	reorder
 
-	lq $31,32($sp)
+	lq $16,32($sp)
 	lq $17,16($sp)
-	lq $16,0($sp)
+	ld	$31,0($sp)
+	#nop
 	.set	noreorder
 	.set	nomacro
 	j	$31
@@ -282,8 +283,7 @@ $LSFDE1:
 	.byte	0x30
 	.byte	0x4
 	.4byte	$LCFI1-$LCFI0
-	.byte	0x5
-	.byte	0x40
+	.byte	0x90
 	.byte	0x2
 	.byte	0x4
 	.4byte	$LCFI2-$LCFI1
@@ -291,7 +291,8 @@ $LSFDE1:
 	.byte	0x4
 	.byte	0x4
 	.4byte	$LCFI3-$LCFI2
-	.byte	0x90
+	.byte	0x5
+	.byte	0x40
 	.byte	0x6
 	.align	2
 $LEFDE1:

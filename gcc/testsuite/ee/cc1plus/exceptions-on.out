@@ -12,12 +12,12 @@ g__FP1A:
 	.fmask	0x00000000,0
 	subu	$sp,$sp,64
 $LCFI0:
-	sq $16,16($sp)
+	sq $16,48($sp)
 $LCFI1:
 	move	$16,$4
-	sq $31,48($sp)
-$LCFI2:
 	sq $17,32($sp)
+$LCFI2:
+	sd	$31,16($sp)
 $LCFI3:
 	.set	noreorder
 	.set	nomacro
@@ -195,9 +195,10 @@ $L28:
 	jal	terminate__Fv
 	.p2align 2
 $L31:
-	lq $31,48($sp)
+	lq $16,48($sp)
 	lq $17,32($sp)
-	lq $16,16($sp)
+	ld	$31,16($sp)
+	#nop
 	.set	noreorder
 	.set	nomacro
 	j	$31
@@ -286,16 +287,16 @@ $LSFDE1:
 	.byte	0x4
 	.4byte	$LCFI1-$LCFI0
 	.byte	0x90
-	.byte	0x6
-	.byte	0x4
-	.4byte	$LCFI2-$LCFI1
-	.byte	0x5
-	.byte	0x40
 	.byte	0x2
 	.byte	0x4
-	.4byte	$LCFI3-$LCFI2
+	.4byte	$LCFI2-$LCFI1
 	.byte	0x91
 	.byte	0x4
+	.byte	0x4
+	.4byte	$LCFI3-$LCFI2
+	.byte	0x5
+	.byte	0x40
+	.byte	0x6
 	.align	2
 $LEFDE1:
 	.4byte	0x0

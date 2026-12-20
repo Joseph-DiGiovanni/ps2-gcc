@@ -10,9 +10,9 @@ test:
 	.mask	0x80010000,-16
 	.fmask	0x00000000,0
 	subu	$sp,$sp,64
-	sq $16,32($sp)
+	sq $16,48($sp)
 	move	$16,$4
-	sq $31,48($sp)
+	sd	$31,32($sp)
 	.set	noreorder
 	.set	nomacro
 	jal	more
@@ -66,8 +66,9 @@ $L11:
 	.set	reorder
 
 	lw	$2,16($sp)
-	lq $31,48($sp)
-	lq $16,32($sp)
+	lq $16,48($sp)
+	ld	$31,32($sp)
+	#nop
 	.set	noreorder
 	.set	nomacro
 	j	$31

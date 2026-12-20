@@ -5753,6 +5753,7 @@ compute_frame_size (size)
   HOST_WIDE_INT gp_reg_size;	/* # bytes needed to store gp regs */
   HOST_WIDE_INT fp_reg_size;	/* # bytes needed to store fp regs */
   long mask;			/* mask of saved gp registers */
+  int  num_gp_slots = 0;	/* # of gp registers saved */
   long fmask;			/* mask of saved fp registers */
   int  fp_inc;			/* 1 or 2 depending on the size of fp regs */
   long fp_bits;			/* bitmask to use for each fp register */
@@ -5800,6 +5801,7 @@ compute_frame_size (size)
 		      <= 4))))
 	{
 	  gp_reg_size += GET_MODE_SIZE (gpr_mode);
+	  num_gp_slots++;
 	  mask |= 1L << (regno - GP_REG_FIRST);
 
 	  /* The entry and exit pseudo instructions can not save $17
@@ -5880,7 +5882,11 @@ compute_frame_size (size)
   current_frame_info.mask = mask;
   current_frame_info.fmask = fmask;
   current_frame_info.initialized = reload_completed;
-  current_frame_info.num_gp = gp_reg_size / UNITS_PER_WORD;
+  /* `regs=' counts two words for every general register saved as a
+     128-bit value, also with -mgp32; the $gp that -mabicalls saves is
+     not counted.  */
+  current_frame_info.num_gp = (gpr_mode == TImode ? 2 * num_gp_slots
+				: gp_reg_size / UNITS_PER_WORD);
   current_frame_info.num_fp = fp_reg_size / (fp_inc * UNITS_PER_FPREG);
 
   if (mask)
@@ -5957,7 +5963,12 @@ save_restore_insns (store_p, large_reg, large_offset, file)
   /* Save registers starting from high to low.  The debuggers prefer at least
      the return register be stored at func+4, and also it allows us not to
      need a nop in the epilog if at least one register is reloaded in
-     addition to return address.  */
+     addition to return address.
+
+     General registers saved as 128-bit values go from the top of the
+     save area down, lowest number first, so that the return address
+     takes the bottom slot.  It is saved as a doubleword, but whole with
+     -mgp32, where a doubleword takes a pair of registers.  */
 
   /* Save GP registers if needed.  */
   if (mask)
@@ -6079,14 +6090,20 @@ save_restore_insns (store_p, large_reg, large_offset, file)
 	  && large_offset <= 32767)
 	base_offset += current_function_outgoing_args_size;
 
-      for (regno = GP_REG_LAST; regno >= GP_REG_FIRST; regno--)
+      for (regno = gpr_mode == TImode ? GP_REG_FIRST : GP_REG_LAST;
+	   regno >= GP_REG_FIRST && regno <= GP_REG_LAST;
+	   regno += gpr_mode == TImode ? 1 : -1)
 	if (BITSET_P (mask, regno - GP_REG_FIRST))
 	  {
+	    enum machine_mode save_mode
+	      = (regno == GP_REG_FIRST + 31 && gpr_mode == TImode
+		 ? DImode : gpr_mode);
+
 	    if (file == 0)
 	      {
 		rtx reg_rtx;
 		rtx mem_rtx
-		  = gen_rtx (MEM, gpr_mode,
+		  = gen_rtx (MEM, save_mode,
 			     gen_rtx (PLUS, Pmode, base_reg_rtx,
 				      GEN_INT (gp_offset - base_offset)));
 
@@ -6112,7 +6129,7 @@ save_restore_insns (store_p, large_reg, large_offset, file)
 		      }
 		  }
 		else
-		  reg_rtx = gen_rtx (REG, gpr_mode, regno);
+		  reg_rtx = gen_rtx (REG, save_mode, regno);
 
 		if (store_p)
 		  {
@@ -6555,6 +6572,12 @@ mips_expand_prologue ()
   tree cur_arg;
   CUMULATIVE_ARGS args_so_far;
   rtx reg_18_save = NULL_RTX;
+
+  /* Every prologue starts with a deleted note.  Being part of the
+     prologue's insns, it also keeps reposition_prologue_and_epilogue_notes
+     from moving NOTE_INSN_PROLOGUE_END back after the last prologue insn
+     once scheduling has moved it.  */
+  emit_note (NULL_PTR, NOTE_INSN_DELETED);
 
   /* If struct value address is treated as the first argument, make it so.  */
   if (aggregate_value_p (DECL_RESULT (fndecl))

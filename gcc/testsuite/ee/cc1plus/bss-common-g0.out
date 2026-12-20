@@ -28,7 +28,7 @@ use__Fv:
 	subu	$sp,$sp,16
 $LCFI0:
 	daddu	$4,$4,$8
-	sq $31,0($sp)
+	sd	$31,0($sp)
 $LCFI1:
 	.set	noreorder
 	.set	nomacro
@@ -43,7 +43,7 @@ $LCFI1:
 	l.s	$f2,%lo(i)($3)
 	cvt.s.w	$f2,$f2
 	lui	$4,%hi(j+1) # high
-	lq $31,0($sp)
+	ld	$31,0($sp)
 	add.s	$f0,$f0,$f1
 	lb	$2,%lo(j+1)($4)
 	#nop

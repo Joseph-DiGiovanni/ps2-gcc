@@ -10,14 +10,9 @@ use__Fi:
 	.mask	0x80010000,-16
 	.fmask	0x00000000,0
 	subu	$sp,$sp,32
-	sq $31,16($sp)
-	.set	noreorder
-	.set	nomacro
+	sq $16,16($sp)
+	sd	$31,0($sp)
 	jal	twice__H1Zi_X01_X01
-	sq $16,0($sp)
-	.set	macro
-	.set	reorder
-
 	li.s	$f12,1.50000000000000000000e0
 	.set	noreorder
 	.set	nomacro
@@ -28,9 +23,9 @@ use__Fi:
 
 	cvt.w.s $f1,$f0
 	mfc1	$2,$f1
-	lq $31,16($sp)
+	ld	$31,0($sp)
 	addu	$2,$16,$2
-	lq $16,0($sp)
+	lq $16,16($sp)
 	.set	noreorder
 	.set	nomacro
 	j	$31
@@ -48,7 +43,7 @@ call__FP1S:
 	.fmask	0x00000000,0
 	subu	$sp,$sp,32
 	lui	$2,%hi(_vt$1D) # high
-	sq $31,16($sp)
+	sd	$31,16($sp)
 	addiu	$2,$2,%lo(_vt$1D) # low
 	lw	$3,0($4)
 	sw	$2,0($sp)
@@ -62,7 +57,7 @@ call__FP1S:
 	.set	macro
 	.set	reorder
 
-	lq $31,16($sp)
+	ld	$31,16($sp)
 	addu	$2,$2,5
 	.set	noreorder
 	.set	nomacro

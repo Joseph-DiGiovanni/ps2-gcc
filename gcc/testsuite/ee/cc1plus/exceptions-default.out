@@ -29,14 +29,14 @@ g__Fv:
 	.fmask	0x00000000,0
 	subu	$sp,$sp,48
 $LCFI0:
-	sq $31,32($sp)
+	sq $16,32($sp)
 $LCFI1:
-	move	$4,$sp
+	sd	$31,16($sp)
+$LCFI2:
 	.set	noreorder
 	.set	nomacro
 	jal	__1A
-	sq $16,16($sp)
-$LCFI2:
+	move	$4,$sp
 	.set	macro
 	.set	reorder
 
@@ -89,8 +89,9 @@ $L11:
 	jal	terminate__Fv
 	.p2align 2
 $L15:
-	lq $31,32($sp)
-	lq $16,16($sp)
+	lq $16,32($sp)
+	ld	$31,16($sp)
+	#nop
 	.set	noreorder
 	.set	nomacro
 	j	$31
@@ -161,12 +162,12 @@ $LSFDE3:
 	.byte	0x30
 	.byte	0x4
 	.4byte	$LCFI1-$LCFI0
-	.byte	0x5
-	.byte	0x40
+	.byte	0x90
 	.byte	0x2
 	.byte	0x4
 	.4byte	$LCFI2-$LCFI1
-	.byte	0x90
+	.byte	0x5
+	.byte	0x40
 	.byte	0x4
 	.align	2
 $LEFDE3:
