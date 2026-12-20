@@ -1582,7 +1582,7 @@ duplicate_decls (newdecl, olddecl, different_binding_level)
 			    : "`%s' previously declared here"));
 	  return 0;
 	}
-      else if (TREE_CODE (newdecl) == TYPE_DECL
+      else if (pedantic && TREE_CODE (newdecl) == TYPE_DECL
                && (DECL_IN_SYSTEM_HEADER (olddecl)
                    || DECL_IN_SYSTEM_HEADER (newdecl)))
 	{
@@ -2512,8 +2512,11 @@ redeclaration_error_message (newdecl, olddecl)
   if (TREE_CODE (newdecl) == TYPE_DECL)
     {
       /* Do not complain about type redeclarations where at least one
-	 declaration was in a system header.  */
-      if (DECL_IN_SYSTEM_HEADER (olddecl) || DECL_IN_SYSTEM_HEADER (newdecl))
+	 declaration was in a system header, nor, as an extension, about
+	 any that name the same type.  */
+      if (! pedantic
+	  || DECL_IN_SYSTEM_HEADER (olddecl)
+	  || DECL_IN_SYSTEM_HEADER (newdecl))
 	return 0;
       return 1;
     }
