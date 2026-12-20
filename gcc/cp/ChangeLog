@@ -1,5 +1,9 @@
 2026-12-19  Joseph DiGiovanni  <good.yard7176@jdigi.net>
 
+	* lex.c (reswords): Add _asm.
+
+2026-12-19  Joseph DiGiovanni  <good.yard7176@jdigi.net>
+
 	* parse.c, parse.h: New files, generated.
 
 2010-05-27  Jason Merrill  <jason@redhat.com>

@@ -1,5 +1,9 @@
 2026-12-19  Joseph DiGiovanni  <good.yard7176@jdigi.net>
 
+	* c-parse.in (reswords): Add _asm.
+
+2026-12-19  Joseph DiGiovanni  <good.yard7176@jdigi.net>
+
 	* cppinit.c (cpp_handle_option): Don't set no_output with -dM here.
 	(cpp_post_options): Set it here.  Disable -dD, -dN and -dI with -M
 	and -MM.
