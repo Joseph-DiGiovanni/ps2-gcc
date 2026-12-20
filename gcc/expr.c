@@ -1673,7 +1673,7 @@ emit_block_move (x, y, size)
 	      && ((GET_CODE (size) == CONST_INT
 		   && ((unsigned HOST_WIDE_INT) INTVAL (size)
 		       <= (GET_MODE_MASK (mode) >> 1)))
-		  || GET_MODE_BITSIZE (mode) >= BITS_PER_WORD)
+		  || GET_MODE_BITSIZE (mode) >= GET_MODE_BITSIZE (Pmode))
 	      && ((pred = insn_data[(int) code].operand[0].predicate) == 0
 		  || (*pred) (x, BLKmode))
 	      && ((pred = insn_data[(int) code].operand[1].predicate) == 0
@@ -2602,7 +2602,7 @@ clear_storage (object, size)
 		  && ((GET_CODE (size) == CONST_INT
 		       && ((unsigned HOST_WIDE_INT) INTVAL (size)
 			   <= (GET_MODE_MASK (mode) >> 1)))
-		      || GET_MODE_BITSIZE (mode) >= BITS_PER_WORD)
+		      || GET_MODE_BITSIZE (mode) >= GET_MODE_BITSIZE (Pmode))
 		  && ((pred = insn_data[(int) code].operand[0].predicate) == 0
 		      || (*pred) (object, BLKmode))
 		  && ((pred = insn_data[(int) code].operand[2].predicate) == 0
@@ -3399,7 +3399,7 @@ emit_push_insn (x, mode, type, size, align, partial, reg, extra,
 		      && ((GET_CODE (size) == CONST_INT
 			   && ((unsigned HOST_WIDE_INT) INTVAL (size)
 			       <= (GET_MODE_MASK (mode) >> 1)))
-			  || GET_MODE_BITSIZE (mode) >= BITS_PER_WORD)
+			  || GET_MODE_BITSIZE (mode) >= GET_MODE_BITSIZE (Pmode))
 		      && (!(pred = insn_data[(int) code].operand[0].predicate)
 			  || ((*pred) (target, BLKmode)))
 		      && (!(pred = insn_data[(int) code].operand[1].predicate)
