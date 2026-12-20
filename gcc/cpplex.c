@@ -731,7 +731,7 @@ parse_string (pfile, token, terminator)
 	      break;
 	    }
 
-	  if (!warned_multi)
+	  if (!warned_multi && CPP_OPTION (pfile, warn_multiline_strings))
 	    {
 	      warned_multi = true;
 	      cpp_pedwarn (pfile, "multi-line string literals are deprecated");

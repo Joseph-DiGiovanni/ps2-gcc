@@ -487,6 +487,7 @@ cpp_create_reader (lang)
 
   set_lang (pfile, lang);
   CPP_OPTION (pfile, warn_import) = 1;
+  CPP_OPTION (pfile, warn_multiline_strings) = 1;
   CPP_OPTION (pfile, discard_comments) = 1;
   CPP_OPTION (pfile, show_column) = 1;
   CPP_OPTION (pfile, tabstop) = 8;
@@ -1733,6 +1734,8 @@ cpp_handle_option (pfile, argc, argv, ignore)
 	    CPP_OPTION (pfile, warn_import) = 1;
 	  else if (!strcmp (argv[i], "-Werror"))
 	    CPP_OPTION (pfile, warnings_are_errors) = 1;
+	  else if (!strcmp (argv[i], "-Wno-multiline-strings"))
+	    CPP_OPTION (pfile, warn_multiline_strings) = 0;
 	  else if (!strcmp (argv[i], "-Wsystem-headers"))
 	    CPP_OPTION (pfile, warn_system_headers) = 1;
 	  else if (!strcmp (argv[i], "-Wno-traditional"))
@@ -1948,11 +1951,14 @@ Switches:\n\
   -Wno-error                Do not treat warnings as errors\n\
   -Wsystem-headers          Do not suppress warnings from system headers\n\
   -Wno-system-headers       Suppress warnings from system headers\n\
+  -Wno-multiline-strings    Suppress warnings from deprecated strings\n\
   -Wall                     Enable all preprocessor warnings\n\
 "), stdout);
   fputs (_("\
   -M                        Generate make dependencies\n\
   -MM                       As -M, but ignore system header files\n\
+  -MD                       Generate make dependencies and compile\n\
+  -MMD                      As -MD, but ignore system header files\n\
   -MF <file>                Write dependency output to the given file\n\
   -MG                       Treat missing header file as generated files\n\
 "), stdout);

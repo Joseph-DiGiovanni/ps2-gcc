@@ -291,6 +291,9 @@ struct cpp_options
   /* Nonzero means don't suppress warnings from system headers.  */
   unsigned char warn_system_headers;
 
+  /* Nonzero means warn about string literals that contain newlines.  */
+  unsigned char warn_multiline_strings;
+
   /* Nonzero means don't print error messages.  Has no option to
      select it, but can be set by a user of cpplib (e.g. fix-header).  */
   unsigned char inhibit_errors;

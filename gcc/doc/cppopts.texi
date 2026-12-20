@@ -115,6 +115,10 @@ replaced with zero.
 Make all warnings into hard errors.  Source code which triggers warnings
 will be rejected.
 
+@item -Wno-multiline-strings
+@opindex Wno-multiline-strings
+Do not warn about string literals that contain newlines.
+
 @item -Wsystem-headers
 @opindex Wsystem-headers
 Issue warnings for code in system headers.  These are normally unhelpful
