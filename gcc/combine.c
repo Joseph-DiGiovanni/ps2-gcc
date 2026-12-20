@@ -349,6 +349,7 @@ static int can_combine_p	PARAMS ((rtx, rtx, rtx, rtx, rtx *, rtx *));
 static int sets_function_arg_p	PARAMS ((rtx));
 static int combinable_i3pat	PARAMS ((rtx, rtx *, rtx, rtx, int, rtx *));
 static int contains_muldiv	PARAMS ((rtx));
+static rtx combine_with_clobbers PARAMS ((rtx, rtx, rtx));
 static rtx try_combine		PARAMS ((rtx, rtx, rtx, int *));
 static void undo_all		PARAMS ((void));
 static void undo_commit		PARAMS ((void));
@@ -1484,6 +1485,39 @@ cant_combine_insn_p (insn)
   return 0;
 }
 
+/* Return a PARALLEL of the SET NEWPAT and the CLOBBERs of registers in I1
+   and I2, or 0 if they have none.  A machine description can give an insn a
+   clobber of a new register, for which the splitters for the combination of
+   the insn with others have a use.  */
+
+static rtx
+combine_with_clobbers (newpat, i1, i2)
+     rtx newpat, i1, i2;
+{
+  rtx insns[2], elts[4];
+  int n = 1, i, j;
+
+  insns[0] = i1, insns[1] = i2;
+  elts[0] = newpat;
+  for (i = 0; i < 2; i++)
+    {
+      rtx pat = PATTERN (insns[i]);
+
+      if (GET_CODE (pat) != PARALLEL)
+	continue;
+      for (j = 1; j < XVECLEN (pat, 0); j++)
+	if (GET_CODE (XVECEXP (pat, 0, j)) == CLOBBER
+	    && GET_CODE (XEXP (XVECEXP (pat, 0, j), 0)) == REG)
+	  {
+	    if (n == (int) ARRAY_SIZE (elts))
+	      return 0;
+	    elts[n++] = XVECEXP (pat, 0, j);
+	  }
+    }
+
+  return n > 1 ? gen_rtx_PARALLEL (VOIDmode, gen_rtvec_v (n, elts)) : 0;
+}
+
 /* Try to combine the insns I1 and I2 into I3.
    Here I1 and I2 appear earlier than I3.
    I1 can be zero; then we combine just I2 into I3.
@@ -1510,6 +1544,8 @@ try_combine (i3, i2, i1, new_direct_jump_p)
   int substed_i2 = 0, substed_i1 = 0;
   /* Indicates need to preserve SET in I1 or I2 in I3 if it is not dead.  */
   int added_sets_1, added_sets_2;
+  /* The CLOBBER of a register in NEWPAT, or 0.  */
+  rtx i3clobber = 0;
   /* Total number of SETs to put into I3.  */
   int total_sets;
   /* Nonzero is I2's body now appears in I3.  */
@@ -2069,6 +2105,14 @@ try_combine (i3, i2, i1, new_direct_jump_p)
   /* Note which hard regs this insn has as inputs.  */
   mark_used_regs_combine (newpat);
 
+  /* recog_for_combine drops the CLOBBERs of a pattern it does not know.  Keep
+     that of I3 for the splitters.  */
+  if (GET_CODE (newpat) == PARALLEL
+      && XVECLEN (newpat, 0) == 2
+      && GET_CODE (XVECEXP (newpat, 0, 1)) == CLOBBER
+      && GET_CODE (XEXP (XVECEXP (newpat, 0, 1), 0)) == REG)
+    i3clobber = XVECEXP (newpat, 0, 1);
+
   /* Is the result of combination a valid instruction?  */
   insn_code_number = recog_for_combine (&newpat, i3, &new_i3_notes);
 
@@ -2124,6 +2168,20 @@ try_combine (i3, i2, i1, new_direct_jump_p)
 	 convert I2DEST to the mode of the source of NEWPAT if we can.  */
 
       m_split = split_insns (newpat, i3);
+
+      /* Likewise with the registers I1 and I2, or I3, clobber.  */
+      if (m_split == 0)
+	{
+	  rtx with_clobbers = combine_with_clobbers (newpat, i1, i2);
+
+	  if (with_clobbers)
+	    m_split = split_insns (with_clobbers, i3);
+	  if (m_split == 0 && i3clobber)
+	    m_split = split_insns (gen_rtx_PARALLEL (VOIDmode,
+						     gen_rtvec (2, newpat,
+								i3clobber)),
+				   i3);
+	}
 
       /* We can only use I2DEST as a scratch reg if it doesn't overlap any
 	 inputs of NEWPAT.  */
@@ -6335,7 +6393,7 @@ make_compound_operation (x, in_code)
   int mode_width = GET_MODE_BITSIZE (mode);
   rtx rhs, lhs;
   enum rtx_code next_code;
-  int i;
+  int i, j;
   rtx new = 0;
   rtx tem;
   const char *fmt;
@@ -6580,6 +6638,12 @@ make_compound_operation (x, in_code)
 	new = make_compound_operation (XEXP (x, i), next_code);
 	SUBST (XEXP (x, i), new);
       }
+    else if (fmt[i] == 'E' && code == UNSPEC)
+      for (j = 0; j < XVECLEN (x, i); j++)
+	{
+	  new = make_compound_operation (XVECEXP (x, i, j), next_code);
+	  SUBST (XVECEXP (x, i, j), new);
+	}
 
   return x;
 }

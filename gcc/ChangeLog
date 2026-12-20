@@ -1,5 +1,13 @@
 2026-12-20  Joseph DiGiovanni  <good.yard7176@jdigi.net>
 
+	* combine.c (combine_with_clobbers): New function.
+	(try_combine): Use it to split a combination with the clobbers of I1
+	and I2.  If the pattern with I3 is not recognized, look for a splitter
+	with its CLOBBER, too.
+	(make_compound_operation): Handle the operands of an UNSPEC.
+
+2026-12-20  Joseph DiGiovanni  <good.yard7176@jdigi.net>
+
 	* fold-const.c (MAX_BALANCED_OPERANDS): New.
 	(count_operands, collect_operands, merge_operands, balance_trees):
 	New functions.
