@@ -1,5 +1,11 @@
 2026-12-19  Joseph DiGiovanni  <good.yard7176@jdigi.net>
 
+	Backport from the mainline (Andrew Haley, 1999-11-04):
+	* reload1.c (reload_reg_free_for_value_p): Don't use a register
+	that is in reload_reg_used.
+
+2026-12-19  Joseph DiGiovanni  <good.yard7176@jdigi.net>
+
 	Backport from the mainline (J"orn Rennecke, 2000-05-25):
 	* rtl.h (loc_mentioned_in_p): Declare.
 	* reload.c (loc_mentioned_in_p): Move from here...

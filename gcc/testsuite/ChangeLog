@@ -1,5 +1,9 @@
 2026-12-19  Joseph DiGiovanni  <good.yard7176@jdigi.net>
 
+	* ee/pack-struct-ti.c, ee/reload-inherit.c: Update.
+
+2026-12-19  Joseph DiGiovanni  <good.yard7176@jdigi.net>
+
 	* ee/biv-copy.c: New test.
 
 2026-12-19  Joseph DiGiovanni  <good.yard7176@jdigi.net>

@@ -35,9 +35,9 @@ k:
 	add.s	$f1,$f1,$f0
 	mul.s	$f14,$f14,$f1
 	sub.s	$f14,$f12,$f14
+	mfc1	$2,$f14
 	sub.s	$f4,$f14,$f4
 	mul.s	$f0,$f12,$f14
-	mfc1	$2,$f14
 	div.s	$f0,$f0,$f4
 	sub.s	$f0,$f0,$f13
 	and	$2,$2,$4

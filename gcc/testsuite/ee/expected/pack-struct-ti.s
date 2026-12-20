@@ -13,14 +13,16 @@ a1:
 	move	$10,$5
 	move	$8,$4
 	uld	$3,0($10)
-	move	$9,$10
+	#nop
 	por $4,$0,$3
 	move	$2,$3
 	usd	$4,0($8)
 	usd	$2,8($8)
 	uld	$6,48($10)
 	#nop
+	por $9,$0,$6
 	usd	$6,16($8)
+	move	$9,$10
 	usd	$9,24($8)
 	j	$31
 	.end	a1
@@ -34,14 +36,16 @@ a2:
 	move	$10,$5
 	move	$8,$4
 	uld	$3,20($10)
-	move	$9,$10
+	#nop
 	por $4,$0,$3
 	move	$2,$3
 	usd	$4,0($8)
 	usd	$2,8($8)
 	uld	$6,0($10)
 	#nop
+	por $9,$0,$6
 	usd	$6,20($8)
+	move	$9,$10
 	usd	$9,28($8)
 	ldl	$3,7($10)
 	ldr	$3,0($10)
@@ -94,8 +98,9 @@ a3:
 	.set	reorder
 
 	uld	$4,32($16)
-	uld	$2,40($16)
+	#nop
 	por $6,$0,$4
+	uld	$2,40($16)
 	.set	noreorder
 	.set	nomacro
 	jal	h
@@ -120,8 +125,9 @@ a3:
 	por $10,$0,$2
 	sq $10,48($9)
 	uld	$4,0($17)
-	uld	$2,8($17)
+	#nop
 	por $11,$0,$4
+	uld	$2,8($17)
 	ld	$17,16($sp)
 	move	$5,$2
 	.set	noreorder
@@ -269,9 +275,11 @@ a9:
 	addiu	$7,$2,%lo(ga+16) # low
 	ori	$5,$5,0x7010
 	uld	$2,0($7)
-	move	$8,$9
+	#nop
+	por $8,$0,$2
 	uld	$3,8($7)
 	usd	$2,0($5)
+	move	$8,$9
 	usd	$8,8($5)
 	j	$31
 	.end	a9
