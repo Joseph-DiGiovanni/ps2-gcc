@@ -31,7 +31,7 @@ $Ltext0:
 .stabs "__vtbl_ptr_type:t24=s8__delta:8,0,16;__index:8,16,16;__pfn:25=*22,32,32;__delta2:8,32,16;;",128,0,0,0
 .stabs "int_array:t26=27=ar1;0;19;1",128,0,2,0
 .stabs "cia:t28=29=ar1;0;2;1",128,0,4,0
-.stabs "S:T30=s80a:27,0,640;__as::31=##32=&30;:RC1S;2A.;S::33=##34=*30;:RC1S;2A.35=##34;:;2A.;;",128,0,0,0
+.stabs "S:T30=s80a:26,0,640;__as::31=##32=&30;:RC1S;2A.;S::33=##34=*30;:RC1S;2A.35=##34;:;2A.;;",128,0,0,0
 .stabs "S:Tt30",128,0,6,0
 	.p2align 3
 	.globl	f__FRA19_i
@@ -74,14 +74,14 @@ $L2:
 	.end	f__FRA19_i
 $LFE1:
 .stabs "f__FRA19_i:F22",36,0,7,f__FRA19_i
-.stabs "r:p36=&27",160,0,7,-32
+.stabs "r:p36=&26",160,0,7,-32
 .stabn 192,0,0,$LBB2
 .stabn 224,0,0,$LBE2
 $Lscope0:
 .stabs "",36,0,0,$Lscope0-f__FRA19_i
 	.globl	ia1
 	.data
-.stabs "ia1:G27",32,0,3,0
+.stabs "ia1:G26",32,0,3,0
 	.align	3
 	.type	 ia1,@object
 	.size	 ia1,80

@@ -1,3 +1,30 @@
+2026-12-20  Joseph DiGiovanni  <good.yard7176@jdigi.net>
+
+	Backport from the mainline (Jason Merrill, 1999-04-12):
+	* pt.c (lookup_template_class): Look through implicit typename.
+
+	Backport from the mainline (Mark Mitchell, 1999-04-08):
+	* error.c (dump_expr): Don't crash on INDIRECT_REFs whose
+	operands don't have types.
+
+	Backport from the mainline (Mark Mitchell, 1999-04-15):
+	* pt.c (instantiate_class_template): An instantiation of an
+	anonymous union is itself an anonymous union.
+
+	Backport from the mainline (Mark Mitchell, 1999-05-25):
+	* pt.c (tsubst_expr, case ASM_STMT): Don't tsubst into
+	ASM_CV_QUAL.
+	* semantics.c (finish_asm_stmt): Make strings permanent if they're
+	used in a template.
+
+	Backport from the mainline (Mark Mitchell, 1999-06-19):
+	* semantics.c (finish_asm_stmt): Apply decay_conversion to input
+	operands.
+
+	Backport from the mainline (Jason Merrill, 1999-08-25):
+	* tree.c (cp_build_qualified_type): Return the type itself when
+	its qualifiers already match.
+
 2026-12-18  Joseph DiGiovanni  <good.yard7176@jdigi.net>
 
 	Backport from the mainline (Gavin Romig-Koch, 1999-08-13):
