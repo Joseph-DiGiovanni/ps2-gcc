@@ -63,8 +63,8 @@ $LFE2:
 
 	.data
 	.align	2
-	.globl	_GLOBAL_$F$main
-_GLOBAL_$F$main:
+	.globl	_GLOBAL_$F$devstudio_instantiation.c@@@@@@
+_GLOBAL_$F$devstudio_instantiation.c@@@@@@:
 __FRAME_BEGIN__:
 	.4byte	$LECIE1-$LSCIE1
 $LSCIE1:

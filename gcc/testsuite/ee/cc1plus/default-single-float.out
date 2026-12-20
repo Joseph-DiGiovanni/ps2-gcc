@@ -44,8 +44,8 @@ e:
 
 	.data
 	.align	2
-	.globl	_GLOBAL_$F$h__Ff
-_GLOBAL_$F$h__Ff:
+	.globl	_GLOBAL_$F$default_single_float.c@@@@@@
+_GLOBAL_$F$default_single_float.c@@@@@@:
 __FRAME_BEGIN__:
 	.4byte	$LECIE1-$LSCIE1
 $LSCIE1:

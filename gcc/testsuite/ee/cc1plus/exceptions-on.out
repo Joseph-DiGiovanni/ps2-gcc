@@ -254,8 +254,8 @@ $LRTH1:
 
 	.data
 	.align	2
-	.globl	_GLOBAL_$F$g__FP1A
-_GLOBAL_$F$g__FP1A:
+	.globl	_GLOBAL_$F$exceptions_on.c@@@@@@
+_GLOBAL_$F$exceptions_on.c@@@@@@:
 __FRAME_BEGIN__:
 	.4byte	$LECIE1-$LSCIE1
 $LSCIE1:

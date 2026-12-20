@@ -44,8 +44,8 @@ $LFE1:
 
 	.data
 	.align	2
-	.globl	_GLOBAL_$F$f__Ff
-_GLOBAL_$F$f__Ff:
+	.globl	_GLOBAL_$F$no_promote_doubles.c@@@@@@
+_GLOBAL_$F$no_promote_doubles.c@@@@@@:
 __FRAME_BEGIN__:
 	.4byte	$LECIE1-$LSCIE1
 $LSCIE1:

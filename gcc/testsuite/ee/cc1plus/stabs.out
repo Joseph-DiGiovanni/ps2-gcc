@@ -291,8 +291,8 @@ cv:
 
 	.data
 	.align	2
-	.globl	_GLOBAL_$F$gv
-_GLOBAL_$F$gv:
+	.globl	_GLOBAL_$F$stabs.c@@@@@@
+_GLOBAL_$F$stabs.c@@@@@@:
 __FRAME_BEGIN__:
 	.4byte	$LECIE1-$LSCIE1
 $LSCIE1:

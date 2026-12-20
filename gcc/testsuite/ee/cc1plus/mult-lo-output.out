@@ -277,8 +277,8 @@ $LFE1:
 
 	.data
 	.align	2
-	.globl	_GLOBAL_$F$cp__FP1DP1P
-_GLOBAL_$F$cp__FP1DP1P:
+	.globl	_GLOBAL_$F$mult_lo_output.c@@@@@@
+_GLOBAL_$F$mult_lo_output.c@@@@@@:
 __FRAME_BEGIN__:
 	.4byte	$LECIE1-$LSCIE1
 $LSCIE1:

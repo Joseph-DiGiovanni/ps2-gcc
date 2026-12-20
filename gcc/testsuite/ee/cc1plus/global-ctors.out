@@ -101,9 +101,9 @@ $L9:
 
 	.end	__static_initialization_and_destruction_0
 	.align	3
-	.globl	_GLOBAL_$I$f__Fv
-	.ent	_GLOBAL_$I$f__Fv
-_GLOBAL_$I$f__Fv:
+	.globl	_GLOBAL_$I$global_ctors.c@@@@@@
+	.ent	_GLOBAL_$I$global_ctors.c@@@@@@
+_GLOBAL_$I$global_ctors.c@@@@@@:
 	.frame	$sp,16,$31		# vars= 0, regs= 2/0, args= 0, extra= 0
 	.mask	0x80000000,-16
 	.fmask	0x00000000,0
@@ -127,11 +127,11 @@ _GLOBAL_$I$f__Fv:
 	.set	macro
 	.set	reorder
 
-	.end	_GLOBAL_$I$f__Fv
+	.end	_GLOBAL_$I$global_ctors.c@@@@@@
 	.align	3
-	.globl	_GLOBAL_$D$f__Fv
-	.ent	_GLOBAL_$D$f__Fv
-_GLOBAL_$D$f__Fv:
+	.globl	_GLOBAL_$D$global_ctors.c@@@@@@
+	.ent	_GLOBAL_$D$global_ctors.c@@@@@@
+_GLOBAL_$D$global_ctors.c@@@@@@:
 	.frame	$sp,16,$31		# vars= 0, regs= 2/0, args= 0, extra= 0
 	.mask	0x80000000,-16
 	.fmask	0x00000000,0
@@ -154,4 +154,4 @@ _GLOBAL_$D$f__Fv:
 	.set	macro
 	.set	reorder
 
-	.end	_GLOBAL_$D$f__Fv
+	.end	_GLOBAL_$D$global_ctors.c@@@@@@

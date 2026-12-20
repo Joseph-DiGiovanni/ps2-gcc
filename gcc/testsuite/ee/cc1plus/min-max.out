@@ -170,8 +170,8 @@ $LFE9:
 
 	.data
 	.align	2
-	.globl	_GLOBAL_$F$f__Fff
-_GLOBAL_$F$f__Fff:
+	.globl	_GLOBAL_$F$min_max.c@@@@@@
+_GLOBAL_$F$min_max.c@@@@@@:
 __FRAME_BEGIN__:
 	.4byte	$LECIE1-$LSCIE1
 $LSCIE1:

@@ -1,10 +1,17 @@
 2026-12-20  Joseph DiGiovanni  <good.yard7176@jdigi.net>
 
+	* tree.c (get_file_function_name_long): Always use the input file
+	name, after weak_global_object_name.
+	(first_global_object_name): Do not declare.
+	* testsuite/ee/cc1/gp32-subreg-offset.c: Remove.
+	* testsuite/ee/cc1/*.out, testsuite/ee/cc1plus/*.out: Update.
+
+2026-12-20  Joseph DiGiovanni  <good.yard7176@jdigi.net>
+
 	* config/mips/ee.h (ASM_OUTPUT_ALIGNED_BSS): Define.
 	(ASM_OUTPUT_ALIGNED_LOCAL): Output a .size directive.
 	* testsuite/ee/cc1plus/bss-dynamic-init-g8.c,
 	testsuite/ee/cc1plus/bss-dynamic-init.c: New tests.
-	* testsuite/ee/cc1/gp32-subreg-offset.c: Remove.
 	* testsuite/ee/cc1/*.out, testsuite/ee/cc1plus/*.out: Update.
 
 2026-12-20  Joseph DiGiovanni  <good.yard7176@jdigi.net>

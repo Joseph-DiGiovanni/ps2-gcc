@@ -260,8 +260,8 @@ $LRTH1:
 
 	.data
 	.align	2
-	.globl	_GLOBAL_$F$f__Fi
-_GLOBAL_$F$f__Fi:
+	.globl	_GLOBAL_$F$new_cookie.c@@@@@@
+_GLOBAL_$F$new_cookie.c@@@@@@:
 __FRAME_BEGIN__:
 	.4byte	$LECIE1-$LSCIE1
 $LSCIE1:

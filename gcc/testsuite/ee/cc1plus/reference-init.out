@@ -16,8 +16,8 @@ $LFE1:
 
 	.data
 	.align	2
-	.globl	_GLOBAL_$F$f__Fv
-_GLOBAL_$F$f__Fv:
+	.globl	_GLOBAL_$F$reference_init.c@@@@@@
+_GLOBAL_$F$reference_init.c@@@@@@:
 __FRAME_BEGIN__:
 	.4byte	$LECIE1-$LSCIE1
 $LSCIE1:

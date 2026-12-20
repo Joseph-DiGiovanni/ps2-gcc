@@ -49,8 +49,8 @@ $LFE1:
 
 	.data
 	.align	2
-	.globl	_GLOBAL_$F$a
-_GLOBAL_$F$a:
+	.globl	_GLOBAL_$F$negative_zero.c@@@@@@
+_GLOBAL_$F$negative_zero.c@@@@@@:
 __FRAME_BEGIN__:
 	.4byte	$LECIE1-$LSCIE1
 $LSCIE1:

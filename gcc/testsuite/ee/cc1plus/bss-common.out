@@ -177,8 +177,8 @@ k:
 
 	.data
 	.align	2
-	.globl	_GLOBAL_$F$use__Fv
-_GLOBAL_$F$use__Fv:
+	.globl	_GLOBAL_$F$bss_common.c@@@@@@
+_GLOBAL_$F$bss_common.c@@@@@@:
 __FRAME_BEGIN__:
 	.4byte	$LECIE1-$LSCIE1
 $LSCIE1:

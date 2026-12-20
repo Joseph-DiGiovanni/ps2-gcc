@@ -123,8 +123,8 @@ $LFE4:
 
 	.data
 	.align	2
-	.globl	_GLOBAL_$F$f__FP1A
-_GLOBAL_$F$f__FP1A:
+	.globl	_GLOBAL_$F$typeid_null.c@@@@@@
+_GLOBAL_$F$typeid_null.c@@@@@@:
 __FRAME_BEGIN__:
 	.4byte	$LECIE1-$LSCIE1
 $LSCIE1:

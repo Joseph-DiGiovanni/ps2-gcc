@@ -215,8 +215,8 @@ $LFE10:
 
 	.data
 	.align	2
-	.globl	_GLOBAL_$F$a1__Fiii
-_GLOBAL_$F$a1__Fiii:
+	.globl	_GLOBAL_$F$mul_acc.c@@@@@@
+_GLOBAL_$F$mul_acc.c@@@@@@:
 __FRAME_BEGIN__:
 	.4byte	$LECIE1-$LSCIE1
 $LSCIE1:

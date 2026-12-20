@@ -472,8 +472,8 @@ $LFE22:
 
 	.data
 	.align	2
-	.globl	_GLOBAL_$F$m1__Fii
-_GLOBAL_$F$m1__Fii:
+	.globl	_GLOBAL_$F$mult_div.c@@@@@@
+_GLOBAL_$F$mult_div.c@@@@@@:
 __FRAME_BEGIN__:
 	.4byte	$LECIE1-$LSCIE1
 $LSCIE1:

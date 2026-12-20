@@ -134,8 +134,8 @@ $Lscope1:
 
 	.data
 	.align	2
-	.globl	_GLOBAL_$F$get__FPCC4Test
-_GLOBAL_$F$get__FPCC4Test:
+	.globl	_GLOBAL_$F$opt_stabs.c@@@@@@
+_GLOBAL_$F$opt_stabs.c@@@@@@:
 __FRAME_BEGIN__:
 	.4byte	$LECIE1-$LSCIE1
 $LSCIE1:

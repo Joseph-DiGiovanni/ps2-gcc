@@ -84,8 +84,8 @@ $LFE5:
 
 	.data
 	.align	2
-	.globl	_GLOBAL_$F$c1__Ff
-_GLOBAL_$F$c1__Ff:
+	.globl	_GLOBAL_$F$fix_trunc.c@@@@@@
+_GLOBAL_$F$fix_trunc.c@@@@@@:
 __FRAME_BEGIN__:
 	.4byte	$LECIE1-$LSCIE1
 $LSCIE1:

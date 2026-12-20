@@ -227,8 +227,8 @@ $LFE11:
 
 	.data
 	.align	2
-	.globl	_GLOBAL_$F$c1__Fii
-_GLOBAL_$F$c1__Fii:
+	.globl	_GLOBAL_$F$cond_move.c@@@@@@
+_GLOBAL_$F$cond_move.c@@@@@@:
 __FRAME_BEGIN__:
 	.4byte	$LECIE1-$LSCIE1
 $LSCIE1:

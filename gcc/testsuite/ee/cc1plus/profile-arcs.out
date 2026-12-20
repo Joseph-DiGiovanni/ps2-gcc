@@ -262,10 +262,10 @@ sq__Fi:
 	.end	sq__Fi
 $LFE5:
 	.align	3
-	.globl	_GLOBAL_$I$use__FiGCOV
+	.globl	_GLOBAL_$I$profile_arcs.c@@@@@@GCOV
 $LFB6:
-	.ent	_GLOBAL_$I$use__FiGCOV
-_GLOBAL_$I$use__FiGCOV:
+	.ent	_GLOBAL_$I$profile_arcs.c@@@@@@GCOV
+_GLOBAL_$I$profile_arcs.c@@@@@@GCOV:
 	.frame	$sp,16,$31		# vars= 0, regs= 2/0, args= 0, extra= 0
 	.mask	0x80000000,-16
 	.fmask	0x00000000,0
@@ -301,13 +301,13 @@ $LCFI6:
 	.set	macro
 	.set	reorder
 
-	.end	_GLOBAL_$I$use__FiGCOV
+	.end	_GLOBAL_$I$profile_arcs.c@@@@@@GCOV
 $LFE6:
 
 	.data
 	.align	2
-	.globl	_GLOBAL_$F$use__Fi
-_GLOBAL_$F$use__Fi:
+	.globl	_GLOBAL_$F$profile_arcs.c@@@@@@
+_GLOBAL_$F$profile_arcs.c@@@@@@:
 __FRAME_BEGIN__:
 	.4byte	$LECIE1-$LSCIE1
 $LSCIE1:

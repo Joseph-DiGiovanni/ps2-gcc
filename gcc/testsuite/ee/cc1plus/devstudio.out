@@ -70,8 +70,8 @@ k:
 
 	.data
 	.align	2
-	.globl	_GLOBAL_$F$f__Fi
-_GLOBAL_$F$f__Fi:
+	.globl	_GLOBAL_$F$devstudio.c@@@@@@
+_GLOBAL_$F$devstudio.c@@@@@@:
 __FRAME_BEGIN__:
 	.4byte	$LECIE1-$LSCIE1
 $LSCIE1:

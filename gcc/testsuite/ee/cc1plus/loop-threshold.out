@@ -122,8 +122,8 @@ $LFE1:
 
 	.data
 	.align	2
-	.globl	_GLOBAL_$F$g__FPViPii
-_GLOBAL_$F$g__FPViPii:
+	.globl	_GLOBAL_$F$loop_threshold.c@@@@@@
+_GLOBAL_$F$loop_threshold.c@@@@@@:
 __FRAME_BEGIN__:
 	.4byte	$LECIE1-$LSCIE1
 $LSCIE1:

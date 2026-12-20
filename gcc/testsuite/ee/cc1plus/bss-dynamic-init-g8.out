@@ -193,10 +193,10 @@ su:
 	.space	4
 	.previous
 	.align	3
-	.globl	_GLOBAL_$I$gx
+	.globl	_GLOBAL_$I$bss_dynamic_init_g8.c@@@@@@
 	.text
-	.ent	_GLOBAL_$I$gx
-_GLOBAL_$I$gx:
+	.ent	_GLOBAL_$I$bss_dynamic_init_g8.c@@@@@@
+_GLOBAL_$I$bss_dynamic_init_g8.c@@@@@@:
 	.frame	$sp,16,$31		# vars= 0, regs= 2/0, args= 0, extra= 0
 	.mask	0x80000000,-16
 	.fmask	0x00000000,0
@@ -219,4 +219,4 @@ _GLOBAL_$I$gx:
 	.set	macro
 	.set	reorder
 
-	.end	_GLOBAL_$I$gx
+	.end	_GLOBAL_$I$bss_dynamic_init_g8.c@@@@@@

@@ -104,8 +104,8 @@ f:
 
 	.data
 	.align	2
-	.globl	_GLOBAL_$F$t1__Fv
-_GLOBAL_$F$t1__Fv:
+	.globl	_GLOBAL_$F$promote_doubles.c@@@@@@
+_GLOBAL_$F$promote_doubles.c@@@@@@:
 __FRAME_BEGIN__:
 	.4byte	$LECIE1-$LSCIE1
 $LSCIE1:

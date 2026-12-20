@@ -115,8 +115,8 @@ g:
 
 	.data
 	.align	2
-	.globl	_GLOBAL_$F$d__FPd
-_GLOBAL_$F$d__FPd:
+	.globl	_GLOBAL_$F$double_move.c@@@@@@
+_GLOBAL_$F$double_move.c@@@@@@:
 __FRAME_BEGIN__:
 	.4byte	$LECIE1-$LSCIE1
 $LSCIE1:

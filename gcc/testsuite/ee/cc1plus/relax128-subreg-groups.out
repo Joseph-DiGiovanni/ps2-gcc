@@ -118,8 +118,8 @@ $LFE4:
 
 	.data
 	.align	2
-	.globl	_GLOBAL_$F$shr__Fx
-_GLOBAL_$F$shr__Fx:
+	.globl	_GLOBAL_$F$relax128_subreg_groups.c@@@@@@
+_GLOBAL_$F$relax128_subreg_groups.c@@@@@@:
 __FRAME_BEGIN__:
 	.4byte	$LECIE1-$LSCIE1
 $LSCIE1:

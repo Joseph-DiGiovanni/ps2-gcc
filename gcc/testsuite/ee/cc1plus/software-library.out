@@ -345,8 +345,8 @@ e:
 
 	.data
 	.align	2
-	.globl	_GLOBAL_$F$t1__Ff
-_GLOBAL_$F$t1__Ff:
+	.globl	_GLOBAL_$F$software_library.c@@@@@@
+_GLOBAL_$F$software_library.c@@@@@@:
 __FRAME_BEGIN__:
 	.4byte	$LECIE1-$LSCIE1
 $LSCIE1:

@@ -54,8 +54,8 @@ $LFE1:
 
 	.data
 	.align	2
-	.globl	_GLOBAL_$F$g__FPvG1B
-_GLOBAL_$F$g__FPvG1B:
+	.globl	_GLOBAL_$F$pedantic_warnings.c@@@@@@
+_GLOBAL_$F$pedantic_warnings.c@@@@@@:
 __FRAME_BEGIN__:
 	.4byte	$LECIE1-$LSCIE1
 $LSCIE1:

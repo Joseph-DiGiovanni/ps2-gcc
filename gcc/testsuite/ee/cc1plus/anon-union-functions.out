@@ -22,8 +22,8 @@ $LFE1:
 
 	.data
 	.align	2
-	.globl	_GLOBAL_$F$f__FP1S
-_GLOBAL_$F$f__FP1S:
+	.globl	_GLOBAL_$F$anon_union_functions.c@@@@@@
+_GLOBAL_$F$anon_union_functions.c@@@@@@:
 __FRAME_BEGIN__:
 	.4byte	$LECIE1-$LSCIE1
 $LSCIE1:

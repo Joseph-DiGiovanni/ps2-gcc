@@ -61,8 +61,8 @@ $LFE1:
 
 	.data
 	.align	2
-	.globl	_GLOBAL_$F$f1__FR1bRC1b
-_GLOBAL_$F$f1__FR1bRC1b:
+	.globl	_GLOBAL_$F$anonymous_union_assign.c@@@@@@
+_GLOBAL_$F$anonymous_union_assign.c@@@@@@:
 __FRAME_BEGIN__:
 	.4byte	$LECIE1-$LSCIE1
 $LSCIE1:

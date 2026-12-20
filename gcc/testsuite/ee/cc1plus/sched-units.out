@@ -235,8 +235,8 @@ $LFE8:
 
 	.data
 	.align	2
-	.globl	_GLOBAL_$F$all__FPiiiPfPxT4
-_GLOBAL_$F$all__FPiiiPfPxT4:
+	.globl	_GLOBAL_$F$sched_units.c@@@@@@
+_GLOBAL_$F$sched_units.c@@@@@@:
 __FRAME_BEGIN__:
 	.4byte	$LECIE1-$LSCIE1
 $LSCIE1:

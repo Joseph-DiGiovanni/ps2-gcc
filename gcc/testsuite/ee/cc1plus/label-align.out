@@ -364,8 +364,8 @@ $LFE6:
 
 	.data
 	.align	2
-	.globl	_GLOBAL_$F$l1__FPii
-_GLOBAL_$F$l1__FPii:
+	.globl	_GLOBAL_$F$label_align.c@@@@@@
+_GLOBAL_$F$label_align.c@@@@@@:
 __FRAME_BEGIN__:
 	.4byte	$LECIE1-$LSCIE1
 $LSCIE1:

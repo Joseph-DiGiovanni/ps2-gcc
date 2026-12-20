@@ -253,8 +253,8 @@ $LFE12:
 
 	.data
 	.align	2
-	.globl	_GLOBAL_$F$g__Fv
-_GLOBAL_$F$g__Fv:
+	.globl	_GLOBAL_$F$deduce_array_quals.c@@@@@@
+_GLOBAL_$F$deduce_array_quals.c@@@@@@:
 __FRAME_BEGIN__:
 	.4byte	$LECIE1-$LSCIE1
 $LSCIE1:

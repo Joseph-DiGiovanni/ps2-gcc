@@ -71,8 +71,8 @@ $LFE1:
 
 	.data
 	.align	2
-	.globl	_GLOBAL_$F$f__FP1S
-_GLOBAL_$F$f__FP1S:
+	.globl	_GLOBAL_$F$move2add_modes.c@@@@@@
+_GLOBAL_$F$move2add_modes.c@@@@@@:
 __FRAME_BEGIN__:
 	.4byte	$LECIE1-$LSCIE1
 $LSCIE1:

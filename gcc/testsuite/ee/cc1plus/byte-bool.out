@@ -48,8 +48,8 @@ b:
 
 	.data
 	.align	2
-	.globl	_GLOBAL_$F$s__Fv
-_GLOBAL_$F$s__Fv:
+	.globl	_GLOBAL_$F$byte_bool.c@@@@@@
+_GLOBAL_$F$byte_bool.c@@@@@@:
 __FRAME_BEGIN__:
 	.4byte	$LECIE1-$LSCIE1
 $LSCIE1:
