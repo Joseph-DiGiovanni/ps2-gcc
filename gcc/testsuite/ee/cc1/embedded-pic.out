@@ -185,6 +185,7 @@ f8:
 
 	.end	f8
 	.section	.sbss
+	.size	 s1,4
 s1:
 	.align	2
 	.space	4
@@ -192,6 +193,7 @@ s1:
 
 	.comm	g1,4,4
 	.section	.sbss
+	.size	 sf,4
 sf:
 	.align	2
 	.space	4

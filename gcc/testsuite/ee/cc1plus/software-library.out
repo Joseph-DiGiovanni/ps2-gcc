@@ -327,18 +327,21 @@ $LCFI24:
 	.end	t10__Fv
 $LFE10:
 	.globl	d
-	.data
+	.section	.bss
 	.align	3
 	.type	 d,@object
 	.size	 d,8
 d:
 	.space	8
+	.previous
 	.globl	e
+	.section	.bss
 	.align	3
 	.type	 e,@object
 	.size	 e,8
 e:
 	.space	8
+	.previous
 
 	.data
 	.align	2

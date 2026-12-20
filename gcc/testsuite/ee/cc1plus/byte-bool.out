@@ -38,11 +38,13 @@ t__Fi:
 	.end	t__Fi
 $LFE2:
 	.globl	b
-	.data
+	.section	.bss
+	.align	0
 	.type	 b,@object
 	.size	 b,1
 b:
 	.space	1
+	.previous
 
 	.data
 	.align	2

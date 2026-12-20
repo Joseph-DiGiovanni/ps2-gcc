@@ -60,12 +60,13 @@ b3__Fi:
 	.end	b3__Fi
 $LFE5:
 	.globl	k
-	.data
+	.section	.bss
 	.align	2
 	.type	 k,@object
 	.size	 k,4
 k:
 	.space	4
+	.previous
 
 	.data
 	.align	2

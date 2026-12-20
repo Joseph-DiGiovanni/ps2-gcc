@@ -108,63 +108,77 @@ $LFE3:
 l:
 	.word	0
 	.section	.bss
+	.size	 a,4
 a:
 	.align	2
 	.space	4
 	.previous
 	.section	.bss
+	.size	 b,1
 b:
 	.align	0
 	.space	1
 	.previous
 	.section	.bss
+	.size	 c,3
 c:
 	.align	3
 	.space	3
 	.previous
 	.section	.bss
+	.size	 d,10
 d:
 	.align	3
 	.space	10
 	.previous
 	.section	.bss
+	.size	 e,8
 e:
 	.align	3
 	.space	8
 	.previous
 	.section	.bss
+	.size	 f,400
 f:
 	.align	3
 	.space	400
 	.previous
 	.section	.bss
+	.size	 g,4
 g:
 	.align	6
 	.space	4
 	.previous
 	.section	.bss
+	.size	 h,16
 h:
 	.align	4
 	.space	16
 	.previous
 	.globl	i
+	.section	.bss
 	.align	2
 	.type	 i,@object
 	.size	 i,4
 i:
 	.space	4
+	.previous
 	.globl	j
+	.section	.bss
 	.align	3
 	.type	 j,@object
 	.size	 j,7
 j:
 	.space	7
+	.previous
 	.globl	k
+	.section	.bss
 	.align	4
 	.type	 k,@object
 	.size	 k,16
 k:
 	.space	16
+	.previous
 
 	.data
 	.align	2

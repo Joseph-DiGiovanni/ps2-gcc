@@ -105,12 +105,13 @@ $L13:
 	.end	m__Fddi
 $LFE6:
 	.globl	g
-	.data
+	.section	.bss
 	.align	3
 	.type	 g,@object
 	.size	 g,8
 g:
 	.space	8
+	.previous
 
 	.data
 	.align	2

@@ -180,6 +180,7 @@ $L13:
 	j	$31
 	.end	k
 	.section	.sbss
+	.size	 st,4
 st:
 	.align	2
 	.space	4

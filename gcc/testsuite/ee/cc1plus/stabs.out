@@ -279,14 +279,15 @@ $LFE3:
 .stabs "__tf1C:F44=&45=xstype_info:",36,0,14,__tf1C
 $Lscope2:
 .stabs "",36,0,0,$Lscope2-__tf1C
-	.globl	cv
-	.data
  .stabs "cv:G1",32,0,8,0
+	.globl	cv
+	.section	.bss
 	.align	2
 	.type	 cv,@object
 	.size	 cv,4
 cv:
 	.space	4
+	.previous
 
 	.data
 	.align	2

@@ -78,24 +78,29 @@ t4__Fv:
 	.end	t4__Fv
 $LFE4:
 	.globl	d
-	.data
+	.section	.bss
 	.align	3
 	.type	 d,@object
 	.size	 d,8
 d:
 	.space	8
+	.previous
 	.globl	e
+	.section	.bss
 	.align	3
 	.type	 e,@object
 	.size	 e,8
 e:
 	.space	8
+	.previous
 	.globl	f
+	.section	.bss
 	.align	2
 	.type	 f,@object
 	.size	 f,4
 f:
 	.space	4
+	.previous
 
 	.data
 	.align	2

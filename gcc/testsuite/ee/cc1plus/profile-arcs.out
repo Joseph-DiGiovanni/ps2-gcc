@@ -2,6 +2,7 @@
 gcc2_compiled.:
 __gnu_compiled_cplusplus:
 	.section	.bss
+	.size	 calls.3,4
 calls.3:
 	.align	2
 	.space	4
@@ -414,6 +415,7 @@ $LPBX0:
 $LPBX1:
 	.ascii	"DIR/profile-arcs.da\000"
 	.section	.bss
+	.size	 $LPBX2,112
 $LPBX2:
 	.align	4
 	.space	112
