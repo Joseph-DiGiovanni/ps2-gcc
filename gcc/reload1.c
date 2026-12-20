@@ -8381,6 +8381,23 @@ reload_cse_simplify_operands (insn)
 	      && recog_data.operand_mode[i] == VOIDmode))
 	continue;
 
+#ifdef LOAD_EXTEND_OP
+      /* A register that was stored need not have the extended value that a
+	 load of the memory gives, unless the insn extends it itself.  */
+      if (GET_CODE (recog_data.operand[i]) == MEM
+	  && (GET_MODE_BITSIZE (GET_MODE (recog_data.operand[i]))
+	      < BITS_PER_WORD)
+	  && LOAD_EXTEND_OP (GET_MODE (recog_data.operand[i])) != NIL)
+	{
+	  rtx set = single_set (insn);
+
+	  if (set == 0
+	      || (GET_CODE (SET_DEST (set)) == REG
+		  && SET_SRC (set) == recog_data.operand[i]))
+	    continue;
+	}
+#endif
+
       v = cselib_lookup (recog_data.operand[i], recog_data.operand_mode[i], 0);
       if (! v)
 	continue;
