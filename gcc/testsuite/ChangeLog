@@ -1,5 +1,9 @@
 2026-12-20  Joseph DiGiovanni  <good.yard7176@jdigi.net>
 
+	* ee/range-stack.c: New test.
+
+2026-12-20  Joseph DiGiovanni  <good.yard7176@jdigi.net>
+
 	* ee/live-range-blocks.c, ee/live-range-prefs.cc: Update.
 
 2026-12-20  Joseph DiGiovanni  <good.yard7176@jdigi.net>

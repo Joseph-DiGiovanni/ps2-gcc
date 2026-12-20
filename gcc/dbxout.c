@@ -2245,7 +2245,8 @@ dbxout_live_range (note)
 }
 
 /* Return the register that holds DECL within the live range starting
-   at NOTE, or 0 if DECL is not in a hard register there.  */
+   at NOTE, or its stack slot, or 0 if the register allocators took the
+   register back.  */
 
 static rtx
 live_range_reg (decl, note)
@@ -2261,6 +2262,9 @@ live_range_reg (decl, note)
 	rtx reg = regno_reg_rtx[RANGE_REG_COPY (info, i)];
 
 	if (GET_CODE (reg) == REG && REGNO (reg) < FIRST_PSEUDO_REGISTER)
+	  return reg;
+	if (GET_CODE (reg) == MEM && GET_CODE (XEXP (reg, 0)) == PLUS
+	    && GET_CODE (XEXP (XEXP (reg, 0), 1)) == CONST_INT)
 	  return reg;
 	break;
       }
@@ -2280,8 +2284,8 @@ dbxout_live_range_marker (decl)
   return DECL_LIVE_RANGE_RTL (decl) ? next_live_range_marker++ : 0;
 }
 
-/* Output the stabs giving the register of DECL, of type TYPE, in each of
-   its live ranges, for the variable whose stab defined MARKER.  */
+/* Output the stabs giving the register or the stack slot of DECL, of type TYPE,
+   in each of its live ranges, for the variable whose stab defined MARKER.  */
 
 static void
 dbxout_live_range_regs (decl, type, marker)
@@ -2295,9 +2299,18 @@ dbxout_live_range_regs (decl, type, marker)
       {
 	rtx info = NOTE_RANGE_INFO (XEXP (x, 0));
 
-	current_sym_code = N_RSYM;
-	current_sym_value = DBX_REGISTER_NUMBER (REGNO (reg));
-	fprintf (asmfile, "%s \"#%d:r", ASM_STABS_OP, marker);
+	if (GET_CODE (reg) == REG)
+	  {
+	    current_sym_code = N_RSYM;
+	    current_sym_value = DBX_REGISTER_NUMBER (REGNO (reg));
+	    fprintf (asmfile, "%s \"#%d:r", ASM_STABS_OP, marker);
+	  }
+	else
+	  {
+	    current_sym_code = N_LSYM;
+	    current_sym_value = DEBUGGER_AUTO_OFFSET (XEXP (reg, 0));
+	    fprintf (asmfile, "%s \"#%d:", ASM_STABS_OP, marker);
+	  }
 	dbxout_type (type, 0, 0);
 	fprintf (asmfile, ";l(#%d,#%d)", RANGE_INFO_MARKER_START (info),
 		 RANGE_INFO_MARKER_END (info));
