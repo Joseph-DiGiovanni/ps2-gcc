@@ -1912,8 +1912,8 @@ fixup_unsigned_type (type)
    larger than LARGEST_MODE (usually SImode).
 
    If no mode meets all these conditions, we return VOIDmode.  Otherwise, if
-   VOLATILEP is true or SLOW_BYTE_ACCESS is false, we return the smallest
-   mode meeting these conditions.
+   VOLATILEP is true, SLOW_BYTE_ACCESS is false or -funaligned-struct-hack
+   is given, we return the smallest mode meeting these conditions.
 
    Otherwise (VOLATILEP is false and SLOW_BYTE_ACCESS is true), we return
    the largest mode (but a mode no wider than UNITS_PER_WORD) that meets
@@ -1950,7 +1950,7 @@ get_best_mode (bitsize, bitpos, align, largest_mode, volatilep)
       || (largest_mode != VOIDmode && unit > GET_MODE_BITSIZE (largest_mode)))
     return VOIDmode;
 
-  if (SLOW_BYTE_ACCESS && ! volatilep)
+  if (SLOW_BYTE_ACCESS && ! flag_unaligned_struct_hack && ! volatilep)
     {
       enum machine_mode wide_mode = VOIDmode, tmode;
 

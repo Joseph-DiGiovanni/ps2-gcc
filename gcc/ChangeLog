@@ -1,5 +1,10 @@
 2026-12-20  Joseph DiGiovanni  <good.yard7176@jdigi.net>
 
+	* stor-layout.c (get_best_mode): Do not look for a wider mode with
+	-funaligned-struct-hack.
+
+2026-12-20  Joseph DiGiovanni  <good.yard7176@jdigi.net>
+
 	* expmed.c (store_bit_field): Do not force a complex value into a
 	register.
 	(extract_bit_field): Extract a complex value as a whole, and return
