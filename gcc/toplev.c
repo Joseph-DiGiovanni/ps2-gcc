@@ -1318,6 +1318,8 @@ documented_lang_options[] =
   { "-Wwrite-strings", 
     N_("Mark strings as 'const char *'") },
   { "-Wno-write-strings", "" },
+  { "-fprintf-formats=<file>",
+    N_("Extend the printf format validity checker") },
 
 #define DEFINE_LANG_NAME(NAME) { NULL, NAME },
 

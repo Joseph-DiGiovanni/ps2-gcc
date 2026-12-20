@@ -216,7 +216,7 @@ in the following sections.
 -Wconversion  -Wno-deprecated-declarations @gol
 -Wdisabled-optimization  -Wno-div-by-zero  -Werror @gol
 -Wfloat-equal  -Wformat  -Wformat=2 @gol
--Wformat-nonliteral  -Wformat-security @gol
+-Wformat-nonliteral  -Wformat-security  -fprintf-formats=@var{file} @gol
 -Wimplicit  -Wimplicit-int  @gol
 -Wimplicit-function-declaration @gol
 -Werror-implicit-function-declaration @gol
@@ -1898,6 +1898,20 @@ included in @option{-Wformat-nonliteral}.)
 Enable @option{-Wformat} plus format checks not included in
 @option{-Wformat}.  Currently equivalent to @samp{-Wformat
 -Wformat-nonliteral -Wformat-security}.
+
+@item -fprintf-formats=@var{file}
+@opindex fprintf-formats
+Read further @code{printf} conversions from @var{file}, and warn about the
+lines that are not valid.  The conversions are not used yet:
+@option{-Wformat} still reports them as unknown.  Only the C compiler reads
+the file.
+
+Each line describes a conversion: one or two characters, the number of
+pointers in the type of the argument (at most 9), eight types and the flags,
+with a semicolon after each.  A type is empty, @samp{struct} or a basic type
+such as @samp{unsigned int}, and may be followed by an asterisk; the first
+seven types must be all pointers or all not, and @samp{struct} must be a
+pointer.  Empty lines and lines that start with @samp{#} are ignored.
 
 @item -Wimplicit-int
 @opindex Wimplicit-int

@@ -215,6 +215,8 @@ c_objc_common_init (filename)
 {
   c_init_decl_processing ();
 
+  read_printf_formats ();
+
   filename = c_common_init (filename);
 
   lang_unsafe_for_reeval = c_unsafe_for_reeval;

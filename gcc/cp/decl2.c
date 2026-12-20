@@ -567,6 +567,9 @@ cxx_decode_option (argc, argv)
 	  warning ("-fname-mangling-version is no longer supported");
 	  return 1;
 	}
+      else if (skip_leading_substring (p, "printf-formats="))
+	/* Only the C compiler reads the file.  */
+	;
       else if (dump_switch_p (p))
 	;
       else 

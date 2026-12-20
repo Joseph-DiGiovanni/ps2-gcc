@@ -404,6 +404,10 @@ extern int warn_format_nonliteral;
 
 extern int warn_format_security;
 
+/* The name of a file of further printf conversions, or NULL.  */
+
+extern const char *printf_formats_file;
+
 /* Warn about possible violations of sequence point rules.  */
 
 extern int warn_sequence_point;
@@ -497,6 +501,7 @@ extern tree fname_decl				PARAMS ((unsigned, tree));
 extern const char *fname_string			PARAMS ((unsigned));
 
 extern void check_function_format		PARAMS ((int *, tree, tree));
+extern void read_printf_formats			PARAMS ((void));
 extern void set_Wformat				PARAMS ((int));
 extern tree handle_format_attribute		PARAMS ((tree *, tree, tree,
 							 int, bool *));
