@@ -1,5 +1,10 @@
 2026-12-19  Joseph DiGiovanni  <good.yard7176@jdigi.net>
 
+	* dwarf2out.c (gen_type_die): Check for typedefs before calling
+	type_main_variant.
+
+2026-12-19  Joseph DiGiovanni  <good.yard7176@jdigi.net>
+
 	* c-convert.c: Include c-common.h.
 	(convert): Keep the conversion of a bit-field.
 	* c-typeck.c (build_c_cast): Likewise.
