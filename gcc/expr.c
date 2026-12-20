@@ -9062,7 +9062,7 @@ expand_increment (exp, post, ignore)
       return post ? op0 : temp;
     }
 
-  if (post)
+  if (post && flag_delay_postincrement)
     {
       /* We have a true reference to the value in OP0.
 	 If there is an insn to add or subtract in this mode, queue it.

@@ -1,5 +1,14 @@
 2026-12-20  Joseph DiGiovanni  <good.yard7176@jdigi.net>
 
+	* toplev.c (flag_delay_postincrement): New.
+	(f_options): Add delay-postincrement.
+	* flags.h (flag_delay_postincrement): Declare.
+	* expr.c (expand_increment): Queue a postincrement only with
+	-fdelay-postincrement.
+	* doc/invoke.texi: Document -fno-delay-postincrement.
+
+2026-12-20  Joseph DiGiovanni  <good.yard7176@jdigi.net>
+
 	* rtl.h (MEM_UNALIGNED_P): New.
 	* flags.h (flag_unaligned_pointers): Declare.
 	* toplev.c (flag_unaligned_pointers): New.

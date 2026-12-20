@@ -263,7 +263,7 @@ in the following sections.
 -falign-labels=@var{n}  -falign-loops=@var{n}  @gol
 -fbranch-probabilities  -fcaller-saves -fcprop-registers @gol
 -fcse-follow-jumps  -fcse-skip-blocks  -fdata-sections @gol
--fdelayed-branch  -fdelete-null-pointer-checks @gol
+-fdelay-postincrement  -fdelayed-branch  -fdelete-null-pointer-checks @gol
 -fexpensive-optimizations  -ffast-math  -ffloat-store @gol
 -fforce-addr  -fforce-mem  -ffunction-sections @gol
 -fgcse  -fgcse-lm  -fgcse-sm @gol
@@ -3586,8 +3586,14 @@ bitwise operations, instead of a branch for each pair.
 Access a bit-field in the narrowest mode that contains it, instead of the
 widest one that the alignment of the structure allows.
 
+@item -fgcse-libcall
 This option is accepted and listed among the options in effect, but has no
 effect on the code.
+@item -fno-delay-postincrement
+@opindex fno-delay-postincrement
+Store the new value of the operand of a postincrement or postdecrement
+before the expression that contains it is evaluated, not after it.
+
 @item -funaligned-pointers
 @opindex funaligned-pointers
 Load what a pointer points to like a bit-field.  The alignment of the type

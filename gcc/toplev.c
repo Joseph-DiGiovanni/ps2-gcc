@@ -728,6 +728,11 @@ int flag_live_range_gdb = 1;
 /* Nonzero means what a pointer points to may be unaligned.  */
 
 int flag_unaligned_pointers;
+
+/* Nonzero means do a postincrement or postdecrement after the expression
+   that contains it.  */
+
+int flag_delay_postincrement = 1;
 /* Nonzero means bit-fields are accessed in the narrowest mode that holds
    them, which needs no more alignment than they have.  */
 
@@ -1178,6 +1183,8 @@ static const lang_independent_options f_options[] =
    N_("Enable live range splitting") },
   {"live-range-gdb", &flag_live_range_gdb, 1,
    N_("Use GDB extensions to denote live ranges") },
+  {"delay-postincrement", &flag_delay_postincrement, 1,
+   N_("Allow gcc to delay post-increment and decrement operations") },
 };
 
 /* Table of language-specific options.  */

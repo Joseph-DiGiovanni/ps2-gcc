@@ -667,6 +667,11 @@ extern int flag_live_range_gdb;
 
 extern int flag_unaligned_struct_hack;
 
+/* Nonzero means do a postincrement or postdecrement after the expression
+   that contains it.  */
+
+extern int flag_delay_postincrement;
+
 /* Nonzero means what a pointer points to may be unaligned.  */
 
 extern int flag_unaligned_pointers;
