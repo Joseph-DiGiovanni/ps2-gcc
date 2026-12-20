@@ -1,5 +1,11 @@
 2026-12-19  Joseph DiGiovanni  <good.yard7176@jdigi.net>
 
+	* cppinit.c (cpp_handle_option): Don't set no_output with -dM here.
+	(cpp_post_options): Set it here.  Disable -dD, -dN and -dI with -M
+	and -MM.
+
+2026-12-19  Joseph DiGiovanni  <good.yard7176@jdigi.net>
+
 	* config.gcc (mips64r5900*-*-*, mips64r5900el-*-elf*): New.
 	* config/mips5900/mips5900.c, config/mips5900/mips5900.h,
 	config/mips5900/mips5900.md, config/mips5900/mips5900-protos.h,
