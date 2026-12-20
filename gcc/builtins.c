@@ -3889,10 +3889,13 @@ expand_builtin (exp, target, subtarget, mode, ignore)
     case BUILT_IN_TRAP:
 #ifdef HAVE_trap
       if (HAVE_trap)
-	emit_insn (gen_trap ());
-      else
+	{
+	  /* Execution may continue after a trap instruction.  */
+	  emit_insn (gen_trap ());
+	  return const0_rtx;
+	}
 #endif
-	error ("__builtin_trap not supported by this target");
+      error ("__builtin_trap not supported by this target");
       emit_barrier ();
       return const0_rtx;
 
