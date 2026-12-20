@@ -1,5 +1,12 @@
 2026-12-20  Joseph DiGiovanni  <good.yard7176@jdigi.net>
 
+	* sched-deps.c (sched_analyze_insn): Add the dependencies of a
+	scheduling barrier on the registers that it uses, sets and clobbers
+	like those of other insns, and those on the other registers as
+	output dependencies.
+
+2026-12-20  Joseph DiGiovanni  <good.yard7176@jdigi.net>
+
 	* combine.c (combine_with_clobbers): New function.
 	(try_combine): Use it to split a combination with the clobbers of I1
 	and I2.  If the pattern with I3 is not recognized, look for a splitter

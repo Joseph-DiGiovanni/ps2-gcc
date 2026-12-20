@@ -1050,30 +1050,9 @@ sched_analyze_insn (deps, x, insn, loop_notes)
 	      add_dependence_list (insn, reg_last->clobbers, 0);
 	    });
 	}
-      else
-	{
-	  EXECUTE_IF_SET_IN_REG_SET (&deps->reg_last_in_use, 0, i,
-	    {
-	      struct deps_reg *reg_last = &deps->reg_last[i];
-	      add_dependence_list_and_free (insn, &reg_last->uses,
-					    REG_DEP_ANTI);
-	      add_dependence_list_and_free (insn, &reg_last->sets, 0);
-	      add_dependence_list_and_free (insn, &reg_last->clobbers, 0);
-	      reg_last->uses_length = 0;
-	      reg_last->clobbers_length = 0;
-	    });
-	}
-
-      for (i = 0; i < deps->max_reg; i++)
-	{
-	  struct deps_reg *reg_last = &deps->reg_last[i];
-	  reg_last->sets = alloc_INSN_LIST (insn, reg_last->sets);
-	  SET_REGNO_REG_SET (&deps->reg_last_in_use, i);
-	}
-      flush_pending_lists (deps, insn, true, true);
-      reg_pending_barrier = false;
     }
-  else
+
+  if (! reg_pending_barrier || GET_CODE (PATTERN (insn)) != COND_EXEC)
     {
       /* If the current insn is conditional, we can't free any
 	 of the lists.  */
@@ -1158,6 +1137,48 @@ sched_analyze_insn (deps, x, insn, loop_notes)
       IOR_REG_SET (&deps->reg_last_in_use, reg_pending_clobbers);
       IOR_REG_SET (&deps->reg_last_in_use, reg_pending_sets);
     }
+
+  if (reg_pending_barrier)
+    {
+      if (GET_CODE (PATTERN (insn)) != COND_EXEC)
+	{
+	  regset_head others_head;
+	  regset others = INITIALIZE_REG_SET (others_head);
+
+	  /* The registers that INSN itself uses, clobbers or sets keep the
+	     dependencies they have without a barrier.  */
+	  COPY_REG_SET (others, &deps->reg_last_in_use);
+	  AND_COMPL_REG_SET (others, reg_pending_uses);
+	  AND_COMPL_REG_SET (others, reg_pending_clobbers);
+	  AND_COMPL_REG_SET (others, reg_pending_sets);
+
+	  EXECUTE_IF_SET_IN_REG_SET (others, 0, i,
+	    {
+	      struct deps_reg *reg_last = &deps->reg_last[i];
+	      add_dependence_list_and_free (insn, &reg_last->uses,
+					    REG_DEP_ANTI);
+	      add_dependence_list_and_free (insn, &reg_last->sets,
+					    REG_DEP_OUTPUT);
+	      add_dependence_list_and_free (insn, &reg_last->clobbers,
+					    REG_DEP_OUTPUT);
+	      reg_last->uses_length = 0;
+	      reg_last->clobbers_length = 0;
+	    });
+
+	  FREE_REG_SET (others);
+	}
+
+      for (i = 0; i < deps->max_reg; i++)
+	{
+	  struct deps_reg *reg_last = &deps->reg_last[i];
+	  reg_last->sets = alloc_INSN_LIST (insn, reg_last->sets);
+	  SET_REGNO_REG_SET (&deps->reg_last_in_use, i);
+	}
+
+      flush_pending_lists (deps, insn, true, true);
+      reg_pending_barrier = false;
+    }
+
   CLEAR_REG_SET (reg_pending_uses);
   CLEAR_REG_SET (reg_pending_clobbers);
   CLEAR_REG_SET (reg_pending_sets);
