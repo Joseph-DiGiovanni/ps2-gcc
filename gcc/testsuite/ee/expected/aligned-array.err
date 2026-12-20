@@ -1,0 +1,3 @@
+aligned-array.c:17: variable-size type declared outside of any function
+aligned-array.c:17: variable-size type declared outside of any function
+exit status 33

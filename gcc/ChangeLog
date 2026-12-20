@@ -1,5 +1,10 @@
 2026-12-20  Joseph DiGiovanni  <good.yard7176@jdigi.net>
 
+	* tree.c (type_hash_lookup): Check for equal TYPE_ALIGN fields
+	when comparing types.
+
+2026-12-20  Joseph DiGiovanni  <good.yard7176@jdigi.net>
+
 	* dbxout.c (live_range_reg): Return a stack slot too.
 	(dbxout_live_range_regs): Output an N_LSYM stab for it.
 
