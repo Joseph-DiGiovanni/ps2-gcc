@@ -5,6 +5,11 @@
 
 2026-12-19  Joseph DiGiovanni  <good.yard7176@jdigi.net>
 
+	* c-typeck.c (unary_complex_lvalue, build_modify_expr): Evaluate the
+	operands in order.
+
+2026-12-19  Joseph DiGiovanni  <good.yard7176@jdigi.net>
+
 	* c-convert.c: Include c-common.h.
 	(convert): Keep the conversion of a bit-field.
 	* c-typeck.c (build_c_cast): Likewise.

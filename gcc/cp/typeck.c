@@ -1877,24 +1877,24 @@ rationalize_conditional_expr (code, t)
      enum tree_code code;
      tree t;
 {
+  tree cond, op1, op2;
+
   /* For MIN_EXPR or MAX_EXPR, fold-const.c has arranged things so that
      the first operand is always the one to be used if both operands
      are equal, so we know what conditional expression this used to be.  */
   if (TREE_CODE (t) == MIN_EXPR || TREE_CODE (t) == MAX_EXPR)
     {
-      return
-	build_conditional_expr (build_x_binary_op ((TREE_CODE (t) == MIN_EXPR
-						    ? LE_EXPR : GE_EXPR),
-						   TREE_OPERAND (t, 0),
-						   TREE_OPERAND (t, 1)),
-			    build_unary_op (code, TREE_OPERAND (t, 0), 0),
-			    build_unary_op (code, TREE_OPERAND (t, 1), 0));
+      cond = build_x_binary_op ((TREE_CODE (t) == MIN_EXPR
+				 ? LE_EXPR : GE_EXPR),
+				TREE_OPERAND (t, 0), TREE_OPERAND (t, 1));
+      op1 = build_unary_op (code, TREE_OPERAND (t, 0), 0);
+      op2 = build_unary_op (code, TREE_OPERAND (t, 1), 0);
+      return build_conditional_expr (cond, op1, op2);
     }
 
-  return
-    build_conditional_expr (TREE_OPERAND (t, 0),
-			    build_unary_op (code, TREE_OPERAND (t, 1), 0),
-			    build_unary_op (code, TREE_OPERAND (t, 2), 0));
+  op1 = build_unary_op (code, TREE_OPERAND (t, 1), 0);
+  op2 = build_unary_op (code, TREE_OPERAND (t, 2), 0);
+  return build_conditional_expr (TREE_OPERAND (t, 0), op1, op2);
 }
 
 /* Given the TYPE of an anonymous union field inside T, return the
@@ -1974,12 +1974,13 @@ build_component_ref (datum, component, basetype_path, protect)
 		      TREE_OPERAND (datum, 0), value);
       }
     case COND_EXPR:
-      return build_conditional_expr
-	(TREE_OPERAND (datum, 0),
-	 build_component_ref (TREE_OPERAND (datum, 1), component,
-			      basetype_path, protect),
-	 build_component_ref (TREE_OPERAND (datum, 2), component,
-			      basetype_path, protect));
+      {
+	tree op1 = build_component_ref (TREE_OPERAND (datum, 1), component,
+					basetype_path, protect);
+	tree op2 = build_component_ref (TREE_OPERAND (datum, 2), component,
+					basetype_path, protect);
+	return build_conditional_expr (TREE_OPERAND (datum, 0), op1, op2);
+      }
 
     case TEMPLATE_DECL:
       error ("invalid use of `%D'", datum);

@@ -1,5 +1,13 @@
 2026-12-19  Joseph DiGiovanni  <good.yard7176@jdigi.net>
 
+	* pt.c (tsubst_copy): Substitute the operands of binary and
+	conditional expressions in order.
+	* decl2.c (build_expr_from_tree): Build them in order.
+	* typeck.c (rationalize_conditional_expr): Evaluate the operands in
+	order.
+
+2026-12-19  Joseph DiGiovanni  <good.yard7176@jdigi.net>
+
 	* typeck.c (get_member_function_from_ptrfunc): Scale idx down to an
 	index into the vtable_entry array regardless of
 	TARGET_PTRMEMFUNC_VBIT_LOCATION.
