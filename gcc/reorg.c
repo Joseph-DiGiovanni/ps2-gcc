@@ -2183,8 +2183,9 @@ fill_simple_delay_slots (non_jumps_p)
 		continue;
 
 	      /* Check for resource conflict first, to avoid unnecessary
-		 splitting.  */
-	      if (! insn_references_resource_p (trial, &set, 1)
+		 splitting.  Leave the insns of the prologue in place.  */
+	      if (! RTX_FRAME_RELATED_P (trial)
+		  && ! insn_references_resource_p (trial, &set, 1)
 		  && ! insn_sets_resource_p (trial, &set, 1)
 		  && ! insn_sets_resource_p (trial, &needed, 1)
 #ifdef HAVE_cc0
