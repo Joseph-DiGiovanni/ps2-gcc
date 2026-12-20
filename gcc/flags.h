@@ -667,4 +667,9 @@ extern int flag_live_range_gdb;
 
 extern int flag_unaligned_struct_hack;
 
+/* Nonzero means combine tests for equality of several pairs of operands
+   without branches.  */
+
+extern int flag_optimize_comparisons;
+
 #endif /* ! GCC_FLAGS_H */

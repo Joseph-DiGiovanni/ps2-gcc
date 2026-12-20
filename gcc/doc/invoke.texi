@@ -278,8 +278,8 @@ in the following sections.
 -foptimize-sibling-calls  -fprefetch-loop-arrays @gol
 -freduce-all-givs -fregmove  -frename-registers @gol
 -frerun-cse-after-loop  -frerun-loop-opt @gol
+-flive-range  -fno-live-range-gdb  -foptimize-comparisons @gol
 -fschedule-insns  -fschedule-insns2 @gol
--flive-range  -fno-live-range-gdb @gol
 -funaligned-struct-hack @gol
 -fsingle-precision-constant  -fssa -fssa-ccp -fssa-dce @gol
 -fstrength-reduce  -fstrict-aliasing  -fthread-jumps  -ftrapv @gol
@@ -3575,6 +3575,11 @@ Enabled at levels @option{-O2}, @option{-O3}, @option{-Os}.
 @opindex fno-live-range-gdb
 Do not describe the live ranges that @option{-flive-range} splits in the
 stabs debugging information.
+
+@item -foptimize-comparisons
+@opindex foptimize-comparisons
+Combine tests of several pairs of integers for equality into one test with
+bitwise operations, instead of a branch for each pair.
 
 @item -funaligned-struct-hack
 @opindex funaligned-struct-hack

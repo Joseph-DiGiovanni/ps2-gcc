@@ -1,5 +1,14 @@
 2026-12-20  Joseph DiGiovanni  <good.yard7176@jdigi.net>
 
+	* toplev.c (flag_optimize_comparisons): New.
+	(f_options): Add optimize-comparisons.
+	* flags.h (flag_optimize_comparisons): Declare.
+	* fold-const.c (cheap_operand_p): New function.
+	(fold_truthop): Combine tests for equality and of signs.
+	* doc/invoke.texi: Document -foptimize-comparisons.
+
+2026-12-20  Joseph DiGiovanni  <good.yard7176@jdigi.net>
+
 	* range.c, range.h: New files.
 	* Makefile.in (OBJS): Add range.o.
 	(range.o): New rule.

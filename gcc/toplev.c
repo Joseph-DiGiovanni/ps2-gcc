@@ -729,6 +729,11 @@ int flag_live_range_gdb = 1;
 
 int flag_unaligned_struct_hack;
 
+/* Nonzero means combine tests for equality of several pairs of operands
+   without branches.  */
+
+int flag_optimize_comparisons;
+
 int flag_schedule_insns_after_reload = 0;
 
 /* The following flags have effect only for scheduling before register
@@ -1159,6 +1164,8 @@ static const lang_independent_options f_options[] =
    N_("Report on permanent memory allocation at end of run") },
   { "trapv", &flag_trapv, 1,
    N_("Trap for signed overflow in addition / subtraction / multiplication") },
+  {"optimize-comparisons", &flag_optimize_comparisons, 1,
+   N_("Make some comparison operations sequence optimizations") },
   {"unaligned-struct-hack", &flag_unaligned_struct_hack, 1,
    N_("Assume structure fields may be unaligned") },
   {"live-range", &flag_live_range, 1,
