@@ -1,5 +1,13 @@
 2026-12-20  Joseph DiGiovanni  <good.yard7176@jdigi.net>
 
+	* c-typeck.c (pop_init_level): With -W, warn about insufficient
+	elements in an initializer that is output as it is read when the end
+	of the structure, union or array is left for assemble_zeros.
+	* testsuite/ee/cc1/insufficient-elements.c,
+	testsuite/ee/cc1/insufficient-init.c: New tests.
+
+2026-12-20  Joseph DiGiovanni  <good.yard7176@jdigi.net>
+
 	* config/mips/ee.h (HANDLE_PRAGMA_WEAK): Define.
 
 2026-12-20  Joseph DiGiovanni  <good.yard7176@jdigi.net>

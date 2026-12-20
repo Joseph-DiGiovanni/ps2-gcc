@@ -1,0 +1,24 @@
+insufficient-elements.c:5: warning: missing initializer
+insufficient-elements.c:5: warning: (near initialization for `a1.j')
+insufficient-elements.c:5: warning: insufficient elements in initializer
+insufficient-elements.c:5: warning: (near initialization for `a1')
+insufficient-elements.c:6: warning: insufficient elements in initializer
+insufficient-elements.c:6: warning: (near initialization for `p1')
+insufficient-elements.c:7: warning: insufficient elements in initializer
+insufficient-elements.c:7: warning: (near initialization for `u1')
+insufficient-elements.c:9: warning: missing initializer
+insufficient-elements.c:9: warning: (near initialization for `b1.j')
+insufficient-elements.c:10: warning: missing initializer
+insufficient-elements.c:10: warning: (near initialization for `z1.f')
+insufficient-elements.c:11: warning: insufficient elements in initializer
+insufficient-elements.c:11: warning: (near initialization for `array')
+insufficient-elements.c:12: warning: insufficient elements in initializer
+insufficient-elements.c:12: warning: (near initialization for `rows[0]')
+insufficient-elements.c: In function `f':
+insufficient-elements.c:19: warning: missing initializer
+insufficient-elements.c:19: warning: (near initialization for `local.j')
+insufficient-elements.c:19: warning: insufficient elements in initializer
+insufficient-elements.c:19: warning: (near initialization for `local')
+insufficient-elements.c:20: warning: missing initializer
+insufficient-elements.c:20: warning: (near initialization for `automatic.j')
+exit 0

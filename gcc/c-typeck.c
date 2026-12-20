@@ -5709,7 +5709,13 @@ pop_init_level (implicit)
 	filled = 0;
 
       if (filled != 0)
-	assemble_zeros (size - TREE_INT_CST_LOW (filled));
+	{
+	  /* With -W, warn when the elements do not fill the object, be it
+	     for the padding at its end.  */
+	  if (extra_warnings && size != TREE_INT_CST_LOW (filled))
+	    warning_init ("insufficient elements in initializer");
+	  assemble_zeros (size - TREE_INT_CST_LOW (filled));
+	}
 
       resume_momentary (momentary);
     }
