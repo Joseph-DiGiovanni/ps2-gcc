@@ -4306,6 +4306,7 @@ assign_parms (fndecl)
       tree type = build_pointer_type (TREE_TYPE (fntype));
 
       function_result_decl = build_decl (PARM_DECL, NULL_TREE, type);
+      layout_decl (function_result_decl, 0);
 
       DECL_ARG_TYPE (function_result_decl) = type;
       TREE_CHAIN (function_result_decl) = fnargs;

@@ -324,7 +324,8 @@ store_bit_field (str_rtx, bitsize, bitnum, fieldmode, value, total_size)
 
   value = protect_from_queue (value, 0);
 
-  if (flag_force_mem)
+  /* The parts of a complex value would not be loaded together.  */
+  if (flag_force_mem && ! COMPLEX_MODE_P (GET_MODE (value)))
     {
       int old_generating_concat_p = generating_concat_p;
       generating_concat_p = 0;
@@ -1032,6 +1033,31 @@ extract_bit_field (str_rtx, bitsize, bitnum, unsignedp,
 
   if (tmode == VOIDmode)
     tmode = mode;
+
+  /* The parts of a complex value may go to different registers, so extract
+     them together and take them apart in memory.  */
+  if (COMPLEX_MODE_P (tmode)
+      && GET_CODE (op0) == MEM
+      && GET_MODE_BITSIZE (tmode) <= BITS_PER_WORD)
+    {
+      enum machine_mode reg_mode
+	= mode_for_size (GET_MODE_BITSIZE (tmode),
+			 (GET_MODE_CLASS (tmode) == MODE_COMPLEX_FLOAT
+			  ? MODE_FLOAT : MODE_INT), 0);
+
+      if (reg_mode != BLKmode)
+	{
+	  rtx mem = assign_stack_temp (reg_mode, GET_MODE_SIZE (reg_mode), 0);
+
+	  emit_move_insn (mem,
+			  extract_bit_field (str_rtx, bitsize, bitnum,
+					     unsignedp,
+					     gen_reg_rtx (reg_mode),
+					     reg_mode, reg_mode, total_size));
+	  return adjust_address (mem, tmode, 0);
+	}
+    }
+
   while (GET_CODE (op0) == SUBREG)
     {
       int outer_size = GET_MODE_BITSIZE (GET_MODE (op0));

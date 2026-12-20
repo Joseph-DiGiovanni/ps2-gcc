@@ -2100,6 +2100,14 @@ emit_group_store (orig_dst, src, ssize)
       emit_group_load (dst, temp, ssize);
       return;
     }
+  else if (GET_CODE (dst) == CONCAT
+	   && XVECLEN (src, 0) - start == 2
+	   && GET_MODE (tmps[start]) == GET_MODE (XEXP (dst, 0)))
+    {
+      /* The parts of a complex value have registers of their own.  */
+      emit_move_insn (XEXP (dst, 0), tmps[start]);
+      emit_move_insn (XEXP (dst, 1), tmps[start + 1]);
+    }
   else if (GET_CODE (dst) != MEM)
     {
       dst = gen_reg_rtx (GET_MODE (orig_dst));

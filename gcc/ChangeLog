@@ -1,3 +1,14 @@
+2026-12-20  Joseph DiGiovanni  <good.yard7176@jdigi.net>
+
+	* expmed.c (store_bit_field): Do not force a complex value into a
+	register.
+	(extract_bit_field): Extract a complex value as a whole, and return
+	it in memory.
+	* expr.c (emit_group_store): Move the parts if the destination has a
+	register for each.
+	* function.c (assign_parms): Lay out the pointer to the returned
+	structure.
+
 2026-12-19  Joseph DiGiovanni  <good.yard7176@jdigi.net>
 
 	* dwarf2out.c (gen_type_die): Check for typedefs before calling
