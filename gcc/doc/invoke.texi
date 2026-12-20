@@ -280,7 +280,7 @@ in the following sections.
 -frerun-cse-after-loop  -frerun-loop-opt @gol
 -flive-range  -fno-live-range-gdb  -foptimize-comparisons @gol
 -fschedule-insns  -fschedule-insns2 @gol
--funaligned-struct-hack @gol
+-funaligned-pointers  -funaligned-struct-hack @gol
 -fsingle-precision-constant  -fssa -fssa-ccp -fssa-dce @gol
 -fstrength-reduce  -fstrict-aliasing  -fthread-jumps  -ftrapv @gol
 -funroll-all-loops  -funroll-loops  @gol
@@ -3585,6 +3585,14 @@ bitwise operations, instead of a branch for each pair.
 @opindex funaligned-struct-hack
 Access a bit-field in the narrowest mode that contains it, instead of the
 widest one that the alignment of the structure allows.
+
+This option is accepted and listed among the options in effect, but has no
+effect on the code.
+@item -funaligned-pointers
+@opindex funaligned-pointers
+Load what a pointer points to like a bit-field.  The alignment of the type
+is still assumed, so that only the instructions for complex values and the
+order of loads and stores differ.  Implied by @option{-fpack-struct}.
 
 @item -fschedule-insns2
 @opindex fschedule-insns2

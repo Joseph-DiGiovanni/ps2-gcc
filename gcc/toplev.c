@@ -724,6 +724,10 @@ int flag_schedule_insns = 0;
 int flag_live_range = 0;
 int flag_live_range_gdb = 1;
 
+
+/* Nonzero means what a pointer points to may be unaligned.  */
+
+int flag_unaligned_pointers;
 /* Nonzero means bit-fields are accessed in the narrowest mode that holds
    them, which needs no more alignment than they have.  */
 
@@ -1168,6 +1172,8 @@ static const lang_independent_options f_options[] =
    N_("Make some comparison operations sequence optimizations") },
   {"unaligned-struct-hack", &flag_unaligned_struct_hack, 1,
    N_("Assume structure fields may be unaligned") },
+  {"unaligned-pointers", &flag_unaligned_pointers, 1,
+   N_("Assume all pointers might be unaligned") },
   {"live-range", &flag_live_range, 1,
    N_("Enable live range splitting") },
   {"live-range-gdb", &flag_live_range_gdb, 1,

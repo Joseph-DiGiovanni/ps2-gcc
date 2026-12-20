@@ -667,6 +667,10 @@ extern int flag_live_range_gdb;
 
 extern int flag_unaligned_struct_hack;
 
+/* Nonzero means what a pointer points to may be unaligned.  */
+
+extern int flag_unaligned_pointers;
+
 /* Nonzero means combine tests for equality of several pairs of operands
    without branches.  */
 

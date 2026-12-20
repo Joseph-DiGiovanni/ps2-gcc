@@ -1,5 +1,18 @@
 2026-12-20  Joseph DiGiovanni  <good.yard7176@jdigi.net>
 
+	* rtl.h (MEM_UNALIGNED_P): New.
+	* flags.h (flag_unaligned_pointers): Declare.
+	* toplev.c (flag_unaligned_pointers): New.
+	(f_options): Add unaligned-pointers.
+	* expr.c (PACK_STRUCT_POINTERS_UNALIGNED): New.
+	(emit_block_move): Use byte alignment for what pointers point to.
+	(emit_move_insn_1): Move it as a bit-field.
+	(expand_expr) [INDIRECT_REF]: Set MEM_UNALIGNED_P.
+	[COMPONENT_REF]: Keep it only for an address.
+	* doc/invoke.texi: Document -funaligned-pointers.
+
+2026-12-20  Joseph DiGiovanni  <good.yard7176@jdigi.net>
+
 	* toplev.c (flag_optimize_comparisons): New.
 	(f_options): Add optimize-comparisons.
 	* flags.h (flag_optimize_comparisons): Declare.

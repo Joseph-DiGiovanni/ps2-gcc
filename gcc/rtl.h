@@ -900,6 +900,10 @@ do {						\
    not refer to a scalar.  */
 #define MEM_SCALAR_P(RTX) ((RTX)->frame_related)
 
+/* For a MEM rtx, 1 if it was made by dereferencing a pointer with
+   -funaligned-pointers.  Such a MEM is loaded as a bit-field.  */
+#define MEM_UNALIGNED_P(RTX) ((RTX)->integrated)
+
 /* If VAL is non-zero, set MEM_IN_STRUCT_P and clear MEM_SCALAR_P in
    RTX.  Otherwise, vice versa.  Use this macro only when you are
    *sure* that you know that the MEM is in a structure, or is a

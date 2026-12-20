@@ -46,6 +46,12 @@ Software Foundation, 59 Temple Place - Suite 330, Boston, MA
 #include "intl.h"
 #include "tm_p.h"
 
+/* Nonzero if -fpack-struct makes what pointers point to unaligned, as
+   -funaligned-pointers does.  */
+#ifndef PACK_STRUCT_POINTERS_UNALIGNED
+#define PACK_STRUCT_POINTERS_UNALIGNED 0
+#endif
+
 /* Decide whether a function's arguments should be processed
    from first to last or from last to first.
 
@@ -1645,6 +1651,9 @@ emit_block_move (x, y, size)
   if (size == 0)
     abort ();
 
+  if (MEM_UNALIGNED_P (x) || MEM_UNALIGNED_P (y))
+    align = BITS_PER_UNIT;
+
   if (GET_CODE (size) == CONST_INT && MOVE_BY_PIECES_P (INTVAL (size), align))
     move_by_pieces (x, y, INTVAL (size), align);
   else
@@ -2809,6 +2818,39 @@ emit_move_insn_1 (x, y)
 
   if ((unsigned int) mode >= (unsigned int) MAX_MACHINE_MODE)
     abort ();
+
+  /* What a pointer points to is loaded as a bit-field with
+     -funaligned-pointers.  A store is an ordinary one, except of a complex
+     value.  */
+  if (reload_in_progress || reload_completed
+      || GET_MODE_SIZE (mode) == 1
+      || (GET_MODE_SIZE (mode) > UNITS_PER_WORD
+	  && class != MODE_INT && class != MODE_VECTOR_INT))
+    ;
+  else if (COMPLEX_MODE_P (mode)
+	   && GET_CODE (x) == MEM && MEM_UNALIGNED_P (x)
+	   && ! (GET_CODE (y) == MEM && MEM_UNALIGNED_P (y)
+		 && GET_MODE_ALIGNMENT (mode) > BITS_PER_UNIT))
+    {
+      if (GET_CODE (y) == MEM)
+	y = adjust_address (y, word_mode, 0);
+      store_bit_field (x, GET_MODE_BITSIZE (mode), 0, mode, y,
+		       GET_MODE_SIZE (mode));
+      return get_last_insn ();
+    }
+  else if (GET_CODE (y) == MEM && MEM_UNALIGNED_P (y)
+	   && GET_MODE_ALIGNMENT (mode) > BITS_PER_UNIT)
+    {
+      rtx target = GET_CODE (x) == REG ? x : gen_reg_rtx (mode);
+
+      MEM_IN_STRUCT_P (y) = 1;
+      y = extract_bit_field (y, GET_MODE_BITSIZE (mode), 0, 0, target,
+			     mode, mode, GET_MODE_SIZE (mode));
+      if (y == x)
+	return get_last_insn ();
+      if (COMPLEX_MODE_P (mode))
+	return emit_move_insn_1 (x, y);
+    }
 
   if (mov_optab->handlers[(int) mode].insn_code != CODE_FOR_nothing)
     return
@@ -6662,6 +6704,10 @@ expand_expr (exp, target, tmode, modifier)
 	if (modifier == EXPAND_WRITE && readonly_fields_p (type))
 	  RTX_UNCHANGING_P (temp) = 1;
 
+	MEM_UNALIGNED_P (temp) = (flag_unaligned_pointers
+				  || (flag_pack_struct
+				      && PACK_STRUCT_POINTERS_UNALIGNED));
+
 	return temp;
       }
 
@@ -7048,7 +7094,12 @@ expand_expr (exp, target, tmode, modifier)
 	/* Get a reference to just this component.  */
 	if (modifier == EXPAND_CONST_ADDRESS
 	    || modifier == EXPAND_SUM || modifier == EXPAND_INITIALIZER)
-	  op0 = adjust_address_nv (op0, mode1, bitpos / BITS_PER_UNIT);
+	  {
+	    int unaligned = MEM_UNALIGNED_P (op0);
+
+	    op0 = adjust_address_nv (op0, mode1, bitpos / BITS_PER_UNIT);
+	    MEM_UNALIGNED_P (op0) = unaligned;
+	  }
 	else
 	  op0 = adjust_address (op0, mode1, bitpos / BITS_PER_UNIT);
 
