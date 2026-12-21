@@ -38,7 +38,11 @@ k:
 	mfc1	$2,$f14
 	sub.s	$f4,$f14,$f4
 	mul.s	$f0,$f12,$f14
+	.set	noreorder
+	nop
+	nop
 	div.s	$f0,$f0,$f4
+	.set	reorder
 	sub.s	$f0,$f0,$f13
 	and	$2,$2,$4
 	mtc1	$2,$f1

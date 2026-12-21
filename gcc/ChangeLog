@@ -1,5 +1,12 @@
 2026-12-21  Joseph DiGiovanni  <good.yard7176@jdigi.net>
 
+	* config/mips/mips.h (TARGET_FDIV_NOPS): New.
+	* config/mips/mips.md (divsf3, sqrtsf2): Put two nops before the
+	instruction with TARGET_FDIV_NOPS.
+	(rsqrt.s pattern): Likewise.
+
+2026-12-21  Joseph DiGiovanni  <good.yard7176@jdigi.net>
+
 	* cpplib.c (MULTIBYTE_LEAD_P): New macro.
 	(multibyte_lead_p): New function.
 	(skip_comment, cpp_get_token): Take the byte after a lead byte as it

@@ -125,9 +125,21 @@ q1:
 	.frame	$sp,0,$31		# vars= 0, regs= 0/0, args= 0, extra= 0
 	.mask	0x00000000,0
 	.fmask	0x00000000,0
+	.set	noreorder
+	nop
+	nop
 	div.s	$f0,$f12,$f13
+	.set	reorder
+	.set	noreorder
+	nop
+	nop
 	div.s	$f13,$f13,$f14
+	.set	reorder
+	.set	noreorder
+	nop
+	nop
 	div.s	$f14,$f14,$f12
+	.set	reorder
 	add.s	$f0,$f0,$f13
 	.set	noreorder
 	.set	nomacro
@@ -144,7 +156,11 @@ s1:
 	.frame	$sp,0,$31		# vars= 0, regs= 0/0, args= 0, extra= 0
 	.mask	0x00000000,0
 	.fmask	0x00000000,0
+	.set	noreorder
+	nop
+	nop
 	sqrt.s	$f0,$f12
+	.set	reorder
 	.set	noreorder
 	.set	nomacro
 	j	$31
@@ -217,7 +233,11 @@ st:
 	.frame	$sp,0,$31		# vars= 0, regs= 0/0, args= 0, extra= 0
 	.mask	0x00000000,0
 	.fmask	0x00000000,0
+	.set	noreorder
+	nop
+	nop
 	div.s	$f12,$f12,$f13
+	.set	reorder
 	li	$2,1			# 0x1
 	li	$3,2			# 0x2
 	sw	$2,0($4)

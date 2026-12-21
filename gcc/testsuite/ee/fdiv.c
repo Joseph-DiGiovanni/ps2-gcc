@@ -1,5 +1,5 @@
 /* FLAGS: -O2 -G0 -ffast-math */
-/* div.s, sqrt.s and rsqrt.s, with -ffast-math.  */
+/* Two nops before div.s, sqrt.s and rsqrt.s, with -ffast-math.  */
 float f (float a, float b) { return a / b; }
 float g (float a, float b, float c) { return a / b + c; }
 float r (float a, float b) { return a / __builtin_sqrtf (b); }
