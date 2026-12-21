@@ -32,13 +32,13 @@ $LCFI7:
 	.set	noreorder
 	.set	nomacro
 	jal	__builtin_vec_new
-	addu	$4,$4,8
+	addu	$4,$4,16
 	.set	macro
 	.set	reorder
 
 	move	$20,$2
 $LEHB3:
-	addu	$18,$20,8
+	addu	$18,$20,16
 	sw	$19,0($20)
 	move	$17,$18
 $LEHB5:
@@ -194,13 +194,13 @@ $LCFI15:
 	.set	noreorder
 	.set	nomacro
 	jal	__builtin_vec_new
-	addu	$4,$4,8
+	addu	$4,$4,16
 	.set	macro
 	.set	reorder
 
 	move	$20,$2
 $LEHB35:
-	addu	$18,$20,8
+	addu	$18,$20,16
 	sw	$19,0($20)
 	move	$17,$18
 $LEHB37:
@@ -356,13 +356,13 @@ $LCFI23:
 	.set	noreorder
 	.set	nomacro
 	jal	__builtin_vec_new
-	addu	$4,$4,8
+	addu	$4,$4,16
 	.set	macro
 	.set	reorder
 
 	move	$20,$2
 $LEHB67:
-	addu	$18,$20,8
+	addu	$18,$20,16
 	sw	$19,0($20)
 	move	$17,$18
 $LEHB69:
@@ -520,13 +520,13 @@ $LCFI31:
 	.set	noreorder
 	.set	nomacro
 	jal	__builtin_vec_new
-	addu	$4,$3,8
+	addu	$4,$3,16
 	.set	macro
 	.set	reorder
 
 	move	$20,$2
 $LEHB99:
-	addu	$18,$20,8
+	addu	$18,$20,16
 	sw	$19,0($20)
 	move	$17,$18
 $LEHB101:
@@ -685,13 +685,13 @@ $LCFI39:
 	.set	noreorder
 	.set	nomacro
 	jal	__builtin_vec_new
-	addu	$4,$4,8
+	addu	$4,$4,16
 	.set	macro
 	.set	reorder
 
 	move	$20,$2
 $LEHB132:
-	addu	$19,$20,8
+	addu	$19,$20,16
 	sw	$18,0($20)
 	move	$17,$19
 $LEHB134:
@@ -854,11 +854,11 @@ $LCFI46:
 	.set	noreorder
 	.set	nomacro
 	jal	__vn__FUii
-	addu	$4,$4,8
+	addu	$4,$4,16
 	.set	macro
 	.set	reorder
 
-	addu	$18,$2,8
+	addu	$18,$2,16
 	sw	$19,0($2)
 $LEHB164:
 	li	$2,-1			# 0xffffffffffffffff
@@ -1001,13 +1001,13 @@ $LCFI54:
 	.set	noreorder
 	.set	nomacro
 	jal	__builtin_vec_new
-	addu	$4,$4,8
+	addu	$4,$4,16
 	.set	macro
 	.set	reorder
 
 	move	$20,$2
 $LEHB187:
-	addu	$18,$20,8
+	addu	$18,$20,16
 	sw	$19,0($20)
 	move	$17,$18
 $LEHB189:
@@ -1162,13 +1162,13 @@ $LCFI62:
 	.set	noreorder
 	.set	nomacro
 	jal	__builtin_vec_new
-	addu	$4,$4,8
+	addu	$4,$4,16
 	.set	macro
 	.set	reorder
 
 	move	$20,$2
 $LEHB219:
-	addu	$18,$20,8
+	addu	$18,$20,16
 	sw	$19,0($20)
 	move	$17,$18
 $LEHB221:
@@ -1319,13 +1319,13 @@ $LCFI69:
 	.set	noreorder
 	.set	nomacro
 	jal	__builtin_vec_new
-	li	$4,28			# 0x1c
+	li	$4,36			# 0x24
 	.set	macro
 	.set	reorder
 
 	move	$19,$2
 $LEHB251:
-	addu	$18,$19,8
+	addu	$18,$19,16
 	li	$2,5			# 0x5
 	move	$16,$18
 	sw	$2,0($19)

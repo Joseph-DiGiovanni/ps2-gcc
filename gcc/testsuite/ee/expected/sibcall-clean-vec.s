@@ -22,11 +22,11 @@ $LCFI2:
 	.set	noreorder
 	.set	nomacro
 	jal	__builtin_vec_new
-	addu	$4,$4,8
+	addu	$4,$4,16
 	.set	macro
 	.set	reorder
 
-	addu	$12,$2,8
+	addu	$12,$2,16
 	addu	$9,$16,-1
 	sw	$16,0($2)
 	.set	noreorder
@@ -89,14 +89,14 @@ $LCFI4:
 	.set	noreorder
 	.set	nomacro
 	jal	__builtin_vec_new
-	li	$4,24			# 0x18
+	li	$4,32			# 0x20
 	.set	macro
 	.set	reorder
 
 	lui	$3,%hi(_vt$1D$3ios) # high
 	li	$5,2			# 0x2
 	ld	$9,%lo(_vt$1D$3ios)($3)
-	addu	$8,$2,8
+	addu	$8,$2,16
 	addiu	$3,$3,%lo(_vt$1D$3ios) # low
 	lui	$4,%hi(_vt$1J$3ios) # high
 	ld	$6,8($3)

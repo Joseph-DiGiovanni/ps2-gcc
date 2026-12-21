@@ -1,5 +1,10 @@
 2026-12-20  Joseph DiGiovanni  <good.yard7176@jdigi.net>
 
+	* init.c (NEW_COOKIE_ALIGN_TYPE): New, default double_type_node.
+	(init_init_processing): Use it.
+
+2026-12-20  Joseph DiGiovanni  <good.yard7176@jdigi.net>
+
 	* decl.c (grok_reference_init): Pass LOOKUP_ONLYCONVERTING.
 
 2026-12-20  Joseph DiGiovanni  <good.yard7176@jdigi.net>

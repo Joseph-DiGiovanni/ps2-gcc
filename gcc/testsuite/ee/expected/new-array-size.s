@@ -41,14 +41,14 @@ $LCFI11:
 	addu	$16,$2,1
 	move	$2,$16
 	sll	$3,$2,2
-	addu	$2,$3,8
+	addu	$2,$3,16
 	move	$4,$2
 	jal	__builtin_vec_new
 	move	$21,$2
 	li	$22,1			# 0x1
 $LEHB10:
-	addu	$18,$21,8
-	addu	$2,$18,-8
+	addu	$18,$21,16
+	addu	$2,$18,-16
 	sw	$16,0($2)
 	move	$17,$18
 	move	$23,$17
@@ -101,7 +101,7 @@ $L25:
 	beq	$22,$0,$L27
 	move	$2,$16
 	sll	$3,$2,2
-	addu	$2,$3,8
+	addu	$2,$3,16
 	move	$4,$21
 	move	$5,$2
 	jal	__vd__1BPvUi
@@ -156,7 +156,7 @@ $L10:
 	addu	$20,$2,1
 	move	$2,$20
 	sll	$3,$2,2
-	addu	$2,$3,8
+	addu	$2,$3,16
 	move	$4,$21
 	move	$5,$2
 	jal	__vd__1BPvUi
@@ -228,14 +228,14 @@ $LCFI23:
 	lw	$16,0($fp)
 	move	$2,$16
 	sll	$3,$2,2
-	addu	$2,$3,8
+	addu	$2,$3,16
 	move	$4,$2
 	jal	__builtin_vec_new
 	move	$21,$2
 	li	$22,1			# 0x1
 $LEHB35:
-	addu	$18,$21,8
-	addu	$2,$18,-8
+	addu	$18,$21,16
+	addu	$2,$18,-16
 	sw	$16,0($2)
 	move	$17,$18
 	move	$23,$17
@@ -288,7 +288,7 @@ $L50:
 	beq	$22,$0,$L52
 	move	$2,$16
 	sll	$3,$2,2
-	addu	$2,$3,8
+	addu	$2,$3,16
 	move	$4,$21
 	move	$5,$2
 	jal	__vd__1BPvUi
@@ -342,7 +342,7 @@ $L35:
 	lw	$20,0($fp)
 	move	$2,$20
 	sll	$3,$2,2
-	addu	$2,$3,8
+	addu	$2,$3,16
 	move	$4,$21
 	move	$5,$2
 	jal	__vd__1BPvUi
@@ -413,14 +413,14 @@ $LCFI35:
 	lw	$16,s
 	move	$2,$16
 	sll	$3,$2,2
-	addu	$2,$3,8
+	addu	$2,$3,16
 	move	$4,$2
 	jal	__builtin_vec_new
 	move	$21,$2
 	li	$22,1			# 0x1
 $LEHB60:
-	addu	$18,$21,8
-	addu	$2,$18,-8
+	addu	$18,$21,16
+	addu	$2,$18,-16
 	sw	$16,0($2)
 	move	$17,$18
 	move	$23,$17
@@ -473,7 +473,7 @@ $L75:
 	beq	$22,$0,$L77
 	move	$2,$16
 	sll	$3,$2,2
-	addu	$2,$3,8
+	addu	$2,$3,16
 	move	$4,$21
 	move	$5,$2
 	jal	__vd__1BPvUi
@@ -527,7 +527,7 @@ $L60:
 	lw	$20,s
 	move	$2,$20
 	sll	$3,$2,2
-	addu	$2,$3,8
+	addu	$2,$3,16
 	move	$4,$21
 	move	$5,$2
 	jal	__vd__1BPvUi

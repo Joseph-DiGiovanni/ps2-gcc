@@ -186,6 +186,10 @@ Boston, MA 02111-1307, USA.  */
 /* The pointer of `typeid (*p)' is not tested for null.  */
 #define TYPEID_ASSUME_NONNULL 1
 
+/* The array cookie of new[] is aligned for the widest type, a 128-bit
+   integer: 16 bytes.  */
+#define NEW_COOKIE_ALIGN_TYPE intTI_type_node
+
 /* Temporary stack slots are reused, split and combined whatever their
    alias sets, and copy_rtx copies the mode and the in_struct, volatil,
    unchanging, integrated, jump and call flags only.  */

@@ -35,12 +35,12 @@ $LEHB38:
 	.set	noreorder
 	.set	nomacro
 	jal	__builtin_vec_new
-	addu	$4,$4,8
+	addu	$4,$4,16
 	.set	macro
 	.set	reorder
 
 	addu	$5,$16,-1
-	addu	$4,$2,8
+	addu	$4,$2,16
 	.set	noreorder
 	.set	nomacro
 	beq	$16,$0,$L45

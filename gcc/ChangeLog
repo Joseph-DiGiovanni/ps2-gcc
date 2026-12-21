@@ -1,5 +1,9 @@
 2026-12-20  Joseph DiGiovanni  <good.yard7176@jdigi.net>
 
+	* config/mips/r5900.h (NEW_COOKIE_ALIGN_TYPE): Define.
+
+2026-12-20  Joseph DiGiovanni  <good.yard7176@jdigi.net>
+
 	* tree.c (type_hash_lookup): Check for equal TYPE_ALIGN fields
 	when comparing types.
 
