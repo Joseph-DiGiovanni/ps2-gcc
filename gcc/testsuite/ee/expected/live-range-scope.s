@@ -1,4 +1,5 @@
 	.file	1 "live-range-scope.i"
+	#@stabs
 gcc2_compiled.:
 __gnu_compiled_c:
 .stabs "DIR/",100,0,0,$Ltext0

@@ -1,5 +1,10 @@
 2026-12-21  Joseph DiGiovanni  <good.yard7176@jdigi.net>
 
+	* config/mips/mips.c (mips_output_filename): Write #@stabs with
+	GNU as too.
+
+2026-12-21  Joseph DiGiovanni  <good.yard7176@jdigi.net>
+
 	* config/mips/mips.c (override_options): Set mips_split_addresses
 	without TARGET_GAS too.
 

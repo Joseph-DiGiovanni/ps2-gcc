@@ -1,4 +1,5 @@
 	.file	1 "array-typedef.ii"
+	#@stabs
 gcc2_compiled.:
 __gnu_compiled_cplusplus:
 .stabs "DIR/",100,0,0,$Ltext0
