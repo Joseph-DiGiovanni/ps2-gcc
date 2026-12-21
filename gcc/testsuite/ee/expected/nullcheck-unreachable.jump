@@ -5,11 +5,11 @@
 
 (note 73 2 4 [bb 0] NOTE_INSN_BASIC_BLOCK)
 
-(insn 4 73 6 (set (reg/v:SI 84)
+(insn 4 73 6 (set (reg/v:SI 116)
         (reg:SI 4 a0)) -1 (nil)
     (nil))
 
-(insn 6 4 7 (set (reg/v:SI 85)
+(insn 6 4 7 (set (reg/v:SI 117)
         (reg:SI 5 a1)) -1 (nil)
     (nil))
 
@@ -19,23 +19,23 @@
 
 (note 10 8 12 0 NOTE_INSN_BLOCK_BEG)
 
-(insn 12 10 79 (set (reg/v:SI 86)
-        (mem:SI (reg/v:SI 84) 2)) -1 (nil)
+(insn 12 10 79 (set (reg/v:SI 118)
+        (mem:SI (reg/v:SI 116) 2)) -1 (nil)
     (nil))
 
-(insn 79 12 80 (set (reg/v:SI 85)
-        (plus:SI (reg/v:SI 85)
+(insn 79 12 80 (set (reg/v:SI 117)
+        (plus:SI (reg/v:SI 117)
             (const_int -1))) -1 (nil)
     (nil))
 
-(insn 80 79 81 (set (reg:SI 90)
+(insn 80 79 81 (set (reg:SI 122)
         (const_int -1)) -1 (nil)
     (expr_list:REG_EQUAL (const_int -1)
         (nil)))
 
 (jump_insn 81 80 14 (set (pc)
-        (if_then_else (eq:SI (reg/v:SI 85)
-                (reg:SI 90))
+        (if_then_else (eq:SI (reg/v:SI 117)
+                (reg:SI 122))
             (label_ref 82)
             (pc))) 364 {branch_equality} (nil)
     (nil))
@@ -51,7 +51,7 @@
 (note 74 30 33 [bb 1] NOTE_INSN_BASIC_BLOCK)
 
 (insn 33 74 35 (set (reg:SI 4 a0)
-        (reg/v:SI 85)) -1 (nil)
+        (reg/v:SI 117)) -1 (nil)
     (nil))
 
 (call_insn 35 33 37 (parallel[ 
@@ -84,7 +84,7 @@
 (note 76 82 64 [bb 2] NOTE_INSN_BASIC_BLOCK)
 
 (insn 64 76 65 (set (reg/i:SI 2 v0)
-        (reg/v:SI 86)) -1 (nil)
+        (reg/v:SI 118)) -1 (nil)
     (nil))
 
 (insn 65 64 69 (use (reg/i:SI 2 v0)) -1 (nil)
@@ -98,11 +98,11 @@
 
 (note 66 2 4 [bb 0] NOTE_INSN_BASIC_BLOCK)
 
-(insn 4 66 6 (set (reg/v:SI 84)
+(insn 4 66 6 (set (reg/v:SI 116)
         (reg:SI 4 a0)) -1 (nil)
     (nil))
 
-(insn 6 4 7 (set (reg/v:SI 85)
+(insn 6 4 7 (set (reg/v:SI 117)
         (reg:SI 5 a1)) -1 (nil)
     (nil))
 
@@ -112,16 +112,16 @@
 
 (note 10 8 12 0 NOTE_INSN_BLOCK_BEG)
 
-(insn 12 10 15 (set (reg/v:SI 86)
-        (reg/v:SI 84)) -1 (nil)
+(insn 12 10 15 (set (reg/v:SI 118)
+        (reg/v:SI 116)) -1 (nil)
     (nil))
 
-(insn 15 12 18 (set (reg/v:SI 87)
-        (mem:SI (reg/v:SI 86) 2)) -1 (nil)
+(insn 15 12 18 (set (reg/v:SI 119)
+        (mem:SI (reg/v:SI 118) 2)) -1 (nil)
     (nil))
 
 (jump_insn 18 15 20 (set (pc)
-        (if_then_else (eq:SI (reg/v:SI 84)
+        (if_then_else (eq:SI (reg/v:SI 116)
                 (const_int 0))
             (label_ref 34)
             (pc))) 360 {branch_zero} (nil)
@@ -134,7 +134,7 @@
 (note 67 21 24 [bb 1] NOTE_INSN_BASIC_BLOCK)
 
 (insn 24 67 26 (set (reg:SI 4 a0)
-        (reg/v:SI 85)) -1 (nil)
+        (reg/v:SI 117)) -1 (nil)
     (nil))
 
 (call_insn 26 24 28 (parallel[ 
@@ -161,7 +161,7 @@
 (note 68 34 37 [bb 2] NOTE_INSN_BASIC_BLOCK)
 
 (jump_insn 37 68 69 (set (pc)
-        (if_then_else (eq:SI (reg/v:SI 85)
+        (if_then_else (eq:SI (reg/v:SI 117)
                 (const_int 0))
             (label_ref 53)
             (pc))) 360 {branch_zero} (nil)
@@ -170,7 +170,7 @@
 (note 69 37 47 [bb 3] NOTE_INSN_BASIC_BLOCK)
 
 (insn 47 69 49 (set (reg:SI 4 a0)
-        (reg/v:SI 87)) -1 (nil)
+        (reg/v:SI 119)) -1 (nil)
     (nil))
 
 (call_insn 49 47 51 (parallel[ 
@@ -184,7 +184,7 @@
         (expr_list (use (reg:SI 4 a0))
             (nil))))
 
-(insn 51 49 52 (set (reg/v:SI 87)
+(insn 51 49 52 (set (reg/v:SI 119)
         (reg:SI 2 v0)) -1 (nil)
     (nil))
 
@@ -198,7 +198,7 @@
 (note 70 53 56 [bb 4] NOTE_INSN_BASIC_BLOCK)
 
 (insn 56 70 57 (set (reg/i:SI 2 v0)
-        (reg/v:SI 87)) -1 (nil)
+        (reg/v:SI 119)) -1 (nil)
     (nil))
 
 (insn 57 56 61 (use (reg/i:SI 2 v0)) -1 (nil)

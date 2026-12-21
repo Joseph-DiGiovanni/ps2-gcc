@@ -43,20 +43,20 @@ f2:
 	.mask	0x00000000,0
 	.fmask	0x00000000,0
 	move	$3,$4
-	move	$4,$5
 	lw	$2,0($3)
+	move	$4,$5
 	lw	$5,4($3)
 	addu	$2,$2,-1
 	mult	$2,$5
-	mflo	$6
+	mflo	$3
 	#nop
 	#nop
 	mfhi	$2
 	#nop
-	dsll	$6,$6,32
+	dsll	$3,$3,32
 	dsll	$2,$2,32
-	dsrl	$6,$6,32
-	or	$2,$2,$6
+	dsrl	$3,$3,32
+	or	$2,$2,$3
 	.set	noreorder
 	.set	nomacro
 	j	g

@@ -3337,6 +3337,7 @@ output_operand_lossage (msgid)
       and print the label name with no punctuation.
    %cN means require operand N to be a constant
       and print the constant expression with no punctuation.
+   %AN prints 1 for operand 0 and 0 for the others.
    %aN means expect operand N to be a memory address
       (not a memory reference!) and print a reference
       to that address.
@@ -3449,7 +3450,7 @@ output_asm_insn (template, operands)
 	  }
 	/* % followed by a letter and some digits
 	   outputs an operand in a special way depending on the letter.
-	   Letters `acln' are implemented directly.
+	   Letters `Aacln' are implemented directly.
 	   Other letters are passed to `output_operand' so that
 	   the PRINT_OPERAND macro can define them.  */
 	else if ((*p >= 'a' && *p <= 'z')
@@ -3462,6 +3463,8 @@ output_asm_insn (template, operands)
 	      output_operand_lossage ("operand number missing after %-letter");
 	    else if (this_is_asm_operands && (c < 0 || (unsigned int) c >= insn_noperands))
 	      output_operand_lossage ("operand number out of range");
+	    else if (letter == 'A')
+	      putc (c == 0 ? '1' : '0', asm_out_file);
 	    else if (letter == 'l')
 	      output_asm_label (operands[c]);
 	    else if (letter == 'a')

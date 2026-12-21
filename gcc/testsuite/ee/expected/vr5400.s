@@ -164,18 +164,18 @@ dmsac:
 	.mask	0x00000000,0
 	.fmask	0x00000000,0
 	msac	$0,$5,$6
-	mflo	$7
+	mflo	$3
 	#nop
 	#nop
 	mfhi	$2
 	#nop
-	dsll	$7,$7,32
+	dsll	$3,$3,32
 	dsll	$2,$2,32
-	dsrl	$7,$7,32
+	dsrl	$3,$3,32
 	.set	noreorder
 	.set	nomacro
 	j	$31
-	or	$2,$2,$7
+	or	$2,$2,$3
 	.set	macro
 	.set	reorder
 
@@ -188,18 +188,18 @@ dumsac:
 	.mask	0x00000000,0
 	.fmask	0x00000000,0
 	msacu	$0,$5,$6
-	mflo	$7
+	mflo	$3
 	#nop
 	#nop
 	mfhi	$2
 	#nop
-	dsll	$7,$7,32
+	dsll	$3,$3,32
 	dsll	$2,$2,32
-	dsrl	$7,$7,32
+	dsrl	$3,$3,32
 	.set	noreorder
 	.set	nomacro
 	j	$31
-	or	$2,$2,$7
+	or	$2,$2,$3
 	.set	macro
 	.set	reorder
 
@@ -212,18 +212,18 @@ dmuls:
 	.mask	0x00000000,0
 	.fmask	0x00000000,0
 	muls	$0,$4,$5
-	mflo	$6
+	mflo	$3
 	#nop
 	#nop
 	mfhi	$2
 	#nop
-	dsll	$6,$6,32
+	dsll	$3,$3,32
 	dsll	$2,$2,32
-	dsrl	$6,$6,32
+	dsrl	$3,$3,32
 	.set	noreorder
 	.set	nomacro
 	j	$31
-	or	$2,$2,$6
+	or	$2,$2,$3
 	.set	macro
 	.set	reorder
 
@@ -236,18 +236,18 @@ dmulsu:
 	.mask	0x00000000,0
 	.fmask	0x00000000,0
 	mulsu	$0,$4,$5
-	mflo	$6
+	mflo	$3
 	#nop
 	#nop
 	mfhi	$2
 	#nop
-	dsll	$6,$6,32
+	dsll	$3,$3,32
 	dsll	$2,$2,32
-	dsrl	$6,$6,32
+	dsrl	$3,$3,32
 	.set	noreorder
 	.set	nomacro
 	j	$31
-	or	$2,$2,$6
+	or	$2,$2,$3
 	.set	macro
 	.set	reorder
 

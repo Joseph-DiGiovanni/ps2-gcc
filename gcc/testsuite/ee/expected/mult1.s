@@ -78,12 +78,12 @@ h1:
 	mflo	$2
 	#nop
 	#nop
-	mfhi	$5
+	mfhi	$4
 	#nop
 	dsll	$2,$2,32
-	dsll	$5,$5,32
+	dsll	$4,$4,32
 	dsrl	$2,$2,32
-	or	$5,$5,$2
+	or	$4,$4,$2
 	mflo1	$3
 	#nop
 	#nop
@@ -96,7 +96,7 @@ h1:
 	.set	noreorder
 	.set	nomacro
 	j	$31
-	daddu	$2,$5,$2
+	daddu	$2,$4,$2
 	.set	macro
 	.set	reorder
 

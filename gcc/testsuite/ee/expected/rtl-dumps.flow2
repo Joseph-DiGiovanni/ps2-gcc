@@ -1,21 +1,21 @@
 
 ;; Function msac
 
-99 registers.
+131 registers.
 
-Register 84 used 7 times across 13 insns; user var; dies in 0 places; 4 bytes; GR_REGS or none; pointer.
+Register 116 used 7 times across 13 insns; user var; dies in 0 places; 4 bytes; GR_REGS or none; pointer.
 
-Register 85 used 7 times across 12 insns; user var; dies in 0 places; 4 bytes; GR_REGS or none; pointer.
+Register 117 used 7 times across 12 insns; user var; dies in 0 places; 4 bytes; GR_REGS or none; pointer.
 
-Register 86 used 7 times across 10 insns; user var; dies in 0 places; 4 bytes; GR_REGS or none.
+Register 118 used 7 times across 10 insns; user var; dies in 0 places; 4 bytes; GR_REGS or none.
 
-Register 87 used 6 times across 24 insns; user var; 4 bytes; pref LO_REG, else LO_AND_GR_REGS.
+Register 119 used 6 times across 24 insns; user var; 4 bytes; pref LO_REG, else LO_AND_GR_REGS.
 
-Register 88 used 3 times across 16 insns; dies in 0 places; 4 bytes; GR_REGS or none.
+Register 120 used 3 times across 16 insns; dies in 0 places; 4 bytes; GR_REGS or none.
 
-Register 89 used 4 times across 6 insns in block 2; 4 bytes; GR_REGS or none.
+Register 121 used 4 times across 6 insns in block 2; 4 bytes; GR_REGS or none.
 
-Register 90 used 4 times across 4 insns in block 2; 4 bytes; GR_REGS or none.
+Register 122 used 4 times across 4 insns in block 2; 4 bytes; GR_REGS or none.
 
 4 basic blocks.
 
@@ -44,8 +44,8 @@ Registers live at start: 1 29 30 65
 Registers live at end: 1 29 30
 
 ;; Register dispositions:
-84 in 4  85 in 5  86 in 7  87 in 65  88 in 6  89 in 3  
-90 in 2  
+116 in 4  117 in 5  118 in 7  119 in 65  120 in 6  121 in 3  
+122 in 2  
 
 ;; Hard regs used:  0 1 2 3 4 5 6 7 64 65 66 75
 
@@ -192,11 +192,11 @@ Registers live at end: 1 29 30
 
 ;; Function rotl5
 
-86 registers.
+118 registers.
 
-Register 84 used 2 times across 2 insns in block 0; user var; 4 bytes; GR_REGS or none.
+Register 116 used 2 times across 2 insns in block 0; user var; 4 bytes; GR_REGS or none.
 
-Register 85 used 2 times across 2 insns in block 0; 4 bytes; GR_REGS or none.
+Register 117 used 2 times across 2 insns in block 0; 4 bytes; GR_REGS or none.
 
 1 basic blocks.
 
@@ -207,7 +207,7 @@ Registers live at start: 1 4 29 30
 Registers live at end: 1 29 30
 
 ;; Register dispositions:
-84 in 2  85 in 2  
+116 in 2  117 in 2  
 
 ;; Hard regs used:  0 1 2 4 75
 
@@ -256,7 +256,7 @@ Registers live at end: 1 29 30
 
 ;; Function shift
 
-87 registers.
+119 registers.
 
 1 basic blocks.
 

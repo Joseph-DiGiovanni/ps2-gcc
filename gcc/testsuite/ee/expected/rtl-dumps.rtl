@@ -5,15 +5,15 @@
 
 (note 58 2 4 [bb 0] NOTE_INSN_BASIC_BLOCK)
 
-(insn 4 58 6 (set (reg/v:SI 84)
+(insn 4 58 6 (set (reg/v:SI 116)
         (reg:SI 4 a0)) -1 (nil)
     (nil))
 
-(insn 6 4 8 (set (reg/v:SI 85)
+(insn 6 4 8 (set (reg/v:SI 117)
         (reg:SI 5 a1)) -1 (nil)
     (nil))
 
-(insn 8 6 9 (set (reg/v:SI 86)
+(insn 8 6 9 (set (reg/v:SI 118)
         (reg:SI 6 a2)) -1 (nil)
     (nil))
 
@@ -23,7 +23,7 @@
 
 (note 12 10 14 0 NOTE_INSN_BLOCK_BEG)
 
-(insn 14 12 16 (set (reg/v:SI 87)
+(insn 14 12 16 (set (reg/v:SI 119)
         (const_int 0)) -1 (nil)
     (nil))
 
@@ -39,36 +39,36 @@
 
 (note 59 25 30 [bb 1] NOTE_INSN_BASIC_BLOCK)
 
-(insn 30 59 32 (set (reg:SI 89)
-        (mem:SI (reg/v:SI 84) 2)) -1 (nil)
+(insn 30 59 32 (set (reg:SI 121)
+        (mem:SI (reg/v:SI 116) 2)) -1 (nil)
     (nil))
 
-(insn 32 30 34 (set (reg:SI 90)
-        (mem:SI (reg/v:SI 85) 2)) -1 (nil)
+(insn 32 30 34 (set (reg:SI 122)
+        (mem:SI (reg/v:SI 117) 2)) -1 (nil)
     (nil))
 
 (insn 34 32 36 (parallel[ 
-            (set (reg:SI 91)
-                (mult:SI (reg:SI 89)
-                    (reg:SI 90)))
-            (clobber (reg:SI 94))
-            (clobber (reg:SI 93))
-            (clobber (reg:SI 92))
+            (set (reg:SI 123)
+                (mult:SI (reg:SI 121)
+                    (reg:SI 122)))
+            (clobber (reg:SI 126))
+            (clobber (reg:SI 125))
+            (clobber (reg:SI 124))
         ] ) -1 (nil)
     (nil))
 
-(insn 36 34 37 (set (reg/v:SI 87)
-        (minus:SI (reg/v:SI 87)
-            (reg:SI 91))) -1 (nil)
+(insn 36 34 37 (set (reg/v:SI 119)
+        (minus:SI (reg/v:SI 119)
+            (reg:SI 123))) -1 (nil)
     (nil))
 
-(insn 37 36 38 (set (reg/v:SI 85)
-        (plus:SI (reg/v:SI 85)
+(insn 37 36 38 (set (reg/v:SI 117)
+        (plus:SI (reg/v:SI 117)
             (const_int 4))) -1 (nil)
     (nil))
 
-(insn 38 37 39 (set (reg/v:SI 84)
-        (plus:SI (reg/v:SI 84)
+(insn 38 37 39 (set (reg/v:SI 116)
+        (plus:SI (reg/v:SI 116)
             (const_int 4))) -1 (nil)
     (nil))
 
@@ -78,19 +78,19 @@
 
 (note 60 17 19 [bb 2] NOTE_INSN_BASIC_BLOCK)
 
-(insn 19 60 21 (set (reg/v:SI 86)
-        (plus:SI (reg/v:SI 86)
+(insn 19 60 21 (set (reg/v:SI 118)
+        (plus:SI (reg/v:SI 118)
             (const_int -1))) -1 (nil)
     (nil))
 
-(insn 21 19 22 (set (reg:SI 88)
+(insn 21 19 22 (set (reg:SI 120)
         (const_int -1)) -1 (nil)
     (expr_list:REG_EQUAL (const_int -1)
         (nil)))
 
 (jump_insn 22 21 45 (set (pc)
-        (if_then_else (ne:SI (reg/v:SI 86)
-                (reg:SI 88))
+        (if_then_else (ne:SI (reg/v:SI 118)
+                (reg:SI 120))
             (label_ref 25)
             (pc))) -1 (nil)
     (nil))
@@ -100,7 +100,7 @@
 (note 61 45 49 [bb 3] NOTE_INSN_BASIC_BLOCK)
 
 (insn 49 61 50 (set (reg/i:SI 2 v0)
-        (reg/v:SI 87)) -1 (nil)
+        (reg/v:SI 119)) -1 (nil)
     (nil))
 
 (insn 50 49 54 (use (reg/i:SI 2 v0)) -1 (nil)
@@ -114,7 +114,7 @@
 
 (note 19 2 4 [bb 0] NOTE_INSN_BASIC_BLOCK)
 
-(insn 4 19 5 (set (reg/v:SI 84)
+(insn 4 19 5 (set (reg/v:SI 116)
         (reg:SI 4 a0)) -1 (nil)
     (nil))
 
@@ -124,13 +124,13 @@
 
 (note 8 6 9 "" NOTE_INSN_DELETED)
 
-(insn 9 8 11 (set (reg:SI 85)
-        (rotatert:SI (reg/v:SI 84)
+(insn 9 8 11 (set (reg:SI 117)
+        (rotatert:SI (reg/v:SI 116)
             (const_int 27))) -1 (nil)
     (nil))
 
 (insn 11 9 12 (set (reg/i:SI 2 v0)
-        (reg:SI 85)) -1 (nil)
+        (reg:SI 117)) -1 (nil)
     (nil))
 
 (insn 12 11 0 (use (reg/i:SI 2 v0)) -1 (nil)
@@ -142,11 +142,11 @@
 
 (note 22 2 4 [bb 0] NOTE_INSN_BASIC_BLOCK)
 
-(insn 4 22 6 (set (reg/v:DI 84)
+(insn 4 22 6 (set (reg/v:DI 116)
         (reg:DI 4 a0)) -1 (nil)
     (nil))
 
-(insn 6 4 7 (set (reg/v:SI 85)
+(insn 6 4 7 (set (reg/v:SI 117)
         (reg:SI 5 a1)) -1 (nil)
     (nil))
 
@@ -156,13 +156,13 @@
 
 (note 10 8 12 "" NOTE_INSN_DELETED)
 
-(insn 12 10 14 (set (reg:DI 86)
-        (ashiftrt:DI (reg/v:DI 84)
-            (reg/v:SI 85))) -1 (nil)
+(insn 12 10 14 (set (reg:DI 118)
+        (ashiftrt:DI (reg/v:DI 116)
+            (reg/v:SI 117))) -1 (nil)
     (nil))
 
 (insn 14 12 15 (set (reg/i:DI 2 v0)
-        (reg:DI 86)) -1 (nil)
+        (reg:DI 118)) -1 (nil)
     (nil))
 
 (insn 15 14 0 (use (reg/i:DI 2 v0)) -1 (nil)

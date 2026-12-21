@@ -33,16 +33,16 @@ $LM1:
 .stabs "live-range-scope.c",132,0,0,$Ltext0
 	.ent	walk
 walk:
-	.frame	$sp,112,$31		# vars= 16, regs= 12/0, args= 0, extra= 0
+	.frame	$sp,96,$31		# vars= 0, regs= 12/0, args= 0, extra= 0
 	.mask	0x801f0000,-16
 	.fmask	0x00000000,0
-	subu	$sp,$sp,112
-	sd	$31,96($sp)
-	sd	$20,80($sp)
-	sd	$19,64($sp)
-	sd	$18,48($sp)
-	sd	$17,32($sp)
-	sd	$16,16($sp)
+	subu	$sp,$sp,96
+	sd	$31,80($sp)
+	sd	$20,64($sp)
+	sd	$19,48($sp)
+	sd	$18,32($sp)
+	sd	$17,16($sp)
+	sd	$16,0($sp)
 	move	$19,$4
 	move	$18,$5
 $LM2:
@@ -95,17 +95,17 @@ $L8:
 $LM6:
 	.stabn 68,0,13,$LM6
 	move	$2,$17
-	ld	$31,96($sp)
-	ld	$20,80($sp)
-	ld	$19,64($sp)
-	ld	$18,48($sp)
-	ld	$17,32($sp)
-	ld	$16,16($sp)
+	ld	$31,80($sp)
+	ld	$20,64($sp)
+	ld	$19,48($sp)
+	ld	$18,32($sp)
+	ld	$17,16($sp)
+	ld	$16,0($sp)
 	#nop
 	.set	noreorder
 	.set	nomacro
 	j	$31
-	addu	$sp,$sp,112
+	addu	$sp,$sp,96
 	.set	macro
 	.set	reorder
 

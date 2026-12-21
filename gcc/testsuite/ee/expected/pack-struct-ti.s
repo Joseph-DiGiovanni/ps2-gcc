@@ -10,20 +10,18 @@ a1:
 	.frame	$sp,0,$31		# vars= 0, regs= 0/0, args= 0, extra= 0
 	.mask	0x00000000,0
 	.fmask	0x00000000,0
-	move	$10,$5
-	move	$8,$4
-	uld	$3,0($10)
-	#nop
-	por $4,$0,$3
+	uld	$3,0($5)
+	move	$6,$4
+	por $2,$0,$3
+	usd	$3,0($6)
 	move	$2,$3
-	usd	$4,0($8)
-	usd	$2,8($8)
-	uld	$6,48($10)
+	usd	$2,8($6)
+	uld	$2,48($5)
 	#nop
-	por $9,$0,$6
-	usd	$6,16($8)
-	move	$9,$10
-	usd	$9,24($8)
+	por $8,$0,$2
+	usd	$2,16($6)
+	move	$8,$9
+	usd	$8,24($6)
 	j	$31
 	.end	a1
 	.p2align 3
@@ -33,43 +31,41 @@ a2:
 	.frame	$sp,0,$31		# vars= 0, regs= 0/0, args= 0, extra= 0
 	.mask	0x00000000,0
 	.fmask	0x00000000,0
-	move	$10,$5
-	move	$8,$4
-	uld	$3,20($10)
-	#nop
-	por $4,$0,$3
+	uld	$3,20($5)
+	move	$9,$4
+	por $2,$0,$3
+	usd	$3,0($9)
 	move	$2,$3
-	usd	$4,0($8)
-	usd	$2,8($8)
-	uld	$6,0($10)
+	usd	$2,8($9)
+	uld	$6,0($5)
 	#nop
-	por $9,$0,$6
-	usd	$6,20($8)
-	move	$9,$10
-	usd	$9,28($8)
-	ldl	$3,7($10)
-	ldr	$3,0($10)
-	ldl	$4,15($10)
-	ldr	$4,8($10)
-	ldl	$5,23($10)
-	ldr	$5,16($10)
-	ldl	$6,31($10)
-	ldr	$6,24($10)
-	sdl	$3,7($8)
-	sdr	$3,0($8)
-	sdl	$4,15($8)
-	sdr	$4,8($8)
-	sdl	$5,23($8)
-	sdr	$5,16($8)
-	sdl	$6,31($8)
-	sdr	$6,24($8)
-	lwl	$3,35($10)
-	lwr	$3,32($10)
-	swl	$3,35($8)
+	por $8,$0,$6
+	usd	$6,20($9)
+	move	$8,$9
+	usd	$8,28($9)
+	ldl	$3,7($5)
+	ldr	$3,0($5)
+	ldl	$4,15($5)
+	ldr	$4,8($5)
+	ldl	$6,23($5)
+	ldr	$6,16($5)
+	ldl	$2,31($5)
+	ldr	$2,24($5)
+	sdl	$3,7($9)
+	sdr	$3,0($9)
+	sdl	$4,15($9)
+	sdr	$4,8($9)
+	sdl	$6,23($9)
+	sdr	$6,16($9)
+	sdl	$2,31($9)
+	sdr	$2,24($9)
+	lwl	$3,35($5)
+	lwr	$3,32($5)
+	swl	$3,35($9)
 	.set	noreorder
 	.set	nomacro
 	j	$31
-	swr	$3,32($8)
+	swr	$3,32($9)
 	.set	macro
 	.set	reorder
 
@@ -89,47 +85,42 @@ a3:
 	addu	$17,$16,16
 	uld	$2,0($16)
 	move	$5,$17
-	por $6,$0,$2
 	.set	noreorder
 	.set	nomacro
 	jal	h
-	por $4,$0,$6
+	por $4,$0,$2
 	.set	macro
 	.set	reorder
 
-	uld	$4,32($16)
-	#nop
-	por $6,$0,$4
-	uld	$2,40($16)
+	uld	$2,32($16)
+	move	$5,$0
 	.set	noreorder
 	.set	nomacro
 	jal	h
-	move	$5,$2
+	por $4,$0,$2
 	.set	macro
 	.set	reorder
 
-	uld	$3,0($16)
+	uld	$4,0($16)
 	lui	$6,%hi(gu) # high
-	addiu	$8,$6,%lo(gu) # low
+	addiu	$6,$6,%lo(gu) # low
 	lui	$7,%hi(ga) # high
-	por $4,$0,$3
-	addiu	$9,$7,%lo(ga) # low
 	por $2,$0,$4
+	addiu	$7,$7,%lo(ga) # low
+	move	$5,$17
 	ld	$31,32($sp)
-	sq $2,0($8)
-	usd	$4,0($16)
+	sq $2,0($6)
+	por $3,$0,$2
+	usd	$3,0($16)
 	move	$2,$3
 	usd	$2,8($16)
 	uld	$2,0($16)
 	ld	$16,0($sp)
-	por $10,$0,$2
-	sq $10,48($9)
-	uld	$4,0($17)
-	#nop
-	por $11,$0,$4
-	uld	$2,8($17)
+	por $8,$0,$2
+	sq $8,48($7)
+	uld	$2,0($17)
 	ld	$17,16($sp)
-	move	$5,$2
+	por $4,$0,$2
 	.set	noreorder
 	.set	nomacro
 	j	h
@@ -146,14 +137,12 @@ a4:
 	.mask	0x00000000,0
 	.fmask	0x00000000,0
 	sll	$5,$5,4
-	addu	$6,$5,$4
-	uld	$3,0($6)
-	#nop
-	por $4,$0,$3
+	addu	$5,$5,$4
+	uld	$3,0($5)
 	.set	noreorder
 	.set	nomacro
 	j	$31
-	por $2,$0,$4
+	por $2,$0,$3
 	.set	macro
 	.set	reorder
 
@@ -271,15 +260,15 @@ a9:
 	.mask	0x00000000,0
 	.fmask	0x00000000,0
 	lui	$2,%hi(ga+16) # high
-	li	$5,268435456			# 0x10000000
-	addiu	$7,$2,%lo(ga+16) # low
-	ori	$5,$5,0x7010
-	uld	$2,0($7)
+	li	$4,268435456			# 0x10000000
+	addiu	$2,$2,%lo(ga+16) # low
+	ori	$4,$4,0x7010
+	uld	$5,0($2)
 	#nop
-	por $8,$0,$2
-	uld	$3,8($7)
-	usd	$2,0($5)
-	move	$8,$9
-	usd	$8,8($5)
+	por $3,$0,$5
+	uld	$6,8($2)
+	usd	$5,0($4)
+	move	$3,$4
+	usd	$3,8($4)
 	j	$31
 	.end	a9

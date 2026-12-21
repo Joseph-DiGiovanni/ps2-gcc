@@ -25,39 +25,39 @@ BB 5, start 77, end 65
 GCSE pass 1
 
 SET hash table (11 buckets, 1 entries)
-Index 0 (hash value 8)
-  (set (reg/v:SI 85)
-    (reg:SI 86))
+Index 0 (hash value 7)
+  (set (reg/v:SI 117)
+    (reg:SI 118))
 
 cprop avail expr computation: 2 passes
 
-CPROP of f, pass 1: 2104 bytes needed, 0 const props, 0 copy props
+CPROP of f, pass 1: 2488 bytes needed, 0 const props, 0 copy props
 
 Expression hash table (11 buckets, 0 entries)
 
 
-PRE GCSE of f, pass 1: 2860 bytes needed, 0 substs, 0 insns created
+PRE GCSE of f, pass 1: 3500 bytes needed, 0 substs, 0 insns created
 
 SET hash table (11 buckets, 1 entries)
-Index 0 (hash value 8)
-  (set (reg/v:SI 85)
-    (reg:SI 86))
+Index 0 (hash value 7)
+  (set (reg/v:SI 117)
+    (reg:SI 118))
 
 cprop avail expr computation: 2 passes
 
-CPROP of f, pass 2: 4072 bytes needed, 0 const props, 0 copy props
+CPROP of f, pass 2: 4968 bytes needed, 0 const props, 0 copy props
 
-GCSE of f: 6 basic blocks, 1 pass, 2860 bytes
+GCSE of f: 6 basic blocks, 1 pass, 3500 bytes
 
 (note 2 0 72 "" NOTE_INSN_DELETED)
 
 (note 72 2 4 [bb 0] NOTE_INSN_BASIC_BLOCK)
 
-(insn 4 72 6 (set (reg/v:SI 84)
+(insn 4 72 6 (set (reg/v:SI 116)
         (reg:SI 4 a0)) 253 {movsi_internal2} (nil)
     (nil))
 
-(insn 6 4 7 (set (reg/v:SI 85)
+(insn 6 4 7 (set (reg/v:SI 117)
         (reg:SI 5 a1)) 253 {movsi_internal2} (nil)
     (nil))
 
@@ -68,7 +68,7 @@ GCSE of f: 6 basic blocks, 1 pass, 2860 bytes
 (note 10 8 12 "" NOTE_INSN_DELETED)
 
 (jump_insn 12 10 73 (set (pc)
-        (if_then_else (ne:SI (reg/v:SI 84)
+        (if_then_else (ne:SI (reg/v:SI 116)
                 (const_int 0))
             (label_ref 47)
             (pc))) 360 {branch_zero} (nil)
@@ -77,7 +77,7 @@ GCSE of f: 6 basic blocks, 1 pass, 2860 bytes
 (note 73 12 26 [bb 1] NOTE_INSN_BASIC_BLOCK)
 
 (insn 26 73 28 (set (reg:SI 4 a0)
-        (reg/v:SI 85)) 253 {movsi_internal2} (nil)
+        (reg/v:SI 117)) 253 {movsi_internal2} (nil)
     (nil))
 
 (call_insn 28 26 30 (parallel[ 
@@ -91,18 +91,18 @@ GCSE of f: 6 basic blocks, 1 pass, 2860 bytes
         (expr_list (use (reg:SI 4 a0))
             (nil))))
 
-(insn 30 28 31 (set (reg:SI 86)
+(insn 30 28 31 (set (reg:SI 118)
         (reg:SI 2 v0)) 253 {movsi_internal2} (nil)
     (nil))
 
 (note 31 30 33 "" NOTE_INSN_DELETED)
 
-(insn 33 31 36 (set (reg/v:SI 85)
-        (reg:SI 86)) 253 {movsi_internal2} (nil)
+(insn 33 31 36 (set (reg/v:SI 117)
+        (reg:SI 118)) 253 {movsi_internal2} (nil)
     (nil))
 
 (jump_insn 36 33 74 (set (pc)
-        (if_then_else (ne:SI (reg:SI 86)
+        (if_then_else (ne:SI (reg:SI 118)
                 (const_int 0))
             (label_ref 47)
             (pc))) 360 {branch_zero} (nil)
@@ -126,7 +126,7 @@ GCSE of f: 6 basic blocks, 1 pass, 2860 bytes
 (note 78 47 57 [bb 3] NOTE_INSN_BASIC_BLOCK)
 
 (insn 57 78 59 (set (reg:SI 4 a0)
-        (reg/v:SI 84)) 253 {movsi_internal2} (nil)
+        (reg/v:SI 116)) 253 {movsi_internal2} (nil)
     (nil))
 
 (call_insn 59 57 61 (parallel[ 
@@ -140,14 +140,14 @@ GCSE of f: 6 basic blocks, 1 pass, 2860 bytes
         (expr_list (use (reg:SI 4 a0))
             (nil))))
 
-(insn 61 59 62 (set (reg:SI 88)
+(insn 61 59 62 (set (reg:SI 120)
         (reg:SI 2 v0)) 253 {movsi_internal2} (nil)
     (nil))
 
 (note 62 61 64 "" NOTE_INSN_DELETED)
 
 (insn 64 62 77 (set (reg/i:SI 2 v0)
-        (reg:SI 88)) 253 {movsi_internal2} (nil)
+        (reg:SI 120)) 253 {movsi_internal2} (nil)
     (nil))
 
 (code_label 77 64 76 6 "")
@@ -174,51 +174,51 @@ BB 2, start 49, end 35
 GCSE pass 1
 
 SET hash table (11 buckets, 2 entries)
-Index 0 (hash value 0)
-  (set (reg:SI 88)
+Index 0 (hash value 10)
+  (set (reg:SI 120)
     (const_int -1))
-Index 1 (hash value 9)
-  (set (reg/s:SI 86)
+Index 1 (hash value 8)
+  (set (reg/s:SI 118)
     (const_int -1))
 
 cprop avail expr computation: 2 passes
 
-CPROP of h, pass 1: 1988 bytes needed, 0 const props, 0 copy props
+CPROP of h, pass 1: 2372 bytes needed, 0 const props, 0 copy props
 
 Expression hash table (11 buckets, 2 entries)
-Index 0 (hash value 10)
-  (plus:SI (reg/v:SI 84)
+Index 0 (hash value 9)
+  (plus:SI (reg/v:SI 116)
     (const_int -1))
-Index 1 (hash value 4)
-  (plus:SI (reg/v:SI 85)
+Index 1 (hash value 3)
+  (plus:SI (reg/v:SI 117)
     (const_int 3))
 
 
-PRE GCSE of h, pass 1: 2832 bytes needed, 0 substs, 0 insns created
+PRE GCSE of h, pass 1: 3472 bytes needed, 0 substs, 0 insns created
 
 SET hash table (11 buckets, 2 entries)
-Index 0 (hash value 0)
-  (set (reg:SI 88)
+Index 0 (hash value 10)
+  (set (reg:SI 120)
     (const_int -1))
-Index 1 (hash value 9)
-  (set (reg/s:SI 86)
+Index 1 (hash value 8)
+  (set (reg/s:SI 118)
     (const_int -1))
 
 cprop avail expr computation: 2 passes
 
-CPROP of h, pass 2: 3960 bytes needed, 0 const props, 0 copy props
+CPROP of h, pass 2: 4856 bytes needed, 0 const props, 0 copy props
 
-GCSE of h: 3 basic blocks, 1 pass, 2832 bytes
+GCSE of h: 3 basic blocks, 1 pass, 3472 bytes
 
 (note 2 0 42 "" NOTE_INSN_DELETED)
 
 (note 42 2 4 [bb 0] NOTE_INSN_BASIC_BLOCK)
 
-(insn 4 42 6 (set (reg/v:SI 84)
+(insn 4 42 6 (set (reg/v:SI 116)
         (reg:SI 4 a0)) 253 {movsi_internal2} (nil)
     (nil))
 
-(insn 6 4 7 (set (reg/v:SI 85)
+(insn 6 4 7 (set (reg/v:SI 117)
         (reg:SI 5 a1)) 253 {movsi_internal2} (nil)
     (nil))
 
@@ -228,19 +228,19 @@ GCSE of h: 3 basic blocks, 1 pass, 2832 bytes
 
 (note 10 8 46 "" NOTE_INSN_DELETED)
 
-(insn 46 10 47 (set (reg/v:SI 84)
-        (plus:SI (reg/v:SI 84)
+(insn 46 10 47 (set (reg/v:SI 116)
+        (plus:SI (reg/v:SI 116)
             (const_int -1))) 3 {addsi3_internal} (nil)
     (nil))
 
-(insn 47 46 48 (set (reg:SI 88)
+(insn 47 46 48 (set (reg:SI 120)
         (const_int -1)) 253 {movsi_internal2} (nil)
     (expr_list:REG_EQUAL (const_int -1)
         (nil)))
 
 (jump_insn 48 47 11 (set (pc)
-        (if_then_else (eq:SI (reg/v:SI 84)
-                (reg:SI 88))
+        (if_then_else (eq:SI (reg/v:SI 116)
+                (reg:SI 120))
             (label_ref 49)
             (pc))) 364 {branch_equality} (nil)
     (nil))
@@ -251,8 +251,8 @@ GCSE of h: 3 basic blocks, 1 pass, 2832 bytes
 
 (note 53 20 23 [bb 1] NOTE_INSN_BASIC_BLOCK)
 
-(insn 23 53 24 (set (reg/v:SI 85)
-        (plus:SI (reg/v:SI 85)
+(insn 23 53 24 (set (reg/v:SI 117)
+        (plus:SI (reg/v:SI 117)
             (const_int 3))) 3 {addsi3_internal} (nil)
     (nil))
 
@@ -260,19 +260,19 @@ GCSE of h: 3 basic blocks, 1 pass, 2832 bytes
 
 (note 52 24 14 "" NOTE_INSN_LOOP_VTOP)
 
-(insn 14 52 16 (set (reg/v:SI 84)
-        (plus:SI (reg/v:SI 84)
+(insn 14 52 16 (set (reg/v:SI 116)
+        (plus:SI (reg/v:SI 116)
             (const_int -1))) 3 {addsi3_internal} (nil)
     (nil))
 
-(insn 16 14 17 (set (reg/s:SI 86)
+(insn 16 14 17 (set (reg/s:SI 118)
         (const_int -1)) 253 {movsi_internal2} (nil)
     (expr_list:REG_EQUAL (const_int -1)
         (nil)))
 
 (jump_insn 17 16 30 (set (pc)
-        (if_then_else (ne:SI (reg/v:SI 84)
-                (reg/s:SI 86))
+        (if_then_else (ne:SI (reg/v:SI 116)
+                (reg/s:SI 118))
             (label_ref 20)
             (pc))) 364 {branch_equality} (nil)
     (nil))
@@ -284,7 +284,7 @@ GCSE of h: 3 basic blocks, 1 pass, 2832 bytes
 (note 54 49 34 [bb 2] NOTE_INSN_BASIC_BLOCK)
 
 (insn 34 54 35 (set (reg/i:SI 2 v0)
-        (reg/v:SI 85)) 253 {movsi_internal2} (nil)
+        (reg/v:SI 117)) 253 {movsi_internal2} (nil)
     (nil))
 
 (insn 35 34 0 (use (reg/i:SI 2 v0)) -1 (nil)
@@ -307,54 +307,54 @@ BB 2, start 21, end 35
 GCSE pass 1
 
 SET hash table (11 buckets, 2 entries)
-Index 0 (hash value 10)
-  (set (reg/v:SI 87)
+Index 0 (hash value 9)
+  (set (reg/v:SI 119)
     (const_int 0))
-Index 1 (hash value 0)
-  (set (reg:SF 88)
+Index 1 (hash value 10)
+  (set (reg:SF 120)
     (const_double:SF (const_int 0) 4611686018427387904 0 [2]))
 
 cprop avail expr computation: 2 passes
 
-CPROP of g, pass 1: 1988 bytes needed, 0 const props, 0 copy props
+CPROP of g, pass 1: 2372 bytes needed, 0 const props, 0 copy props
 
 Expression hash table (11 buckets, 2 entries)
-Index 0 (hash value 7)
-  (mem:SI (reg/v:SI 85) 1)
-Index 1 (hash value 6)
-  (plus:SI (reg/v:SI 87)
-    (reg:SI 89))
+Index 0 (hash value 6)
+  (mem:SI (reg/v:SI 117) 1)
+Index 1 (hash value 4)
+  (plus:SI (reg/v:SI 119)
+    (reg:SI 121))
 
 
-PRE GCSE of g, pass 1: 2872 bytes needed, 0 substs, 0 insns created
+PRE GCSE of g, pass 1: 3512 bytes needed, 0 substs, 0 insns created
 
 SET hash table (11 buckets, 2 entries)
-Index 0 (hash value 10)
-  (set (reg/v:SI 87)
+Index 0 (hash value 9)
+  (set (reg/v:SI 119)
     (const_int 0))
-Index 1 (hash value 0)
-  (set (reg:SF 88)
+Index 1 (hash value 10)
+  (set (reg:SF 120)
     (const_double:SF (const_int 0) 4611686018427387904 0 [2]))
 
 cprop avail expr computation: 2 passes
 
-CPROP of g, pass 2: 3984 bytes needed, 0 const props, 0 copy props
+CPROP of g, pass 2: 4880 bytes needed, 0 const props, 0 copy props
 
-GCSE of g: 3 basic blocks, 1 pass, 2872 bytes
+GCSE of g: 3 basic blocks, 1 pass, 3512 bytes
 
 (note 2 0 43 "" NOTE_INSN_DELETED)
 
 (note 43 2 4 [bb 0] NOTE_INSN_BASIC_BLOCK)
 
-(insn 4 43 6 (set (reg/v:SI 84)
+(insn 4 43 6 (set (reg/v:SI 116)
         (reg:SI 4 a0)) 253 {movsi_internal2} (nil)
     (nil))
 
-(insn 6 4 8 (set (reg/v:SI 85)
+(insn 6 4 8 (set (reg/v:SI 117)
         (reg:SI 5 a1)) 253 {movsi_internal2} (nil)
     (nil))
 
-(insn 8 6 9 (set (reg/v:SI 86)
+(insn 8 6 9 (set (reg/v:SI 118)
         (reg:SI 6 a2)) 253 {movsi_internal2} (nil)
     (nil))
 
@@ -364,13 +364,13 @@ GCSE of g: 3 basic blocks, 1 pass, 2872 bytes
 
 (note 12 10 14 0 NOTE_INSN_BLOCK_BEG)
 
-(insn 14 12 17 (set (reg/v:SI 87)
+(insn 14 12 17 (set (reg/v:SI 119)
         (const_int 0)) 253 {movsi_internal2} (nil)
     (expr_list:REG_EQUAL (const_int 0)
         (nil)))
 
 (jump_insn 17 14 44 (set (pc)
-        (if_then_else (eq:SI (reg/v:SI 84)
+        (if_then_else (eq:SI (reg/v:SI 116)
                 (const_int 0))
             (label_ref 21)
             (pc))) 360 {branch_zero} (nil)
@@ -378,34 +378,34 @@ GCSE of g: 3 basic blocks, 1 pass, 2872 bytes
 
 (note 44 17 20 [bb 1] NOTE_INSN_BASIC_BLOCK)
 
-(insn 20 44 21 (set (reg/v:SI 87)
-        (mem:SI (reg/v:SI 85) 1)) 253 {movsi_internal2} (nil)
+(insn 20 44 21 (set (reg/v:SI 119)
+        (mem:SI (reg/v:SI 117) 1)) 253 {movsi_internal2} (nil)
     (nil))
 
 (code_label 21 20 45 16 "")
 
 (note 45 21 24 [bb 2] NOTE_INSN_BASIC_BLOCK)
 
-(insn 24 45 26 (set (reg:SF 88)
+(insn 24 45 26 (set (reg:SF 120)
         (const_double:SF (const_int 0) 4611686018427387904 0 [2])) 282 {movsf_internal1} (nil)
     (expr_list:REG_EQUAL (const_double:SF (const_int 0) 4611686018427387904 0 [2])
         (nil)))
 
-(insn 26 24 29 (set (mem:SF (reg/v:SI 86) 4)
-        (reg:SF 88)) 282 {movsf_internal1} (nil)
+(insn 26 24 29 (set (mem:SF (reg/v:SI 118) 4)
+        (reg:SF 120)) 282 {movsf_internal1} (nil)
     (nil))
 
-(insn 29 26 31 (set (reg:SI 89)
-        (mem:SI (reg/v:SI 85) 1)) 253 {movsi_internal2} (nil)
+(insn 29 26 31 (set (reg:SI 121)
+        (mem:SI (reg/v:SI 117) 1)) 253 {movsi_internal2} (nil)
     (nil))
 
-(insn 31 29 34 (set (reg/v:SI 87)
-        (plus:SI (reg/v:SI 87)
-            (reg:SI 89))) 3 {addsi3_internal} (nil)
+(insn 31 29 34 (set (reg/v:SI 119)
+        (plus:SI (reg/v:SI 119)
+            (reg:SI 121))) 3 {addsi3_internal} (nil)
     (nil))
 
 (insn 34 31 35 (set (reg/i:SI 2 v0)
-        (reg/v:SI 87)) 253 {movsi_internal2} (nil)
+        (reg/v:SI 119)) 253 {movsi_internal2} (nil)
     (nil))
 
 (insn 35 34 39 (use (reg/i:SI 2 v0)) -1 (nil)

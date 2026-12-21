@@ -10,14 +10,12 @@ f1:
 	.frame	$sp,0,$31		# vars= 0, regs= 0/0, args= 0, extra= 0
 	.mask	0x00000000,0
 	.fmask	0x00000000,0
-	move	$9,$5
-	move	$8,$4
-	uld	$3,0($9)
-	#nop
-	por $4,$0,$3
+	uld	$3,0($5)
+	move	$6,$4
+	por $2,$0,$3
+	usd	$3,0($6)
 	move	$2,$3
-	usd	$4,0($8)
-	usd	$2,8($8)
+	usd	$2,8($6)
 	j	$31
 	.end	f1
 	.p2align 3
@@ -27,14 +25,12 @@ f2:
 	.frame	$sp,0,$31		# vars= 0, regs= 0/0, args= 0, extra= 0
 	.mask	0x00000000,0
 	.fmask	0x00000000,0
-	move	$7,$4
-	uld	$3,0($7)
-	#nop
-	por $4,$0,$3
+	move	$5,$4
+	uld	$3,0($5)
 	.set	noreorder
 	.set	nomacro
 	j	$31
-	por $2,$0,$4
+	por $2,$0,$3
 	.set	macro
 	.set	reorder
 
@@ -59,14 +55,12 @@ f4:
 	.frame	$sp,0,$31		# vars= 0, regs= 0/0, args= 0, extra= 0
 	.mask	0x00000000,0
 	.fmask	0x00000000,0
-	move	$9,$5
-	move	$8,$4
-	uld	$3,48($9)
-	#nop
-	por $4,$0,$3
+	uld	$3,48($5)
+	move	$6,$4
+	por $2,$0,$3
+	usd	$3,16($6)
 	move	$2,$3
-	usd	$4,16($8)
-	usd	$2,24($8)
+	usd	$2,24($6)
 	j	$31
 	.end	f4
 	.p2align 3
@@ -76,14 +70,12 @@ f5:
 	.frame	$sp,0,$31		# vars= 0, regs= 0/0, args= 0, extra= 0
 	.mask	0x00000000,0
 	.fmask	0x00000000,0
-	move	$9,$5
-	move	$8,$4
-	uld	$3,1($9)
-	#nop
-	por $4,$0,$3
+	uld	$3,1($5)
+	move	$6,$4
+	por $2,$0,$3
+	usd	$3,1($6)
 	move	$2,$3
-	usd	$4,1($8)
-	usd	$2,9($8)
+	usd	$2,9($6)
 	j	$31
 	.end	f5
 	.p2align 3
@@ -93,14 +85,12 @@ f6:
 	.frame	$sp,0,$31		# vars= 0, regs= 0/0, args= 0, extra= 0
 	.mask	0x00000000,0
 	.fmask	0x00000000,0
-	move	$7,$4
-	uld	$3,1($7)
-	#nop
-	por $4,$0,$3
+	move	$5,$4
+	uld	$3,1($5)
 	.set	noreorder
 	.set	nomacro
 	j	$31
-	por $2,$0,$4
+	por $2,$0,$3
 	.set	macro
 	.set	reorder
 
@@ -126,11 +116,11 @@ f8:
 	.fmask	0x00000000,0
 	lui	$2,%hi(gt) # high
 	addiu	$2,$2,%lo(gt) # low
-	lq $5,0($2)
-	por $2,$0,$5
+	lq $3,0($2)
+	por $2,$0,$3
 	usd	$2,0($4)
-	move	$5,$6
-	usd	$5,8($4)
+	move	$3,$4
+	usd	$3,8($4)
 	j	$31
 	.end	f8
 	.p2align 3
@@ -140,8 +130,7 @@ f9:
 	.frame	$sp,0,$31		# vars= 0, regs= 0/0, args= 0, extra= 0
 	.mask	0x00000000,0
 	.fmask	0x00000000,0
-	move	$8,$4
-	uld	$3,0($8)
+	uld	$3,0($4)
 	#nop
 	por $2,$0,$3
 	lui	$3,%hi(gt) # high
