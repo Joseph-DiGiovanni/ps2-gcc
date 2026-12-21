@@ -4561,7 +4561,7 @@ override_options ()
      standard linker for this configuration.  */
   /* ??? This does not work when target addresses are DImode.
      This is because we are missing DImode high/lo_sum patterns.  */
-  if (TARGET_GAS && ! TARGET_MIPS16 && TARGET_SPLIT_ADDRESSES && optimize && ! flag_pic
+  if (! TARGET_MIPS16 && TARGET_SPLIT_ADDRESSES && optimize && ! flag_pic
       && Pmode == SImode)
     mips_split_addresses = 1;
   else

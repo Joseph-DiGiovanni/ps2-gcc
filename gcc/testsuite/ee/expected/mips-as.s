@@ -11,12 +11,14 @@ f1:
 	.frame	$sp,0,$31		# vars= 0, regs= 0/0, args= 0, extra= 0
 	.mask	0x00000000,0
 	.fmask	0x00000000,0
-	lw	$3,b
-	lw	$2,a+12
+	lui	$2,%hi(b) # high
+	lui	$3,%hi(a+12) # high
+	lw	$4,%lo(b)($2)
+	lw	$2,%lo(a+12)($3)
 	.set	noreorder
 	.set	nomacro
 	j	$31
-	addu	$2,$3,$2
+	addu	$2,$4,$2
 	.set	macro
 	.set	reorder
 
@@ -28,11 +30,20 @@ f2:
 	.frame	$sp,0,$31		# vars= 0, regs= 0/0, args= 0, extra= 0
 	.mask	0x00000000,0
 	.fmask	0x00000000,0
-	lw	$3,b
+	lui	$3,%hi(a) # high
+	lui	$5,%hi(b) # high
+	addiu	$3,$3,%lo(a) # low
 	sll	$2,$4,2
-	la	$4,a
-	sw	$3,a($2)
+	lw	$6,%lo(b)($5)
+	addu	$2,$2,$3
+	move	$4,$3
+	.set	noreorder
+	.set	nomacro
 	j	h
+	sw	$6,0($2)
+	.set	macro
+	.set	reorder
+
 	.end	f2
 	.data
 	.align	2
@@ -48,8 +59,14 @@ f3:
 	.frame	$sp,0,$31		# vars= 0, regs= 0/0, args= 0, extra= 0
 	.mask	0x00000000,0
 	.fmask	0x00000000,0
-	l.s	$f0,s.9
+	lui	$2,%hi(s.9) # high
+	.set	noreorder
+	.set	nomacro
 	j	$31
+	l.s	$f0,%lo(s.9)($2)
+	.set	macro
+	.set	reorder
+
 	.end	f3
 
 	.comm	b,4,4
