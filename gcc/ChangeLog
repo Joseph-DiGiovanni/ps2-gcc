@@ -1,5 +1,16 @@
 2026-12-20  Joseph DiGiovanni  <good.yard7176@jdigi.net>
 
+	* toplev.c (flag_static_dtors): New variable, 1 by default.
+	(f_options): Add -fstatic-dtors.
+	(f_option_in_language): New function.
+	(display_help, main, print_switch_values): Use it.
+	* flags.h (flag_static_dtors): Declare.
+	* testsuite/ee/cc1/static-dtors-option.c,
+	testsuite/ee/cc1plus/no-static-dtors-O0.c,
+	testsuite/ee/cc1plus/no-static-dtors.c: New tests.
+
+2026-12-20  Joseph DiGiovanni  <good.yard7176@jdigi.net>
+
 	* c-typeck.c (pop_init_level): With -W, warn about insufficient
 	elements in an initializer that is output as it is read when the end
 	of the structure, union or array is left for assemble_zeros.
