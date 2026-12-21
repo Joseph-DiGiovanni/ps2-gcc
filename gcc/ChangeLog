@@ -1,5 +1,10 @@
 2026-12-21  Joseph DiGiovanni  <good.yard7176@jdigi.net>
 
+	* calls.c (software_library_call_warning): No exclamation mark.
+	* testsuite/ee/cc1plus/software-library.log: Update.
+
+2026-12-21  Joseph DiGiovanni  <good.yard7176@jdigi.net>
+
 	* cccp.c (do_pragma): Do not warn that #pragma once is obsolete.
 	* testsuite/ee/cpp/pragma-once.c: New test.
 
