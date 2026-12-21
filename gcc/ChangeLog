@@ -1,3 +1,13 @@
+2026-12-21  Joseph DiGiovanni  <good.yard7176@jdigi.net>
+
+	* c-lex.c (check_newline): With -fabslineno, ignore line markers
+	and #line.
+	* toplev.c (flag_abslineno): New variable.
+	(f_options): Add -fabslineno.
+	* flags.h (flag_abslineno): Declare.
+	* testsuite/ee/cc1/abslineno.c, testsuite/ee/cc1plus/abslineno.c: New
+	tests.
+
 2026-12-20  Joseph DiGiovanni  <good.yard7176@jdigi.net>
 
 	* toplev.c (warn_missing_enum_case): New variable, 1 by default.
