@@ -1,5 +1,9 @@
 2026-12-20  Joseph DiGiovanni  <good.yard7176@jdigi.net>
 
+	* ee/reference-init.cc: New test.
+
+2026-12-20  Joseph DiGiovanni  <good.yard7176@jdigi.net>
+
 	* ee/new-array-cleanup-size.cc: New test.
 	* ee/asm-template.cc: New test.
 	* ee/array-typedef.cc: Update.
