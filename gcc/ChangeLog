@@ -1,5 +1,10 @@
 2026-12-20  Joseph DiGiovanni  <good.yard7176@jdigi.net>
 
+	* version.c: Bump to 2.9-ee-991111.
+	* gcov.c (gcov_version_string): Bump to 1.5-ee-991111.
+
+2026-12-20  Joseph DiGiovanni  <good.yard7176@jdigi.net>
+
 	* config/mips/r5900.h (NEW_COOKIE_ALIGN_TYPE): Define.
 
 2026-12-20  Joseph DiGiovanni  <good.yard7176@jdigi.net>

@@ -1,5 +1,9 @@
 2026-12-20  Joseph DiGiovanni  <good.yard7176@jdigi.net>
 
+	* ee/run.sh: Look for the compilers of 2.9-ee-991111.
+
+2026-12-20  Joseph DiGiovanni  <good.yard7176@jdigi.net>
+
 	* ee/new-array-cleanup-size.cc, ee/new-array-size.cc,
 	ee/new-cookie.cc, ee/new-template.cc, ee/sibcall-clean-vec.cc: Update.
 

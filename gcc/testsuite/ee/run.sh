@@ -1,5 +1,5 @@
 #!/bin/sh
-# Regression tests of the ee compilers of 2.9-ee-990721.
+# Regression tests of the ee compilers of 2.9-ee-991111.
 #
 # Usage: gcc/testsuite/ee/run.sh [--update] PREFIX
 #        make check-ee (in the gcc directory of the build)
@@ -15,7 +15,7 @@
 #   make && make install
 #
 # Every *.c and *.cc file of this directory is preprocessed with
-# PREFIX/lib/gcc-lib/ee/2.9-ee-990721/cpp and compiled with the cc1 or
+# PREFIX/lib/gcc-lib/ee/2.9-ee-991111/cpp and compiled with the cc1 or
 # cc1plus there; the assembly (NAME.s), the messages (NAME.err, kept
 # only when not empty) and the dumps that -d options write (NAME.SUFFIX)
 # are compared with the expected ones in the directory `expected' next
@@ -40,7 +40,7 @@ if [ $# -ne 1 ]; then
 fi
 PREFIX=$(cd "$1" && pwd)
 TESTS=$(cd "$(dirname "$0")" && pwd)
-LIB=$PREFIX/lib/gcc-lib/ee/2.9-ee-990721
+LIB=$PREFIX/lib/gcc-lib/ee/2.9-ee-991111
 EXPECTED=$TESTS/expected
 WORK=$(mktemp -d)
 trap 'rm -rf "$WORK"' EXIT
