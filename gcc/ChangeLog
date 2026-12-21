@@ -1,5 +1,11 @@
 2026-12-21  Joseph DiGiovanni  <good.yard7176@jdigi.net>
 
+	* config/gofast.h (GOFAST_CMP_NAME): New.
+	(INIT_GOFAST_OPTABS): Use it.
+	* config/mips/r5900.h (GOFAST_CMP_NAME): Define.
+
+2026-12-21  Joseph DiGiovanni  <good.yard7176@jdigi.net>
+
 	* config/mips/mips.h (mips_vu0_string, mips_vu0_last): Declare.
 	(TARGET_OPTIONS): Add VU0_TARGET_OPTIONS.
 	(VU0_TARGET_OPTIONS): New.

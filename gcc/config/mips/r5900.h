@@ -36,6 +36,11 @@ Boston, MA 02111-1307, USA.  */
 #define HOST_BITS_PER_WIDE_INT 64
 #define HOST_WIDE_INT long long
 
+/* Each comparison has its own copy of the name of fpcmp or dpcmp, so that
+   cse does not share the address between two different comparisons
+   (-mlong-calls).  */
+#define GOFAST_CMP_NAME(NAME) xstrdup (NAME)
+
 #include "mips/elfl64.h"
 
 #undef TARGET_DEFAULT

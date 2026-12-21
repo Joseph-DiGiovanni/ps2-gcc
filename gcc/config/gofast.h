@@ -43,6 +43,13 @@ Boston, MA 02111-1307, USA.  */
       neg_optab->handlers[(int) mode].libfunc = NULL_RTX; \
   } while (0)
 
+/* The name in the SYMBOL_REF of a comparison function.  Two SYMBOL_REFs
+   are equal only if they share the string.  */
+
+#ifndef GOFAST_CMP_NAME
+#define GOFAST_CMP_NAME(NAME) NAME
+#endif
+
 #define GOFAST_RENAME_LIBCALLS \
   add_optab->handlers[(int) SFmode].libfunc = gen_rtx (SYMBOL_REF, Pmode, "fpadd"); \
   add_optab->handlers[(int) DFmode].libfunc = gen_rtx (SYMBOL_REF, Pmode, "dpadd"); \
@@ -52,25 +59,25 @@ Boston, MA 02111-1307, USA.  */
   smul_optab->handlers[(int) DFmode].libfunc = gen_rtx (SYMBOL_REF, Pmode, "dpmul"); \
   flodiv_optab->handlers[(int) SFmode].libfunc = gen_rtx (SYMBOL_REF, Pmode, "fpdiv"); \
   flodiv_optab->handlers[(int) DFmode].libfunc = gen_rtx (SYMBOL_REF, Pmode, "dpdiv"); \
-  cmp_optab->handlers[(int) SFmode].libfunc = gen_rtx (SYMBOL_REF, Pmode, "fpcmp"); \
-  cmp_optab->handlers[(int) DFmode].libfunc = gen_rtx (SYMBOL_REF, Pmode, "dpcmp"); \
+  cmp_optab->handlers[(int) SFmode].libfunc = gen_rtx (SYMBOL_REF, Pmode, GOFAST_CMP_NAME ("fpcmp")); \
+  cmp_optab->handlers[(int) DFmode].libfunc = gen_rtx (SYMBOL_REF, Pmode, GOFAST_CMP_NAME ("dpcmp")); \
 \
   extendsfdf2_libfunc = gen_rtx (SYMBOL_REF, Pmode, "fptodp"); \
   truncdfsf2_libfunc = gen_rtx (SYMBOL_REF, Pmode, "dptofp"); \
 \
-  eqsf2_libfunc = gen_rtx (SYMBOL_REF, Pmode, "fpcmp"); \
-  nesf2_libfunc = gen_rtx (SYMBOL_REF, Pmode, "fpcmp"); \
-  gtsf2_libfunc = gen_rtx (SYMBOL_REF, Pmode, "fpcmp"); \
-  gesf2_libfunc = gen_rtx (SYMBOL_REF, Pmode, "fpcmp"); \
-  ltsf2_libfunc = gen_rtx (SYMBOL_REF, Pmode, "fpcmp"); \
-  lesf2_libfunc = gen_rtx (SYMBOL_REF, Pmode, "fpcmp"); \
+  eqsf2_libfunc = gen_rtx (SYMBOL_REF, Pmode, GOFAST_CMP_NAME ("fpcmp")); \
+  nesf2_libfunc = gen_rtx (SYMBOL_REF, Pmode, GOFAST_CMP_NAME ("fpcmp")); \
+  gtsf2_libfunc = gen_rtx (SYMBOL_REF, Pmode, GOFAST_CMP_NAME ("fpcmp")); \
+  gesf2_libfunc = gen_rtx (SYMBOL_REF, Pmode, GOFAST_CMP_NAME ("fpcmp")); \
+  ltsf2_libfunc = gen_rtx (SYMBOL_REF, Pmode, GOFAST_CMP_NAME ("fpcmp")); \
+  lesf2_libfunc = gen_rtx (SYMBOL_REF, Pmode, GOFAST_CMP_NAME ("fpcmp")); \
 \
-  eqdf2_libfunc = gen_rtx (SYMBOL_REF, Pmode, "dpcmp"); \
-  nedf2_libfunc = gen_rtx (SYMBOL_REF, Pmode, "dpcmp"); \
-  gtdf2_libfunc = gen_rtx (SYMBOL_REF, Pmode, "dpcmp"); \
-  gedf2_libfunc = gen_rtx (SYMBOL_REF, Pmode, "dpcmp"); \
-  ltdf2_libfunc = gen_rtx (SYMBOL_REF, Pmode, "dpcmp"); \
-  ledf2_libfunc = gen_rtx (SYMBOL_REF, Pmode, "dpcmp"); \
+  eqdf2_libfunc = gen_rtx (SYMBOL_REF, Pmode, GOFAST_CMP_NAME ("dpcmp")); \
+  nedf2_libfunc = gen_rtx (SYMBOL_REF, Pmode, GOFAST_CMP_NAME ("dpcmp")); \
+  gtdf2_libfunc = gen_rtx (SYMBOL_REF, Pmode, GOFAST_CMP_NAME ("dpcmp")); \
+  gedf2_libfunc = gen_rtx (SYMBOL_REF, Pmode, GOFAST_CMP_NAME ("dpcmp")); \
+  ltdf2_libfunc = gen_rtx (SYMBOL_REF, Pmode, GOFAST_CMP_NAME ("dpcmp")); \
+  ledf2_libfunc = gen_rtx (SYMBOL_REF, Pmode, GOFAST_CMP_NAME ("dpcmp")); \
 \
   eqxf2_libfunc = NULL_RTX; \
   nexf2_libfunc = NULL_RTX; \
