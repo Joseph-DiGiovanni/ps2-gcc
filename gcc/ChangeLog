@@ -1,5 +1,9 @@
 2026-12-21  Joseph DiGiovanni  <good.yard7176@jdigi.net>
 
+	* dbxout.c (print_int_cst_octal): Print all of the high word.
+
+2026-12-21  Joseph DiGiovanni  <good.yard7176@jdigi.net>
+
 	* sdbout.c (plain_type_1): Do not handle BOOLEAN_TYPE.
 
 2026-12-21  Joseph DiGiovanni  <good.yard7176@jdigi.net>

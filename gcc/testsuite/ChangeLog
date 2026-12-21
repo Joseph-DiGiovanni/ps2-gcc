@@ -1,5 +1,12 @@
 2026-12-21  Joseph DiGiovanni  <good.yard7176@jdigi.net>
 
+	* ee/variable-size-stab.c: New test.
+	* ee/array-typedef.cc, ee/dropped-sibcall-blocks.c,
+	ee/int128-types.cc, ee/live-range-gdb.c, ee/live-range-scope.c,
+	ee/range-stack.c, ee/sibcall-blocks.c, ee/stabs.c: Update.
+
+2026-12-21  Joseph DiGiovanni  <good.yard7176@jdigi.net>
+
 	* ee/array-typedef.cc, ee/dropped-sibcall-blocks.c,
 	ee/int128-types.cc, ee/live-range-gdb.c, ee/live-range-scope.c,
 	ee/range-stack.c, ee/sibcall-blocks.c, ee/stabs.c: Update.
