@@ -1,5 +1,11 @@
 2026-12-20  Joseph DiGiovanni  <good.yard7176@jdigi.net>
 
+	* toplev.c (documented_lang_options): Add -fnew-returns-null.
+	* testsuite/ee/cc1plus/new-returns-null-O2.c,
+	testsuite/ee/cc1plus/new-returns-null.c: New tests.
+
+2026-12-20  Joseph DiGiovanni  <good.yard7176@jdigi.net>
+
 	* toplev.c (flag_static_dtors): New variable, 1 by default.
 	(f_options): Add -fstatic-dtors.
 	(f_option_in_language): New function.
