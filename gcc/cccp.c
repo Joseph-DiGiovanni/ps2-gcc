@@ -1035,6 +1035,7 @@ static void append_include_chain PROTO((struct file_name_list *, struct file_nam
 
 static int quote_string_for_make PROTO((char *, const char *));
 static void deps_output PROTO((const char *, int));
+static void deps_output_quoted PROTO((const char *, int, int));
 
 void fatal PVPROTO((const char *, ...)) ATTRIBUTE_PRINTF_1 ATTRIBUTE_NORETURN;
 void fancy_abort PROTO((void)) ATTRIBUTE_NORETURN;
@@ -1232,6 +1233,8 @@ main (argc, argv)
   FILE *deps_stream = 0;
   /* Target-name to write with the dependency information.  */
   char *deps_target = 0;
+  /* The target of -MT or -MQ, as it is written.  */
+  char *deps_quoted_target = 0;
 
 #if defined (RLIMIT_STACK) && defined (HAVE_GETRLIMIT) && defined (HAVE_SETRLIMIT)
   /* Get rid of any avoidable limit on stack size.  */
@@ -1570,6 +1573,40 @@ main (argc, argv)
 	if (!strcmp (argv[i], "-MG"))
 	  {
 	    print_deps_missing_files = 1;
+	    break;
+	  }
+	/* -MF names the file that -M or -MM writes, or another file for -MD
+	   or -MMD.  */
+	if (!strcmp (argv[i], "-MF"))
+	  {
+	    if (i + 1 == argc)
+	      fatal ("Filename missing after %s option", argv[i]);
+	    i++;
+	    deps_file = argv[i];
+	    deps_mode = "w";
+	    break;
+	  }
+	/* The first -MT or -MQ sets the target; -MQ quotes it for make.  */
+	if (!strcmp (argv[i], "-MT") || !strcmp (argv[i], "-MQ"))
+	  {
+	    if (deps_quoted_target == 0 && i + 1 < argc)
+	      {
+		i++;
+		deps_quoted_target = argv[i];
+		if (argv[i - 1][2] == 'Q')
+		  {
+		    int len = quote_string_for_make ((char *) 0, argv[i]);
+		    deps_quoted_target = xmalloc (len + 1);
+		    quote_string_for_make (deps_quoted_target, argv[i]);
+		    deps_quoted_target[len] = 0;
+		  }
+	      }
+	    break;
+	  }
+	if (!strcmp (argv[i], "-MP"))
+	  {
+	    warning ("CPP: -MP option not implemented in this PreProcessor.  \
+Use gcc 3 or newer");
 	    break;
 	  }
 	if (!strcmp (argv[i], "-M"))
@@ -2015,6 +2052,10 @@ main (argc, argv)
       deps_output (deps_target, ':');
     } else if (*in_fname == 0) {
       deps_output ("-", ':');
+    } else if (deps_quoted_target) {
+      deps_output_quoted (deps_quoted_target, strlen (deps_quoted_target),
+			  ':');
+      deps_output (in_fname, ' ');
     } else {
       char *p, *q;
       int len;
@@ -5947,7 +5988,10 @@ do_define (buf, limit, op, keyword)
 
   {
     HASHNODE *hp;
-    if ((hp = lookup (mdef.symnam, mdef.symlen, hashcode)) != NULL) {
+    /* A definition without a name has given an error already; it does not
+       redefine another one.  */
+    if (mdef.symlen != 0
+	&& (hp = lookup (mdef.symnam, mdef.symlen, hashcode)) != NULL) {
       int ok = 0;
       /* Redefining a precompiled key is ok.  */
       if (hp->type == T_PCSTRING)
@@ -10610,7 +10654,20 @@ deps_output (string, spacer)
      int spacer;
 {
   int size = quote_string_for_make ((char *) 0, string);
+  char *quoted = (char *) alloca (size);
 
+  quote_string_for_make (quoted, string);
+  deps_output_quoted (quoted, size, spacer);
+}
+
+/* Likewise for STRING, of SIZE characters, quoted already.  */
+
+static void
+deps_output_quoted (string, size, spacer)
+     const char *string;
+     int size;
+     int spacer;
+{
   if (size == 0)
     return;
 
@@ -10634,7 +10691,7 @@ deps_output (string, spacer)
     deps_buffer[deps_size++] = ' ';
     deps_column++;
   }
-  quote_string_for_make (&deps_buffer[deps_size], string);
+  bcopy (string, &deps_buffer[deps_size], size);
   deps_size += size;
   deps_column += size;
   if (spacer == ':') {

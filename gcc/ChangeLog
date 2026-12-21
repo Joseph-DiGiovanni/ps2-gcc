@@ -1,5 +1,13 @@
 2026-12-21  Joseph DiGiovanni  <good.yard7176@jdigi.net>
 
+	* cccp.c (deps_output_quoted): New function.
+	(main): Accept -MF, -MT, -MQ and -MP.
+	(do_define): Do not compare macros without a name.
+	* testsuite/ee/cpp/deps-target.c, testsuite/ee/cpp/deps-phony.c,
+	testsuite/ee/cpp/deps-target-quoted.c: New tests.
+
+2026-12-21  Joseph DiGiovanni  <good.yard7176@jdigi.net>
+
 	* cccp.c (main): -lang-c++ allows C9x macros with a variable
 	number of arguments.
 	* testsuite/ee/cpp/va-args-cxx.c: New test.
