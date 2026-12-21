@@ -29,6 +29,9 @@ Foundation, 59 Temple Place - Suite 330, Boston, MA 02111-1307, USA.  */
 #include "cpphash.h"
 #include "output.h"
 #include "prefix.h"
+#ifdef MULTIBYTE_CHARS
+#include "mbchar.h"
+#endif
 
 #ifndef GET_ENV_PATH_LIST
 #define GET_ENV_PATH_LIST(VAR,NAME)	do { (VAR) = getenv (NAME); } while (0)
@@ -114,6 +117,15 @@ static char *predefs = "";
 #define NEWLINE_FIX1(C) do { \
     while ((C) == '\\' && PEEKC() == '\n') { FORWARD(1); (C) = GETC(); }\
   } while(0)
+
+/* Nonzero if C, just read, is not a character by itself but the first of
+   the two bytes of one.  */
+#ifdef MULTIBYTE_CHARS
+#define MULTIBYTE_LEAD_P(C) multibyte_lead_p (C)
+static int multibyte_lead_p		PROTO ((int));
+#else
+#define MULTIBYTE_LEAD_P(C) 0
+#endif
 
 struct cpp_pending {
   struct cpp_pending *next;
@@ -603,6 +615,17 @@ macro_cleanup (pbuf, pfile)
   return 0;
 }
 
+#ifdef MULTIBYTE_CHARS
+static int
+multibyte_lead_p (c)
+     int c;
+{
+  char ch = c;
+
+  return local_mblen (&ch, 1) == -1;
+}
+#endif
+
 /* Assuming we have read '/'.
    If this is the start of a comment (followed by '*' or '/'),
    skip to the end of the comment, and return ' '.
@@ -650,6 +673,13 @@ skip_comment (pfile, linep)
 	  c = GETC ();
 	  if (c == EOF)
 	    return ' '; /* Allow // to be terminated by EOF.  */
+	  if (MULTIBYTE_LEAD_P (c))
+	    {
+	      c = GETC ();
+	      if (c == '\n' && linep)
+		(*linep)++;
+	      continue;
+	    }
 	  while (c == '\\' && PEEKC() == '\n')
 	    {
 	      FORWARD(1);
@@ -4207,6 +4237,13 @@ cpp_get_token (pfile)
 		  break;
 		}
 	      CPP_PUTC (pfile, cc);
+	      if (MULTIBYTE_LEAD_P (cc))
+		{
+		  cc = GETC();
+		  if (cc != EOF)
+		    CPP_PUTC (pfile, cc);
+		  continue;
+		}
 	      switch (cc)
 		{
 		case '\n':

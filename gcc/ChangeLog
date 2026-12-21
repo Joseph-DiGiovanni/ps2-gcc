@@ -1,5 +1,13 @@
 2026-12-21  Joseph DiGiovanni  <good.yard7176@jdigi.net>
 
+	* cpplib.c (MULTIBYTE_LEAD_P): New macro.
+	(multibyte_lead_p): New function.
+	(skip_comment, cpp_get_token): Take the byte after a lead byte as it
+	is.
+	* Makefile.in (cpplib.o): Depend on mbchar.h.
+
+2026-12-21  Joseph DiGiovanni  <good.yard7176@jdigi.net>
+
 	* version.c: Bump to 2.9-ee-991111-01.
 
 2026-12-20  Joseph DiGiovanni  <good.yard7176@jdigi.net>
