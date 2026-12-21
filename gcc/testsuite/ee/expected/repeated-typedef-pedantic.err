@@ -1,0 +1,5 @@
+repeated-typedef-pedantic.c:3: redefinition of `i'
+repeated-typedef-pedantic.c:2: `i' previously declared here
+repeated-typedef-pedantic.c:5: redefinition of `p'
+repeated-typedef-pedantic.c:4: `p' previously declared here
+exit status 1

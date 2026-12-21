@@ -1,0 +1,2 @@
+embedded-cxx.cc:5: warning: Embedded C++ prohibits multiple inheritance
+embedded-cxx.cc:5: warning: Embedded C++ prohibits use of mutable

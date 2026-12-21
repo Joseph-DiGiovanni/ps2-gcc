@@ -1,0 +1,2 @@
+add-commutative.c: In function `f1':
+add-commutative.c:8: warning: large integer implicitly truncated to unsigned type

@@ -1,0 +1,9 @@
+pic-offset.c:7: conflicting types for `a'
+pic-offset.c:6: previous declaration of `a'
+pic-offset.c:8: conflicting types for `a'
+pic-offset.c:7: previous declaration of `a'
+pic-offset.c:9: conflicting types for `a'
+pic-offset.c:8: previous declaration of `a'
+pic-offset.c:11: conflicting types for `a'
+pic-offset.c:9: previous declaration of `a'
+exit status 1

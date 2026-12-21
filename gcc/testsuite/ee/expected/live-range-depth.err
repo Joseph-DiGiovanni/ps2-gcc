@@ -1,0 +1,2 @@
+live-range-depth.c: In function `f':
+live-range-depth.c:15: warning: comparison between pointer and integer

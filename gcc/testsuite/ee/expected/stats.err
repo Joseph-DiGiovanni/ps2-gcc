@@ -1,0 +1,5 @@
+f1                   fp=n leaf=y alloca=n setjmp=n stack=   0 arg=  0 reg= 0/0 delay=  5/  4L   0/  1J refs=  0/  0/  0
+f2                   fp=n leaf=y alloca=n setjmp=n stack=   0 arg=  0 reg= 0/0 delay=  0/  0L   0/  1J refs=  0/  0/  0
+f3                   fp=n leaf=n alloca=n setjmp=n stack=  16 arg=  0 reg= 4/0 delay=  4/  0L   0/  1J refs=  0/  0/  0
+f4                   fp=n leaf=y alloca=n setjmp=n stack=   0 arg=  0 reg= 0/0 delay=  5/  4L   0/  0J refs=  0/  0/  0
+f5                   fp=n leaf=n alloca=n setjmp=n stack=  16 arg=  0 reg= 2/0 delay=  2/  0L   0/  1J refs=  0/  0/  0

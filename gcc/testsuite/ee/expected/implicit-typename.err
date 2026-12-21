@@ -1,0 +1,3 @@
+implicit-typename.cc:6: warning: `D<T>::I' is implicitly a typename
+implicit-typename.cc:6: warning: implicit typename is deprecated, please see 
+   the documentation for details

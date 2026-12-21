@@ -1,0 +1,5 @@
+repeated-typedef-other.c:3: conflicting types for `i'
+repeated-typedef-other.c:2: previous declaration of `i'
+repeated-typedef-other.c:5: conflicting types for `u'
+repeated-typedef-other.c:4: previous declaration of `u'
+exit status 1

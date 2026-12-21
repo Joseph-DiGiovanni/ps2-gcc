@@ -1,0 +1,2 @@
+multimedia-uninitialized.c: In function `f':
+multimedia-uninitialized.c:8: warning: hilo register being used uninitialized.

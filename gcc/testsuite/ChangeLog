@@ -1,3 +1,7 @@
+2026-12-20  Joseph DiGiovanni  <good.yard7176@jdigi.net>
+
+	* ee: New directory.
+
 	* gcc.c-torture/execute/20020411-1.c: New test.
 
 2002-03-18  Jakub Jelinek  <jakub@redhat.com>

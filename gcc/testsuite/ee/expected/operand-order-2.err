@@ -1,0 +1,11 @@
+operand-order-2.cc: In function `int foo(T) [with T = S]':
+operand-order-2.cc:4:   instantiated from here
+operand-order-2.cc:2: `struct S' has no member named `one'
+operand-order-2.cc:2: `struct S' has no member named `two'
+operand-order-2.cc: In function `int bar(T) [with T = int]':
+operand-order-2.cc:6:   instantiated from here
+operand-order-2.cc:5: `one' undeclared (first use this function)
+operand-order-2.cc:5: (Each undeclared identifier is reported only once for 
+   each function it appears in.)
+operand-order-2.cc:5: `two' undeclared (first use this function)
+exit status 1

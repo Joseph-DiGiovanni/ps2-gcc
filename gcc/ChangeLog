@@ -1,5 +1,9 @@
 2026-12-20  Joseph DiGiovanni  <good.yard7176@jdigi.net>
 
+	* config/mips5900/t-mips5900 (check-ee): New rule.
+
+2026-12-20  Joseph DiGiovanni  <good.yard7176@jdigi.net>
+
 	* toplev.c (flag_gcse_libcall, warn_longjmp_clobbers): New.
 	(f_options): Add gcse-libcall.
 	(W_options): Add longjmp-clobbers.

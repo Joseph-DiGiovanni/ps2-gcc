@@ -1,0 +1,2 @@
+asm-keyword.c:6: parse error before "asm"
+exit status 1

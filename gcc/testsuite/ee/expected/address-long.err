@@ -1,0 +1,4 @@
+address-long.c: In function `f1':
+address-long.c:7: warning: cast from pointer to integer of different size
+address-long.c: In function `f4':
+address-long.c:10: warning: cast from pointer to integer of different size

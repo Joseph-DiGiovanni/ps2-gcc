@@ -1,0 +1,8 @@
+larger-than.c:3: warning: size of `q' is 60 bytes
+larger-than.c:6: warning: size of `a' is 60 bytes
+larger-than.c:6: warning: size of `b' is 4 bytes
+larger-than.c: In function `f':
+larger-than.c:8: warning: size of `loc' is 70 bytes
+larger-than.c:12: warning: size of `((anonymous))' is 4 bytes
+larger-than.c:12: warning: size of `((anonymous))' is 4 bytes
+larger-than.c:7: warning: size of return value of `f' is 60 bytes

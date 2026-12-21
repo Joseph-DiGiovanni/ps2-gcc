@@ -1,0 +1,14 @@
+live-range-copy-prefs.c:6: warning: no semicolon at end of struct or union
+live-range-copy-prefs.c:7: warning: no semicolon at end of struct or union
+live-range-copy-prefs.c:7: warning: no semicolon at end of struct or union
+live-range-copy-prefs.c:7: warning: unnamed struct/union that defines no instances
+live-range-copy-prefs.c:8: warning: no semicolon at end of struct or union
+live-range-copy-prefs.c:8: warning: no semicolon at end of struct or union
+live-range-copy-prefs.c:9: warning: no semicolon at end of struct or union
+live-range-copy-prefs.c:9: warning: data definition has no type or storage class
+live-range-copy-prefs.c:9: warning: data definition has no type or storage class
+live-range-copy-prefs.c: In function `f1':
+live-range-copy-prefs.c:9: warning: assignment makes pointer from integer without a cast
+live-range-copy-prefs.c: At top level:
+live-range-copy-prefs.c:9: warning: array `gua' assumed to have one element
+live-range-copy-prefs.c:9: warning: array `gna' assumed to have one element

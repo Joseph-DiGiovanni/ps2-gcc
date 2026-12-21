@@ -1,0 +1,9 @@
+vu0-messages.c: In function `type':
+vu0-messages.c:10: incompatible type for argument 1 of `__builtin_mips5900_vopmula'
+vu0-messages.c:10: incompatible type for argument 2 of `__builtin_mips5900_vopmula'
+vu0-messages.c: In function `many':
+vu0-messages.c:11: too many arguments to function `__builtin_mips5900_vopmula'
+vu0-messages.c: In function `few':
+vu0-messages.c:12: too few arguments to function `__builtin_mips5900_vadd'
+vu0-messages.c:12: confused by earlier errors, bailing out
+exit status 1

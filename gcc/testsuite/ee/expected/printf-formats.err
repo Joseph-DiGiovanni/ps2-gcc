@@ -1,0 +1,24 @@
+cc1: warning: -fprintf-formats file printf-formats.def: parse error at line 5
+   Near column 19 in
+   v;1;char*;;;;;;;;
+cc1: warning: -fprintf-formats file printf-formats.def: line 5: pointer count of 10 is out of range
+   Near column 3 in
+   W;10;int;;;;;;;;;
+cc1: warning: -fprintf-formats file: unknown type (foo)
+cc1: warning: -fprintf-formats file printf-formats.def: line 7: types must be all pointers or all not
+   Near column 19 in
+   W;0;int*;int;;;;;;;;
+cc1: warning: -fprintf-formats file printf-formats.def line 8: struct requires pointer
+cc1: warning: -fprintf-formats file printf-formats.def: parse error at line 10
+   Near column 4 in
+   WXY;0;int;;;;;;;;;
+cc1: warning: -fprintf-formats file printf-formats.def: parse error at line 11
+   Near column 10 in
+   W;0;int;
+cc1: warning: -fprintf-formats file printf-formats.def: parse error at line 12
+   Near column 17 in
+   W;0;int;;;;;;;;;x
+cc1: warning: -fprintf-formats file: unknown type (last)
+printf-formats.c: In function `f':
+printf-formats.c:7: warning: unknown conversion type character `W' in format
+printf-formats.c:7: warning: too many arguments for format

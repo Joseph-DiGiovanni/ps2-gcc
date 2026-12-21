@@ -1,0 +1,2 @@
+field-modes.c: In function `f4':
+field-modes.c:7: warning: overflow in implicit constant conversion
