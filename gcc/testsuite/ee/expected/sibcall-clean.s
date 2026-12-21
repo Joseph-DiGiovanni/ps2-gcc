@@ -213,7 +213,7 @@ t__Fv:
 	.frame	$sp,80,$31		# vars= 16, regs= 8/0, args= 0, extra= 0
 	.mask	0x80070000,-16
 	.fmask	0x00000000,0
-$LEHB89:
+$LEHB94:
 	subu	$sp,$sp,80
 $LCFI10:
 	lui	$2,%hi(_vt$1G) # high
@@ -236,19 +236,19 @@ $LCFI14:
 	.set	reorder
 
 	move	$16,$2
-$LEHE89:
 	.set	noreorder
 	.set	nomacro
-	b	$L104
+	b	$L119
 	sw	$17,0($16)
 	.set	macro
 	.set	reorder
 
+$LEHE94:
 	.p2align 2
-$L90:
+$L95:
 	jal	__throw
 	.p2align 2
-$L104:
+$L119:
 	addiu	$2,$18,%lo(_vt$1E) # low
 	sw	$2,0($sp)
 	lw	$3,0($16)
@@ -268,11 +268,11 @@ $L104:
 
 	jal	__throw
 	.p2align 2
-$L89:
+$L94:
 	addiu	$2,$18,%lo(_vt$1E) # low
 	.set	noreorder
 	.set	nomacro
-	b	$L90
+	b	$L95
 	sw	$2,0($sp)
 	.set	macro
 	.set	reorder
@@ -336,7 +336,7 @@ $LCFI16:
 	addiu	$16,$3,%lo(__ti1G) # low
 	.set	noreorder
 	.set	nomacro
-	bne	$2,$0,$L112
+	bne	$2,$0,$L127
 	sd	$31,16($sp)
 $LCFI17:
 	.set	macro
@@ -354,7 +354,7 @@ $LCFI17:
 	.set	macro
 	.set	reorder
 
-$L112:
+$L127:
 	move	$2,$16
 	ld	$31,16($sp)
 	ld	$16,0($sp)
@@ -427,7 +427,7 @@ $LCFI21:
 	addiu	$16,$3,%lo(__ti1F) # low
 	.set	noreorder
 	.set	nomacro
-	bne	$2,$0,$L114
+	bne	$2,$0,$L129
 	sd	$31,16($sp)
 $LCFI22:
 	.set	macro
@@ -445,7 +445,7 @@ $LCFI22:
 	.set	macro
 	.set	reorder
 
-$L114:
+$L129:
 	move	$2,$16
 	ld	$31,16($sp)
 	ld	$16,0($sp)
@@ -476,13 +476,13 @@ $LCFI24:
 	andi	$5,$5,0x1
 	.set	noreorder
 	.set	nomacro
-	beq	$5,$0,$L117
+	beq	$5,$0,$L132
 	sw	$2,0($4)
 	.set	macro
 	.set	reorder
 
 	jal	__builtin_delete
-$L117:
+$L132:
 	ld	$31,0($sp)
 	#nop
 	.set	noreorder
@@ -553,7 +553,7 @@ $LCFI28:
 	addiu	$16,$3,%lo(__ti1E) # low
 	.set	noreorder
 	.set	nomacro
-	bne	$2,$0,$L119
+	bne	$2,$0,$L134
 	sd	$31,16($sp)
 $LCFI29:
 	.set	macro
@@ -568,7 +568,7 @@ $LCFI29:
 	.set	macro
 	.set	reorder
 
-$L119:
+$L134:
 	move	$2,$16
 	ld	$31,16($sp)
 	ld	$16,0($sp)
@@ -605,9 +605,9 @@ __EXCEPTION_TABLE__:
 	.word	$LEHE60
 	.word	$L60
 
-	.word	$LEHB89
-	.word	$LEHE89
-	.word	$L89
+	.word	$LEHB94
+	.word	$LEHE94
+	.word	$L94
 
 $LRTH1:
 	.word	-1

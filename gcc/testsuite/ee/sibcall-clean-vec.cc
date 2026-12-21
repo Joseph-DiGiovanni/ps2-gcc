@@ -1,6 +1,6 @@
-// The element constructors of `new T[n]', made for a new-expression
-// too, and whether H::H () is small enough to inline into
-// v.
+// The element constructors of `new T[n]' count as made for a
+// new-expression too: cc1plus cleans up H::H (), which then is
+// small enough to inline into v.
 struct ios { virtual ~ios (); };
 class D : virtual public ios { };
 class H : public D { };

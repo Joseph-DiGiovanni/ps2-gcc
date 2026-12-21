@@ -34,19 +34,19 @@ $LCFI4:
 	.set	reorder
 
 	move	$16,$2
-$LEHE22:
 	.set	noreorder
 	.set	nomacro
-	b	$L39
+	b	$L49
 	sw	$17,0($16)
 	.set	macro
 	.set	reorder
 
+$LEHE22:
 	.p2align 2
 $L23:
 	jal	__throw
 	.p2align 2
-$L39:
+$L49:
 	addiu	$2,$18,%lo(_vt$1E) # low
 	sw	$2,0($sp)
 	lw	$3,0($16)
@@ -89,7 +89,7 @@ r__Fi:
 $LCFI5:
 	.set	noreorder
 	.set	nomacro
-	beq	$4,$0,$L47
+	beq	$4,$0,$L57
 	sd	$31,0($sp)
 $LCFI6:
 	.set	macro
@@ -102,7 +102,7 @@ $LCFI6:
 	.set	macro
 	.set	reorder
 
-$L47:
+$L57:
 	ld	$31,0($sp)
 	#nop
 	.set	noreorder
@@ -122,10 +122,10 @@ q__Fi:
 	.frame	$sp,0,$31		# vars= 0, regs= 0/0, args= 0, extra= 0
 	.mask	0x00000000,0
 	.fmask	0x00000000,0
-$L50:
+$L60:
 	.set	noreorder
 	.set	nomacro
-	bne	$4,$0,$L50
+	bne	$4,$0,$L60
 	addu	$4,$4,-1
 	.set	macro
 	.set	reorder
@@ -222,7 +222,7 @@ $LCFI10:
 	addiu	$16,$3,%lo(__ti1C) # low
 	.set	noreorder
 	.set	nomacro
-	bne	$2,$0,$L52
+	bne	$2,$0,$L62
 	sd	$31,16($sp)
 $LCFI11:
 	.set	macro
@@ -240,7 +240,7 @@ $LCFI11:
 	.set	macro
 	.set	reorder
 
-$L52:
+$L62:
 	move	$2,$16
 	ld	$31,16($sp)
 	ld	$16,0($sp)
@@ -313,7 +313,7 @@ $LCFI15:
 	addiu	$16,$3,%lo(__ti1E) # low
 	.set	noreorder
 	.set	nomacro
-	bne	$2,$0,$L54
+	bne	$2,$0,$L64
 	sd	$31,16($sp)
 $LCFI16:
 	.set	macro
@@ -328,7 +328,7 @@ $LCFI16:
 	.set	macro
 	.set	reorder
 
-$L54:
+$L64:
 	move	$2,$16
 	ld	$31,16($sp)
 	ld	$16,0($sp)

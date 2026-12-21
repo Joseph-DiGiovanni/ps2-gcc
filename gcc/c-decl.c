@@ -305,6 +305,12 @@ int current_function_returns_null;
 
 static int warn_about_return_type;
 
+/* Nonzero if the function definition being compiled has declaration
+   specifiers.  The sibling call pass leaves the blocks of one that
+   has none (`f () { ... }') as they are.  */
+
+static int current_function_has_declspecs;
+
 /* Nonzero when starting a function declared `extern inline'.  */
 
 static int current_extern_inline;
@@ -6448,6 +6454,7 @@ start_function (declspecs, declarator, prefix_attributes, attributes, nested)
   c_function_varargs = 0;
   named_labels = 0;
   shadowed_labels = 0;
+  current_function_has_declspecs = declspecs != NULL_TREE;
 
   /* Don't expand any sizes in the return type of the function.  */
   immediate_size_expand = 0;
@@ -7300,7 +7307,9 @@ finish_function (nested)
   can_reach_end = 0;
 
   /* Run the optimizers and output the assembler code for this function.  */
+  clean_sibcall_blocks = current_function_has_declspecs;
   rest_of_compilation (fndecl);
+  clean_sibcall_blocks = 1;
 
   current_function_returns_null |= can_reach_end;
 
@@ -7407,6 +7416,7 @@ struct c_function
   int returns_null;
   int warn_about_return_type;
   int extern_inline;
+  int has_declspecs;
   struct binding_level *binding_level;
 };
 
@@ -7435,6 +7445,7 @@ push_c_function_context ()
   p->returns_null = current_function_returns_null;
   p->warn_about_return_type = warn_about_return_type;
   p->extern_inline = current_extern_inline;
+  p->has_declspecs = current_function_has_declspecs;
   p->binding_level = current_binding_level;
 }
 
@@ -7471,6 +7482,7 @@ pop_c_function_context ()
   current_function_returns_null = p->returns_null;
   warn_about_return_type = p->warn_about_return_type;
   current_extern_inline = p->extern_inline;
+  current_function_has_declspecs = p->has_declspecs;
   current_binding_level = p->binding_level;
 
   free (p);

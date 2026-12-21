@@ -16,7 +16,7 @@ foo:
 	xori	$2,$2,0x86	 # 18	xorsi3+1/2	[length = 1]
 	.set	noreorder
 	.set	nomacro
-	j	$31	 # 37	return	[length = 1]
+	j	$31	 # 38	return	[length = 1]
 	sltu	$2,$2,1	 # 22	seq_si_zero	[length = 1]
 	.set	macro
 	.set	reorder
@@ -48,7 +48,7 @@ h:
 	.fmask	0x00000000,0
 	.set	noreorder
 	.set	nomacro
-	j	$31	 # 44	return	[length = 1]
+	j	$31	 # 47	return	[length = 1]
 	move	$2,$4	 # 27	movsi_internal2/1	[length = 1]
 	.set	macro
 	.set	reorder

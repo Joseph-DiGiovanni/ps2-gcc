@@ -28,8 +28,8 @@ f:
 	.frame	$sp,32,$31		# vars= 16, regs= 2/0, args= 0, extra= 0
 	.mask	0x80000000,-16
 	.fmask	0x00000000,0
-	subu	$sp,$sp,32	 # 71	subsi3_internal	[length = 1]
-	sd	$31,16($sp)	 # 73	movdi_internal2/7	[length = 1]
+	subu	$sp,$sp,32	 # 73	subsi3_internal	[length = 1]
+	sd	$31,16($sp)	 # 75	movdi_internal2/7	[length = 1]
 	.set	noreorder
 	.set	nomacro
 	jal	where.3	 # 24	call_value_internal1	[length = 1]

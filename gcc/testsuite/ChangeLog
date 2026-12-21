@@ -1,5 +1,11 @@
 2026-12-21  Joseph DiGiovanni  <good.yard7176@jdigi.net>
 
+	* ee/dp-numbers.c, ee/eh-reeval.cc, ee/nested-declspecs.c,
+	ee/new-cookie.cc, ee/sibcall-clean-vec.cc, ee/sibcall-clean.cc,
+	ee/sibcall-handlers.cc: Update.
+
+2026-12-21  Joseph DiGiovanni  <good.yard7176@jdigi.net>
+
 	* ee/coff-nameless.c: New test.
 
 2026-12-21  Joseph DiGiovanni  <good.yard7176@jdigi.net>
