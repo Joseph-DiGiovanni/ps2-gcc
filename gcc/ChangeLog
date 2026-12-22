@@ -1,5 +1,14 @@
 2026-12-22  Joseph DiGiovanni  <good.yard7176@jdigi.net>
 
+	* config/mips/mips.md (addvsi3, addvsi3_internal, addvdi3)
+	(addvdi3_internal_3, subvsi3, subvsi3_internal, subvdi3)
+	(subvdi3_internal_3, mulvsi3, mulvsi3_mult3_r5900, mulvdi3)
+	(mulvdi3_internal, absvsi2, absvsi2_internal, absvdi2)
+	(absvdi2_internal, negvsi2, negvdi2, negvdi2_internal_2): New
+	patterns.
+
+2026-12-22  Joseph DiGiovanni  <good.yard7176@jdigi.net>
+
 	* simplify-rtx.c (simplify_rtx): Don't pass VOIDmode to
 	simplify_relational_operation() unless both operands are VOIDmode.
 	(simplify_relational_operation): Clarify assertion check.

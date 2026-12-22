@@ -1148,6 +1148,66 @@
 		 (const_int 4)])])
 
 
+;; The operations of -ftrapv.  The insns trap when they overflow.  Their
+;; lengths, in insns, keep them out of delay slots.
+
+(define_expand "addvsi3"
+  [(parallel
+    [(set (match_operand:SI 0 "register_operand" "")
+	  (plus:SI (match_operand:SI 1 "register_operand" "")
+		   (match_operand:SI 2 "arith_operand" "")))
+     (trap_if (ne (plus:DI (sign_extend:DI (match_dup 1))
+			(sign_extend:DI (match_dup 2)))
+		(sign_extend:DI (plus:SI (match_dup 1) (match_dup 2))))
+	    (const_int 0))])]
+  "TARGET_MIPS5900 && TARGET_64BIT && !TARGET_MIPS16"
+  "")
+
+(define_insn "addvsi3_internal"
+  [(set (match_operand:SI 0 "register_operand" "=d")
+	(plus:SI (match_operand:SI 1 "register_operand" "d")
+		 (match_operand:SI 2 "arith_operand" "dI")))
+   (trap_if (ne (plus:DI (sign_extend:DI (match_dup 1))
+			(sign_extend:DI (match_dup 2)))
+		(sign_extend:DI (plus:SI (match_dup 1) (match_dup 2))))
+	    (const_int 0))]
+  "TARGET_MIPS5900 && TARGET_64BIT && !TARGET_MIPS16"
+  "add\\t%0,%1,%2"
+  [(set_attr "type"	"arith")
+   (set_attr "mode"	"SI")
+   (set_attr "length"	"1")])
+
+(define_expand "addvdi3"
+  [(parallel
+    [(set (match_operand:DI 0 "register_operand" "")
+	  (plus:DI (match_operand:DI 1 "se_register_operand" "")
+		   (match_operand:DI 2 "se_arith_operand" "")))
+     (trap_if (ne (plus:TI (sign_extend:TI (match_dup 1))
+			(sign_extend:TI (match_dup 2)))
+		(sign_extend:TI (plus:DI (match_dup 1) (match_dup 2))))
+	    (const_int 0))])]
+  "TARGET_MIPS5900 && TARGET_64BIT && !TARGET_MIPS16"
+  "")
+
+(define_insn "addvdi3_internal_3"
+  [(set (match_operand:DI 0 "register_operand" "=d")
+	(plus:DI (match_operand:DI 1 "se_register_operand" "d")
+		 (match_operand:DI 2 "se_arith_operand" "dI")))
+   (trap_if (ne (plus:TI (sign_extend:TI (match_dup 1))
+			(sign_extend:TI (match_dup 2)))
+		(sign_extend:TI (plus:DI (match_dup 1) (match_dup 2))))
+	    (const_int 0))]
+  "TARGET_MIPS5900 && TARGET_64BIT && !TARGET_MIPS16"
+  "*
+{
+  return (GET_CODE (operands[2]) == CONST_INT && INTVAL (operands[2]) < 0)
+    ? \"dsub\\t%0,%1,%n2\"
+    : \"dadd\\t%0,%1,%2\";
+}"
+  [(set_attr "type"	"darith")
+   (set_attr "mode"	"DI")
+   (set_attr "length"	"1")])
+
 ;;
 ;;  ....................
 ;;
@@ -1649,6 +1709,63 @@
   
 
 
+(define_expand "subvsi3"
+  [(parallel
+    [(set (match_operand:SI 0 "register_operand" "")
+	  (minus:SI (match_operand:SI 1 "reg_or_0_operand" "")
+		   (match_operand:SI 2 "arith_operand" "")))
+     (trap_if (ne (minus:DI (sign_extend:DI (match_dup 1))
+			(sign_extend:DI (match_dup 2)))
+		(sign_extend:DI (minus:DI (match_dup 1) (match_dup 2))))
+	    (const_int 0))])]
+  "TARGET_MIPS5900 && TARGET_64BIT && !TARGET_MIPS16"
+  "
+{
+  if (GET_CODE (operands[2]) == CONST_INT && INTVAL (operands[2]) == -32768)
+    operands[2] = force_reg (SImode, operands[2]);
+}")
+
+(define_insn "subvsi3_internal"
+  [(set (match_operand:SI 0 "register_operand" "=d")
+	(minus:SI (match_operand:SI 1 "reg_or_0_operand" "dJ")
+		  (match_operand:SI 2 "arith_operand" "dI")))
+   (trap_if (ne (minus:DI (sign_extend:DI (match_dup 1))
+			(sign_extend:DI (match_dup 2)))
+		(sign_extend:DI (minus:DI (match_dup 1) (match_dup 2))))
+	    (const_int 0))]
+  "TARGET_MIPS5900 && TARGET_64BIT && !TARGET_MIPS16
+   && (GET_CODE (operands[2]) != CONST_INT || INTVAL (operands[2]) != -32768)"
+  "sub\\t%0,%z1,%2"
+  [(set_attr "type"	"arith")
+   (set_attr "mode"	"SI")
+   (set_attr "length"	"1")])
+
+(define_expand "subvdi3"
+  [(parallel
+    [(set (match_operand:DI 0 "register_operand" "")
+	  (minus:DI (match_operand:DI 1 "se_reg_or_0_operand" "")
+		   (match_operand:DI 2 "se_register_operand" "")))
+     (trap_if (ne (minus:TI (sign_extend:TI (match_dup 1))
+			(sign_extend:TI (match_dup 2)))
+		(sign_extend:TI (minus:DI (match_dup 1) (match_dup 2))))
+	    (const_int 0))])]
+  "TARGET_MIPS5900 && TARGET_64BIT && !TARGET_MIPS16"
+  "")
+
+(define_insn "subvdi3_internal_3"
+  [(set (match_operand:DI 0 "register_operand" "=d")
+	(minus:DI (match_operand:DI 1 "se_reg_or_0_operand" "dJ")
+		  (match_operand:DI 2 "se_register_operand" "d")))
+   (trap_if (ne (minus:TI (sign_extend:TI (match_dup 1))
+			(sign_extend:TI (match_dup 2)))
+		(sign_extend:TI (minus:DI (match_dup 1) (match_dup 2))))
+	    (const_int 0))]
+  "TARGET_MIPS5900 && TARGET_64BIT && !TARGET_MIPS16"
+  "dsub\\t%0,%z1,%2"
+  [(set_attr "type"	"darith")
+   (set_attr "mode"	"DI")
+   (set_attr "length"	"1")])
+
 ;;
 ;;  ....................
 ;;
@@ -2022,6 +2139,110 @@
 	      (clobber (match_dup 6))])
    (set (match_dup 0) (minus:SI (match_dup 1) (match_dup 7)))]
   "")
+
+(define_expand "mulvsi3"
+  [(parallel
+    [(set (match_operand:SI 0 "register_operand" "")
+	  (mult:SI (match_operand:SI 1 "register_operand" "")
+		   (match_operand:SI 2 "register_operand" "")))
+     (trap_if (ne (mult:DI (sign_extend:DI (match_dup 1))
+			(sign_extend:DI (match_dup 2)))
+		(sign_extend:DI (mult:SI (match_dup 1) (match_dup 2))))
+	    (const_int 0))
+     (clobber (match_scratch:SI 3 ""))
+     (clobber (match_scratch:SI 4 ""))
+     (clobber (match_scratch:SI 5 ""))
+     (clobber (match_scratch:SI 6 ""))])]
+  "TARGET_MIPS5900 && TARGET_64BIT && !TARGET_MIPS16"
+  "")
+
+(define_insn "mulvsi3_mult3_r5900"
+  [(set (match_operand:SI 0 "register_operand" "=d")
+	(mult:SI (match_operand:SI 1 "register_operand" "d")
+		 (match_operand:SI 2 "register_operand" "d")))
+   (trap_if (ne (mult:DI (sign_extend:DI (match_dup 1))
+			(sign_extend:DI (match_dup 2)))
+		(sign_extend:DI (mult:SI (match_dup 1) (match_dup 2))))
+	    (const_int 0))
+   (clobber (match_scratch:SI 3 "=h"))
+   (clobber (match_scratch:SI 4 "=l"))
+   (clobber (match_scratch:SI 5 "=a"))
+   (clobber (match_scratch:SI 6 "=d"))]
+  "TARGET_MIPS5900 && TARGET_64BIT && !TARGET_MIPS16"
+  "mult\\t%0,%1,%2\;pmfhl.lw\\t%6\;tne\\t%0,%6"
+  [(set_attr "type"	"imul")
+   (set_attr "mode"	"SI")
+   (set_attr "length"	"3")])
+
+;; The 128-bit product is made of unsigned word products and corrected for
+;; the signs of the operands; its upper half must be the sign extension of
+;; the lower one.
+
+(define_expand "mulvdi3"
+  [(parallel
+    [(set (match_operand:DI 0 "register_operand" "")
+	  (mult:DI (match_operand:DI 1 "register_operand" "")
+		   (match_operand:DI 2 "register_operand" "")))
+     (trap_if (ne (mult:TI (sign_extend:TI (match_dup 1))
+			(sign_extend:TI (match_dup 2)))
+		(sign_extend:TI (mult:DI (match_dup 1) (match_dup 2))))
+	    (const_int 0))
+     (clobber (match_scratch:TI 3 ""))
+     (clobber (match_scratch:TI 4 ""))
+     (clobber (match_scratch:TI 5 ""))
+     (clobber (match_scratch:SI 6 ""))
+     (clobber (match_scratch:SI 7 ""))
+     (clobber (match_scratch:SI 8 ""))
+     (clobber (subreg:TI (match_dup 0) 0))])]
+  "TARGET_MIPS5900 && TARGET_64BIT && !TARGET_MIPS16"
+  "")
+
+(define_insn "mulvdi3_internal"
+  [(set (match_operand:DI 0 "register_operand" "=&d")
+	(mult:DI (match_operand:DI 1 "register_operand" "d")
+		 (match_operand:DI 2 "register_operand" "d")))
+   (trap_if (ne (mult:TI (sign_extend:TI (match_dup 1))
+			(sign_extend:TI (match_dup 2)))
+		(sign_extend:TI (mult:DI (match_dup 1) (match_dup 2))))
+	    (const_int 0))
+   (clobber (match_scratch:TI 3 "=&d"))
+   (clobber (match_scratch:TI 4 "=&d"))
+   (clobber (match_scratch:TI 5 "=&d"))
+   (clobber (match_scratch:SI 6 "=h"))
+   (clobber (match_scratch:SI 7 "=l"))
+   (clobber (match_scratch:SI 8 "=a"))
+   (clobber (subreg:TI (match_dup 0) 0))]
+  "TARGET_MIPS5900 && TARGET_64BIT && !TARGET_MIPS16"
+  "pextlw\\t%3,%1,%1            \\n\\
+\\tpextlw\\t%4,%2,%2            \\n\\
+\\tpsravw\\t%3,%3,%.\\t\\t\\n\\
+\\tpsravw\\t%4,%4,%.\\t\\t\\n\\
+\\tpmultuw\\t%0,%3,%4           \\n\\
+\\tmtsah\\t%.,4\\t\\t\\t\\n\\
+\\tqfsrv\\t%3,%3,%3             \\n\\
+\\tpmultuw\\t%3,%3,%4           \\n\\
+\\tdsrl32\\t%5,%0,0             \\n\\
+\\tqfsrv\\t%4,%.,%0\\t\\t\\n\\
+\\tdaddu\\t%3,%3,%5             \\n\\
+\\tdsrl32\\t%5,%3,0             \\n\\
+\\tdaddu\\t%4,%4,%5             \\n\\
+\\tpextlw\\t%5,%.,%3\\t\\t\\n\\
+\\tqfsrv\\t%3,%.,%3\\t\\t\\n\\
+\\tdaddu\\t%3,%3,%5             \\n\\
+\\tdsrl32\\t%5,%3,0             \\n\\
+\\tdaddu\\t%4,%4,%5                          \\n\\
+\\tpextlw\\t%0,%3,%0            \\n\\
+\\tdsra32\\t%5,%1,31            \\n\\
+\\tdsra32\\t%3,%2,31            \\n\\
+\\tand\\t%5,%5,%2               \\n\\
+\\tand\\t%3,%3,%1               \\n\\
+\\tdsubu\\t%4,%4,%5             \\n\\
+\\tdsra32\\t%5,%0,31            \\n\\
+\\tdsubu\\t%4,%4,%3             \\n\\
+\\ttne\\t%4,%5"
+  [(set_attr "type"	"imul")
+   (set_attr "mode"	"DI")
+   (set_attr "length"	"27")])
 
 (define_expand "muldi3"
   [(set (match_operand:DI 0 "register_operand" "=l")
@@ -3334,6 +3555,68 @@
    (set_attr "mode"	"DI")
    (set_attr "length"	"12")])
 
+(define_expand "absvsi2"
+  [(parallel
+    [(set (match_operand:SI 0 "register_operand" "")
+	  (abs:SI (match_operand:SI 1 "register_operand" "")))
+     (trap_if (ne (abs:DI (sign_extend:DI (match_dup 1)))
+		(sign_extend:DI (abs:SI (match_dup 1))))
+	    (const_int 0))])]
+  "TARGET_MIPS5900 && TARGET_64BIT && !TARGET_MIPS16"
+  "")
+
+(define_insn "absvsi2_internal"
+  [(set (match_operand:SI 0 "register_operand" "=d")
+	(abs:SI (match_operand:SI 1 "register_operand" "d")))
+   (trap_if (ne (abs:DI (sign_extend:DI (match_dup 1)))
+		(sign_extend:DI (abs:SI (match_dup 1))))
+	    (const_int 0))]
+  "TARGET_MIPS5900 && TARGET_64BIT && !TARGET_MIPS16"
+  "*
+{
+  dslots_jump_total++;
+  dslots_jump_filled++;
+
+  if (REGNO (operands[0]) == REGNO (operands[1]))
+    return \"%(bltzl\\t%1,1f\\n\\tsub\\t%0,%.,%0\\n%~1:%)\";
+  else
+    return \"%(bgez\\t%1,1f\\n\\tmove\\t%0,%1\\n\\tsub\\t%0,%.,%0\\n%~1:%)\";
+}"
+  [(set_attr "type"	"multi")
+   (set_attr "mode"	"SI")
+   (set_attr "length"	"4")])
+
+(define_expand "absvdi2"
+  [(parallel
+    [(set (match_operand:DI 0 "register_operand" "")
+	  (abs:DI (match_operand:DI 1 "register_operand" "")))
+     (trap_if (ne (abs:TI (sign_extend:TI (match_dup 1)))
+		(sign_extend:TI (abs:DI (match_dup 1))))
+	    (const_int 0))])]
+  "TARGET_MIPS5900 && TARGET_64BIT && !TARGET_MIPS16"
+  "")
+
+(define_insn "absvdi2_internal"
+  [(set (match_operand:DI 0 "register_operand" "=d")
+	(abs:DI (match_operand:DI 1 "register_operand" "d")))
+   (trap_if (ne (abs:TI (sign_extend:TI (match_dup 1)))
+		(sign_extend:TI (abs:DI (match_dup 1))))
+	    (const_int 0))]
+  "TARGET_MIPS5900 && TARGET_64BIT && !TARGET_MIPS16"
+  "*
+{
+  dslots_jump_total++;
+  dslots_jump_filled++;
+
+  if (REGNO (operands[0]) == REGNO (operands[1]))
+    return \"%(bltzl\\t%1,1f\\n\\tdsub\\t%0,%.,%0\\n%~1:%)\";
+  else
+    return \"%(bgez\\t%1,1f\\n\\tmove\\t%0,%1\\n\\tdsub\\t%0,%.,%0\\n%~1:%)\";
+}"
+  [(set_attr "type"	"multi")
+   (set_attr "mode"	"DI")
+   (set_attr "length"	"4")])
+
 (define_insn "absdf2"
   [(set (match_operand:DF 0 "register_operand" "=f")
 	(abs:DF (match_operand:DF 1 "register_operand" "f")))]
@@ -3522,6 +3805,40 @@ move\\t%0,%z4\\n\\
 }"
   [(set_attr "type"	"arith")
    (set_attr "mode"	"DI")])
+
+(define_insn "negvsi2"
+  [(set (match_operand:SI 0 "register_operand" "=d")
+	(neg:SI (match_operand:SI 1 "register_operand" "d")))
+   (trap_if (ne (neg:DI (sign_extend:DI (match_dup 1)))
+		(sign_extend:DI (neg:SI (match_dup 1))))
+	    (const_int 0))]
+  "TARGET_MIPS5900 && TARGET_64BIT && !TARGET_MIPS16"
+  "sub\\t%0,%.,%1"
+  [(set_attr "type"	"arith")
+   (set_attr "mode"	"SI")
+   (set_attr "length"	"1")])
+
+(define_expand "negvdi2"
+  [(parallel
+    [(set (match_operand:DI 0 "register_operand" "")
+	  (neg:DI (match_operand:DI 1 "se_register_operand" "")))
+     (trap_if (ne (neg:TI (sign_extend:TI (match_dup 1)))
+		(sign_extend:TI (neg:DI (match_dup 1))))
+	    (const_int 0))])]
+  "TARGET_MIPS5900 && TARGET_64BIT && !TARGET_MIPS16"
+  "")
+
+(define_insn "negvdi2_internal_2"
+  [(set (match_operand:DI 0 "register_operand" "=d")
+	(neg:DI (match_operand:DI 1 "se_register_operand" "d")))
+   (trap_if (ne (neg:TI (sign_extend:TI (match_dup 1)))
+		(sign_extend:TI (neg:DI (match_dup 1))))
+	    (const_int 0))]
+  "TARGET_MIPS5900 && TARGET_64BIT && !TARGET_MIPS16"
+  "dsub\\t%0,%.,%1"
+  [(set_attr "type"	"arith")
+   (set_attr "mode"	"DI")
+   (set_attr "length"	"1")])
 
 (define_insn "negdf2"
   [(set (match_operand:DF 0 "register_operand" "=f")
