@@ -1,0 +1,17 @@
+errors.c: In function `f':
+errors.c:1: `undeclared' undeclared (first use in this function)
+errors.c:1: (Each undeclared identifier is reported only once
+errors.c:1: for each function it appears in.)
+errors.c: In function `g':
+errors.c:2: structure has no member named `y'
+errors.c:2: invalid type argument of `unary *'
+errors.c: At top level:
+errors.c:3: redeclaration of `a'
+errors.c:3: `a' previously declared here
+errors.c: In function `k':
+errors.c:3: size of array `x' is negative
+errors.c:3: too many arguments to function `f'
+errors.c:3: invalid operands to binary +
+errors.c: At top level:
+errors.c:3: parse error before `}'
+exit status 33

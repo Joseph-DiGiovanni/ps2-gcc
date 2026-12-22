@@ -1,0 +1,14 @@
+errors-size.c:1: `undeclared1' undeclared here (not in a function)
+errors-size.c:1: variable-sized object may not be initialized
+errors-size.c:1: storage size of `a' isn't constant
+errors-size.c: In function `f':
+errors-size.c:2: `undeclared2' undeclared (first use in this function)
+errors-size.c:2: (Each undeclared identifier is reported only once
+errors-size.c:2: for each function it appears in.)
+errors-size.c: In function `h':
+errors-size.c:3: `undeclared3' undeclared (first use in this function)
+errors-size.c: At top level:
+errors-size.c:4: `undeclared4' undeclared here (not in a function)
+errors-size.c:4: storage size of `b' isn't constant
+errors-size.c:2: warning: array `g' assumed to have one element
+exit status 33

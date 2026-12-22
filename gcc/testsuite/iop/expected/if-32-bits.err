@@ -1,0 +1,2 @@
+if-32-bits.c:4: warning: integer constant out of range
+if-32-bits.c:16: warning: multi-character character constant

@@ -1,0 +1,15 @@
+warnings.c: In function `f':
+warnings.c:2: warning: suggest parentheses around assignment used as truth value
+warnings.c:2: warning: unsigned value < 0 is always 0
+warnings.c:2: warning: unused variable `unused'
+warnings.c: At top level:
+warnings.c:3: warning: return-type defaults to `int'
+warnings.c: In function `main':
+warnings.c:3: warning: overflow in implicit constant conversion
+warnings.c:3: warning: implicit declaration of function `printf'
+warnings.c:3: warning: implicit declaration of function `h'
+warnings.c: In function `k':
+warnings.c:4: warning: statement with no effect
+warnings.c:4: warning: declaration of `a' shadows a parameter
+warnings.c: At top level:
+warnings.c:3: warning: `g' declared `static' but never defined

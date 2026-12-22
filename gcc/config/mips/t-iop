@@ -15,3 +15,8 @@ SPECS =
 
 # The driver is installed as iop-elf-gcc.
 program_transform_cross_name = -e s,^,iop-elf-,
+
+# `make check-iop' runs the regression tests of gcc/testsuite/iop on the
+# compiler that `make install' installed.
+check-iop:
+	$(SHELL) $(srcdir)/testsuite/iop/run.sh $(prefix)
