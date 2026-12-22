@@ -1,8 +1,8 @@
 /* FLAGS: -O2 -G0 -Wpromote-doubles -fdevstudio -malign-loops=4 -mmax-skip-loops=2 -malign-functions=4 -mmax-skip-jumps=3 */
-/* The code alignments with their padding limits, and two options that
-   the compiler does not take (`Invalid option', and nothing is
-   compiled).
-   */
+/* The Cygnus options: `constant promoted to double' for each
+   unsuffixed floating constant (-Wpromote-doubles), messages as
+   `FILE(LINE) : ' (-fdevstudio) and the code alignments with their
+   padding limits.  */
 float a, b;
 double d;
 int g (int);

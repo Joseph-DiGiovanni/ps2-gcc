@@ -1,5 +1,20 @@
 2026-12-22  Joseph DiGiovanni  <good.yard7176@jdigi.net>
 
+	* toplev.c (flag_default_single_float): New.
+	(f_options): Add default-single-float.
+	(documented_lang_options): Add -Wpromote-doubles.
+	* flags.h (flag_default_single_float): Declare.
+	* c-decl.c (warn_promote_doubles): New.
+	(c_decode_option): Take -Wpromote-doubles.
+	* c-tree.h (warn_promote_doubles): Declare.
+	* c-lex.c (yylex): Make an unsuffixed floating constant a float
+	with -fdefault-single-float; warn of a double with
+	-Wpromote-doubles.
+	* invoke.texi: Document -fdefault-single-float and
+	-Wpromote-doubles.
+
+2026-12-22  Joseph DiGiovanni  <good.yard7176@jdigi.net>
+
 	* toplev.c (flag_devstudio): New.
 	(f_options): Add devstudio.
 	(report_file_and_line, vsorry): Use FILE_AND_LINE_FORMAT.

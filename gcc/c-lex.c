@@ -1579,6 +1579,10 @@ yylex ()
 		    c = GETC();
 		  }
 
+		if (flag_default_single_float)
+		  fflag = 1;
+		else if (warn_promote_doubles && !fflag && !lflag)
+		  warning ("constant promoted to double");
 
 		/* The second argument, machine_mode, of REAL_VALUE_ATOF
 		   tells the desired precision of the binary result

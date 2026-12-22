@@ -623,6 +623,12 @@ int flag_live_range_scope;
 
 int flag_devstudio;
 
+/* -fdefault-single-float: a floating constant without a suffix has type
+   float in C, as if it had an `f' (`1.0L' is then an error, both `f' and
+   `l').  */
+
+int flag_default_single_float;
+
 /* -offset-info FILE: the members of each named structure the C front end
    lays out, written to FILE as `.equ TAG_MEMBER,OFFSET'.  */
 
@@ -966,6 +972,12 @@ lang_independent_options f_options[] =
   {"sched-spec-load-dangerous",&flag_schedule_speculative_load_dangerous, 1,
    "Allow speculative motion of more loads" },
 #endif  /* HAIFA */
+  {"default-single-float", &flag_default_single_float, 1,
+#ifdef COMPAT_OPTION_TEXT
+   "Any integer will default to type float rather than double" },
+#else
+   "Make floating constants without a suffix float" },
+#endif
   {"branch-count-reg",&flag_branch_on_count_reg, 1,
    "Replace add,compare,branch with branch on count reg"},
   {"optimize-comparisons", &flag_optimize_comparisons, 1,
@@ -1158,6 +1170,8 @@ documented_lang_options[] =
   { "-Wno-parentheses", "" },
   { "-Wpointer-arith", "Warn about function pointer arithmetic" },
   { "-Wno-pointer-arith", "" },
+  { "-Wpromote-doubles", "Warn if GCC promotes something to a double" },
+  { "-Wno-promote-doubles", "" },
   { "-Wredundant-decls",
     "Warn about multiple declarations of the same object" },
   { "-Wno-redundant-decls", "" },

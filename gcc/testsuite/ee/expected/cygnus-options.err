@@ -1,2 +1,2 @@
-cc1: Invalid option `-Wpromote-doubles'
-exit status 33
+cygnus-options.c: In function `f1':
+cygnus-options.c(9) : warning: constant promoted to double
