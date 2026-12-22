@@ -93,23 +93,25 @@ $L27:
 	.set	macro
 	.set	reorder
 
+	dsll	$2,$2,32
 	ld	$15,48($20)
-	andi	$2,$2,0x7f
+	dsrl	$2,$2,32
 	ld	$14,%lo(gl)($19)
-	dsll	$2,$2,3
+	andi	$2,$2,0x7f
 	and	$15,$15,$22
-	subu	$13,$0,$16
+	dsll	$2,$2,3
+	subu	$12,$0,$16
 	or	$15,$15,$2
-	addu	$11,$13,15
+	addu	$11,$12,15
 	sd	$15,48($20)
-	slt	$12,$13,0
-	movn	$13,$11,$12
+	slt	$13,$12,0
+	movn	$12,$11,$13
 	dsll	$15,$14,1
 	slt	$14,$14,$15
 	.set	noreorder
 	.set	nomacro
 	bne	$14,$0,$L15
-	sra	$16,$13,4
+	sra	$16,$12,4
 	.set	macro
 	.set	reorder
 

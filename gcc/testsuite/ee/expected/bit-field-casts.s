@@ -43,11 +43,11 @@ f2:
 	dsra	$15,$15,32
 	sll	$15,$15,12
 	sra	$15,$15,12
-	dsll	$15,$15,40
+	dsll	$13,$15,40
 	.set	noreorder
 	.set	nomacro
 	j	$31
-	sd	$15,%lo(l)($14)
+	sd	$13,%lo(l)($14)
 	.set	macro
 	.set	reorder
 
@@ -113,6 +113,8 @@ f5:
 	daddiu	$15,$15,-1
 	lui	$14,%hi(i) # high
 	sltu	$15,$4,$15
+	dsll	$15,$15,32
+	dsra	$15,$15,32
 	.set	noreorder
 	.set	nomacro
 	j	$31
@@ -154,7 +156,7 @@ f7:
 	lui	$15,%hi(p) # high
 	dli	$14,0xfffffffffffff000		# -4096
 	lw	$12,%lo(p)($15)
-	lw	$13,0($12)
+	lwu	$13,0($12)
 	ld	$15,0($12)
 	andi	$13,$13,0xfff
 	and	$15,$15,$14
@@ -215,8 +217,7 @@ f9:
 	ld	$2,0($14)
 	dsll	$2,$2,32
 	dsra	$2,$2,32
-	srl	$2,$2,12
-	sll	$2,$2,24
+	sll	$2,$2,12
 	.set	noreorder
 	.set	nomacro
 	j	$31
@@ -238,8 +239,7 @@ f10:
 	ld	$2,0($14)
 	dsll	$2,$2,32
 	dsra	$2,$2,32
-	srl	$2,$2,12
-	sll	$2,$2,24
+	sll	$2,$2,12
 	.set	noreorder
 	.set	nomacro
 	j	$31

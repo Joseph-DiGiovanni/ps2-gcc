@@ -52,8 +52,9 @@ f1:
 	sra	$22,$22,24
 	move	$19,$0
 	move	$20,$0
-	lui	$15,%hi(sn+50) # high
-	sh	$22,%lo(sn+50)($15)
+	lui	$15,%hi(sn) # high
+	addiu	$15,$15,%lo(sn) # low
+	sh	$22,50($15)
 	lw	$15,4($20)
 	l.s	$f0,40($15)
 	neg.s	$f0,$f0

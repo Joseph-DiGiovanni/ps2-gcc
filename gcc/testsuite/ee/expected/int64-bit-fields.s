@@ -16,6 +16,8 @@ f1:
 	sll	$2,$2,11
 	sra	$2,$2,23
 	subu	$2,$0,$2
+	sll	$2,$2,24
+	sra	$2,$2,24
 	dsll	$2,$2,56
 	.set	noreorder
 	.set	nomacro

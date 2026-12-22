@@ -90,10 +90,12 @@ s:
 	.frame	$sp,0,$31		# vars= 0, regs= 0/0, args= 0, extra= 0
 	.mask	0x00000000,0
 	.fmask	0x00000000,0
-	dsll	$6,$6,48
+	sll	$6,$6,16
 	move $5,$5
-	dsra	$6,$6,48
+	sra	$6,$6,16
 	sd	$5,0($4)
+	dsll	$6,$6,48
+	dsra	$6,$6,48
 	.set	noreorder
 	.set	nomacro
 	j	$31

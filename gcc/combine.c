@@ -9860,6 +9860,13 @@ gen_lowpart_for_combine (mode, x)
     REG_CHANGES_MODE (REGNO (SUBREG_REG (result))) = 1;
 #endif
 
+#ifdef COMBINE_CANNOT_CHANGE_MODE_P
+  if (result != 0
+      && GET_CODE (result) == SUBREG
+      && COMBINE_CANNOT_CHANGE_MODE_P (mode, GET_MODE (SUBREG_REG (result))))
+    return gen_rtx_CLOBBER (GET_MODE (x), const0_rtx);
+#endif
+
   if (result)
     return result;
 

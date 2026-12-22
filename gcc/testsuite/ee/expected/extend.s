@@ -98,12 +98,10 @@ m:
 	.frame	$sp,0,$31		# vars= 0, regs= 0/0, args= 0, extra= 0
 	.mask	0x00000000,0
 	.fmask	0x00000000,0
-	move $4,$4
-	dsll	$4,$4,1
 	.set	noreorder
 	.set	nomacro
 	j	$31
-	move	$2,$4
+	dsll	$2,$4,1
 	.set	macro
 	.set	reorder
 
@@ -116,14 +114,16 @@ same:
 	.frame	$sp,0,$31		# vars= 0, regs= 0/0, args= 0, extra= 0
 	.mask	0x00000000,0
 	.fmask	0x00000000,0
-	xor	$5,$5,$4
+	sll	$4,$4,24
 	sll	$5,$5,24
 	sra	$5,$5,24
-	sltu	$5,$5,1
+	sra	$4,$4,24
+	xor	$4,$4,$5
+	sltu	$4,$4,1
 	.set	noreorder
 	.set	nomacro
 	j	$31
-	move	$2,$5
+	move	$2,$4
 	.set	macro
 	.set	reorder
 
@@ -136,6 +136,8 @@ store:
 	.frame	$sp,0,$31		# vars= 0, regs= 0/0, args= 0, extra= 0
 	.mask	0x00000000,0
 	.fmask	0x00000000,0
+	sll	$5,$5,24
+	sra	$5,$5,24
 	.set	noreorder
 	.set	nomacro
 	j	$31
@@ -152,13 +154,14 @@ inc:
 	.frame	$sp,0,$31		# vars= 0, regs= 0/0, args= 0, extra= 0
 	.mask	0x00000000,0
 	.fmask	0x00000000,0
-	addu	$4,$4,1
-	sll	$4,$4,16
-	sra	$4,$4,16
+	sll	$2,$4,16
+	sra	$2,$2,16
+	addu	$15,$2,1
+	sll	$2,$15,16
 	.set	noreorder
 	.set	nomacro
 	j	$31
-	move	$2,$4
+	sra	$2,$2,16
 	.set	macro
 	.set	reorder
 
@@ -171,6 +174,8 @@ trunc:
 	.frame	$sp,0,$31		# vars= 0, regs= 0/0, args= 0, extra= 0
 	.mask	0x00000000,0
 	.fmask	0x00000000,0
+	sll	$4,$4,24
+	sra	$4,$4,24
 	addu	$4,$4,$5
 	sll	$4,$4,24
 	sra	$4,$4,24

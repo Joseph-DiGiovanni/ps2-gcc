@@ -36,15 +36,17 @@ g:
 	.frame	$sp,0,$31		# vars= 0, regs= 0/0, args= 0, extra= 0
 	.mask	0x00000000,0
 	.fmask	0x00000000,0
-	lhu	$2,0($4)
-	li	$13,983040			# 0xf0000
 	lbu	$15,1($4)
+	li	$13,983040			# 0xf0000
+	lhu	$2,0($4)
 	ori	$13,$13,0xffff
+	sll	$15,$15,2
 	lw	$14,4($4)
+	sll	$15,$15,24
 	sll	$2,$2,21
-	dsll	$15,$15,58
+	sra	$15,$15,24
 	sra	$2,$2,22
-	dsra	$15,$15,61
+	sra	$15,$15,5
 	and	$14,$14,$13
 	addu	$2,$2,$15
 	.set	noreorder
@@ -118,22 +120,22 @@ k:
 	.frame	$sp,0,$31		# vars= 0, regs= 0/0, args= 0, extra= 0
 	.mask	0x00000000,0
 	.fmask	0x00000000,0
-	lw	$15,4($4)
+	lbu	$15,8($4)
 	ld	$2,0($4)
-	sll	$15,$15,4
-	lbu	$14,8($4)
-	sra	$15,$15,12
+	lw	$14,4($4)
+	sll	$15,$15,1
 	dsll	$2,$2,24
-	dsll	$15,$15,32
+	sll	$15,$15,24
+	sll	$14,$14,4
+	sra	$15,$15,24
+	sra	$14,$14,12
 	dsra	$2,$2,24
-	dsra	$15,$15,32
-	dsll	$14,$14,57
-	daddu	$2,$2,$15
-	dsra	$14,$14,57
+	sra	$15,$15,1
+	daddu	$2,$14,$2
 	.set	noreorder
 	.set	nomacro
 	j	$31
-	daddu	$2,$2,$14
+	daddu	$2,$15,$2
 	.set	macro
 	.set	reorder
 

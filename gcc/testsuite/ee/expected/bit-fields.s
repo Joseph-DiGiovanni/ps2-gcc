@@ -120,20 +120,22 @@ k:
 	.frame	$sp,0,$31		# vars= 0, regs= 0/0, args= 0, extra= 0
 	.mask	0x00000000,0
 	.fmask	0x00000000,0
-	ld	$2,0($4)
 	ld	$15,8($4)
-	dsll	$14,$2,4
+	ld	$2,0($4)
 	andi	$15,$15,0xff
+	dsll	$14,$2,4
+	sll	$15,$15,1
 	dsll	$2,$2,24
+	sll	$15,$15,24
 	dsra	$14,$14,44
 	dsra	$2,$2,24
-	dsll	$15,$15,57
-	daddu	$2,$2,$14
-	dsra	$15,$15,57
+	sra	$15,$15,24
+	daddu	$2,$14,$2
+	sra	$15,$15,1
 	.set	noreorder
 	.set	nomacro
 	j	$31
-	daddu	$2,$2,$15
+	daddu	$2,$15,$2
 	.set	macro
 	.set	reorder
 

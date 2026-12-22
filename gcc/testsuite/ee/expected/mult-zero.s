@@ -581,11 +581,11 @@ $L89:
 	.globl	g2
 	.ent	g2
 g2:
-	.frame	$sp,16,$31		# vars= 0, regs= 1/0, args= 0, extra= 0
+	.frame	$sp,32,$31		# vars= 16, regs= 1/0, args= 0, extra= 0
 	.mask	0x80000000,-16
 	.fmask	0x00000000,0
-	subu	$sp,$sp,16
-	sd	$31,0($sp)
+	subu	$sp,$sp,32
+	sd	$31,16($sp)
 	.set	noreorder
 	.set	nomacro
 	beq	$4,$0,$L98
@@ -593,13 +593,22 @@ g2:
 	.set	macro
 	.set	reorder
 
+	li	$15,-3			# 0xfffffffffffffffd
+	mult	$0,$15
+	.set	noat
+	pmfhl.lw	$at
+	move	$13,$at
+	.set	at
+	sd	$13,0($sp)
 	andi	$15,$2,0x4
 $L99:
 	lui	$13,%hi(gl) # high
 	ld	$14,%lo(gl)($13)
 	xori	$15,$15,0x0
-	movn	$14,$0,$15
-	sd	$14,%lo(gl)($13)
+	ld	$13,0($sp)
+	movn	$14,$13,$15
+	lui	$15,%hi(gl) # high
+	sd	$14,%lo(gl)($15)
 	.set	noreorder
 	.set	nomacro
 	jal	e
@@ -616,11 +625,11 @@ $L99:
 
 $L98:
 	move	$2,$0
-	ld	$31,0($sp)
+	ld	$31,16($sp)
 	.set	noreorder
 	.set	nomacro
 	j	$31
-	addu	$sp,$sp,16
+	addu	$sp,$sp,32
 	.set	macro
 	.set	reorder
 

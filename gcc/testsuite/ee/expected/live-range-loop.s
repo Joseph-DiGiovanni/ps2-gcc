@@ -58,11 +58,12 @@ f2:
 	.set	reorder
 
 	lui	$15,%hi(gp) # high
-	lui	$14,%hi(sn+12) # high
-	lw	$4,%lo(gp)($15)
 	addu	$5,$16,32
-	sb	$17,%lo(sn+12)($14)
+	lw	$4,%lo(gp)($15)
+	lui	$15,%hi(sn) # high
 	addu	$4,$4,32
+	addiu	$15,$15,%lo(sn) # low
+	sb	$17,12($15)
 	.set	noreorder
 	.set	nomacro
 	jal	eV

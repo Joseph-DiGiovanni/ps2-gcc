@@ -2558,6 +2558,12 @@ mode changes to same-size modes.
 Compare this to IA-64, which extends floating-point values to 82-bits,
 and stores 64-bit integers in a different format than 64-bit doubles.
 Therefore @code{CLASS_CANNOT_CHANGE_MODE_P} is always true.
+
+@findex COMBINE_CANNOT_CHANGE_MODE_P
+@item COMBINE_CANNOT_CHANGE_MODE_P(@var{to}, @var{from})
+If defined, a C expression that is nonzero if the instruction combiner
+must not make a reference in the mode @var{to} to a register of the mode
+@var{from}.
 @end table
 
 Three other special macros describe which operands fit which constraint

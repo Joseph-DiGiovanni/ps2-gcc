@@ -170,13 +170,16 @@ positive:
 	.frame	$sp,0,$31		# vars= 0, regs= 0/0, args= 0, extra= 0
 	.mask	0x00000000,0
 	.fmask	0x00000000,0
-	or	$5,$5,$4
-	andi	$5,$5,0x8000
-	sltu	$5,$5,1
+	sll	$4,$4,16
+	sll	$5,$5,16
+	sra	$5,$5,16
+	sra	$4,$4,16
+	nor	$4,$4,$5
+	srl	$4,$4,31
 	.set	noreorder
 	.set	nomacro
 	j	$31
-	move	$2,$5
+	move	$2,$4
 	.set	macro
 	.set	reorder
 
@@ -210,6 +213,9 @@ chars:
 	.frame	$sp,0,$31		# vars= 0, regs= 0/0, args= 0, extra= 0
 	.mask	0x00000000,0
 	.fmask	0x00000000,0
+	sll	$5,$5,24
+	andi	$4,$4,0x00ff
+	sra	$5,$5,24
 	or	$5,$5,$4
 	sll	$5,$5,24
 	sra	$5,$5,24
@@ -255,16 +261,20 @@ shorts_and_bits:
 	.frame	$sp,0,$31		# vars= 0, regs= 0/0, args= 0, extra= 0
 	.mask	0x00000000,0
 	.fmask	0x00000000,0
-	xor	$5,$5,$4
-	andi	$6,$6,0x3
-	or	$5,$5,$6
+	sll	$4,$4,16
 	sll	$5,$5,16
 	sra	$5,$5,16
-	sltu	$5,$5,1
+	sra	$4,$4,16
+	andi	$6,$6,0x3
+	xor	$4,$4,$5
+	or	$4,$4,$6
+	sll	$4,$4,16
+	sra	$4,$4,16
+	sltu	$4,$4,1
 	.set	noreorder
 	.set	nomacro
 	j	$31
-	move	$2,$5
+	move	$2,$4
 	.set	macro
 	.set	reorder
 

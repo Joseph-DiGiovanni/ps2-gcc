@@ -26,35 +26,20 @@ f2:
 	.frame	$sp,0,$31		# vars= 0, regs= 0/0, args= 0, extra= 0
 	.mask	0x00000000,0
 	.fmask	0x00000000,0
-	lw	$2,0($4)
-	lw	$13,0($5)
+	lw	$14,0($4)
+	lw	$15,0($5)
+	mult	$14,$15
 	lw	$14,4($4)
-	mult	$2,$13
-	lw	$12,4($5)
-	lw	$15,8($4)
+	lw	$15,4($5)
+	lw	$4,8($4)
+	lw	$5,8($5)
+	madd	$0,$14,$15
+	madd	$0,$4,$5
 	.set	noat
 	pmfhl.lw	$at
 	move	$2,$at
 	.set	at
-	lw	$13,8($5)
-	mult	$14,$12
-	.set	noat
-	pmfhl.lw	$at
-	move	$14,$at
-	.set	at
-	mult	$15,$13
-	daddu	$2,$2,$14
-	.set	noat
-	pmfhl.lw	$at
-	move	$15,$at
-	.set	at
-	.set	noreorder
-	.set	nomacro
 	j	$31
-	daddu	$2,$2,$15
-	.set	macro
-	.set	reorder
-
 	.end	f2
 	.align	2
 	.p2align 3,,7

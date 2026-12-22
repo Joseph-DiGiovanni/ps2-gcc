@@ -1909,6 +1909,12 @@ while (0)
    few bits.  */
 #define SHIFT_COUNT_TRUNCATED 1
 
+/* Nonzero if a combination of insns must not access a register of mode
+   FROM in the mode TO.  Without a mode of the same size the extension of
+   a register stays in the insn that needs it.  */
+#define COMBINE_CANNOT_CHANGE_MODE_P(TO, FROM) \
+  (GET_MODE_SIZE (TO) != GET_MODE_SIZE (FROM))
+
 /* Value is 1 if truncating an integer of INPREC bits to OUTPREC bits
    is done just by pretending it is already truncated.  An SImode value
    is kept sign extended to 64 bits.  */
