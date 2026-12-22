@@ -1,3 +1,8 @@
+2026-12-21  Joseph DiGiovanni  <good.yard7176@jdigi.net>
+
+	* move-if-change: Restore.
+	* config/i386/xm-linux.h: New file.
+
 Mon Mar  2 08:06:58 1998  Richard Kenner  <kenner@vlsi1.ultra.nyu.edu>
 
 	* Version 2.8.1 released.
