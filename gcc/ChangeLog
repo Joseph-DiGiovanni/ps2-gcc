@@ -1,5 +1,11 @@
 2026-12-22  Joseph DiGiovanni  <good.yard7176@jdigi.net>
 
+	* jump.c (LOOP_EXIT_TEST_MAX_INSNS): Define to 20 by default.
+	(duplicate_loop_exit_test): Use it.
+	* config/mips/r5900.h (LOOP_EXIT_TEST_MAX_INSNS): Define.
+
+2026-12-22  Joseph DiGiovanni  <good.yard7176@jdigi.net>
+
 	* fold-const.c (FOLD_REGROUP_CHAINS): Define to 0 by default.
 	(regroup_count, regroup_merge, regroup_collect, regroup_build)
 	(regroup_operands): New functions.

@@ -204,3 +204,6 @@ Boston, MA 02111-1307, USA.  */
    fold turns long chains of one integer operation into balanced trees,
    whose operations can issue together.  */
 #define FOLD_REGROUP_CHAINS 1
+
+/* Copy loop exit tests of up to 30 insns to the loop entry.  */
+#define LOOP_EXIT_TEST_MAX_INSNS 30
