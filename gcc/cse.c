@@ -3753,10 +3753,8 @@ fold_rtx (x, insn)
 	    int old_cost = COST_IN (XEXP (x, i), code);
 	    int new_cost = COST_IN (replacements[j], code);
 
-	    /* Stop if what existed before was cheaper.  Prefer constants
-	       in the case of a tie.  */
-	    if (new_cost > old_cost
-		|| (new_cost == old_cost && CONSTANT_P (XEXP (x, i))))
+	    /* Stop unless this is cheaper than what existed before.  */
+	    if (new_cost >= old_cost)
 	      break;
 
 	    if (validate_change (insn, &XEXP (x, i), replacements[j], 0))

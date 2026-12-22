@@ -1,5 +1,10 @@
 2026-12-22  Joseph DiGiovanni  <good.yard7176@jdigi.net>
 
+	* cse.c (fold_rtx): Stop when the replacement is not cheaper, also
+	when the operand is a constant.
+
+2026-12-22  Joseph DiGiovanni  <good.yard7176@jdigi.net>
+
 	* unroll.c (final_giv_value): Pass increment through
 	extend_value_for_giv before passing it to emit_iv_add_mult.
 
