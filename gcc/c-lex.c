@@ -749,7 +749,7 @@ cb_leave_file (pfile)
 #ifndef NO_IMPLICIT_EXTERN_C
   if (c_header_level && --c_header_level == 0)
     {
-      if (flags[2] != 0)
+      if (flags[0] != 0 && flags[1] != 0 && flags[2] != 0)
 	warning ("badly nested C headers from preprocessor");
       --pending_lang_change;
     }
