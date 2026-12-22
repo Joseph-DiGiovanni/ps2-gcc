@@ -4596,7 +4596,7 @@ for machine in $build $host $target; do
 		broken_install=yes
 		;;
 	mipsel-scei-elfl*)		# PlayStation 2 I/O processor
-		tm_file="mips/elfl.h libgloss.h"
+		tm_file="mips/iop.h libgloss.h"
 		tmake_file=mips/t-iop
 		# The tool chain is GNU as and ld, unless told otherwise.
 		if [ x$with_gnu_as != xno ]
