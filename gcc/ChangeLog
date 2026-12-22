@@ -1,5 +1,10 @@
 2026-12-22  Joseph DiGiovanni  <good.yard7176@jdigi.net>
 
+	* varasm.c (immed_double_const): Always sign-extend a value
+	narrower than HOST_WIDE_INT from MODE.
+
+2026-12-22  Joseph DiGiovanni  <good.yard7176@jdigi.net>
+
 	* config/mips/mips.md (addvsi3, addvsi3_internal, addvdi3)
 	(addvdi3_internal_3, subvsi3, subvsi3_internal, subvdi3)
 	(subvdi3_internal_3, mulvsi3, mulvsi3_mult3_r5900, mulvdi3)

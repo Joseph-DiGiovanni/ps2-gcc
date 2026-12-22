@@ -2047,33 +2047,23 @@ immed_double_const (i0, i1, mode)
   if (GET_MODE_CLASS (mode) == MODE_INT
       || GET_MODE_CLASS (mode) == MODE_PARTIAL_INT)
     {
-      /* We clear out all bits that don't belong in MODE, unless they and our
-	 sign bit are all one.  So we get either a reasonable negative value
-	 or a reasonable unsigned value for this mode.  */
       int width = GET_MODE_BITSIZE (mode);
-      if (width < HOST_BITS_PER_WIDE_INT
-	  && ((i0 & ((HOST_WIDE_INT) (-1) << (width - 1)))
-	      != ((HOST_WIDE_INT) (-1) << (width - 1))))
-	i0 &= ((HOST_WIDE_INT) 1 << width) - 1, i1 = 0;
+
+      /* Sign-extend the value from MODE, so that a constant has only one
+	 representation in it.  */
+      if (width < HOST_BITS_PER_WIDE_INT)
+	{
+	  HOST_WIDE_INT sign = (HOST_WIDE_INT) 1 << (width - 1);
+
+	  i0 = ((i0 & ((sign << 1) - 1)) ^ sign) - sign;
+	  i1 = i0 < 0 ? ~(HOST_WIDE_INT) 0 : 0;
+	}
       else if (width == HOST_BITS_PER_WIDE_INT
 	       && ! (i1 == ~0 && i0 < 0))
 	i1 = 0;
       else if (width > 2 * HOST_BITS_PER_WIDE_INT)
 	/* We cannot represent this value as a constant.  */
 	abort ();
-
-      /* If this would be an entire word for the target, but is not for
-	 the host, then sign-extend on the host so that the number will look
-	 the same way on the host that it would on the target.
-
-	 For example, when building a 64 bit alpha hosted 32 bit sparc
-	 targeted compiler, then we want the 32 bit unsigned value -1 to be
-	 represented as a 64 bit value -1, and not as 0x00000000ffffffff.
-	 The later confuses the sparc backend.  */
-
-      if (BITS_PER_WORD < HOST_BITS_PER_WIDE_INT && BITS_PER_WORD == width
-	  && (i0 & ((HOST_WIDE_INT) 1 << (width - 1))))
-	i0 |= ((HOST_WIDE_INT) (-1) << width);
 
       /* If MODE fits within HOST_BITS_PER_WIDE_INT, always use a CONST_INT.
 
