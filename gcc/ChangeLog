@@ -1,5 +1,12 @@
 2026-12-22  Joseph DiGiovanni  <good.yard7176@jdigi.net>
 
+	* c-common.c (format_type_ok): New function, from
+	check_format_info.
+	(check_format_info): Use it.  Warn a second time with the type of
+	the argument.
+
+2026-12-22  Joseph DiGiovanni  <good.yard7176@jdigi.net>
+
 	* haifa-sched.c (schedule_insns): Emit the deleted note after the
 	last basic block only if no insn follows the block.
 

@@ -1327,6 +1327,8 @@ typedef struct international_format_info
 static international_format_info *international_format_list = NULL;
 
 static void check_format_info	PARAMS ((function_format_info *, tree));
+static int format_type_ok	PARAMS ((const format_char_info *, tree, tree *,
+					 int, int));
 
 static void init_dollar_format_checking		PARAMS ((int, tree));
 static int maybe_read_dollar_number		PARAMS ((const char **, int,
@@ -1672,6 +1674,57 @@ finish_dollar_format_checking ()
     warning ("unused arguments in $-style format");
 }
 
+
+/* Return nonzero if an argument of type *CUR_TYPE, LEVEL pointers into the
+   argument, may be used for the conversion FCI that wants WANTED_TYPE.
+   CHAR_TYPE_FLAG is nonzero if the type is a character type and the
+   conversion allows any of them.  The signedness of *CUR_TYPE is changed
+   to that of an integer WANTED_TYPE when that is not an error.  */
+
+static int
+format_type_ok (fci, wanted_type, cur_type, level, char_type_flag)
+     const format_char_info *fci;
+     tree wanted_type;
+     tree *cur_type;
+     int level;
+     int char_type_flag;
+{
+  tree type = TYPE_MAIN_VARIANT (*cur_type);
+
+  if (wanted_type == type)
+    return 1;
+
+  /* If we want `void *', allow any pointer type.
+     (Anything else would already have got a warning.)
+     With -pedantic, only allow pointers to void and to character
+     types.  */
+  if (wanted_type == void_type_node
+      && fci->pointer_count > 0
+      && (! pedantic
+	  || type == void_type_node
+	  || (level == 1 && char_type_flag)))
+    return 1;
+
+  /* Don't warn about differences merely in signedness, unless
+     -pedantic.  With -pedantic, warn if the type is a pointer
+     target and not a character type, and for character types at
+     a second level of indirection.  */
+  if (TREE_CODE (wanted_type) == INTEGER_TYPE
+      && TREE_CODE (type) == INTEGER_TYPE
+      && (! pedantic || level == 0 || (level == 1 && char_type_flag)))
+    {
+      *cur_type = (TREE_UNSIGNED (wanted_type)
+		   ? unsigned_type (*cur_type) : signed_type (*cur_type));
+      if (wanted_type == *cur_type)
+	return 1;
+    }
+
+  /* Likewise, "signed char", "unsigned char" and "char" are
+     equivalent but the above test won't consider them equivalent.  */
+  return (wanted_type == char_type_node
+	  && (! pedantic || level < 2)
+	  && char_type_flag);
+}
 
 /* Check the argument list of a call to printf, scanf, etc.
    INFO points to the function_format_info structure.
@@ -2344,33 +2397,8 @@ check_format_info (info, params)
       /* Check the type of the "real" argument, if there's a type we want.  */
       if (i == fci->pointer_count + aflag && wanted_type != 0
 	  && TREE_CODE (cur_type) != ERROR_MARK
-	  && wanted_type != TYPE_MAIN_VARIANT (cur_type)
-	  /* If we want `void *', allow any pointer type.
-	     (Anything else would already have got a warning.)
-	     With -pedantic, only allow pointers to void and to character
-	     types.
-	  */
-	  && ! (wanted_type == void_type_node
-		&& fci->pointer_count > 0
-		&& (! pedantic
-		    || TYPE_MAIN_VARIANT (cur_type) == void_type_node
-		    || (i == 1 && char_type_flag)))
-	  /* Don't warn about differences merely in signedness, unless
-	     -pedantic.  With -pedantic, warn if the type is a pointer
-	     target and not a character type, and for character types at
-	     a second level of indirection.
-	  */
-	  && !(TREE_CODE (wanted_type) == INTEGER_TYPE
-	       && TREE_CODE (TYPE_MAIN_VARIANT (cur_type)) == INTEGER_TYPE
-	       && (! pedantic || i == 0 || (i == 1 && char_type_flag))
-	       && (TREE_UNSIGNED (wanted_type)
-		   ? wanted_type == (cur_type = unsigned_type (cur_type))
-		   : wanted_type == (cur_type = signed_type (cur_type))))
-	  /* Likewise, "signed char", "unsigned char" and "char" are
-	     equivalent but the above test won't consider them equivalent.  */
-	  && ! (wanted_type == char_type_node
-		&& (! pedantic || i < 2)
-		&& char_type_flag))
+	  && ! format_type_ok (fci, wanted_type, &cur_type, i,
+			       char_type_flag))
 	{
 	  register const char *this;
 	  register const char *that;
@@ -2408,6 +2436,31 @@ check_format_info (info, params)
 	      && TYPE_NAME (cur_type) != 0
 	      && TREE_CODE (TYPE_NAME (cur_type)) == TYPE_DECL)
 	    that = IDENTIFIER_POINTER (DECL_NAME (TYPE_NAME (cur_type)));
+
+	  if (strcmp (this, that) != 0)
+	    warning ("%s format, %s arg (arg %d)", this, that, arg_num);
+	}
+
+      /* Warn again with the name of the argument's type, also of an
+	 integer type, whatever its signedness.  */
+      if (wanted_type != 0 && wanted_type != void_type_node
+	  && TREE_CODE (cur_type) != ERROR_MARK
+	  && ! format_type_ok (fci, wanted_type, &cur_type, 0,
+			       char_type_flag))
+	{
+	  register const char *this;
+	  register const char *that;
+
+	  this = IDENTIFIER_POINTER (DECL_NAME (TYPE_NAME (wanted_type)));
+	  if (TYPE_NAME (cur_type) == 0)
+	    that = (TREE_CODE (cur_type) == POINTER_TYPE
+		    ? "pointer" : "different type");
+	  else if (TREE_CODE (TYPE_NAME (cur_type)) != TYPE_DECL)
+	    that = IDENTIFIER_POINTER (TYPE_NAME (cur_type));
+	  else if (DECL_NAME (TYPE_NAME (cur_type)) != 0)
+	    that = IDENTIFIER_POINTER (DECL_NAME (TYPE_NAME (cur_type)));
+	  else
+	    that = "different type";
 
 	  if (strcmp (this, that) != 0)
 	    warning ("%s format, %s arg (arg %d)", this, that, arg_num);
