@@ -6733,7 +6733,9 @@ build_store_vectors ()
 }
 
 /* Insert an instruction at the begining of a basic block, and update 
-   the BLOCK_HEAD if needed.  */
+   the BLOCK_HEAD if needed.  When there is nothing in the block but its
+   label and its note, the instruction goes after those of the next block
+   too.  */
 
 static void 
 insert_insn_start_bb (insn, bb)
@@ -6750,20 +6752,12 @@ insert_insn_start_bb (insn, bb)
 	      || NOTE_LINE_NUMBER (before) != NOTE_INSN_BASIC_BLOCK))
 	break;
       prev = before;
-      if (prev == BLOCK_END (bb))
-	break;
       before = NEXT_INSN (before);
     }
 
   insn = emit_insn_after (insn, prev);
 
-  if (prev == BLOCK_END (bb))
-    BLOCK_END (bb) = insn;
-  while (insn != prev)
-    {
-      set_block_num (insn, bb);
-      insn = PREV_INSN (insn);
-    }
+  set_block_num (insn, bb);
 
   if (gcse_file)
     {
