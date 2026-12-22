@@ -149,6 +149,7 @@ extern int rtx_equal_function_value_matters;
 extern char **environ;
 #endif
 extern char *version_string, *language_string;
+extern char *version_host_compiler;
 
 /* Carry information from ASM_DECLARE_OBJECT_NAME
    to ASM_FINISH_DECLARE_OBJECT.  */
@@ -4445,14 +4446,7 @@ print_version (file, indent)
   fprintf (file, "%s%s%s version %s", indent, *indent != 0 ? " " : "",
 	   language_string, version_string);
   fprintf (file, " (%s)", TARGET_NAME);
-#ifdef __GNUC__
-#ifndef __VERSION__
-#define __VERSION__ "[unknown]"
-#endif
-  fprintf (file, " compiled by GNU C version %s.\n", __VERSION__);
-#else
-  fprintf (file, " compiled by CC.\n");
-#endif
+  fprintf (file, " compiled by %s.\n", version_host_compiler);
 }
 
 /* Print an option value and return the adjusted position in the line.

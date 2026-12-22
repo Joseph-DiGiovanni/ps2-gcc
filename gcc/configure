@@ -5483,7 +5483,7 @@ then
 	version=unknown
 else
 	# Get the version number from the toplevel
-	version=`sed -e 's/.*\"\([^ \"]*\)[ \"].*/\1/' < ${srcdir}/version.c`
+	version=`sed -n -e '/version_string/{s/.*\"\([^ \"]*\)[ \"].*/\1/p;q;}' < ${srcdir}/version.c`
 fi
 
 # Are we using gcc as the native compiler?

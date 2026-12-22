@@ -1,5 +1,14 @@
 2026-12-21  Joseph DiGiovanni  <good.yard7176@jdigi.net>
 
+	* version.c (version_host_compiler): New.
+	* toplev.c (print_version): Print it.
+	* Makefile.in (mainversion): Take it from the version_string
+	line.
+	* configure.in (version): Likewise.
+	* configure: Regenerate.
+
+2026-12-21  Joseph DiGiovanni  <good.yard7176@jdigi.net>
+
 	* configure.in (mipsel-scei-elfl*): New target.  Do not split
 	addresses by default.
 	* configure: Regenerate.
