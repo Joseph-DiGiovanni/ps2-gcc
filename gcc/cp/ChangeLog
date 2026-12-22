@@ -1,5 +1,13 @@
 2026-12-21  Joseph DiGiovanni  <good.yard7176@jdigi.net>
 
+	* parse.y (structsp): A class head that is
+	error_mark_node is not a class type.
+	(base_class.1): A base class that is not a type is
+	error_mark_node.
+	* parse.c: Regenerate.
+
+2026-12-21  Joseph DiGiovanni  <good.yard7176@jdigi.net>
+
 	* init.c (building_new_constructor): New.
 	(build_new_1): Set it while the constructor is looked up.
 	* cp-tree.h (building_new_constructor): Declare.

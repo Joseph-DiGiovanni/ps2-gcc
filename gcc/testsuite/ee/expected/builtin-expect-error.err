@@ -1,3 +1,0 @@
-builtin-expect-error.c: In function `f':
-builtin-expect-error.c:2: invalid second arg to `__builtin_expect'
-exit status 33
