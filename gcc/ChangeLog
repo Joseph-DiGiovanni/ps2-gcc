@@ -1,5 +1,10 @@
 2026-12-21  Joseph DiGiovanni  <good.yard7176@jdigi.net>
 
+	* c-typeck.c (unary_complex_lvalue, build_modify_expr): Do not keep
+	the operands in variables.
+
+2026-12-21  Joseph DiGiovanni  <good.yard7176@jdigi.net>
+
 	* config/mips5900/mips5900.h (ASM_DECLARE_FUNCTION_SIZE): Define.
 
 2026-12-21  Joseph DiGiovanni  <good.yard7176@jdigi.net>

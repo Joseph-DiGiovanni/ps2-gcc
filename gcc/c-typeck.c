@@ -3205,16 +3205,15 @@ unary_complex_lvalue (code, arg, flag)
   /* Handle (a ? b : c) used as an "lvalue".  */
   if (TREE_CODE (arg) == COND_EXPR)
     {
-      tree op1, op2;
-
       if (!flag)
 	pedantic_lvalue_warning (COND_EXPR);
       if (TREE_CODE (TREE_TYPE (arg)) != FUNCTION_TYPE && !flag)
 	pedantic_lvalue_warning (COMPOUND_EXPR);
 
-      op1 = build_unary_op (code, TREE_OPERAND (arg, 1), flag);
-      op2 = build_unary_op (code, TREE_OPERAND (arg, 2), flag);
-      return build_conditional_expr (TREE_OPERAND (arg, 0), op1, op2);
+      return (build_conditional_expr
+	      (TREE_OPERAND (arg, 0),
+	       build_unary_op (code, TREE_OPERAND (arg, 1), flag),
+	       build_unary_op (code, TREE_OPERAND (arg, 2), flag)));
     }
 
   return 0;
@@ -3859,9 +3858,12 @@ build_modify_expr (lhs, modifycode, rhs)
 	/* Produce (a ? (b = rhs) : (c = rhs))
 	   except that the RHS goes through a save-expr
 	   so the code to compute it is only emitted once.  */
-	tree op1 = build_modify_expr (TREE_OPERAND (lhs, 1), modifycode, rhs);
-	tree op2 = build_modify_expr (TREE_OPERAND (lhs, 2), modifycode, rhs);
-	tree cond = build_conditional_expr (TREE_OPERAND (lhs, 0), op1, op2);
+	tree cond
+	  = build_conditional_expr (TREE_OPERAND (lhs, 0),
+				    build_modify_expr (TREE_OPERAND (lhs, 1),
+						       modifycode, rhs),
+				    build_modify_expr (TREE_OPERAND (lhs, 2),
+						       modifycode, rhs));
 	if (TREE_CODE (cond) == ERROR_MARK)
 	  return cond;
 	/* Make sure the code to compute the rhs comes out

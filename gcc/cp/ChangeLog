@@ -1,3 +1,10 @@
+2026-12-21  Joseph DiGiovanni  <good.yard7176@jdigi.net>
+
+	* pt.c (tsubst_copy): Do not keep the operands of binary and
+	conditional expressions in variables.
+	* decl2.c (build_expr_from_tree): Likewise.
+	* typeck.c (rationalize_conditional_expr): Likewise.
+
 2026-12-19  Joseph DiGiovanni  <good.yard7176@jdigi.net>
 
 	* class.c (build_base_field, build_base_fields): Chain the fields of

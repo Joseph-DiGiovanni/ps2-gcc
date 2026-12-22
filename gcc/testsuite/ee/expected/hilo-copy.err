@@ -1,8 +1,0 @@
-hilo-copy.c: In function `f0':
-hilo-copy.c:12: warning: assignment makes integer from pointer without a cast
-hilo-copy.c:20: warning: assignment makes integer from pointer without a cast
-hilo-copy.c:26: warning: assignment makes integer from pointer without a cast
-hilo-copy.c: At top level:
-hilo-copy.c:3: warning: array `ga' assumed to have one element
-hilo-copy.c:3: warning: array `gc' assumed to have one element
-hilo-copy.c:4: warning: array `gt' assumed to have one element

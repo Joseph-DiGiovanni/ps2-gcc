@@ -1,5 +1,0 @@
-syntax-errors.c: In function `f1':
-syntax-errors.c:7: parse error before ';' token
-syntax-errors.c: In function `f2':
-syntax-errors.c:18: parse error before '}' token
-exit status 1

@@ -3681,11 +3681,9 @@ build_expr_from_tree (t)
 	return do_identifier (TREE_OPERAND (t, 0), 0, NULL_TREE);
 
     case TEMPLATE_ID_EXPR:
-      {
-	tree fns = build_expr_from_tree (TREE_OPERAND (t, 0));
-	tree args = build_expr_from_tree (TREE_OPERAND (t, 1));
-	return lookup_template_function (fns, args);
-      }
+      return (lookup_template_function
+	      (build_expr_from_tree (TREE_OPERAND (t, 0)),
+	       build_expr_from_tree (TREE_OPERAND (t, 1))));
 
     case INDIRECT_REF:
       return build_x_indirect_ref
@@ -3759,19 +3757,15 @@ build_expr_from_tree (t)
     case LT_EXPR:
     case GT_EXPR:
     case MEMBER_REF:
-      {
-	/* The order of the operands is that of the messages about them.  */
-	tree op0 = build_expr_from_tree (TREE_OPERAND (t, 0));
-	tree op1 = build_expr_from_tree (TREE_OPERAND (t, 1));
-	return build_x_binary_op (TREE_CODE (t), op0, op1);
-      }
+      return build_x_binary_op
+	(TREE_CODE (t), 
+	 build_expr_from_tree (TREE_OPERAND (t, 0)),
+	 build_expr_from_tree (TREE_OPERAND (t, 1)));
 
     case DOTSTAR_EXPR:
-      {
-	tree op0 = build_expr_from_tree (TREE_OPERAND (t, 0));
-	tree op1 = build_expr_from_tree (TREE_OPERAND (t, 1));
-	return build_m_component_ref (op0, op1);
-      }
+      return build_m_component_ref
+	(build_expr_from_tree (TREE_OPERAND (t, 0)),
+	 build_expr_from_tree (TREE_OPERAND (t, 1)));
 
     case SCOPE_REF:
       return build_offset_ref (TREE_OPERAND (t, 0), TREE_OPERAND (t, 1));
@@ -3781,11 +3775,8 @@ build_expr_from_tree (t)
 	/* new-type-id */
 	return build_nt (ARRAY_REF, NULL_TREE,
 			 build_expr_from_tree (TREE_OPERAND (t, 1)));
-      {
-	tree op0 = build_expr_from_tree (TREE_OPERAND (t, 0));
-	tree op1 = build_expr_from_tree (TREE_OPERAND (t, 1));
-	return grok_array_decl (op0, op1);
-      }
+      return grok_array_decl (build_expr_from_tree (TREE_OPERAND (t, 0)),
+			      build_expr_from_tree (TREE_OPERAND (t, 1)));
 
     case SIZEOF_EXPR:
     case ALIGNOF_EXPR:
@@ -3798,31 +3789,27 @@ build_expr_from_tree (t)
       }
 
     case MODOP_EXPR:
-      {
-	tree lhs = build_expr_from_tree (TREE_OPERAND (t, 0));
-	tree rhs = build_expr_from_tree (TREE_OPERAND (t, 2));
-	return build_x_modify_expr (lhs, TREE_CODE (TREE_OPERAND (t, 1)), rhs);
-      }
+      return build_x_modify_expr
+	(build_expr_from_tree (TREE_OPERAND (t, 0)),
+	 TREE_CODE (TREE_OPERAND (t, 1)),
+	 build_expr_from_tree (TREE_OPERAND (t, 2)));
 
     case ARROW_EXPR:
       return build_x_arrow
 	(build_expr_from_tree (TREE_OPERAND (t, 0)));
 
     case NEW_EXPR:
-      {
-	tree placement = build_expr_from_tree (TREE_OPERAND (t, 0));
-	tree decl = build_expr_from_tree (TREE_OPERAND (t, 1));
-	tree init = build_expr_from_tree (TREE_OPERAND (t, 2));
-	return build_new (placement, decl, init, NEW_EXPR_USE_GLOBAL (t));
-      }
+      return build_new
+	(build_expr_from_tree (TREE_OPERAND (t, 0)),
+	 build_expr_from_tree (TREE_OPERAND (t, 1)),
+	 build_expr_from_tree (TREE_OPERAND (t, 2)),
+	 NEW_EXPR_USE_GLOBAL (t));
 
     case DELETE_EXPR:
-      {
-	tree exp = build_expr_from_tree (TREE_OPERAND (t, 0));
-	tree size = build_expr_from_tree (TREE_OPERAND (t, 1));
-	return delete_sanity (exp, size, DELETE_EXPR_USE_VEC (t),
-			      DELETE_EXPR_USE_GLOBAL (t));
-      }
+      return delete_sanity
+	(build_expr_from_tree (TREE_OPERAND (t, 0)),
+	 build_expr_from_tree (TREE_OPERAND (t, 1)),
+	 DELETE_EXPR_USE_VEC (t), DELETE_EXPR_USE_GLOBAL (t));
 
     case COMPOUND_EXPR:
       if (TREE_OPERAND (t, 1) == NULL_TREE)
@@ -3836,22 +3823,21 @@ build_expr_from_tree (t)
 	{
 	  tree ref = TREE_OPERAND (t, 0);
 	  tree name = TREE_OPERAND (ref, 1);
-	  tree exp, scope, parms;
 	  
 	  if (TREE_CODE (name) == TEMPLATE_ID_EXPR)
 	    name = build_nt (TEMPLATE_ID_EXPR,
 	                     TREE_OPERAND (name, 0),
 	                     build_expr_from_tree (TREE_OPERAND (name, 1)));
 	    
-	  exp = build_expr_from_tree (TREE_OPERAND (t, 1));
-	  scope = build_expr_from_tree (TREE_OPERAND (ref, 0));
-	  parms = build_expr_from_tree (TREE_OPERAND (t, 2));
-	  return build_scoped_method_call (exp, scope, name, parms);
+	  return build_scoped_method_call
+	    (build_expr_from_tree (TREE_OPERAND (t, 1)),
+	     build_expr_from_tree (TREE_OPERAND (ref, 0)),
+	     name,
+	     build_expr_from_tree (TREE_OPERAND (t, 2)));
 	}
       else 
 	{
 	  tree fn = TREE_OPERAND (t, 0);
-	  tree instance, parms;
 
 	  /* We can get a TEMPLATE_ID_EXPR here on code like:
 
@@ -3867,10 +3853,11 @@ build_expr_from_tree (t)
 	      (TREE_OPERAND (fn, 0),
 	       build_expr_from_tree (TREE_OPERAND (fn, 1)));
 
-	  instance = build_expr_from_tree (TREE_OPERAND (t, 1));
-	  parms = build_expr_from_tree (TREE_OPERAND (t, 2));
-	  return build_method_call (instance, fn, parms, NULL_TREE,
-				    LOOKUP_NORMAL);
+	  return build_method_call
+	    (build_expr_from_tree (TREE_OPERAND (t, 1)),
+	     fn,
+	     build_expr_from_tree (TREE_OPERAND (t, 2)),
+	     NULL_TREE, LOOKUP_NORMAL);
 	}
 
     case CALL_EXPR:
@@ -3878,16 +3865,16 @@ build_expr_from_tree (t)
 	{
 	  tree ref = TREE_OPERAND (t, 0);
 	  tree name = TREE_OPERAND (ref, 1);
-	  tree scope, parms;
 	  
 	  if (TREE_CODE (name) == TEMPLATE_ID_EXPR)
 	    name = build_nt (TEMPLATE_ID_EXPR,
 	                     TREE_OPERAND (name, 0),
 	                     build_expr_from_tree (TREE_OPERAND (name, 1)));
 	    
-	  scope = build_expr_from_tree (TREE_OPERAND (ref, 0));
-	  parms = build_expr_from_tree (TREE_OPERAND (t, 1));
-	  return build_member_call (scope, name, parms);
+	  return build_member_call
+	    (build_expr_from_tree (TREE_OPERAND (ref, 0)),
+	     name,
+	     build_expr_from_tree (TREE_OPERAND (t, 1)));
 	}
       else
 	{
@@ -3910,20 +3897,16 @@ build_expr_from_tree (t)
 	}
 
     case COND_EXPR:
-      {
-	tree op0 = build_expr_from_tree (TREE_OPERAND (t, 0));
-	tree op1 = build_expr_from_tree (TREE_OPERAND (t, 1));
-	tree op2 = build_expr_from_tree (TREE_OPERAND (t, 2));
-	return build_x_conditional_expr (op0, op1, op2);
-      }
+      return build_x_conditional_expr
+	(build_expr_from_tree (TREE_OPERAND (t, 0)),
+	 build_expr_from_tree (TREE_OPERAND (t, 1)),
+	 build_expr_from_tree (TREE_OPERAND (t, 2)));
 
     case PSEUDO_DTOR_EXPR:
-      {
-	tree object = build_expr_from_tree (TREE_OPERAND (t, 0));
-	tree scope = build_expr_from_tree (TREE_OPERAND (t, 1));
-	tree destructor = build_expr_from_tree (TREE_OPERAND (t, 2));
-	return finish_pseudo_destructor_call_expr (object, scope, destructor);
-      }
+      return (finish_pseudo_destructor_call_expr 
+	      (build_expr_from_tree (TREE_OPERAND (t, 0)),
+	       build_expr_from_tree (TREE_OPERAND (t, 1)),
+	       build_expr_from_tree (TREE_OPERAND (t, 2))));
 
     case TREE_LIST:
       {
