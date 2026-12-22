@@ -4733,6 +4733,13 @@ while (0)
    PC relative loads that are out of range.  */
 #define MACHINE_DEPENDENT_REORG(X) machine_dependent_reorg (X)
 
+/* After delayed branch scheduling, pad the R5900's short loops.  */
+#define MACHINE_DEPENDENT_LATE_REORG(X)					\
+do {									\
+  if (TARGET_MIPS5900)							\
+    mips_r5900_pad_short_loops (X);					\
+} while (0)
+
 /* We need to use a special set of functions to handle hard floating
    point code in mips16 mode.  */
 

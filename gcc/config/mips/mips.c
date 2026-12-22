@@ -9362,6 +9362,69 @@ mips_find_symbol (addr)
   return NULL_RTX;
 }
 
+/* The R5900 can run a short loop the wrong number of times: one of at
+   most six instructions, delay slot included.  Put nops before the
+   branch that closes such a loop, after delayed branch scheduling, so
+   that at least five insns come between the label and the branch.  A
+   branch inside the loop and its delay slot are not counted; a loop that
+   has a call, a return or a branch without a filled delay slot is left
+   alone.  */
+
+void
+mips_r5900_pad_short_loops (first)
+     rtx first;
+{
+  int max_uid = get_max_uid ();
+  rtx insn;
+
+  for (insn = first; insn; insn = NEXT_INSN (insn))
+    {
+      rtx branch = insn, label, prev;
+      int count = 0;
+
+      if (GET_CODE (insn) == INSN && GET_CODE (PATTERN (insn)) == SEQUENCE)
+	branch = XVECEXP (PATTERN (insn), 0, 0);
+
+      if (GET_CODE (branch) != JUMP_INSN
+	  || ! (simplejump_p (branch) || condjump_p (branch))
+	  || (label = JUMP_LABEL (branch)) == 0)
+	continue;
+
+      for (prev = PREV_INSN (insn); prev && prev != label && count < 5;
+	   prev = PREV_INSN (prev))
+	{
+	  rtx jump;
+
+	  if (GET_CODE (prev) == CALL_INSN || GET_CODE (prev) == JUMP_INSN)
+	    break;
+	  if (GET_CODE (prev) != INSN)
+	    continue;
+	  if (GET_CODE (PATTERN (prev)) != SEQUENCE)
+	    {
+	      /* The nops added to an inner loop do not count.  */
+	      if (INSN_UID (prev) < max_uid
+		  && GET_CODE (PATTERN (prev)) != USE
+		  && GET_CODE (PATTERN (prev)) != CLOBBER)
+		count++;
+	      continue;
+	    }
+	  jump = XVECEXP (PATTERN (prev), 0, 0);
+	  if (GET_CODE (jump) == JUMP_INSN
+	      && (GET_CODE (PATTERN (jump)) == RETURN
+		  || (GET_CODE (PATTERN (jump)) == PARALLEL
+		      && GET_CODE (XVECEXP (PATTERN (jump), 0, 1)) == RETURN)))
+	    count += 2;
+	  else if (GET_CODE (jump) != JUMP_INSN
+		   || ! (simplejump_p (jump) || condjump_p (jump)))
+	    break;
+	}
+
+      if (prev == label)
+	for (; count < 5; count++)
+	  emit_insn_before (gen_nop (), insn);
+    }
+}
+
 /* Exported to toplev.c.
 
    Do a final pass over the function, just before delayed branch

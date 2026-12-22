@@ -3401,6 +3401,7 @@ move\\t%0,%z4\\n\\
 \\tbeq\\t%1,%z4,2f\\n\\
 %~1:\\tand\\t%2,%1,0x0001\\n\\
 \\taddu\\t%0,%0,1\\n\\
+\\tnop\\n\\tnop\\n\\tnop\\n\\
 \\tbeq\\t%2,%z4,1b\\n\\
 \\tsrl\\t%1,%1,1\\n\\
 %~2:%)\";
@@ -3411,6 +3412,7 @@ move\\t%0,%z4\\n\\
 \\tbeq\\t%3,%z4,2f\\n\\
 %~1:\\tand\\t%2,%3,0x0001\\n\\
 \\taddu\\t%0,%0,1\\n\\
+\\tnop\\n\\tnop\\n\\tnop\\n\\
 \\tbeq\\t%2,%z4,1b\\n\\
 \\tsrl\\t%3,%3,1\\n\\
 %~2:%)\";
@@ -3437,6 +3439,7 @@ move\\t%0,%z4\\n\\
 \\tbeq\\t%1,%z4,2f\\n\\
 %~1:\\tand\\t%2,%1,0x0001\\n\\
 \\tdaddu\\t%0,%0,1\\n\\
+\\tnop\\n\\tnop\\n\\tnop\\n\\
 \\tbeq\\t%2,%z4,1b\\n\\
 \\tdsrl\\t%1,%1,1\\n\\
 %~2:%)\";
@@ -3447,6 +3450,7 @@ move\\t%0,%z4\\n\\
 \\tbeq\\t%3,%z4,2f\\n\\
 %~1:\\tand\\t%2,%3,0x0001\\n\\
 \\tdaddu\\t%0,%0,1\\n\\
+\\tnop\\n\\tnop\\n\\tnop\\n\\
 \\tbeq\\t%2,%z4,1b\\n\\
 \\tdsrl\\t%3,%3,1\\n\\
 %~2:%)\";

@@ -79,6 +79,7 @@ extern void		gen_conditional_branch PARAMS ((rtx[], enum rtx_code));
 extern void		gen_conditional_move PARAMS ((rtx *));
 extern int		large_int PARAMS ((rtx, enum machine_mode));
 extern void		machine_dependent_reorg PARAMS ((rtx));
+extern void		mips_r5900_pad_short_loops PARAMS ((rtx));
 extern int		mips_address_cost PARAMS ((rtx));
 extern int		mips_const_double_ok PARAMS ((rtx, enum machine_mode));
 extern void		mips_count_memory_refs PARAMS ((rtx, int));

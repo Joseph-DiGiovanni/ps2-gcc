@@ -3592,6 +3592,9 @@ rest_of_compilation (decl)
      Note this must run before reg-stack because of death note (ab)use
      in the ia32 backend.  */
   timevar_push (TV_SHORTEN_BRANCH);
+#ifdef MACHINE_DEPENDENT_LATE_REORG
+  MACHINE_DEPENDENT_LATE_REORG (get_insns ());
+#endif
   shorten_branches (get_insns ());
   timevar_pop (TV_SHORTEN_BRANCH);
 

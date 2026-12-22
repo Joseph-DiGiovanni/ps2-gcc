@@ -1,5 +1,14 @@
 2026-12-22  Joseph DiGiovanni  <good.yard7176@jdigi.net>
 
+	* toplev.c (rest_of_compilation): Call
+	MACHINE_DEPENDENT_LATE_REORG after dbr_schedule.
+	* config/mips/mips.h (MACHINE_DEPENDENT_LATE_REORG): Define.
+	* config/mips/mips.c (mips_r5900_pad_short_loops): New function.
+	* config/mips/mips-protos.h (mips_r5900_pad_short_loops): Declare.
+	* config/mips/mips.md (ffssi2, ffsdi2): Pad the loop.
+
+2026-12-22  Joseph DiGiovanni  <good.yard7176@jdigi.net>
+
 	* config/mips/mips.h (MASK_EE_DIV_BUG, TARGET_FDIV_NOPS): New.
 	(TARGET_SWITCHES): Add -m[no-]handle-ee-div-pipeline-bug, and set
 	it with -m5900.
