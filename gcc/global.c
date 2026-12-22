@@ -331,6 +331,7 @@ global_alloc (file)
 
   register size_t i;
   rtx x;
+  int pass;
 
   max_allocno = 0;
 
@@ -547,24 +548,29 @@ global_alloc (file)
 	dump_conflicts (file);
 
       /* Try allocating them, one by one, in that order,
-	 except for parameters marked with reg_live_length[regno] == -2.  */
+	 except for parameters marked with reg_live_length[regno] == -2.
+	 Do it twice: the second time those that local-alloc had
+	 allocated, but that were kicked out of their hard regs after their
+	 turn, get another chance.  */
 
-      for (i = 0; i < (size_t) max_allocno; i++)
-	if (reg_renumber[allocno[allocno_order[i]].reg] < 0
-	    && REG_LIVE_LENGTH (allocno[allocno_order[i]].reg) >= 0)
-	  {
-	    /* If we have more than one register class,
-	       first try allocating in the class that is cheapest
-	       for this pseudo-reg.  If that fails, try any reg.  */
-	    if (N_REG_CLASSES > 1)
-	      {
-		find_reg (allocno_order[i], 0, 0, 0, 0);
-		if (reg_renumber[allocno[allocno_order[i]].reg] >= 0)
-		  continue;
-	      }
-	    if (reg_alternate_class (allocno[allocno_order[i]].reg) != NO_REGS)
-	      find_reg (allocno_order[i], 0, 1, 0, 0);
-	  }
+      for (pass = 0; pass < 2; pass++)
+	for (i = 0; i < (size_t) max_allocno; i++)
+	  if (reg_renumber[allocno[allocno_order[i]].reg] < 0
+	      && REG_LIVE_LENGTH (allocno[allocno_order[i]].reg) >= 0)
+	    {
+	      /* If we have more than one register class,
+		 first try allocating in the class that is cheapest
+		 for this pseudo-reg.  If that fails, try any reg.  */
+	      if (N_REG_CLASSES > 1)
+		{
+		  find_reg (allocno_order[i], 0, 0, 0, 0);
+		  if (reg_renumber[allocno[allocno_order[i]].reg] >= 0)
+		    continue;
+		}
+	      if (reg_alternate_class (allocno[allocno_order[i]].reg)
+		  != NO_REGS)
+		find_reg (allocno_order[i], 0, 1, 0, 0);
+	    }
 
       free (allocno_order);
     }
