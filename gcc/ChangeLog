@@ -1,5 +1,14 @@
 2026-12-22  Joseph DiGiovanni  <good.yard7176@jdigi.net>
 
+	Backport from the mainline (Jim Wilson, 2000-09-01):
+	* calls.c (emit_call_1): Add REG_NORETURN note to call if
+	ECF_NORETURN.
+	* combine.c (distribute_notes): Handle REG_NORETURN.
+	* rtl.c (reg_note_name): Add REG_NORETURN.
+	* rtl.h (enum reg_note): Likewise.
+
+2026-12-22  Joseph DiGiovanni  <good.yard7176@jdigi.net>
+
 	* config/mips/mips.h (CAN_ELIMINATE): Do not eliminate the argument
 	pointer without mips16.
 	(INITIAL_ELIMINATION_OFFSET): Use one offset for it.
