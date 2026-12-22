@@ -34,50 +34,57 @@ b:
 	.mask	0x00000000,0
 	.fmask	0x00000000,0
 	or	$15,$5,$4
+	move	$13,$4
 	andi	$15,$15,0x7
-	beq	$15,$0,$L3
-	addu	$15,$5,32
-$L5:
-	ldl	$11,7($5)
-	ldr	$11,0($5)
-	ldl	$12,15($5)
-	ldr	$12,8($5)
-	sdl	$11,7($4)
-	sdr	$11,0($4)
-	sdl	$12,15($4)
-	sdr	$12,8($4)
-	addu	$5,$5,16
 	.set	noreorder
 	.set	nomacro
-	bne	$5,$15,$L5
-	addu	$4,$4,16
+	beq	$15,$0,$L3
+	move	$14,$5
 	.set	macro
 	.set	reorder
 
-	.p2align 3
-$L4:
-	ldl	$14,7($5)
-	ldr	$14,0($5)
-	sdl	$14,7($4)
+	addu	$5,$5,32
+$L5:
+	ldl	$10,7($14)
+	ldr	$10,0($14)
+	ldl	$11,15($14)
+	ldr	$11,8($14)
+	sdl	$10,7($13)
+	sdr	$10,0($13)
+	sdl	$11,15($13)
+	sdr	$11,8($13)
+	addu	$14,$14,16
+	.set	noreorder
+	.set	nomacro
+	bne	$14,$5,$L5
+	addu	$13,$13,16
+	.set	macro
+	.set	reorder
+
+	ldl	$10,7($14)
+	ldr	$10,0($14)
+	sdl	$10,7($13)
 	.set	noreorder
 	.set	nomacro
 	j	$31
-	sdr	$14,0($4)
+	sdr	$10,0($13)
 	.set	macro
 	.set	reorder
 
 $L3:
-	ld	$15,0($5)
+	ld	$10,0($5)
 	ld	$11,8($5)
 	ld	$12,16($5)
 	ld	$13,24($5)
-	sd	$15,0($4)
+	sd	$10,0($4)
 	sd	$11,8($4)
 	sd	$12,16($4)
+	sd	$13,24($4)
+	ld	$10,32($5)
 	.set	noreorder
 	.set	nomacro
-	b	$L4
-	sd	$13,24($4)
+	j	$31
+	sd	$10,32($4)
 	.set	macro
 	.set	reorder
 

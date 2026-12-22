@@ -2782,9 +2782,6 @@ expand_block_move (operands)
       rtx temp = gen_reg_rtx (Pmode);
       rtx aligned_label = gen_label_rtx ();
       rtx join_label = gen_label_rtx ();
-      int leftover = bytes % (MAX_MOVE_REGS * MIN_UNITS_PER_WORD);
-
-      bytes -= leftover;
 
       emit_insn (gen_iorsi3 (temp, src_reg, dest_reg));
       emit_insn (gen_andsi3 (temp, temp, GEN_INT (UNITS_PER_WORD - 1)));
@@ -2802,16 +2799,6 @@ expand_block_move (operands)
       block_move_loop (dest_reg, src_reg, bytes, UNITS_PER_WORD, orig_dest,
 		       orig_src);
       emit_label (join_label);
-
-      /* Bytes at the end of the loop.  If the loop is a single block, the
-	 address registers still point to its start.  */
-      if (leftover)
-	emit_insn (gen_movstrsi_internal (replace_equiv_address (orig_dest,
-								 dest_reg),
-					  replace_equiv_address (orig_src,
-								 src_reg),
-					  GEN_INT (leftover),
-					  GEN_INT (align)));
     }
 
   else

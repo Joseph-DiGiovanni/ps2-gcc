@@ -1,5 +1,10 @@
 2026-12-21  Joseph DiGiovanni  <good.yard7176@jdigi.net>
 
+	* config/mips5900/mips5900.c (expand_block_move): Pass the size with
+	the leftover bytes to block_move_loop.
+
+2026-12-21  Joseph DiGiovanni  <good.yard7176@jdigi.net>
+
 	* combine.c (gen_lowpart_for_combine): Fail if the target defines
 	COMBINE_CANNOT_CHANGE_MODE_P and does not allow the modes.
 	* config/mips5900/mips5900.h (COMBINE_CANNOT_CHANGE_MODE_P): Define.
