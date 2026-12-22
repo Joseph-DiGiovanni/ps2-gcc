@@ -182,7 +182,7 @@ AC_ARG_ENABLE(checking,
 			  enable expensive run-time checks.  With LIST,
 			  enable only specific categories of checks.
 			  Categories are: misc,tree,rtl,gc,gcac; default
-			  is misc,tree,gc],
+			  is none],
 [ac_checking=
 ac_tree_checking=
 ac_rtl_checking=
@@ -208,8 +208,8 @@ no)	;;
 	;;
 esac
 ], 
-# Enable some checks by default for development versions of GCC
-[ac_checking=1; ac_tree_checking=1; ac_gc_checking=1;])
+# No checks by default
+[:])
 if test x$ac_checking != x ; then
   AC_DEFINE(ENABLE_CHECKING, 1,
 [Define if you want more run-time sanity checks.  This one gets a grab
@@ -2996,6 +2996,25 @@ changequote([,])dnl
 	mips64el-*-elf*)
 		tm_file="mips/elfl64.h"
 		tmake_file=mips/t-elf
+		;;
+	mips64r5900el-*-elf*)
+		tm_file="mips/r5900.h"
+		tmake_file="mips/t-elf mips/t-r5900"
+		# C and C++, unless --enable-languages says otherwise.
+		if test x"${enable_languages+set}" != xset; then
+			enable_languages=c++
+		fi
+		# The EE toolchain's assembler is GNU as.
+		if test x$with_gnu_as != xno; then
+			gas=yes
+		fi
+		# The preprocessor is linked into the compilers.
+		if test x$enable_c_cpplib = x; then
+			enable_c_cpplib=yes
+			extra_c_objs="${extra_c_objs} libcpp.a"
+			extra_cxx_objs="${extra_cxx_objs} ../libcpp.a"
+			AC_DEFINE(USE_CPPLIB)
+		fi
 		;;
 	mips64orionel-*-elf*)
 		tm_file="mips/elforion.h mips/elfl64.h"

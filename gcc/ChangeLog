@@ -1,5 +1,97 @@
 2026-12-22  Joseph DiGiovanni  <good.yard7176@jdigi.net>
 
+	* config/mips/r5900.h, config/mips/t-r5900: New files.
+	* configure.in (mips64r5900el-*-elf*): New target.
+	(--enable-checking): Default to none.
+	* configure: Regenerate.
+	* rtl.def (RESERVED_1 ... RESERVED_13): New codes.
+	* reload1.c (struct elim_table): Add used.
+	(eliminate_regs, elimination_effects): Set it.
+	(init_elim_table): Clear it.
+	(verify_initial_elim_offsets): Abort only if it is set.
+	* config/mips/mips.h (PROCESSOR_R5900, MASK_MIPS5900)
+	(TARGET_MIPS5900): New.
+	(TARGET_SWITCHES): Add -m5900.
+	(ISA_HAS_INT_CONDMOVE): The R5900 has movn and movz.
+	(GAS_ASM_SPEC): Pass -m5900, -mgp32, -mgp64 and the ABI.
+	(ABI_GAS_ASM_SPEC): New.
+	(EXTRA_SPECS): Add abi_gas_asm_spec.
+	(FIRST_PSEUDO_REGISTER, FIXED_REGISTERS, CALL_USED_REGISTERS)
+	(REG_ALLOC_ORDER, REGISTER_NAMES, DEBUG_REGISTER_NAMES): Add hi1,
+	lo1 and accum1.
+	(MD1_REG_FIRST, MD1_REG_LAST, MD1_REG_NUM, HI1_REGNUM, LO1_REGNUM)
+	(HILO1_REGNUM, MD1_REG_P): New.
+	(HARD_REGNO_NREGS): An R5900 general register holds a TImode value.
+	(enum reg_class, REG_CLASS_NAMES, REG_CLASS_CONTENTS): Add the
+	classes of the second pipeline and of the argument pointer.
+	(GP_REG_OR_PSEUDO_NONSTRICT_P): Accept the return address pointer.
+	(LEGITIMIZE_ADDRESS): Take a subreg of a register for the register
+	on the R5900.
+	(CONST_COSTS): A symbol takes two insns.
+	(RTX_COSTS): Handle the R5900.
+	(MD_REG_CLASS_P): New.
+	(REGISTER_MOVE_COST): Use it.
+	(MD_SCHED_REORDER): New.
+	* gcc.c (cc1_options): Pass -attr-info* and -offset-info*.
+	* config/mips/abi64.h (LONG_MAX_SPEC): Define __LONG_MAX__ with
+	-mlong64 too.
+	(SETUP_INCOMING_VARARGS): Save single float
+	registers in 4 bytes each.
+	* config/mips/mips.c (mips_wide_mask): New variable.
+	(mips_move_ti, mips_mul_acc_ok, mips_imuldiv_insn_p)
+	(mips_sched_reorder, mips_wide_regs_1, mips_wide_regs): New
+	functions.
+	(mips_reg_names, mips_sw_reg_names, mips_regno_to_class): Add hi1,
+	lo1 and accum1.
+	(simple_memory_operand): Accept a small data symbol on the R5900.
+	(mips_legitimate_address_p): Take only a register and an offset
+	in TImode.  Accept a symbol as an index with split addresses.
+	(mips_fill_delay_slot): Handle the registers of the second
+	pipeline.
+	(mips_move_1word, mips_move_2words): Likewise.
+	(mips_secondary_reload_class): Likewise.
+	(function_arg, function_arg_advance): Pass a TImode value in one
+	register.
+	(function_arg_pass_by_reference): Not a TImode value.
+	(override_options): Accept -mcpu=r5900.  Keep
+	MASK_SINGLE_FLOAT with soft float on the R5900.  Add the constraint
+	letters A, q, u, v and w.  Allow TImode in a general register and
+	all of HI and LO, and add the second pipeline's registers.
+	(print_operand): Write a CONST_DOUBLE with %X.  Handle %H.
+	(mips_asm_file_start): Name the ABI in a .mdebug section.
+	(compute_frame_size, save_restore_insns): Save the general
+	registers whose upper half changes whole, those below the others,
+	and the floating point registers without padding.
+	(mips_expand_prologue): Start with a deleted note.
+	* config/mips/mips.md (mode): Add TI.
+	(cpu): Add r5900.
+	(memory, imuldiv, adder, mult, divide): Exclude the R5900.
+	(alu, r5900imuldiv, fmac, fdiv, flop): New function units.
+	(mulsi3_mult3_r5900, *mul_acc_si_r5900, mulsidi3_64bit_r5900)
+	(xmulsi3_highpart_r5900, divmodsi4_internal_r5900)
+	(udivmodsi4_internal_r5900, minsf3, maxsf3, movti)
+	(movti_internal): New patterns.  Add one for rsqrt.s.
+	(mulsi3, mulsidi3, umulsidi3, smulsi3_highpart, umulsi3_highpart)
+	(divmodsi4, udivmodsi4): Use them.
+	(mulsi3_mult3, muldi3, muldi3_internal, muldi3_internal2)
+	(mulsidi3_64bit)
+	(smuldi3_highpart, umuldi3_highpart, divmoddi4, divmoddi4_internal)
+	(udivmoddi4, udivmoddi4_internal, divdi3, divdi3_internal, moddi3)
+	(moddi3_internal, udivdi3, udivdi3_internal, umoddi3)
+	(umoddi3_internal): Not for the R5900.
+	(addsi3_internal, movsi_internal2): Accept the argument pointer.
+	(movsi_internal2, movdi_internal2, extendsidi2): Accept the
+	registers of the second pipeline.
+	(reload_indi, reload_outdi, reload_outsi): Handle HILO1_REGNUM.
+	(fix_truncsfsi2): Use cvt.w.s on the R5900.
+	(call_internal3b): Use the default length.
+	(movsicc, movdicc): Fail for a floating-point comparison.
+	Split a multiply-accumulate into LO whose addend is in a general
+	register.
+	* config/mips/mips-protos.h: Declare the new functions.
+
+2026-12-22  Joseph DiGiovanni  <good.yard7176@jdigi.net>
+
 	* reduce-on-error.sed: New file.
 	* Makefile.in (c-parse.c): Run it on the parser.
 	* c-parse.in (YYLEX, YY_): Define.

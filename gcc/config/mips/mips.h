@@ -67,7 +67,8 @@ enum processor_type {
   PROCESSOR_R4600,
   PROCESSOR_R4650,
   PROCESSOR_R5000,
-  PROCESSOR_R8000
+  PROCESSOR_R8000,
+  PROCESSOR_R5900
 };
 
 /* Recast the cpu class to be the cpu attribute.  */
@@ -211,6 +212,7 @@ extern void		sbss_section PARAMS ((void));
 			   0x00400000	/* divide by zero checking */
 #define MASK_CHECK_RANGE_DIV \
 			   0x00800000	/* divide result range checking */
+#define MASK_MIPS5900	   0x02000000	/* like -mips3 only 5900 */
 #define MASK_UNINIT_CONST_IN_RODATA \
 			   0x01000000	/* Store uninitialized
 					   consts in rodata */
@@ -241,6 +243,9 @@ extern void		sbss_section PARAMS ((void));
 
 /* generate mips 3900 insns */
 #define TARGET_MIPS3900         (target_flags & MASK_MIPS3900)
+
+/* generate mips 5900 insns */
+#define TARGET_MIPS5900         (target_flags & MASK_MIPS5900)
 
 					/* Mips vs. GNU assembler */
 #define TARGET_GAS		(target_flags & MASK_GAS)
@@ -427,6 +432,8 @@ extern void		sbss_section PARAMS ((void));
      N_("Optimize for 4650")},						\
   {"3900",		  MASK_MIPS3900,				\
      N_("Optimize for 3900")},						\
+  {"5900",		  MASK_MIPS5900 | MASK_SINGLE_FLOAT,		\
+     N_("Optimize for 5900")},						\
   {"check-zero-division",-MASK_NO_CHECK_ZERO_DIV,			\
      N_("Trap on integer divide by zero")},				\
   {"no-check-zero-division", MASK_NO_CHECK_ZERO_DIV,			\
@@ -569,7 +576,10 @@ extern void		sbss_section PARAMS ((void));
 
 #define GENERATE_BRANCHLIKELY  (!TARGET_MIPS16 && (TARGET_MIPS3900 || ISA_HAS_BRANCHLIKELY))
 
-/* Generate three-operand multiply instructions for both SImode and DImode.  */
+/* Generate three-operand multiply instructions for both SImode and DImode.
+   Not for the R5900, which has its own patterns: a multiplication that
+   combine splits out of a multiply-accumulate is mulsi3_internal, `mult
+   $5,$6' and `mflo'.  */
 #define GENERATE_MULT3         (TARGET_MIPS3900				\
 				&& !TARGET_MIPS16)
 
@@ -591,7 +601,7 @@ extern void		sbss_section PARAMS ((void));
 				 )
 
 /* ISA has just the integer condition move instructions (movn,movz) */
-#define ISA_HAS_INT_CONDMOVE     0
+#define ISA_HAS_INT_CONDMOVE     (TARGET_MIPS5900)
 
 
 
@@ -776,7 +786,14 @@ while (0)
 /* GAS_ASM_SPEC is passed when using gas, rather than the MIPS
    assembler.  */
 
-#define GAS_ASM_SPEC "%{mcpu=*} %{m4650} %{mmad:-m4650} %{m3900} %{v} %{mgp32} %{mgp64}"
+#define GAS_ASM_SPEC "%{mcpu=*} %{m4650} %{mmad:-m4650} %{m3900} \
+%{m5900} %{v} %{mgp32} %{mgp64} %(abi_gas_asm_spec)"
+
+/* ABI_GAS_ASM_SPEC passes the ABI to gas.  */
+
+#ifndef ABI_GAS_ASM_SPEC
+#define ABI_GAS_ASM_SPEC ""
+#endif
 
 /* TARGET_ASM_SPEC is used to select either MIPS_AS_ASM_SPEC or
    GAS_ASM_SPEC as the default, depending upon the value of
@@ -986,6 +1003,7 @@ while (0)
   { "long_max_spec", LONG_MAX_SPEC },					\
   { "mips_as_asm_spec", MIPS_AS_ASM_SPEC },				\
   { "gas_asm_spec", GAS_ASM_SPEC },					\
+  { "abi_gas_asm_spec", ABI_GAS_ASM_SPEC },				\
   { "target_asm_spec", TARGET_ASM_SPEC },				\
   { "subtarget_mips_as_asm_spec", SUBTARGET_MIPS_AS_ASM_SPEC }, 	\
   { "subtarget_asm_optimizing_spec", SUBTARGET_ASM_OPTIMIZING_SPEC },	\
@@ -1074,7 +1092,8 @@ while (0)
 #define DBX_CONTIN_LENGTH 1500
 
 /* How to renumber registers for dbx and gdb. */
-#define DBX_REGISTER_NUMBER(REGNO) mips_dbx_regno[ (REGNO) ]
+#define DBX_REGISTER_NUMBER(REGNO)					\
+  ((REGNO) < FIRST_PSEUDO_REGISTER ? mips_dbx_regno[ (REGNO) ] : 0)
 
 /* The mapping from gcc register number to DWARF 2 CFA column number.
    This mapping does not allow for tracking register 0, since SGI's broken
@@ -1514,12 +1533,14 @@ do {							\
    address reg ($31) was stored.  This is needed for C++ exception
    handling.  */
 
-#define FIRST_PSEUDO_REGISTER 76
+#define FIRST_PSEUDO_REGISTER 79
 
 /* 1 for registers that have pervasive standard uses
    and are not available for the register allocator.
 
-   On the MIPS, see conventions, page D-2  */
+   On the MIPS, see conventions, page D-2.  hi1, lo1 and accum1 are not
+   fixed: loop.c's threshold for moving invariants counts them, and
+   local-alloc may put a second multiplication's clobbers there.  */
 
 #define FIXED_REGISTERS							\
 {									\
@@ -1527,7 +1548,7 @@ do {							\
   0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 1, 1, 1, 0, 1,			\
   0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,			\
   0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,			\
-  0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1					\
+  0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0			\
 }
 
 
@@ -1544,7 +1565,7 @@ do {							\
   0, 0, 0, 0, 0, 0, 0, 0, 1, 1, 1, 1, 1, 1, 0, 1,			\
   1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1,			\
   1, 1, 1, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,			\
-  1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1					\
+  1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1			\
 }
 
 
@@ -1572,10 +1593,18 @@ do {							\
 
 #define RAP_REG_NUM   75
 
+/* The R5900's second multiply/divide pipeline: hi1, lo1 and their pair.  */
+#define MD1_REG_FIRST 76
+#define MD1_REG_LAST  78
+#define MD1_REG_NUM   (MD1_REG_LAST - MD1_REG_FIRST + 1)
+
 #define AT_REGNUM	(GP_REG_FIRST + 1)
 #define HI_REGNUM	(MD_REG_FIRST + 0)
 #define LO_REGNUM	(MD_REG_FIRST + 1)
 #define HILO_REGNUM	(MD_REG_FIRST + 2)
+#define HI1_REGNUM	(MD1_REG_FIRST + 0)
+#define LO1_REGNUM	(MD1_REG_FIRST + 1)
+#define HILO1_REGNUM	(MD1_REG_FIRST + 2)
 
 /* FPSW_REGNUM is the single condition code used if mips_isa < 4.  If
    mips_isa >= 4, it should not be used, and an arbitrary ST_REG
@@ -1592,6 +1621,8 @@ do {							\
   ((unsigned int) ((int) (REGNO) - MD_REG_FIRST) < MD_REG_NUM)
 #define ST_REG_P(REGNO) \
   ((unsigned int) ((int) (REGNO) - ST_REG_FIRST) < ST_REG_NUM)
+#define MD1_REG_P(REGNO) \
+  ((unsigned int) ((int) (REGNO) - MD1_REG_FIRST) < MD1_REG_NUM)
 
 /* Return number of consecutive hard regs needed starting at reg REGNO
    to hold something of mode MODE.
@@ -1603,9 +1634,12 @@ do {							\
    pairs, with the second register not being allocable.  */
 
 #define HARD_REGNO_NREGS(REGNO, MODE)					\
-  (! FP_REG_P (REGNO)							\
-	? ((GET_MODE_SIZE (MODE) + UNITS_PER_WORD - 1) / UNITS_PER_WORD) \
-	: ((GET_MODE_SIZE (MODE) + UNITS_PER_FPREG - 1) / UNITS_PER_FPREG))
+  (FP_REG_P (REGNO)							\
+	? ((GET_MODE_SIZE (MODE) + UNITS_PER_FPREG - 1) / UNITS_PER_FPREG) \
+   : (TARGET_MIPS5900 && (MODE) == TImode				\
+      && (GP_REG_P (REGNO) || MD_REG_P (REGNO)))			\
+	? ((GET_MODE_SIZE (MODE) + 15) / 16)				\
+	: ((GET_MODE_SIZE (MODE) + UNITS_PER_WORD - 1) / UNITS_PER_WORD))
 
 /* Value is 1 if hard register REGNO can hold a value of machine-mode
    MODE.  In 32 bit mode, require that DImode and DFmode be in even
@@ -1745,6 +1779,7 @@ do {					\
 enum reg_class
 {
   NO_REGS,			/* no registers in set */
+  ARGP_REGS,			/* the argument pointer ($0) */
   M16_NA_REGS,			/* mips16 regs not used to pass args */
   M16_REGS,			/* mips16 directly accessible registers */
   T_REG,			/* mips16 T register ($24) */
@@ -1755,9 +1790,24 @@ enum reg_class
   LO_REG,			/* lo register */
   HILO_REG,			/* hilo register pair for 64 bit mode mult */
   MD_REGS,			/* multiply/divide registers (hi/lo) */
+  AP_AND_GR_REGS,		/* union classes */
   HI_AND_GR_REGS,		/* union classes */
   LO_AND_GR_REGS,
   HILO_AND_GR_REGS,
+  HI1_REG,			/* R5900 hi1 register */
+  LO1_REG,			/* R5900 lo1 register */
+  HILO1_REG,			/* R5900 hilo1 register */
+  MD1_REGS,			/* R5900 pipeline 1 multiply/divide regs */
+  HI1_AND_GR_REGS,		/* union classes */
+  LO1_AND_GR_REGS,
+  HILO1_AND_GR_REGS,
+  HI01_REG,			/* hi and hi1 */
+  LO01_REG,			/* lo and lo1 */
+  HILO01_REG,			/* hilo and hilo1 */
+  MD01_REGS,			/* hi, lo, hi1 and lo1 (`x' on the R5900) */
+  HI01_AND_GR_REGS,		/* union classes */
+  LO01_AND_GR_REGS,
+  HILO01_AND_GR_REGS,
   ST_REGS,			/* status registers (fp status) */
   ALL_REGS,			/* all registers */
   LIM_REG_CLASSES		/* max value + 1 */
@@ -1774,6 +1824,7 @@ enum reg_class
 #define REG_CLASS_NAMES							\
 {									\
   "NO_REGS",								\
+  "ARGP_REGS",								\
   "M16_NA_REGS",							\
   "M16_REGS",								\
   "T_REG",								\
@@ -1784,9 +1835,24 @@ enum reg_class
   "LO_REG",								\
   "HILO_REG",								\
   "MD_REGS",								\
+  "AP_AND_GR_REGS",							\
   "HI_AND_GR_REGS",							\
   "LO_AND_GR_REGS",							\
   "HILO_AND_GR_REGS",							\
+  "HI1_REG",								\
+  "LO1_REG",								\
+  "HILO1_REG",								\
+  "MD1_REGS",								\
+  "HI1_AND_GR_REGS",							\
+  "LO1_AND_GR_REGS",							\
+  "HILO1_AND_GR_REGS",							\
+  "HI01_REG",								\
+  "LO01_REG",								\
+  "HILO01_REG",								\
+  "MD01_REGS",								\
+  "HI01_AND_GR_REGS",							\
+  "LO01_AND_GR_REGS",							\
+  "HILO01_AND_GR_REGS",							\
   "ST_REGS",								\
   "ALL_REGS"								\
 }
@@ -1805,21 +1871,37 @@ enum reg_class
 #define REG_CLASS_CONTENTS						\
 {									\
   { 0x00000000, 0x00000000, 0x00000000 },	/* no registers */	\
-  { 0x0003000c, 0x00000000, 0x00000000 },	/* mips16 nonarg regs */\
-  { 0x000300fc, 0x00000000, 0x00000000 },	/* mips16 registers */	\
-  { 0x01000000, 0x00000000, 0x00000000 },	/* mips16 T register */	\
-  { 0x010300fc, 0x00000000, 0x00000000 },	/* mips16 and T regs */ \
-  { 0xffffffff, 0x00000000, 0x00000000 },	/* integer registers */	\
-  { 0x00000000, 0xffffffff, 0x00000000 },	/* floating registers*/	\
+  { 0x00000001, 0x00000000, 0x00000000 },	/* argument pointer */	\
+  { 0x0003000c, 0x00000000, 0x00000000 },	/* mips16 nonarg */	\
+  { 0x000300fc, 0x00000000, 0x00000000 },	/* mips16 regs */	\
+  { 0x01000000, 0x00000000, 0x00000000 },	/* mips16 T reg */	\
+  { 0x010300fc, 0x00000000, 0x00000000 },	/* mips16 and T */	\
+  { 0xfffffffe, 0x00000000, 0x00000000 },	/* integer regs */	\
+  { 0x00000000, 0xffffffff, 0x00000000 },	/* floating regs */	\
   { 0x00000000, 0x00000000, 0x00000001 },	/* hi register */	\
   { 0x00000000, 0x00000000, 0x00000002 },	/* lo register */	\
   { 0x00000000, 0x00000000, 0x00000004 },	/* hilo register */	\
-  { 0x00000000, 0x00000000, 0x00000003 },	/* mul/div registers */	\
-  { 0xffffffff, 0x00000000, 0x00000001 },	/* union classes */     \
-  { 0xffffffff, 0x00000000, 0x00000002 },				\
-  { 0xffffffff, 0x00000000, 0x00000004 },				\
-  { 0x00000000, 0x00000000, 0x000007f8 },	/* status registers */	\
-  { 0xffffffff, 0xffffffff, 0x000007ff }	/* all registers */	\
+  { 0x00000000, 0x00000000, 0x00000003 },	/* mul/div regs */	\
+  { 0xffffffff, 0x00000000, 0x00000000 },	/* union classes */	\
+  { 0xfffffffe, 0x00000000, 0x00000001 },				\
+  { 0xfffffffe, 0x00000000, 0x00000002 },				\
+  { 0xfffffffe, 0x00000000, 0x00000004 },				\
+  { 0x00000000, 0x00000000, 0x00001000 },	/* hi1 register */	\
+  { 0x00000000, 0x00000000, 0x00002000 },	/* lo1 register */	\
+  { 0x00000000, 0x00000000, 0x00004000 },	/* hilo1 register */	\
+  { 0x00000000, 0x00000000, 0x00003000 },	/* mul/div 1 regs */	\
+  { 0xfffffffe, 0x00000000, 0x00001000 },	/* union classes */	\
+  { 0xfffffffe, 0x00000000, 0x00002000 },				\
+  { 0xfffffffe, 0x00000000, 0x00004000 },				\
+  { 0x00000000, 0x00000000, 0x00001001 },	/* hi, hi1 */		\
+  { 0x00000000, 0x00000000, 0x00002002 },	/* lo, lo1 */		\
+  { 0x00000000, 0x00000000, 0x00004004 },	/* hilo, hilo1 */	\
+  { 0x00000000, 0x00000000, 0x00003003 },	/* hi, lo, hi1, lo1 */	\
+  { 0xfffffffe, 0x00000000, 0x00001001 },	/* union classes */	\
+  { 0xfffffffe, 0x00000000, 0x00002002 },				\
+  { 0xfffffffe, 0x00000000, 0x00004004 },				\
+  { 0x00000000, 0x00000000, 0x000007f8 },	/* status regs */	\
+  { 0xffffffff, 0xffffffff, 0x00007fff }	/* all registers */	\
 }
 
 
@@ -1868,7 +1950,7 @@ extern enum reg_class mips_regno_to_class[];
   16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31,	\
   32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47,	\
   48, 49, 50, 51, 52, 53, 54, 55, 56, 57, 58, 59, 60, 61, 62, 63,	\
-  64, 65, 66, 67, 68, 69, 70, 71, 72, 73, 74, 75			\
+  64, 65, 66, 67, 68, 69, 70, 71, 72, 73, 74, 75, 76, 77, 78		\
 }
 
 /* ORDER_REGS_FOR_LOCAL_ALLOC is a macro which permits reg_alloc_order
@@ -2032,7 +2114,12 @@ extern enum reg_class mips_char_to_class[];
   mips_secondary_reload_class (CLASS, MODE, X, 0)
 
 /* Return the maximum number of consecutive registers
-   needed to represent mode MODE in a register of class CLASS.  */
+   needed to represent mode MODE in a register of class CLASS.
+
+   A TImode value in general registers counts as two words (the reload
+   of `(long long) a * b' from accum spills the pair $6, $7 for
+   reload_outdi's TImode scratch), though it takes one register (`sq
+   $5' for the second argument).  */
 
 #define CLASS_UNITS(mode, size)						\
   ((GET_MODE_SIZE (mode) + (size) - 1) / (size))
@@ -2714,7 +2801,8 @@ typedef struct mips_args {
 	     (mode))
 
 #define GP_REG_OR_PSEUDO_NONSTRICT_P(regno, mode) \
-  (((regno) >= FIRST_PSEUDO_REGISTER) || (BASE_REG_P ((regno), (mode))))
+  (((regno) >= FIRST_PSEUDO_REGISTER) || (regno) == RAP_REG_NUM		\
+   || (BASE_REG_P ((regno), (mode))))
 
 #define REGNO_OK_FOR_INDEX_P(regno)	0
 #define REGNO_MODE_OK_FOR_BASE_P(regno, mode) \
@@ -2951,8 +3039,13 @@ typedef struct mips_args {
     {									\
       register rtx xplus0 = XEXP (xinsn, 0);				\
       register rtx xplus1 = XEXP (xinsn, 1);				\
-      register enum rtx_code code0 = GET_CODE (xplus0);			\
+      register enum rtx_code code0;					\
       register enum rtx_code code1 = GET_CODE (xplus1);			\
+									\
+      if (TARGET_MIPS5900 && GET_CODE (xplus0) == SUBREG		\
+	  && GET_CODE (SUBREG_REG (xplus0)) == REG)			\
+	xplus0 = SUBREG_REG (xplus0);					\
+      code0 = GET_CODE (xplus0);					\
 									\
       if (code0 != REG && code1 == REG)					\
 	{								\
@@ -3186,7 +3279,8 @@ while (0)
 #endif
 
 /* Max number of bytes we can move from memory to memory
-   in one reasonably fast instruction.  */
+   in one reasonably fast instruction.  The R5900's lq/sq are never
+   used for block moves.  */
 #define MOVE_MAX (TARGET_64BIT ? 8 : 4)
 #define MAX_MOVE_MAX 8
 
@@ -3350,11 +3444,11 @@ while (0)
       if (INTVAL (offset) < -32768 || INTVAL (offset) > 32767)		\
 	return COSTS_N_INSNS (2);					\
 									\
-      return COSTS_N_INSNS (SYMBOL_REF_FLAG (symref) ? 1 : 2);		\
+      return COSTS_N_INSNS (2);						\
     }									\
 									\
   case SYMBOL_REF:							\
-    return COSTS_N_INSNS (SYMBOL_REF_FLAG (X) ? 1 : 2);			\
+    return COSTS_N_INSNS (2);						\
 									\
   case CONST_DOUBLE:							\
     {									\
@@ -3476,6 +3570,13 @@ while (0)
 	    return COSTS_N_INSNS (8);					\
 	}								\
 									\
+      /* The R5900 has no doubleword multiply.  A TImode product, as	\
+	 for the high part of a doubleword product, would take a	\
+	 library call as long as a doubleword division.  */		\
+      if (mips_cpu == PROCESSOR_R5900)					\
+	return COSTS_N_INSNS (xmode == TImode ? 69			\
+			      : xmode == DImode ? 30 : 3);		\
+									\
       if (mips_cpu == PROCESSOR_R3000)					\
 	return COSTS_N_INSNS (12);					\
       else if (mips_cpu == PROCESSOR_R3900)				\
@@ -3518,6 +3619,11 @@ while (0)
 									\
   case UDIV:								\
   case UMOD:								\
+    /* The R5900 divides words with div even by a constant; doubleword	\
+       division is a library call.  */					\
+    if (mips_cpu == PROCESSOR_R5900					\
+	&& GET_MODE (X) != DImode && GET_MODE (X) != TImode)		\
+      return COSTS_N_INSNS (12);					\
     if (mips_cpu == PROCESSOR_R3000					\
         || mips_cpu == PROCESSOR_R3900)					\
       return COSTS_N_INSNS (35);					\
@@ -3620,6 +3726,14 @@ while (0)
    compare/branch to test the input value to see which instruction we
    need to use.  This gets pretty messy, but it is feasible. */
 
+/* The multiply/divide register classes, of either R5900 pipeline.  */
+
+#define MD_REG_CLASS_P(CLASS)						\
+  ((CLASS) == HI_REG || (CLASS) == LO_REG				\
+   || (CLASS) == MD_REGS || (CLASS) == HILO_REG				\
+   || (CLASS) == HI1_REG || (CLASS) == LO1_REG				\
+   || (CLASS) == MD1_REGS || (CLASS) == HILO1_REG)
+
 #define REGISTER_MOVE_COST(FROM, TO)	\
   ((FROM) == M16_REGS && GR_REG_CLASS_P (TO) ? 2			\
    : (FROM) == M16_NA_REGS && GR_REG_CLASS_P (TO) ? 2			\
@@ -3629,11 +3743,9 @@ while (0)
    : (FROM) == FP_REGS && (TO) == FP_REGS ? 2				\
    : GR_REG_CLASS_P (FROM) && (TO) == FP_REGS ? 4			\
    : (FROM) == FP_REGS && GR_REG_CLASS_P (TO) ? 4			\
-   : (((FROM) == HI_REG || (FROM) == LO_REG				\
-       || (FROM) == MD_REGS || (FROM) == HILO_REG)			\
+   : (MD_REG_CLASS_P (FROM)						\
       && GR_REG_CLASS_P (TO)) ? (TARGET_MIPS16 ? 12 : 6)		\
-   : (((TO) == HI_REG || (TO) == LO_REG					\
-       || (TO) == MD_REGS || (TO) == HILO_REG)				\
+   : (MD_REG_CLASS_P (TO)						\
       && GR_REG_CLASS_P (FROM)) ? (TARGET_MIPS16 ? 12 : 6)		\
    : (FROM) == ST_REGS && GR_REG_CLASS_P (TO) ? 4			\
    : (FROM) == FP_REGS && (TO) == ST_REGS ? 8				\
@@ -3677,6 +3789,15 @@ while (0)
 #define ADJUST_INSN_LENGTH(INSN, LENGTH) \
   ((LENGTH) = mips_adjust_insn_length ((INSN), (LENGTH)))
 
+/* The R5900 has two multiply/divide units: before reload, issue two of
+   their insns together.  */
+
+#define MD_SCHED_REORDER(DUMP, SCHED_VERBOSE, READY, N_READY, CLOCK, CIM) \
+  do {									\
+    if (mips_cpu == PROCESSOR_R5900 && ! reload_completed)		\
+      mips_sched_reorder (READY, N_READY);				\
+    CIM = issue_rate;							\
+  } while (0)
 
 /* Optionally define this if you have added predicates to
    `MACHINE.c'.  This macro is called within an initializer of an
@@ -3870,6 +3991,9 @@ while (0)
   &mips_reg_names[73][0],						\
   &mips_reg_names[74][0],						\
   &mips_reg_names[75][0],						\
+  &mips_reg_names[76][0],						\
+  &mips_reg_names[77][0],						\
+  &mips_reg_names[78][0],						\
 }
 
 /* print-rtl.c can't use REGISTER_NAMES, since it depends on mips.c.
@@ -3885,7 +4009,8 @@ while (0)
   "$f16", "$f17", "$f18", "$f19", "$f20", "$f21", "$f22", "$f23",	\
   "$f24", "$f25", "$f26", "$f27", "$f28", "$f29", "$f30", "$f31",	\
   "hi",   "lo",   "accum","$fcc0","$fcc1","$fcc2","$fcc3","$fcc4",	\
-  "$fcc5","$fcc6","$fcc7","$rap"					\
+  "$fcc5","$fcc6","$fcc7","$rap",					\
+  "hi1", "lo1", "accum1"						\
 }
 
 /* If defined, a C initializer for an array of structures

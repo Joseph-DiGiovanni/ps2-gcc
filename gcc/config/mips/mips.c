@@ -268,6 +268,10 @@ struct mips_frame_info current_frame_info;
 /* Zero structure to initialize current_frame_info.  */
 struct mips_frame_info zero_frame_info;
 
+/* The general registers that the current function saves whole, with sq
+   and lq, for the R5900.  */
+static long mips_wide_mask;
+
 /* Temporary filename used to buffer .text until end of program
    for -mgpopt.  */
 static char *temp_filename;
@@ -322,7 +326,7 @@ char mips_reg_names[][8] =
  "$f16", "$f17", "$f18", "$f19", "$f20", "$f21", "$f22", "$f23",
  "$f24", "$f25", "$f26", "$f27", "$f28", "$f29", "$f30", "$f31",
  "hi",   "lo",   "accum","$fcc0","$fcc1","$fcc2","$fcc3","$fcc4",
- "$fcc5","$fcc6","$fcc7","$rap"
+ "$fcc5","$fcc6","$fcc7","$rap", "hi1", "lo1", "accum1"
 };
 
 /* Mips software names for the registers, used to overwrite the
@@ -339,7 +343,7 @@ char mips_sw_reg_names[][8] =
   "$f16", "$f17", "$f18", "$f19", "$f20", "$f21", "$f22", "$f23",
   "$f24", "$f25", "$f26", "$f27", "$f28", "$f29", "$f30", "$f31",
   "hi",   "lo",   "accum","$fcc0","$fcc1","$fcc2","$fcc3","$fcc4",
-  "$fcc5","$fcc6","$fcc7","$rap"
+  "$fcc5","$fcc6","$fcc7","$rap", "hi1", "lo1", "accum1"
 };
 
 /* Map hard register number to register class */
@@ -363,7 +367,8 @@ enum reg_class mips_regno_to_class[] =
   FP_REGS,	FP_REGS,	FP_REGS,	FP_REGS,
   HI_REG,	LO_REG,		HILO_REG,	ST_REGS,
   ST_REGS,	ST_REGS,	ST_REGS,	ST_REGS,
-  ST_REGS,	ST_REGS,	ST_REGS,	GR_REGS
+  ST_REGS,	ST_REGS,	ST_REGS,	GR_REGS,
+  HI1_REG,	LO1_REG,	HILO1_REG
 };
 
 /* Map register constraint character to register class.  */
@@ -749,41 +754,20 @@ simple_memory_operand (op, mode)
       else
 	return 0;
 
-#if 0
-      /* We used to allow small symbol refs here (ie, stuff in .sdata
-	 or .sbss), but this causes some bugs in G++.  Also, it won't
-	 interfere if the MIPS linker rewrites the store instruction
-	 because the function is PIC.  */
-
-    case LABEL_REF:		/* never gp relative */
-      break;
-
+    /* A symbol plus an offset takes two instructions, even in .sdata
+       or .sbss.  */
     case CONST:
-      /* If -G 0, we can never have a GP relative memory operation.
-	 Also, save some time if not optimizing.  */
-      if (!TARGET_GP_OPT)
-	return 0;
+    case LABEL_REF:
+      return 0;
 
-      {
-	rtx offset = const0_rtx;
-	addr = eliminate_constant_term (XEXP (addr, 0), &offset);
-	if (GET_CODE (op) != SYMBOL_REF)
-	  return 0;
-
-	/* let's be paranoid.... */
-	if (! SMALL_INT (offset))
-	  return 0;
-      }
-
-      /* fall through */
-
+    /* On the R5900 a small symbol (in .sdata or .sbss) takes one, but
+       with -membedded-data the data may be placed out of reach of
+       $gp.  */
     case SYMBOL_REF:
-      return SYMBOL_REF_FLAG (addr);
-#endif
+      if (! TARGET_MIPS16 && TARGET_MIPS5900)
+	return (SYMBOL_REF_FLAG (addr) && ! TARGET_EMBEDDED_DATA
+		&& ! TARGET_EMBEDDED_PIC);
 
-      /* This SYMBOL_REF case is for the mips16.  If the above case is
-         reenabled, this one should be merged in.  */
-    case SYMBOL_REF:
       /* References to the constant pool on the mips16 use a small
          offset if the function is small.  The only time we care about
          getting this right is during delayed branch scheduling, so
@@ -1244,8 +1228,10 @@ mips_legitimate_address_p (mode, xinsn, strict)
     }									
 									
   /* Check for constant before stripping off SUBREG, so that we don't	
-     accept (subreg (const_int)) which will fail to reload. */   	
+     accept (subreg (const_int)) which will fail to reload.
+     lq and sq take only a register and an offset.  */
   if (CONSTANT_ADDRESS_P (xinsn)					
+      && ! (TARGET_MIPS5900 && mode == TImode)
       && ! (mips_split_addresses && mips_check_split (xinsn, mode))
       && (! TARGET_MIPS16 || mips16_constant (xinsn, mode, 1, 0)))	
     return 1;								
@@ -1259,7 +1245,8 @@ mips_legitimate_address_p (mode, xinsn, strict)
       && mips_reg_mode_ok_for_base_p (xinsn, mode, strict))	
     return 1;								
 									
-  if (GET_CODE (xinsn) == LO_SUM && mips_split_addresses)		
+  if (GET_CODE (xinsn) == LO_SUM && mips_split_addresses
+      && ! (TARGET_MIPS5900 && mode == TImode))
     {									
       register rtx xlow0 = XEXP (xinsn, 0);				
       register rtx xlow1 = XEXP (xinsn, 1);				
@@ -1321,11 +1308,11 @@ mips_legitimate_address_p (mode, xinsn, strict)
           /* ??? Reject combining an address with a register for the MIPS  
 	     64 bit ABI, because the SGI assembler can not handle this.  */ 
 	  if (!TARGET_DEBUG_A_MODE					
+	      && ! (TARGET_MIPS5900 && mode == TImode)
 	      && (mips_abi == ABI_32					
 		  || mips_abi == ABI_O64				
 		  || mips_abi == ABI_EABI)				
 	      && CONSTANT_ADDRESS_P (xplus1)				
-	      && ! mips_split_addresses					
 	      && (!TARGET_EMBEDDED_PIC					
 		  || code1 != CONST					
 		  || GET_CODE (XEXP (xplus1, 0)) != MINUS)		
@@ -1626,8 +1613,15 @@ mips_fill_delay_slot (ret, type, operands, cur_insn)
 
   if (type == DELAY_HILO)
     {
-      mips_load_reg3 = gen_rtx_REG (SImode, MD_REG_FIRST);
-      mips_load_reg4 = gen_rtx_REG (SImode, MD_REG_FIRST+1);
+      /* After mtlo1 (or mflo1) only hi1 and lo1 are hazards: a single
+	 `#nop' separates `mtlo1 $0' from a following `mtlo $0'.  */
+      int md = ((MD1_REG_P (REGNO (set_reg))
+		 || (GET_CODE (operands[1]) == REG
+		     && MD1_REG_P (REGNO (operands[1]))))
+		? MD1_REG_FIRST : MD_REG_FIRST);
+
+      mips_load_reg3 = gen_rtx_REG (SImode, md);
+      mips_load_reg4 = gen_rtx_REG (SImode, md + 1);
     }
   else
     {
@@ -1848,13 +1842,15 @@ mips_move_1word (operands, insn, unsignedp)
 	      if (GP_REG_P (regno1))
 		ret = "move\t%0,%1";
 
-	      else if (MD_REG_P (regno1))
+	      else if (MD_REG_P (regno1) || MD1_REG_P (regno1))
 		{
 		  delay = DELAY_HILO;
-		  if (regno1 != HILO_REGNUM)
-		    ret = "mf%1\t%0";
-		  else
+		  if (regno1 == HILO_REGNUM)
 		    ret = "mflo\t%0";
+		  else if (regno1 == HILO1_REGNUM)
+		    ret = "mflo1\t%0";
+		  else
+		    ret = "mf%1\t%0";
 		}
 
 	      else if (ST_REG_P (regno1) && ISA_HAS_8CC)
@@ -1883,12 +1879,13 @@ mips_move_1word (operands, insn, unsignedp)
 		ret = "mov.s\t%0,%1";
 	    }
 
-	  else if (MD_REG_P (regno0))
+	  else if (MD_REG_P (regno0) || MD1_REG_P (regno0))
 	    {
 	      if (GP_REG_P (regno1))
 		{
 		  delay = DELAY_HILO;
-		  if (regno0 != HILO_REGNUM && ! TARGET_MIPS16)
+		  if (regno0 != HILO_REGNUM && regno0 != HILO1_REGNUM
+		      && ! TARGET_MIPS16)
 		    ret = "mt%0\t%1";
 		}
 	    }
@@ -1973,7 +1970,7 @@ mips_move_1word (operands, insn, unsignedp)
 		  ret = "mtc1\t%z1,%0";
 		}
 
-	      else if (MD_REG_P (regno0))
+	      else if (MD_REG_P (regno0) || MD1_REG_P (regno0))
 		{
 		  delay = DELAY_HILO;
 		  ret = "mt%0\t%.";
@@ -2188,6 +2185,151 @@ mips_move_1word (operands, insn, unsignedp)
 }
 
 
+/* Return the instructions for a 128-bit move on the R5900: OPERANDS[0]
+   and OPERANDS[1] are a general register, memory or (into a general
+   register) a constant.  A CONST_INT is at most 64 bits (the
+   host's two words); its upper 64 bits are zero except for a small
+   negative one.  A CONST_DOUBLE gives both halves.  */
+
+const char *
+mips_move_ti (operands, insn)
+     rtx operands[];
+     rtx insn ATTRIBUTE_UNUSED;
+{
+  rtx op0 = operands[0], op1 = operands[1];
+
+  if (GET_CODE (op0) == REG && GP_REG_P (REGNO (op0)))
+    {
+      if (GET_CODE (op1) == REG && GP_REG_P (REGNO (op1)))
+	return "por %0,$0,%1";
+      if (GET_CODE (op1) == MEM)
+	return "lq %0,%1";
+      if (op1 == const0_rtx)
+	return "por %0,$0,$0";
+      if (GET_CODE (op1) == CONST_DOUBLE)
+	{
+	  rtx xoperands[3];
+
+	  xoperands[0] = op0;
+	  xoperands[1] = GEN_INT (CONST_DOUBLE_HIGH (op1));
+	  xoperands[2] = GEN_INT (CONST_DOUBLE_LOW (op1));
+	  output_asm_insn ("dli\t%0,%X1\n\tpcpyld\t%0,%0,$0\n\tdli\t%0,%X2",
+			   xoperands);
+	  return "";
+	}
+      if (GET_CODE (op1) == CONST_INT)
+	{
+	  HOST_WIDE_INT v = INTVAL (op1);
+
+	  if (v < 0 && v > -0x10000)
+	    return "dli\t%0,%1\n\tpcpyld\t%0,%0,$0\n\tdli\t%0,%1";
+	  if (v >= 0 && v < 0x10000)
+	    return "por\t%0,$0,$0\n\tli\t%0,%1 \t\t\t# ori";
+	  if ((v & 0xffff) == 0
+	      && ((v & ~(HOST_WIDE_INT) 0x7fffffff) == 0
+		  || (v & ~(HOST_WIDE_INT) 0x7fffffff)
+		     == ~(HOST_WIDE_INT) 0x7fffffff))
+	    return "por\t%0,$0,$0\n\tli\t%0,%1 \t\t\t# lui";
+	}
+      return "por\t%0,$0,$0\n\tdli\t%0,%1 \t\t\t# general li macro";
+    }
+
+  if (GET_CODE (op0) == MEM && GET_CODE (op1) == REG
+      && GP_REG_P (REGNO (op1)))
+    return "sq %1,%0";
+
+  abort_with_insn (insn, "Bad move");
+  return 0;
+}
+
+/* Return nonzero if INSN may become the R5900 multiply-accumulate whose
+   OPERANDS are those of *mul_acc_si_r5900.  The accumulator (operand 3)
+   must not be set by an insn that INSN's LOG_LINKS point to, that is by
+   an insn of the same basic block that feeds INSN: combine then leaves
+   the multiplication and the addition apart, and so it does when the
+   accumulator is a narrower register.  INSN itself must be the sum that
+   combine has put the multiplication into, not another insn whose place
+   the multiply-accumulate would take.  */
+
+int
+mips_mul_acc_ok (operands, insn)
+     rtx operands[];
+     rtx insn;
+{
+  rtx link, set;
+
+  if (GET_CODE (operands[3]) == SUBREG)
+    return 0;
+
+  if (insn == 0 || GET_RTX_CLASS (GET_CODE (insn)) != 'i')
+    return 1;
+
+  set = single_set (insn);
+  if (set && (GET_CODE (SET_SRC (set)) != PLUS
+	      || GET_CODE (XEXP (SET_SRC (set), 0)) != MULT))
+    return 0;
+
+  for (link = LOG_LINKS (insn); link; link = XEXP (link, 1))
+    if (reg_set_p (operands[3], XEXP (link, 0)))
+      return 0;
+
+  return 1;
+}
+
+/* Return nonzero if INSN runs in one of the R5900's multiply/divide
+   units.  */
+
+static int
+mips_imuldiv_insn_p (insn)
+     rtx insn;
+{
+  if (recog_memoized (insn) < 0)
+    return 0;
+  return (get_attr_type (insn) == TYPE_IMUL
+	  || get_attr_type (insn) == TYPE_IDIV);
+}
+
+/* Reorder the N_READY insns of READY, sorted so that the last is issued
+   first, for the R5900.  When one of the two insns to be issued next
+   runs in a multiply/divide unit and another such insn is ready, issue
+   the two together, the better one first; the other insns keep their
+   order below them.  */
+
+void
+mips_sched_reorder (ready, n_ready)
+     rtx *ready;
+     int n_ready;
+{
+  int i, j, x = -1, y = -1;
+  rtx xinsn, yinsn;
+
+  for (i = n_ready - 1; i >= 0 && i >= n_ready - 2; i--)
+    if (mips_imuldiv_insn_p (ready[i]))
+      {
+	x = i;
+	break;
+      }
+  if (x < 0)
+    return;
+
+  for (i = x - 1; i >= 0; i--)
+    if (mips_imuldiv_insn_p (ready[i]))
+      {
+	y = i;
+	break;
+      }
+  if (y < 0)
+    return;
+
+  xinsn = ready[x];
+  yinsn = ready[y];
+  for (i = j = 0; i < n_ready; i++)
+    if (i != x && i != y)
+      ready[j++] = ready[i];
+  ready[j++] = yinsn;
+  ready[j] = xinsn;
+}
+
 /* Return the appropriate instructions to move 2 words */
 
 const char *
@@ -2292,26 +2434,28 @@ mips_move_2words (operands, insn)
 		ret = "mfc1\t%L0,%1\n\tmfc1\t%M0,%D1";
 	    }
 
-	  else if (MD_REG_P (regno0) && GP_REG_P (regno1) && !TARGET_MIPS16)
+	  else if ((MD_REG_P (regno0) || MD1_REG_P (regno0))
+		   && GP_REG_P (regno1) && !TARGET_MIPS16)
 	    {
 	      delay = DELAY_HILO;
 	      if (TARGET_64BIT)
 		{
-		  if (regno0 != HILO_REGNUM)
+		  if (regno0 != HILO_REGNUM && regno0 != HILO1_REGNUM)
 		    ret = "mt%0\t%1";
 		  else if (regno1 == 0)
-		    ret = "mtlo\t%.\n\tmthi\t%.";
+		    ret = (regno0 == HILO_REGNUM
+			   ? "mtlo\t%.\n\tmthi\t%." : "mtlo1\t%.\n\tmthi1\t%.");
 		}
 	      else
 		ret = "mthi\t%M1\n\tmtlo\t%L1";
 	    }
 
-	  else if (GP_REG_P (regno0) && MD_REG_P (regno1))
+	  else if (GP_REG_P (regno0) && (MD_REG_P (regno1) || MD1_REG_P (regno1)))
 	    {
 	      delay = DELAY_HILO;
 	      if (TARGET_64BIT)
 		{
-		  if (regno1 != HILO_REGNUM)
+		  if (regno1 != HILO_REGNUM && regno1 != HILO1_REGNUM)
 		    ret = "mf%1\t%0";
 		}
 	      else
@@ -2416,11 +2560,13 @@ mips_move_2words (operands, insn)
 			? "li.d\t%0,%1"
 			: "mtc1\t%.,%0\n\tmtc1\t%.,%D0"));
 	    }
-	  else if (MD_REG_P (regno0))
+	  else if (MD_REG_P (regno0) || MD1_REG_P (regno0))
 	    {
 	      delay = DELAY_HILO;
 	      ret =  (regno0 == HILO_REGNUM
 		      ? "mtlo\t%.\n\tmthi\t%."
+		      : regno0 == HILO1_REGNUM
+		      ? "mtlo1\t%.\n\tmthi1\t%."
 		      : "mt%0\t%.\n");
 	    }
 	}
@@ -3835,6 +3981,12 @@ function_arg_advance (cum, mode, type, named)
       cum->arg_words += (TARGET_64BIT ? 1 : 2);
       break;
 
+    case TImode:
+      /* An R5900 general register holds 128 bits.  */
+      cum->gp_reg_found = 1;
+      cum->arg_words += (TARGET_MIPS5900 ? 1 : 2);
+      break;
+
     case QImode:
     case HImode:
     case SImode:
@@ -3955,6 +4107,13 @@ function_arg (cum, mode, type, named)
       if (! TARGET_64BIT)
 	cum->arg_words += (cum->arg_words & 1);
       regbase = GP_ARG_FIRST;
+      break;
+
+    case TImode:
+      if (! TARGET_MIPS5900)
+	abort ();
+      regbase = GP_ARG_FIRST;
+      break;
     }
 
   if (*arg_words >= (unsigned) MAX_ARGS_IN_REGISTERS)
@@ -4641,7 +4800,7 @@ override_options ()
      user.  We assume here that the specs prevent both being set by the 
      user. */
 #ifdef TARGET_DEFAULT
-  if (TARGET_SINGLE_FLOAT && TARGET_SOFT_FLOAT)
+  if (TARGET_SINGLE_FLOAT && TARGET_SOFT_FLOAT && ! TARGET_MIPS5900)
     target_flags &= ~((TARGET_DEFAULT) & (MASK_SOFT_FLOAT | MASK_SINGLE_FLOAT));
 #endif
 
@@ -4842,6 +5001,8 @@ override_options ()
 	case '5':
 	  if (!strcmp (p, "5000") || !strcmp (p, "5k") || !strcmp (p, "5K"))
 	    mips_cpu = PROCESSOR_R5000;
+	  else if (!strcmp (p, "5900"))
+	    mips_cpu = PROCESSOR_R5900;
 	  break;
 
 	case '6':
@@ -5030,10 +5191,18 @@ override_options ()
   mips_char_to_class['h'] = HI_REG;
   mips_char_to_class['l'] = LO_REG;
   mips_char_to_class['a'] = HILO_REG;
+  /* On the R5900 the moves' `x' alternatives take both pipelines:
+     `mtlo1 $0' and `mflo1 $4' are movsi_internal2's alternatives 11
+     and 12, `mfhi1' is movdi_internal2's 10.  */
   mips_char_to_class['x'] = MD_REGS;
   mips_char_to_class['b'] = ALL_REGS;
+  mips_char_to_class['A'] = ARGP_REGS;
   mips_char_to_class['y'] = GR_REGS;
   mips_char_to_class['z'] = ST_REGS;
+  mips_char_to_class['q'] = HILO1_REG;
+  mips_char_to_class['u'] = HI1_REG;
+  mips_char_to_class['v'] = LO1_REG;
+  mips_char_to_class['w'] = MD1_REGS;
 
   /* Set up array to map GCC register number to debug register number.
      Ignore the special purpose register numbers.  */
@@ -5077,7 +5246,8 @@ override_options ()
 	    }
 
 	  else if (GP_REG_P (regno))
-	    temp = ((regno & 1) == 0 || size <= UNITS_PER_WORD);
+	    temp = ((regno & 1) == 0 || size <= UNITS_PER_WORD
+		    || (mode == TImode && TARGET_64BIT));
 
 	  else if (FP_REG_P (regno))
 	    temp = ((TARGET_FLOAT64 || ((regno & 1) == 0))
@@ -5087,10 +5257,10 @@ override_options ()
 		    && (! TARGET_SINGLE_FLOAT || size <= 4));
 
 	  else if (MD_REG_P (regno))
-	    temp = (class == MODE_INT
-		    && (size <= UNITS_PER_WORD
-			|| (regno == MD_REG_FIRST
-			    && size == 2 * UNITS_PER_WORD)));
+	    temp = class == MODE_INT && size <= 2 * UNITS_PER_WORD;
+
+	  else if (MD1_REG_P (regno))
+	    temp = size <= 16;
 
 	  else
 	    temp = 0;
@@ -5101,7 +5271,7 @@ override_options ()
 
   /* Save GPR registers in word_mode sized hunks.  word_mode hasn't been
      initialized yet, so we can't use that here.  */
-  gpr_mode = TARGET_64BIT ? DImode : SImode;
+  gpr_mode = DImode;
 
   /* Provide default values for align_* for 64-bit targets.  */
   if (TARGET_64BIT && !TARGET_MIPS16)
@@ -5217,6 +5387,7 @@ mips_debugger_offset (addr, offset)
    'F'  print part of opcode for a floating-point branch condition.
    'N'  print part of opcode for a branch condition, inverted.
    'W'  print part of opcode for a floating-point branch condition, inverted.
+   'H'  print '1' for a register of the second multiply unit.
    'S'  X is CODE_LABEL, print with prefix of "LS" (for embedded switch).
    'B'  print 'z' for EQ, 'n' for NE
    'b'  print 'n' for EQ, 'z' for NE
@@ -5440,6 +5611,13 @@ print_operand (file, op, letter)
 	abort_with_insn (op, "PRINT_OPERAND, invalid insn for %%W");
       }
 
+  else if (letter == 'H')
+    {
+      if (code == REG
+	  && (REGNO (op) == HI1_REGNUM || REGNO (op) == LO1_REGNUM))
+	putc ('1', file);
+    }
+
   else if (letter == 'S')
     {
       char buffer[100];
@@ -5499,6 +5677,11 @@ print_operand (file, op, letter)
 
   else if (letter == 'X' && GET_CODE(op) == CONST_INT)
     fprintf (file, HOST_WIDE_INT_PRINT_HEX, INTVAL (op));
+
+  else if (letter == 'X' && GET_CODE (op) == CONST_DOUBLE
+	   && GET_MODE (op) == VOIDmode)
+    fprintf (file, "0x%lx%08lx", (unsigned long) CONST_DOUBLE_HIGH (op),
+	     (unsigned long) CONST_DOUBLE_LOW (op));
 
   else if (letter == 'd' && GET_CODE(op) == CONST_INT)
     fprintf (file, HOST_WIDE_INT_PRINT_DEC, (INTVAL(op)));
@@ -5921,6 +6104,35 @@ mips_asm_file_start (stream)
   if (TARGET_MIPS_AS && optimize && flag_delayed_branch)
     fprintf (stream, "\t.set\tnobopt\n");
 
+#if defined(OBJECT_FORMAT_ELF)
+    /* Generate a special section to describe the ABI switches used to
+       produce the resultant binary.  This used to be done by the assembler
+       setting bits in the ELF header's flags field, but we have run out of
+       bits.  GDB needs this information in order to be able to correctly
+       debug these binaries. See the function mips_gdbarch_init() in
+       gdb/mips-tdep.c.  */
+    const char * abi_string = NULL;
+
+    switch (mips_abi)
+      {
+      case ABI_32:   abi_string = "abi32"; break;
+      case ABI_N32:  abi_string = "abiN32"; break;
+      case ABI_64:   abi_string = "abi64"; break;
+      case ABI_O64:  abi_string = "abiO64"; break;
+      case ABI_EABI: abi_string = TARGET_64BIT ? "eabi64" : "eabi32"; break;
+      default:
+        abort ();
+      }
+    /* Note - we use fprintf directly rather than called named_section()
+       because in this way we can avoid creating an allocated section.  We
+       do not want this section to take up any space in the running
+       executable.  */
+    fprintf (stream, "\t.section .mdebug.%s\n", abi_string);
+
+    /* Restore the default section.  */
+    fprintf (stream, "\t.previous\n");
+#endif
+
   /* Generate the pseudo ops that System V.4 wants.  */
 #ifndef ABICALLS_ASM_OP
 #define ABICALLS_ASM_OP ".abicalls"
@@ -6135,16 +6347,70 @@ mips_output_float (stream, value)
 
 */
 
+#define BITSET_P(VALUE,BIT) (((VALUE) & (1L << (BIT))) != 0)
+
+/* Subroutine of mips_wide_regs: return the general registers that the
+   insn pattern X sets in TImode, or that it clobbers as a clobber of an
+   asm statement (in QImode).  */
+
+static long
+mips_wide_regs_1 (x)
+     rtx x;
+{
+  long mask = 0;
+  int i;
+
+  if (GET_CODE (x) == PARALLEL)
+    for (i = 0; i < XVECLEN (x, 0); i++)
+      mask |= mips_wide_regs_1 (XVECEXP (x, 0, i));
+  else if ((GET_CODE (x) == SET || GET_CODE (x) == CLOBBER)
+	   && (i = true_regnum (XEXP (x, 0))) >= 0
+	   && GP_REG_P (i)
+	   && (GET_MODE (XEXP (x, 0)) == TImode
+	       || (GET_CODE (x) == CLOBBER
+		   && GET_MODE (XEXP (x, 0)) == QImode)))
+    mask = 1L << (i - GP_REG_FIRST);
+
+  return mask;
+}
+
+/* Return the general registers of which the current function changes the
+   upper half.  With a nonlocal label, its caller's registers are restored
+   from the frame whatever changed them.  The return address has no upper
+   half.  */
+
+static long
+mips_wide_regs ()
+{
+  long mask = 0;
+  rtx insn;
+
+  if (current_function_has_nonlocal_label)
+    mask = -1;
+  else
+    {
+      push_topmost_sequence ();
+      insn = get_insns ();
+      pop_topmost_sequence ();
+      for (; insn; insn = NEXT_INSN (insn))
+	if (INSN_P (insn))
+	  mask |= mips_wide_regs_1 (PATTERN (insn));
+    }
+
+  return mask & ~(1L << 31);
+}
+
 HOST_WIDE_INT
 compute_frame_size (size)
      HOST_WIDE_INT size;	/* # of var. bytes allocated */
 {
   int regno;
+  int num_gp;			/* # of gp registers saved */
+  long wide_mask;		/* mask of gp registers saved whole */
   HOST_WIDE_INT total_size;	/* # bytes that the entire frame takes up */
   HOST_WIDE_INT var_size;	/* # bytes that variables take up */
   HOST_WIDE_INT args_size;	/* # bytes that outgoing arguments take up */
   HOST_WIDE_INT extra_size;	/* # extra bytes */
-  HOST_WIDE_INT gp_reg_rounded;	/* # bytes needed to store gp after rounding */
   HOST_WIDE_INT gp_reg_size;	/* # bytes needed to store gp regs */
   HOST_WIDE_INT fp_reg_size;	/* # bytes needed to store fp regs */
   long mask;			/* mask of saved gp registers */
@@ -6169,6 +6435,8 @@ compute_frame_size (size)
     args_size = 4 * UNITS_PER_WORD;
 
   total_size = var_size + args_size + extra_size;
+  wide_mask = TARGET_MIPS5900 ? mips_wide_regs () : 0;
+  num_gp = 0;
 
   /* Calculate space needed for gp registers.  */
   for (regno = GP_REG_FIRST; regno <= GP_REG_LAST; regno++)
@@ -6194,8 +6462,10 @@ compute_frame_size (size)
 		  || (GET_MODE_SIZE (DECL_MODE (DECL_RESULT (current_function_decl)))
 		      <= 4))))
 	{
-	  gp_reg_size += GET_MODE_SIZE (gpr_mode);
+	  gp_reg_size += (BITSET_P (wide_mask, regno - GP_REG_FIRST)
+			  ? 16 : GET_MODE_SIZE (gpr_mode));
 	  mask |= 1L << (regno - GP_REG_FIRST);
+	  num_gp++;
 
 	  /* The entry and exit pseudo instructions can not save $17
 	     without also saving $16.  */
@@ -6205,9 +6475,11 @@ compute_frame_size (size)
 	    {
 	      gp_reg_size += UNITS_PER_WORD;
 	      mask |= 1L << 16;
+	      num_gp++;
 	    }
 	}
     }
+  wide_mask &= mask;
 
   /* Calculate space needed for fp registers.  */
   if (TARGET_FLOAT64 || TARGET_SINGLE_FLOAT)
@@ -6234,8 +6506,9 @@ compute_frame_size (size)
 	}
     }
 
-  gp_reg_rounded = MIPS_STACK_ALIGN (gp_reg_size);
-  total_size += gp_reg_rounded + MIPS_STACK_ALIGN (fp_reg_size);
+  /* The floating point registers follow the general registers without
+     padding.  */
+  total_size += MIPS_STACK_ALIGN (gp_reg_size + fp_reg_size);
 
   /* The gp reg is caller saved in the 32 bit ABI, so there is no need
      for leaf routines (total_size == extra_size) to save the gp reg.
@@ -6249,11 +6522,10 @@ compute_frame_size (size)
   else if (TARGET_ABICALLS)
     {
       /* Add the context-pointer to the saved registers.  */
+      total_size -= gp_reg_size + fp_reg_size;
       gp_reg_size += UNITS_PER_WORD;
       mask |= 1L << (PIC_OFFSET_TABLE_REGNUM - GP_REG_FIRST);
-      total_size -= gp_reg_rounded;
-      gp_reg_rounded = MIPS_STACK_ALIGN (gp_reg_size);
-      total_size += gp_reg_rounded;
+      total_size += MIPS_STACK_ALIGN (gp_reg_size + fp_reg_size);
     }
 
   /* Add in space reserved on the stack by the callee for storing arguments
@@ -6275,18 +6547,22 @@ compute_frame_size (size)
   current_frame_info.mask = mask;
   current_frame_info.fmask = fmask;
   current_frame_info.initialized = reload_completed;
-  current_frame_info.num_gp = gp_reg_size / UNITS_PER_WORD;
+  current_frame_info.num_gp = num_gp;
   current_frame_info.num_fp = fp_reg_size / (fp_inc * UNITS_PER_FPREG);
+
+  mips_wide_mask = wide_mask;
 
   if (mask)
     {
       unsigned long offset;
 
       /* When using mips_entry, the registers are always saved at the
-         top of the stack.  */
+         top of the stack.  The registers saved whole are at the bottom of
+	 the save area.  */
       if (! mips_entry)
 	offset = (args_size + extra_size + var_size
-		  + gp_reg_size - GET_MODE_SIZE (gpr_mode));
+		  + gp_reg_size
+		  - (wide_mask == mask ? 16 : GET_MODE_SIZE (gpr_mode)));
       else
 	offset = total_size - GET_MODE_SIZE (gpr_mode);
 
@@ -6302,7 +6578,7 @@ compute_frame_size (size)
   if (fmask)
     {
       unsigned long offset = (args_size + extra_size + var_size
-			      + gp_reg_rounded + fp_reg_size
+			      + gp_reg_size + fp_reg_size
 			      - fp_inc * UNITS_PER_FPREG);
       current_frame_info.fp_sp_offset = offset;
       current_frame_info.fp_save_offset = offset - total_size;
@@ -6323,8 +6599,6 @@ compute_frame_size (size)
    Other parts of the code assume that MIPS_TEMP1_REGNUM (aka large_reg)
    is not modified within save_restore_insns.  */
 
-#define BITSET_P(VALUE,BIT) (((VALUE) & (1L << (BIT))) != 0)
-
 static void
 save_restore_insns (store_p, large_reg, large_offset, file)
      int store_p;	/* true if this is prologue */
@@ -6338,6 +6612,7 @@ save_restore_insns (store_p, large_reg, large_offset, file)
   rtx base_reg_rtx;
   HOST_WIDE_INT base_offset;
   HOST_WIDE_INT gp_offset;
+  HOST_WIDE_INT wide_offset;
   HOST_WIDE_INT fp_offset;
   HOST_WIDE_INT end_offset;
   rtx insn;
@@ -6366,7 +6641,8 @@ save_restore_insns (store_p, large_reg, large_offset, file)
       gp_offset = current_frame_info.gp_sp_offset;
       end_offset
 	= gp_offset - (current_frame_info.gp_reg_size
-		       - GET_MODE_SIZE (gpr_mode));
+		       - (mips_wide_mask == mask
+			  ? 16 : GET_MODE_SIZE (gpr_mode)));
 
       if (gp_offset < 0 || end_offset < 0)
 	fatal ("gp_offset (%ld) or end_offset (%ld) is less than zero.",
@@ -6473,8 +6749,39 @@ save_restore_insns (store_p, large_reg, large_offset, file)
 	  && large_offset <= 32767)
 	base_offset += current_function_outgoing_args_size;
 
-      for (regno = GP_REG_LAST; regno >= GP_REG_FIRST; regno--)
-	if (BITSET_P (mask, regno - GP_REG_FIRST))
+      /* The R5900 saves them from low to high: at the bottom those saved
+	 whole, above them the others.  */
+      wide_offset = end_offset;
+      if (TARGET_MIPS5900)
+	{
+	  gp_offset = end_offset;
+	  for (regno = GP_REG_FIRST; regno <= GP_REG_LAST; regno++)
+	    if (BITSET_P (mips_wide_mask, regno - GP_REG_FIRST))
+	      gp_offset += 16;
+	}
+
+      for (regno = TARGET_MIPS5900 ? GP_REG_FIRST : GP_REG_LAST;
+	   regno >= GP_REG_FIRST && regno <= GP_REG_LAST;
+	   regno += TARGET_MIPS5900 ? 1 : -1)
+	if (BITSET_P (mips_wide_mask, regno - GP_REG_FIRST))
+	  {
+	    rtx reg_rtx = gen_rtx_REG (TImode, regno);
+	    rtx mem_rtx
+	      = gen_rtx_MEM (TImode, plus_constant (base_reg_rtx,
+						    wide_offset
+						    - base_offset));
+
+	    RTX_UNCHANGING_P (mem_rtx) = 1;
+	    if (store_p)
+	      {
+		insn = emit_move_insn (mem_rtx, reg_rtx);
+		RTX_FRAME_RELATED_P (insn) = 1;
+	      }
+	    else
+	      emit_move_insn (reg_rtx, mem_rtx);
+	    wide_offset += 16;
+	  }
+	else if (BITSET_P (mask, regno - GP_REG_FIRST))
 	  {
 	    if (file == 0)
 	      {
@@ -6569,7 +6876,10 @@ save_restore_insns (store_p, large_reg, large_offset, file)
 		  }
 
 	      }
-	    gp_offset -= GET_MODE_SIZE (gpr_mode);
+	    if (TARGET_MIPS5900)
+	      gp_offset += GET_MODE_SIZE (gpr_mode);
+	    else
+	      gp_offset -= GET_MODE_SIZE (gpr_mode);
 	  }
     }
   else
@@ -6952,6 +7262,12 @@ mips_expand_prologue ()
   rtx reg_18_save = NULL_RTX;
   int store_args_on_stack = (mips_abi == ABI_32 || mips_abi == ABI_O64)
                             && (! mips_entry || mips_can_use_return_insn ());
+
+  /* Every prologue starts with a deleted note.  Being part of the
+     prologue's insns, it also keeps reposition_prologue_and_epilogue_notes
+     from moving NOTE_INSN_PROLOGUE_END back after the last prologue insn
+     once scheduling has moved it.  */
+  emit_note (NULL_PTR, NOTE_INSN_DELETED);
 
   /* If struct value address is treated as the first argument, make it so.  */
   if (aggregate_value_p (DECL_RESULT (fndecl))
@@ -7812,6 +8128,10 @@ function_arg_pass_by_reference (cum, mode, type, named)
   if (type == NULL_TREE || mode == DImode || mode == DFmode)
     return 0;
 
+  /* An R5900 general register holds a 128-bit argument.  */
+  if (mode == TImode && TARGET_MIPS5900)
+    return 0;
+
   size = int_size_in_bytes (type);
   return size == -1 || size > UNITS_PER_WORD;
 }
@@ -7864,12 +8184,13 @@ mips_secondary_reload_class (class, mode, x, in_p)
   /* We always require a general register when copying anything to
      HILO_REGNUM, except when copying an SImode value from HILO_REGNUM
      to a general register, or when copying from register 0.  */
-  if (class == HILO_REG && regno != GP_REG_FIRST + 0)
+  if ((class == HILO_REG || class == HILO1_REG || class == HILO01_REG)
+      && regno != GP_REG_FIRST + 0)
     return ((! in_p
 	     && gp_reg_p
 	     && GET_MODE_SIZE (mode) <= GET_MODE_SIZE (SImode))
 	    ? NO_REGS : gr_regs);
-  else if (regno == HILO_REGNUM)
+  else if (regno == HILO_REGNUM || regno == HILO1_REGNUM)
     return ((in_p
 	     && class == gr_regs
 	     && GET_MODE_SIZE (mode) <= GET_MODE_SIZE (SImode))
@@ -7877,7 +8198,9 @@ mips_secondary_reload_class (class, mode, x, in_p)
 
   /* Copying from HI or LO to anywhere other than a general register
      requires a general register.  */
-  if (class == HI_REG || class == LO_REG || class == MD_REGS)
+  if (class == HI_REG || class == LO_REG || class == MD_REGS
+      || class == HI1_REG || class == LO1_REG || class == MD1_REGS
+      || class == HI01_REG || class == LO01_REG || class == MD01_REGS)
     {
       if (TARGET_MIPS16 && in_p)
 	{
@@ -7886,7 +8209,7 @@ mips_secondary_reload_class (class, mode, x, in_p)
 	}
       return gp_reg_p ? NO_REGS : gr_regs;
     }
-  if (MD_REG_P (regno))
+  if (MD_REG_P (regno) || MD1_REG_P (regno))
     {
       if (TARGET_MIPS16 && ! in_p)
 	{

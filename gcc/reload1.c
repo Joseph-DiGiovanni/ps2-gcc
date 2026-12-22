@@ -315,6 +315,7 @@ struct elim_table
   int offset;			/* Current offset between the two regs.  */
   int previous_offset;		/* Offset at end of previous insn.  */
   int ref_outside_mem;		/* "to" has been referenced outside a MEM.  */
+  int used;			/* "from" has been referenced.  */
   rtx from_rtx;			/* REG rtx for the register to be eliminated.
 				   We cannot simply compare the number since
 				   we might then spuriously replace a hard
@@ -2224,7 +2225,10 @@ eliminate_regs (x, mem_mode, insn)
 	  for (ep = reg_eliminate; ep < &reg_eliminate[NUM_ELIMINABLE_REGS];
 	       ep++)
 	    if (ep->from_rtx == x && ep->can_eliminate)
-	      return plus_constant (ep->to_rtx, ep->previous_offset);
+	      {
+		ep->used = 1;
+		return plus_constant (ep->to_rtx, ep->previous_offset);
+	      }
 
 	}
       else if (reg_renumber[regno] < 0 && reg_equiv_constant
@@ -2259,6 +2263,7 @@ eliminate_regs (x, mem_mode, insn)
 	       ep++)
 	    if (ep->from_rtx == XEXP (x, 0) && ep->can_eliminate)
 	      {
+		ep->used = 1;
 		/* The only time we want to replace a PLUS with a REG (this
 		   occurs when the constant operand of the PLUS is the negative
 		   of the offset) is when we are inside a MEM.  We won't want
@@ -2338,6 +2343,7 @@ eliminate_regs (x, mem_mode, insn)
 	     ep++)
 	  if (ep->from_rtx == XEXP (x, 0) && ep->can_eliminate)
 	    {
+	      ep->used = 1;
 	      if (! mem_mode
 		  /* Refs inside notes don't count for this purpose.  */
 		  && ! (insn != 0 && (GET_CODE (insn) == EXPR_LIST
@@ -2606,6 +2612,7 @@ elimination_effects (x, mem_mode)
 	       ep++)
 	    if (ep->from_rtx == x && ep->can_eliminate)
 	      {
+		ep->used = 1;
 		if (! mem_mode)
 		  ep->ref_outside_mem = 1;
 		return;
@@ -3213,7 +3220,10 @@ mark_not_eliminable (dest, x, data)
 /* Verify that the initial elimination offsets did not change since the
    last call to set_initial_elim_offsets.  This is used to catch cases
    where something illegal happened during reload_as_needed that could
-   cause incorrect code to be generated if we did not check for it.  */
+   cause incorrect code to be generated if we did not check for it.
+   The offset of a register that the function does not use may change:
+   that of the return address pointer does if a reload register turns out
+   to need a wider slot in the frame.  */
 
 static void
 verify_initial_elim_offsets ()
@@ -3226,7 +3236,7 @@ verify_initial_elim_offsets ()
   for (ep = reg_eliminate; ep < &reg_eliminate[NUM_ELIMINABLE_REGS]; ep++)
     {
       INITIAL_ELIMINATION_OFFSET (ep->from, ep->to, t);
-      if (t != ep->initial_offset)
+      if (t != ep->initial_offset && ep->used)
 	abort ();
     }
 #else
@@ -3434,6 +3444,7 @@ init_elim_table ()
   for (ep = reg_eliminate; ep < &reg_eliminate[NUM_ELIMINABLE_REGS]; ep++)
     {
       num_eliminable += ep->can_eliminate;
+      ep->used = 0;
       ep->from_rtx = gen_rtx_REG (Pmode, ep->from);
       ep->to_rtx = gen_rtx_REG (Pmode, ep->to);
     }

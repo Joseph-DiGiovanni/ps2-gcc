@@ -1,0 +1,22 @@
+# Only the compilers are built and installed: the driver, cpp0,
+# tradcpp0, cc1, cc1plus and collect2.  The run-time library, the
+# headers and the documentation come with the ee libraries; no protoize
+# or gcov.
+LANGUAGES = c $(CONFIG_LANGUAGES)
+LIBGCC1 =
+LIBGCC =
+INSTALL_LIBGCC =
+LIBGCC1_TEST =
+CROSS_LIBGCC1 =
+LIB1ASMSRC =
+LIB1ASMFUNCS =
+EXTRA_MULTILIB_PARTS =
+INSTALL_HEADERS =
+STMP_FIXPROTO =
+BUILD_INFO =
+INSTALL_INFO =
+
+# The libraries come with and without -msoft-float.
+MULTILIB_OPTIONS = msoft-float
+MULTILIB_DIRNAMES = soft-float
+MULTILIB_MATCHES =

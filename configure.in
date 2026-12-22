@@ -853,6 +853,11 @@ case "${target}" in
     noconfigdirs="$noconfigdirs gprof target-libffi"   # same as generic mips
     target_configdirs="${target_configdirs} target-bsp target-libstub target-cygmon"
    ;;
+  mips64r5900*-*-*)
+    # The compilers alone: no target libraries or programs, no
+    # documentation tools.
+    noconfigdirs="$noconfigdirs gprof texinfo etc ${target_libs} ${target_tools}"
+    ;;
   mips*-*-*)
     noconfigdirs="$noconfigdirs gprof target-libffi"
     ;;

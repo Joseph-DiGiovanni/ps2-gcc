@@ -126,7 +126,8 @@ extern struct rtx_def *mips_function_value PARAMS ((union tree_node *, union tre
       if (mips_save_fp_regs < 0)					\
 	mips_save_fp_regs = 0;						\
       PRETEND_SIZE = ((mips_save_gp_regs * UNITS_PER_WORD)		\
-		      + (mips_save_fp_regs * UNITS_PER_FPREG));		\
+		      + (mips_save_fp_regs				\
+			 * (TARGET_SINGLE_FLOAT ? 4 : UNITS_PER_FPREG))); \
 									\
       if (! (NO_RTL))							\
 	{								\
@@ -165,7 +166,7 @@ extern struct rtx_def *mips_function_value PARAMS ((union tree_node *, union tre
 	      off = - (mips_save_gp_regs * UNITS_PER_WORD);		\
 	      if (! TARGET_SINGLE_FLOAT)				\
 	        off &= ~ 7;						\
-	      if (! TARGET_FLOAT64 || TARGET_SINGLE_FLOAT)		\
+	      if (! TARGET_FLOAT64 && ! TARGET_SINGLE_FLOAT)		\
 		off -= (mips_save_fp_regs / 2) * size;			\
 	      else							\
 		off -= mips_save_fp_regs * size;			\
@@ -182,7 +183,7 @@ extern struct rtx_def *mips_function_value PARAMS ((union tree_node *, union tre
 						+ i			\
 						+ mips_fp_off)));	\
 		  off += size;						\
-		  if (! TARGET_FLOAT64 || TARGET_SINGLE_FLOAT)		\
+		  if (! TARGET_FLOAT64 && ! TARGET_SINGLE_FLOAT)	\
 		    ++i;						\
 		}							\
 	    }								\
@@ -228,7 +229,8 @@ extern struct rtx_def *mips_function_value PARAMS ((union tree_node *, union tre
 #undef LONG_MAX_SPEC
 #if ((MIPS_ABI_DEFAULT == ABI_64) || ((MIPS_ABI_DEFAULT == ABI_EABI) && ((TARGET_DEFAULT | TARGET_CPU_DEFAULT) & MASK_64BIT)))
 #define LONG_MAX_SPEC \
-  "%{!mabi=32:%{!mabi=n32:%{!mlong32:%{!mgp32:%{!mips1:%{!mips2:-D__LONG_MAX__=9223372036854775807L}}}}}}"
+  "%{!mabi=32:%{!mabi=n32:%{!mlong32:%{!mgp32:%{!mips1:%{!mips2:%{!mlong64:-D__LONG_MAX__=9223372036854775807L}}}}}}} \
+   %{mlong64:-D__LONG_MAX__=9223372036854775807L}"
 #else
 #define LONG_MAX_SPEC \
   "%{mabi=64:-D__LONG_MAX__=9223372036854775807L} \

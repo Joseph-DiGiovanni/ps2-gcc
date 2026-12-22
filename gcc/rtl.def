@@ -324,6 +324,20 @@ DEF_RTL_EXPR(DEFINE_ASM_ATTRIBUTES, "define_asm_attributes", "V", 'x' )
    2: A template or C code to produce assembler output.  */
 DEF_RTL_EXPR(DEFINE_COND_EXEC, "define_cond_exec", "Ess", 'x')
 
+/* Codes that are not used.  */
+DEF_RTL_EXPR(RESERVED_1, "reserved_1", "", 'x')
+DEF_RTL_EXPR(RESERVED_2, "reserved_2", "", 'x')
+DEF_RTL_EXPR(RESERVED_3, "reserved_3", "", 'x')
+DEF_RTL_EXPR(RESERVED_4, "reserved_4", "", 'x')
+DEF_RTL_EXPR(RESERVED_5, "reserved_5", "", 'x')
+DEF_RTL_EXPR(RESERVED_6, "reserved_6", "", 'x')
+DEF_RTL_EXPR(RESERVED_7, "reserved_7", "", 'x')
+DEF_RTL_EXPR(RESERVED_8, "reserved_8", "", 'x')
+DEF_RTL_EXPR(RESERVED_9, "reserved_9", "", 'x')
+DEF_RTL_EXPR(RESERVED_10, "reserved_10", "", 'x')
+DEF_RTL_EXPR(RESERVED_11, "reserved_11", "", 'x')
+DEF_RTL_EXPR(RESERVED_12, "reserved_12", "", 'x')
+
 /* SEQUENCE appears in the result of a `gen_...' function
    for a DEFINE_EXPAND that wants to make several insns.
    Its elements are the bodies of the insns that should be made.
@@ -803,6 +817,9 @@ DEF_RTL_EXPR(UNLT, "unlt", "ee", '<')
 
 /* This is an ordered NE, ie !UNEQ, ie false for NaN.  */
 DEF_RTL_EXPR(LTGT, "ltgt", "ee", '<')
+
+/* Not used.  */
+DEF_RTL_EXPR(RESERVED_13, "reserved_13", "", 'x')
 
 /* Represents the result of sign-extending the sole operand.
    The machine modes of the operand and of the SIGN_EXTEND expression
