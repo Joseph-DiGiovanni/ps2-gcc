@@ -23,3 +23,10 @@ Boston, MA 02111-1307, USA.  */
 /* The software floating-point functions have the names of libgcc, not
    those of the GOFAST library.  */
 #undef INIT_TARGET_OPTABS
+
+/* Compute in 32 bits on every host, constants in the compiler as well as
+   #if expressions in cpp, which would otherwise take the largest integer
+   type of the host.  */
+#define HOST_BITS_PER_WIDE_INT 32
+#define HOST_WIDE_INT int
+#define unsigned_HOST_WIDE_INT unsigned int
