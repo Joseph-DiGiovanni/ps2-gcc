@@ -1,5 +1,14 @@
 2026-12-22  Joseph DiGiovanni  <good.yard7176@jdigi.net>
 
+	* cpplib.h (VOID_REST): Remove.
+	* cpplex.c (ON_REST_ARG): Test the flags of the list of the
+	context, and the token before its position.
+	(parse_args): Do not mark an empty rest argument.
+	(maybe_paste_with_next): Do not drop the comma before it.  Look at
+	the context below for ON_REST_ARG.
+
+2026-12-22  Joseph DiGiovanni  <good.yard7176@jdigi.net>
+
 	* cppfiles.c (read_include_file): Set inc and nominal_fname of the
 	buffer before the first message.
 

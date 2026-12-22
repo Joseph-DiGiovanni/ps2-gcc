@@ -201,9 +201,9 @@ TOKEN_LEN (token)
 #define IS_ARG_CONTEXT(c) ((c)->flags & CONTEXT_ARG)
 #define CURRENT_CONTEXT(pfile) ((pfile)->contexts + (pfile)->cur_context)
 #define ON_REST_ARG(c) \
- (((c)->flags & VAR_ARGS) \
-  && ((c)-1)->u.list->tokens[((c)-1)->posn - 1].val.aux \
-      == (unsigned int) (((c)-1)->u.list->paramc - 1))
+ (((c)->u.list->flags & VAR_ARGS) \
+  && (c)->u.list->tokens[(c)->posn - 1].val.aux \
+      == (unsigned int) ((c)->u.list->paramc - 1))
 
 #define ASSIGN_FLAGS_AND_POS(d, s) \
   do {(d)->flags = (s)->flags & (PREV_WHITE | BOL | PASTE_LEFT); \
@@ -2432,11 +2432,9 @@ parse_args (pfile, hp, args)
 
       if (argc + 1 == macro->paramc && (macro->flags & VAR_ARGS))
 	{
-	  /* Duplicate the placemarker.  Then we can set its flags and
-             position and safely be using more than one.  */
-	  cpp_token *pm = duplicate_token (pfile, &placemarker_token);
-	  pm->flags = VOID_REST;
-	  save_token (args, pm);
+	  /* Duplicate the placemarker.  Then we can safely be using more
+	     than one.  */
+	  save_token (args, duplicate_token (pfile, &placemarker_token));
 	  args->ends[argc] = total + 1;
 
 	  if (CPP_OPTION (pfile, c99) && CPP_PEDANTIC (pfile))
@@ -2752,16 +2750,7 @@ maybe_paste_with_next (pfile, token)
       if (token->type == CPP_PLACEMARKER)
 	pasted = duplicate_token (pfile, second);
       else if (second->type == CPP_PLACEMARKER)
-	{
-	  /* GCC has special extended semantics for , ## b where b is
-	     a varargs parameter: the comma disappears if b was given
-	     no actual arguments (not merely if b is an empty
-	     argument).  */
-	  if (token->type == CPP_COMMA && second->flags & VOID_REST)
-	    pasted = duplicate_token (pfile, second);
-	  else
-	    pasted = duplicate_token (pfile, token);
-	}
+	pasted = duplicate_token (pfile, token);
       else
 	{
 	  int digraph = 0;
@@ -2777,7 +2766,7 @@ maybe_paste_with_next (pfile, token)
 		     the special extended semantics (see above).  */
 		  if (token->type == CPP_COMMA
 		      && IS_ARG_CONTEXT (CURRENT_CONTEXT (pfile))
-		      && ON_REST_ARG (CURRENT_CONTEXT (pfile)))
+		      && ON_REST_ARG (CURRENT_CONTEXT (pfile) - 1))
 		    /* no warning */;
 		  else
 		    cpp_warning (pfile,
