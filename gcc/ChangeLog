@@ -1,5 +1,9 @@
 2026-12-22  Joseph DiGiovanni  <good.yard7176@jdigi.net>
 
+	* c-parse.in (stmt): Give an error for them.
+
+2026-12-22  Joseph DiGiovanni  <good.yard7176@jdigi.net>
+
 	* c-parse.in (iterator_stmt): New rule.
 	(stmt): Use it.
 

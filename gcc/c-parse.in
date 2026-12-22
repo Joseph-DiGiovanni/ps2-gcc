@@ -1895,9 +1895,12 @@ stmt:
 		{ stmt_count++;
 		  emit_line_note ($<filename>-1, $<lineno>0);
 		  STRIP_NOPS ($4);
-		  if ((TREE_CODE ($4) == ADDR_EXPR
-		       && TREE_CODE (TREE_OPERAND ($4, 0)) == STRING_CST)
-		      || TREE_CODE ($4) == STRING_CST)
+		  if ($2 && C_RID_CODE ($2) != RID_VOLATILE)
+		    error ("%s qualifier ignored on asm",
+			   IDENTIFIER_POINTER ($2));
+		  else if ((TREE_CODE ($4) == ADDR_EXPR
+			    && TREE_CODE (TREE_OPERAND ($4, 0)) == STRING_CST)
+			   || TREE_CODE ($4) == STRING_CST)
 		    expand_asm ($4);
 		  else
 		    error ("argument of `asm' is not a constant string"); }
