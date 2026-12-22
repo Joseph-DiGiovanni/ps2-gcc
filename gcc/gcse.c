@@ -822,11 +822,11 @@ gcse_main (f, file)
 	      memset ((char *) modify_mem_list, 0, n_basic_blocks * sizeof (rtx *));
 	      memset ((char *) canon_modify_mem_list, 0, n_basic_blocks * sizeof (rtx *));
 	      orig_bb_count = n_basic_blocks;
+	      free_reg_set_mem ();
+	      alloc_reg_set_mem (max_reg_num ());
+	      compute_sets (f);
+	      run_jump_opt_after_gcse = 1;
 	    }
-	  free_reg_set_mem ();
-	  alloc_reg_set_mem (max_reg_num ());
-	  compute_sets (f);
-	  run_jump_opt_after_gcse = 1;
 	}
 
       if (max_pass_bytes < bytes_used)
