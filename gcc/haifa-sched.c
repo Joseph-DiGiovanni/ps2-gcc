@@ -6944,17 +6944,10 @@ schedule_insns (dump_file)
   if (sched_verbose)
     init_target_units ();
 
-  /* ??? Add a NOTE after the last insn of the last basic block.  It is not
-     known why this is done.  */
+  /* ??? Add a NOTE after the last insn of the last basic block if nothing
+     follows it.  It is not known why this is done.  */
 
-  insn = BLOCK_END (n_basic_blocks - 1);
-  if (NEXT_INSN (insn) == 0
-      || (GET_CODE (insn) != NOTE
-	  && GET_CODE (insn) != CODE_LABEL
-	  /* Don't emit a NOTE if it would end up between an unconditional
-	     jump and a BARRIER.  */
-	  && !(GET_CODE (insn) == JUMP_INSN
-	       && GET_CODE (NEXT_INSN (insn)) == BARRIER)))
+  if (NEXT_INSN (BLOCK_END (n_basic_blocks - 1)) == 0)
     emit_note_after (NOTE_INSN_DELETED, BLOCK_END (n_basic_blocks - 1));
 
   /* Compute INSN_REG_WEIGHT for all blocks.  We must do this before
