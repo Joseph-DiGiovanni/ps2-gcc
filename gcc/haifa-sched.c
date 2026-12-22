@@ -5908,48 +5908,8 @@ schedule_block (bb, rgn_n_insns)
 	target_n_insns++;
     }
 
-  /* Add to ready list all 'ready' insns in valid source blocks.
-     For speculative insns, check-live, exception-free, and
-     issue-delay.  */
-  for (bb_src = bb + 1; bb_src < current_nr_blocks; bb_src++)
-    if (IS_VALID (bb_src))
-      {
-	rtx src_head;
-	rtx src_next_tail;
-	rtx tail, head;
-
-	get_bb_head_tail (bb_src, &head, &tail);
-	src_next_tail = NEXT_INSN (tail);
-	src_head = head;
-
-	if (head == tail && (! INSN_P (head)))
-	  continue;
-
-	for (insn = src_head; insn != src_next_tail; insn = NEXT_INSN (insn))
-	  {
-	    if (! INSN_P (insn))
-	      continue;
-
-	    if (!CANT_MOVE (insn)
-		&& (!IS_SPECULATIVE_INSN (insn)
-		    || (insn_issue_delay (insn) <= 3
-			&& check_live (insn, bb_src)
-			&& is_exception_free (insn, bb_src, target_bb))))
-	      {
-		rtx next;
-
-		/* Note that we havn't squirrled away the notes for 
-		   blocks other than the current.  So if this is a
-		   speculative insn, NEXT might otherwise be a note.  */
-		next = next_nonnote_insn (insn);
-		if (INSN_DEP_COUNT (insn) == 0
-		    && (! next
-			|| SCHED_GROUP_P (next) == 0
-			|| ! INSN_P (next)))
-		  ready[n_ready++] = insn;
-	      }
-	  }
-      }
+  /* Insns of other blocks become ready only when an insn they depend on
+     has been scheduled in this block.  */
 
 #ifdef MD_SCHED_INIT
   MD_SCHED_INIT (dump, sched_verbose);

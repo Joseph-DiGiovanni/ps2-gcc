@@ -1,5 +1,10 @@
 2026-12-22  Joseph DiGiovanni  <good.yard7176@jdigi.net>
 
+	* haifa-sched.c (schedule_block): Do not add the insns of the other
+	blocks of the region that have no dependences to the ready list.
+
+2026-12-22  Joseph DiGiovanni  <good.yard7176@jdigi.net>
+
 	Backport from the mainline (Bernd Schmidt, 2000-09-18):
 	* reload1.c (forget_old_reloads_1): Clear spill_reg_store for the
 	register too.
