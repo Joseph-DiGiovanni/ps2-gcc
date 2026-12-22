@@ -30,6 +30,10 @@ Foundation, 675 Mass Ave, Cambridge, MA 02139, USA.
 
   int yylex PARAMS ((void));
   void yyerror PARAMS ((const char *msgid));
+
+/* Keep the message of the parsers of Bison 1.28.  */
+#define YY_(MSGID) \
+  (*(MSGID) == 's' ? "parse error" : "parser stack overflow")
   extern void error   PARAMS ((const char *msgid, ...));
   extern void warning PARAMS ((const char *msgid, ...));
   extern struct hashnode *lookup PARAMS ((const unsigned char *, int, int));
