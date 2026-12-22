@@ -2516,7 +2516,10 @@ contains_placeholder_p (exp)
 	return (contains_placeholder_p (TREE_VALUE (exp))
 		|| (TREE_CHAIN (exp) != 0
 		    && contains_placeholder_p (TREE_CHAIN (exp))));
-      break;
+
+      /* An erroneous operand: assume that it had one, so that no more
+	 is reported about a size computed from it.  */
+      return 1;
 					
     case '1':
     case '2':  case '<':

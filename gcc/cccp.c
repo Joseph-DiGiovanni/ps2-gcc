@@ -3492,7 +3492,7 @@ expand_to_temp_buffer (buf, limit, output_marks, assertions)
 
   /* Set up the input on the input stack.  */
 
-  buf1 = (U_CHAR *) alloca (length + 1);
+  buf1 = (U_CHAR *) alloca (length + 2);
   {
     register U_CHAR *p1 = buf;
     register U_CHAR *p2 = buf1;
@@ -3501,6 +3501,8 @@ expand_to_temp_buffer (buf, limit, output_marks, assertions)
       *p2++ = *p1++;
   }
   buf1[length] = 0;
+  /* After an unterminated macro call, scanning goes on one past that.  */
+  buf1[length + 1] = 0;
 
   /* Set up to receive the output.  */
 

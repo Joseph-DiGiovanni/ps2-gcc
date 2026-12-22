@@ -121,6 +121,21 @@ esac
 # Determine the host, build, and target systems
 AC_CANONICAL_SYSTEM
 
+# Current host compilers build this code, written for GCC 2, only with
+# these options: its C dialect, common symbols, no type-based aliasing,
+# wrapping signed arithmetic and light optimization (-O1 -fno-inline);
+# their warnings are silenced.  Use them unless CFLAGS was given.
+if [[ "x${CFLAGS+set}" != xset ]]; then
+	CFLAGS="-g"
+	echo '#if __GNUC__ < 4' > conftest.c
+	echo '#error' >> conftest.c
+	echo '#endif' >> conftest.c
+	if ${CC-gcc} -E conftest.c > /dev/null 2>&1; then
+		CFLAGS="-O1 -g -fno-inline -std=gnu89 -fcommon -w -fno-strict-aliasing -fwrapv"
+	fi
+	rm -f conftest*
+fi
+
 # Find the native compiler
 AC_PROG_CC
 AC_PROG_MAKE_SET

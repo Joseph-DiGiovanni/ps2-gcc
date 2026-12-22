@@ -1,5 +1,18 @@
 2026-12-21  Joseph DiGiovanni  <good.yard7176@jdigi.net>
 
+	* configure.in: Build with -std=gnu89 -fcommon -fno-strict-aliasing
+	-fwrapv -w and -O1 -g -fno-inline when CFLAGS is not given and
+	CC is GCC 4 or later.
+	* configure: Regenerate.
+	* Makefile.in (CFLAGS): Set by configure.
+	* tree.c (contains_placeholder_p): Return 1 for an erroneous operand
+	instead of falling off the end.
+	* flow.c (flow_analysis): Make uid_block_number large enough for
+	every insn and clear it.
+	* cccp.c (expand_to_temp_buffer): Put a second null after the text.
+
+2026-12-21  Joseph DiGiovanni  <good.yard7176@jdigi.net>
+
 	* configure, config.in, cstamp-h.in: Generate with autoconf 2.13.
 	* c-parse.y, c-parse.c, c-parse.h, cexp.c, bi-parser.c,
 	bi-parser.h: Generate with bison 1.25.

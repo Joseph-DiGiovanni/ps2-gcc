@@ -344,7 +344,8 @@ flow_analysis (f, nregs, file)
   basic_block_drops_in = (char *) alloca (n_basic_blocks);
   basic_block_loop_depth = (short *) alloca (n_basic_blocks * sizeof (short));
   uid_block_number
-    = (int *) alloca ((max_uid_for_flow + 1) * sizeof (int));
+    = (int *) alloca ((get_max_uid () + 1) * sizeof (int));
+  bzero ((char *) uid_block_number, (get_max_uid () + 1) * sizeof (int));
   uid_volatile = (char *) alloca (max_uid_for_flow + 1);
   bzero (uid_volatile, max_uid_for_flow + 1);
 
