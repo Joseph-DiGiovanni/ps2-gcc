@@ -1,5 +1,10 @@
 2026-12-22  Joseph DiGiovanni  <good.yard7176@jdigi.net>
 
+	* cpplex.c (_cpp_init_toklist): Clear the name buffer.
+	(output_token): Do nothing with no_output.
+
+2026-12-22  Joseph DiGiovanni  <good.yard7176@jdigi.net>
+
 	* gcc.c (unused_prefix_warnings): Remove.
 	(main): Do not call it.
 

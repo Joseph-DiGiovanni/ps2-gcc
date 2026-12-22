@@ -521,7 +521,7 @@ _cpp_init_toklist (list, flags)
 
       /* Initialize name space.  */
       list->name_cap = 1024;
-      list->namebuf = (unsigned char *) xmalloc (list->name_cap);
+      list->namebuf = (unsigned char *) xcalloc (1, list->name_cap);
       list->flags = LIST_OFFSET;
     }
 
@@ -1836,6 +1836,11 @@ output_token (pfile, fp, token, prev, white)
      const cpp_token *token, *prev;
      int white;
 {
+  /* Nothing is written with -M and -dM, not even the tokens of a macro
+     definition, a #pragma or an #error.  */
+  if (CPP_OPTION (pfile, no_output))
+    return;
+
   if (white)
     {
       int dummy;
