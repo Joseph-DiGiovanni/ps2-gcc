@@ -1,5 +1,11 @@
 2026-12-21  Joseph DiGiovanni  <good.yard7176@jdigi.net>
 
+	* decl.c (grok_reference_init): Do not pass LOOKUP_ONLYCONVERTING.
+	* pt.c (tsubst_expr, case ASM_STMT): Tsubst into ASM_CV_QUAL.
+	* semantics.c (finish_asm_stmt): Do not make strings permanent.
+
+2026-12-21  Joseph DiGiovanni  <good.yard7176@jdigi.net>
+
 	* parse.y (structsp): A class head that is
 	error_mark_node is not a class type.
 	(base_class.1): A base class that is not a type is

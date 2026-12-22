@@ -1,0 +1,2 @@
+format-archetype.c:2: `strfmon' is an unrecognized format function type
+exit status 33

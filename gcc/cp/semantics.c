@@ -726,20 +726,7 @@ finish_asm_stmt (cv_qualifier, string, output_operands,
      tree clobbers;
 {
   if (TREE_CHAIN (string))
-    {
-      if (processing_template_decl)
-	{
-	  /* We need to build the combined string on the permanent
-	     obstack so that we can use it during instantiations.  */
-	  push_obstacks_nochange ();
-	  end_temporary_allocation ();
-	}
-
-      string = combine_strings (string);
-
-      if (processing_template_decl)
-	pop_obstacks ();
-    }
+    string = combine_strings (string);
 
   if (processing_template_decl)
     {
