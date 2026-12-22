@@ -5266,6 +5266,137 @@ move\\t%0,%z4\\n\\
    (set_attr "mode"	"TI")
    (set_attr "length"	"4,4,4,4,4,4,8,8,32,60")])
 
+;; The vector modes.  The lengths are not in bytes; they keep these
+;; insns out of delay slots.
+
+(define_expand "movv16qi"
+  [(set (match_operand:V16QI 0 "nonimmediate_operand" "")
+	(match_operand:V16QI 1 "general_operand" ""))]
+  "TARGET_MIPS5900"
+  "
+{
+  if ((reload_in_progress | reload_completed) == 0
+      && !register_operand (operands[0], V16QImode)
+      && !register_operand (operands[1], V16QImode))
+    {
+      rtx temp = force_reg (V16QImode, operands[1]);
+      emit_move_insn (operands[0], temp);
+      DONE;
+    }
+}")
+
+(define_expand "movv8hi"
+  [(set (match_operand:V8HI 0 "nonimmediate_operand" "")
+	(match_operand:V8HI 1 "general_operand" ""))]
+  "TARGET_MIPS5900"
+  "
+{
+  if ((reload_in_progress | reload_completed) == 0
+      && !register_operand (operands[0], V8HImode)
+      && !register_operand (operands[1], V8HImode))
+    {
+      rtx temp = force_reg (V8HImode, operands[1]);
+      emit_move_insn (operands[0], temp);
+      DONE;
+    }
+}")
+
+(define_expand "movv4si"
+  [(set (match_operand:V4SI 0 "nonimmediate_operand" "")
+	(match_operand:V4SI 1 "general_operand" ""))]
+  "TARGET_MIPS5900"
+  "
+{
+  if ((reload_in_progress | reload_completed) == 0
+      && !register_operand (operands[0], V4SImode)
+      && !register_operand (operands[1], V4SImode))
+    {
+      rtx temp = force_reg (V4SImode, operands[1]);
+      emit_move_insn (operands[0], temp);
+      DONE;
+    }
+}")
+
+(define_expand "movv2di"
+  [(set (match_operand:V2DI 0 "nonimmediate_operand" "")
+	(match_operand:V2DI 1 "general_operand" ""))]
+  "TARGET_MIPS5900"
+  "
+{
+  if ((reload_in_progress | reload_completed) == 0
+      && !register_operand (operands[0], V2DImode)
+      && !register_operand (operands[1], V2DImode))
+    {
+      rtx temp = force_reg (V2DImode, operands[1]);
+      emit_move_insn (operands[0], temp);
+      DONE;
+    }
+}")
+
+(define_expand "movv2si"
+  [(set (match_operand:V2SI 0 "nonimmediate_operand" "")
+	(match_operand:V2SI 1 "general_operand" ""))]
+  "TARGET_MIPS5900"
+  "
+{
+  if ((reload_in_progress | reload_completed) == 0
+      && !register_operand (operands[0], V2SImode)
+      && !register_operand (operands[1], V2SImode))
+    {
+      rtx temp = force_reg (V2SImode, operands[1]);
+      emit_move_insn (operands[0], temp);
+      DONE;
+    }
+}")
+
+(define_insn "movv16qi_internal"
+  [(set (match_operand:V16QI 0 "nonimmediate_operand" "=d,d,d,R,m,d")
+	(match_operand:V16QI 1 "vector_move_operand" "d,R,m,d,d,J"))]
+  "TARGET_MIPS5900
+   && (register_operand (operands[0], V16QImode)
+       || register_operand (operands[1], V16QImode)
+       || operands[1] == const0_rtx)"
+  "* return mips_move_ti (operands, insn);"
+  [(set_attr "type"	"move,load,load,store,store,arith")
+   (set_attr "mode"	"TI")
+   (set_attr "length"	"1,1,1,1,1,1")])
+
+(define_insn "movv8hi_internal"
+  [(set (match_operand:V8HI 0 "nonimmediate_operand" "=d,d,d,R,m,d")
+	(match_operand:V8HI 1 "vector_move_operand" "d,R,m,d,d,J"))]
+  "TARGET_MIPS5900
+   && (register_operand (operands[0], V8HImode)
+       || register_operand (operands[1], V8HImode)
+       || operands[1] == const0_rtx)"
+  "* return mips_move_ti (operands, insn);"
+  [(set_attr "type"	"move,load,load,store,store,arith")
+   (set_attr "mode"	"TI")
+   (set_attr "length"	"1,1,1,1,1,1")])
+
+(define_insn "movv4si_internal"
+  [(set (match_operand:V4SI 0 "nonimmediate_operand" "=d,d,d,R,m,d")
+	(match_operand:V4SI 1 "vector_move_operand" "d,R,m,d,d,J"))]
+  "TARGET_MIPS5900
+   && (register_operand (operands[0], V4SImode)
+       || register_operand (operands[1], V4SImode)
+       || operands[1] == const0_rtx)"
+  "* return mips_move_ti (operands, insn);"
+  [(set_attr "type"	"move,load,load,store,store,arith")
+   (set_attr "mode"	"TI")
+   (set_attr "length"	"1,1,1,1,1,1")])
+
+(define_insn "movv2di_internal"
+  [(set (match_operand:V2DI 0 "nonimmediate_operand" "=d,d,d,R,m,d")
+	(match_operand:V2DI 1 "vector_move_operand" "d,R,m,d,d,J"))]
+  "TARGET_MIPS5900
+   && (register_operand (operands[0], V2DImode)
+       || register_operand (operands[1], V2DImode)
+       || operands[1] == const0_rtx)"
+  "* return mips_move_ti (operands, insn);"
+  [(set_attr "type"	"move,load,load,store,store,arith")
+   (set_attr "mode"	"TI")
+   (set_attr "length"	"1,1,1,1,1,1")])
+
 (define_expand "movdi"
   [(set (match_operand:DI 0 "nonimmediate_operand" "")
 	(match_operand:DI 1 "general_operand" ""))]
@@ -5433,6 +5564,18 @@ move\\t%0,%z4\\n\\
   [(set_attr "type"	"move,load,arith,arith,load,load,store,store,hilo,hilo,hilo,hilo")
    (set_attr "mode"	"DI")
    (set_attr "length"	"4,8,4,8,4,8,4,8,4,4,4,8")])
+
+(define_insn "movv2si_internal"
+  [(set (match_operand:V2SI 0 "nonimmediate_operand" "=d,d,d,d,R,m")
+	(match_operand:V2SI 1 "vector_move_operand" "d,J,R,m,d,d"))]
+  "TARGET_MIPS5900
+   && (register_operand (operands[0], V2SImode)
+       || register_operand (operands[1], V2SImode)
+       || operands[1] == const0_rtx)"
+  "* return mips_move_2words (operands, insn);"
+  [(set_attr "type"	"move,arith,load,load,store,store")
+   (set_attr "mode"	"DI")
+   (set_attr "length"	"2,2,2,4,2,4")])
 
 (define_insn ""
   [(set (match_operand:DI 0 "nonimmediate_operand" "=d,y,d,d,d,d,d,d,R,m,*d")

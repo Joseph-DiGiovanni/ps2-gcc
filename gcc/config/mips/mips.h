@@ -1643,6 +1643,22 @@ do {							\
 #define MD1_REG_P(REGNO) \
   ((unsigned int) ((int) (REGNO) - MD1_REG_FIRST) < MD1_REG_NUM)
 
+/* The vector modes of the R5900: those that fill its 128-bit general
+   registers, and V2SImode.  */
+
+#define VECTOR_MODE_SUPPORTED_P(MODE)					\
+  (TARGET_MIPS5900							\
+   && ((MODE) == V16QImode || (MODE) == V8HImode || (MODE) == V4SImode	\
+       || (MODE) == V2DImode || (MODE) == V2SImode))
+
+/* Nonzero if one general register holds a value of the 128-bit mode
+   MODE.  */
+
+#define QUAD_GPR_MODE_P(MODE)						\
+  (TARGET_MIPS5900							\
+   && ((MODE) == TImode							\
+       || (VECTOR_MODE_SUPPORTED_P (MODE) && (MODE) != V2SImode)))
+
 /* Return number of consecutive hard regs needed starting at reg REGNO
    to hold something of mode MODE.
    This is ordinarily the length in words of a value of mode MODE
@@ -1655,7 +1671,7 @@ do {							\
 #define HARD_REGNO_NREGS(REGNO, MODE)					\
   (FP_REG_P (REGNO)							\
 	? ((GET_MODE_SIZE (MODE) + UNITS_PER_FPREG - 1) / UNITS_PER_FPREG) \
-   : (TARGET_MIPS5900 && (MODE) == TImode				\
+   : (QUAD_GPR_MODE_P (MODE)						\
       && (GP_REG_P (REGNO) || MD_REG_P (REGNO)))			\
 	? ((GET_MODE_SIZE (MODE) + 15) / 16)				\
 	: ((GET_MODE_SIZE (MODE) + UNITS_PER_WORD - 1) / UNITS_PER_WORD))
@@ -3861,6 +3877,7 @@ while (0)
   {"movdi_operand",		{ CONST_INT, CONST_DOUBLE, CONST,	\
 				  SYMBOL_REF, LABEL_REF, SUBREG, REG,	\
 				  MEM, SIGN_EXTEND }},			\
+  {"vector_move_operand",	{ CONST_INT, REG, SUBREG, MEM }},		\
   {"se_register_operand",	{ SUBREG, REG, SIGN_EXTEND }},		\
   {"se_reg_or_0_operand",	{ REG, CONST_INT, CONST_DOUBLE, SUBREG,	\
 				  SIGN_EXTEND }},			\

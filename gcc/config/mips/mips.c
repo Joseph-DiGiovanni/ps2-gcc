@@ -999,6 +999,17 @@ move_operand (op, mode)
 		&& ! mips16_constant (op, mode, 1, 0)));
 }
 
+/* Return nonzero if OP can be moved into a register or memory of the vector
+   mode MODE: zero is the only constant.  */
+
+int
+vector_move_operand (op, mode)
+     rtx op;
+     enum machine_mode mode;
+{
+  return op == const0_rtx || nonimmediate_operand (op, mode);
+}
+
 /* Return nonzero if OPERAND is valid as a source operand for movdi.
    This accepts not only general_operand, but also sign extended
    constants and registers.  We need to accept sign extended constants
@@ -1229,9 +1240,10 @@ mips_legitimate_address_p (mode, xinsn, strict)
 									
   /* Check for constant before stripping off SUBREG, so that we don't	
      accept (subreg (const_int)) which will fail to reload.
-     lq and sq take only a register and an offset.  */
+     lq and sq take only a register and an offset; the other vector
+     mode does the same.  */
   if (CONSTANT_ADDRESS_P (xinsn)					
-      && ! (TARGET_MIPS5900 && mode == TImode)
+      && ! QUAD_GPR_MODE_P (mode) && mode != V2SImode
       && ! (mips_split_addresses && mips_check_split (xinsn, mode))
       && (! TARGET_MIPS16 || mips16_constant (xinsn, mode, 1, 0)))	
     return 1;								
@@ -1246,7 +1258,7 @@ mips_legitimate_address_p (mode, xinsn, strict)
     return 1;								
 									
   if (GET_CODE (xinsn) == LO_SUM && mips_split_addresses
-      && ! (TARGET_MIPS5900 && mode == TImode))
+      && ! QUAD_GPR_MODE_P (mode))
     {									
       register rtx xlow0 = XEXP (xinsn, 0);				
       register rtx xlow1 = XEXP (xinsn, 1);				
@@ -3977,11 +3989,16 @@ function_arg_advance (cum, mode, type, named)
       break;
 
     case DImode:
+    case V2SImode:
       cum->gp_reg_found = 1;
       cum->arg_words += (TARGET_64BIT ? 1 : 2);
       break;
 
     case TImode:
+    case V16QImode:
+    case V8HImode:
+    case V4SImode:
+    case V2DImode:
       /* An R5900 general register holds 128 bits.  */
       cum->gp_reg_found = 1;
       cum->arg_words += (TARGET_MIPS5900 ? 1 : 2);
@@ -4104,12 +4121,17 @@ function_arg (cum, mode, type, named)
       break;
 
     case DImode:
+    case V2SImode:
       if (! TARGET_64BIT)
 	cum->arg_words += (cum->arg_words & 1);
       regbase = GP_ARG_FIRST;
       break;
 
     case TImode:
+    case V16QImode:
+    case V8HImode:
+    case V4SImode:
+    case V2DImode:
       if (! TARGET_MIPS5900)
 	abort ();
       regbase = GP_ARG_FIRST;
@@ -5249,7 +5271,9 @@ override_options ()
 	    }
 
 	  else if (GP_REG_P (regno))
-	    temp = ((regno & 1) == 0 || size <= UNITS_PER_WORD
+	    temp = ((regno & 1) == 0
+		    || (class != MODE_VECTOR_FLOAT && size <= UNITS_PER_WORD)
+		    || class == MODE_VECTOR_INT
 		    || (mode == TImode && TARGET_64BIT));
 
 	  else if (FP_REG_P (regno))
@@ -5260,10 +5284,11 @@ override_options ()
 		    && (! TARGET_SINGLE_FLOAT || size <= 4));
 
 	  else if (MD_REG_P (regno))
-	    temp = class == MODE_INT && size <= 2 * UNITS_PER_WORD;
+	    temp = ((class == MODE_INT || class == MODE_VECTOR_INT)
+		    && size <= 2 * UNITS_PER_WORD);
 
 	  else if (MD1_REG_P (regno))
-	    temp = size <= 16;
+	    temp = class != MODE_VECTOR_FLOAT && size <= 16;
 
 	  else
 	    temp = 0;
@@ -6352,27 +6377,41 @@ mips_output_float (stream, value)
 
 #define BITSET_P(VALUE,BIT) (((VALUE) & (1L << (BIT))) != 0)
 
-/* Subroutine of mips_wide_regs: return the general registers that the
-   insn pattern X sets in TImode, or that it clobbers as a clobber of an
-   asm statement (in QImode).  */
+/* The mode in which each general register saved whole is saved: that of
+   the first insn that sets it so.  */
+
+static enum machine_mode mips_wide_mode[32];
+
+/* Subroutine of mips_wide_regs: return MASK with the general registers that
+   the insn pattern X sets in a 128-bit mode, or that it clobbers as a
+   clobber of an asm statement (in QImode).  Record the mode of those that
+   were not in MASK.  */
 
 static long
-mips_wide_regs_1 (x)
+mips_wide_regs_1 (x, mask)
      rtx x;
+     long mask;
 {
-  long mask = 0;
   int i;
 
   if (GET_CODE (x) == PARALLEL)
     for (i = 0; i < XVECLEN (x, 0); i++)
-      mask |= mips_wide_regs_1 (XVECEXP (x, 0, i));
+      mask = mips_wide_regs_1 (XVECEXP (x, 0, i), mask);
   else if ((GET_CODE (x) == SET || GET_CODE (x) == CLOBBER)
 	   && (i = true_regnum (XEXP (x, 0))) >= 0
-	   && GP_REG_P (i)
-	   && (GET_MODE (XEXP (x, 0)) == TImode
-	       || (GET_CODE (x) == CLOBBER
-		   && GET_MODE (XEXP (x, 0)) == QImode)))
-    mask = 1L << (i - GP_REG_FIRST);
+	   && GP_REG_P (i))
+    {
+      enum machine_mode mode = GET_MODE (XEXP (x, 0));
+
+      i -= GP_REG_FIRST;
+      if (GET_CODE (x) == CLOBBER && mode == QImode)
+	mode = TImode;
+      if (QUAD_GPR_MODE_P (mode) && ! BITSET_P (mask, i))
+	{
+	  mips_wide_mode[i] = mode;
+	  mask |= 1L << i;
+	}
+    }
 
   return mask;
 }
@@ -6387,9 +6426,14 @@ mips_wide_regs ()
 {
   long mask = 0;
   rtx insn;
+  int i;
 
   if (current_function_has_nonlocal_label)
-    mask = -1;
+    {
+      for (i = 0; i < 32; i++)
+	mips_wide_mode[i] = TImode;
+      mask = -1;
+    }
   else
     {
       push_topmost_sequence ();
@@ -6397,7 +6441,7 @@ mips_wide_regs ()
       pop_topmost_sequence ();
       for (; insn; insn = NEXT_INSN (insn))
 	if (INSN_P (insn))
-	  mask |= mips_wide_regs_1 (PATTERN (insn));
+	  mask = mips_wide_regs_1 (PATTERN (insn), mask);
     }
 
   return mask & ~(1L << 31);
@@ -6768,11 +6812,12 @@ save_restore_insns (store_p, large_reg, large_offset, file)
 	   regno += TARGET_MIPS5900 ? 1 : -1)
 	if (BITSET_P (mips_wide_mask, regno - GP_REG_FIRST))
 	  {
-	    rtx reg_rtx = gen_rtx_REG (TImode, regno);
+	    enum machine_mode mode = mips_wide_mode[regno - GP_REG_FIRST];
+	    rtx reg_rtx = gen_rtx_REG (mode, regno);
 	    rtx mem_rtx
-	      = gen_rtx_MEM (TImode, plus_constant (base_reg_rtx,
-						    wide_offset
-						    - base_offset));
+	      = gen_rtx_MEM (mode, plus_constant (base_reg_rtx,
+						  wide_offset
+						  - base_offset));
 
 	    RTX_UNCHANGING_P (mem_rtx) = 1;
 	    if (store_p)
@@ -8139,7 +8184,7 @@ function_arg_pass_by_reference (cum, mode, type, named)
     return 0;
 
   /* An R5900 general register holds a 128-bit argument.  */
-  if (mode == TImode && TARGET_MIPS5900)
+  if (QUAD_GPR_MODE_P (mode))
     return 0;
 
   size = int_size_in_bytes (type);

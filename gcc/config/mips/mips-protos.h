@@ -129,6 +129,7 @@ extern int		register_operand PARAMS ((rtx, enum machine_mode));
 extern int		scratch_operand PARAMS ((rtx, enum machine_mode));
 extern int		move_operand PARAMS ((rtx, enum machine_mode));
 extern int		movdi_operand PARAMS ((rtx, enum machine_mode));
+extern int		vector_move_operand PARAMS ((rtx, enum machine_mode));
 extern int		se_register_operand PARAMS ((rtx, enum machine_mode));
 extern int		se_reg_or_0_operand PARAMS ((rtx, enum machine_mode));
 extern int		se_uns_arith_operand PARAMS ((rtx, enum machine_mode));

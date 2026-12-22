@@ -1,5 +1,34 @@
 2026-12-22  Joseph DiGiovanni  <good.yard7176@jdigi.net>
 
+	* tree.h (enum tree_index): Add TI_V16QI_TYPE, TI_V8HI_TYPE and
+	TI_V2DI_TYPE.
+	(V16QI_type_node, V8HI_type_node, V2DI_type_node): New.
+	* tree.c (build_common_tree_nodes_2): Build them.
+	* c-common.c (type_for_mode): Return them.
+	* alias.c (get_alias_set): Return 0 for vectors.
+	* emit-rtl.c (gen_lowpart_common): Accept a register in a mode of
+	the same size.
+	* rtl.c (class_narrowest_mode): Add the classes of the vector modes.
+	* config/mips/mips.h (VECTOR_MODE_SUPPORTED_P, QUAD_GPR_MODE_P):
+	New macros.
+	(HARD_REGNO_NREGS): Use the latter.
+	(PREDICATE_CODES): Add vector_move_operand.
+	* config/mips/mips.c (mips_legitimate_address_p, override_options)
+	(function_arg_pass_by_reference): Likewise.
+	(vector_move_operand): New function.
+	(override_options): Allow the vector modes in general registers,
+	HI and LO.
+	(function_arg, function_arg_advance): Handle the vector modes.
+	(mips_wide_mode): New variable.
+	(mips_wide_regs_1, mips_wide_regs): Set it.
+	(save_restore_insns): Save a register in the mode in which it is
+	set first.
+	* config/mips/mips.md (movv16qi, movv8hi, movv4si, movv2di, movv2si)
+	(movv16qi_internal, movv8hi_internal, movv4si_internal)
+	(movv2di_internal, movv2si_internal): New patterns.
+
+2026-12-22  Joseph DiGiovanni  <good.yard7176@jdigi.net>
+
 	* real.c (ROUND_TOWARDS_ZERO, FLUSH_DENORMALS_TO_ZERO)
 	(LARGEST_EXPONENT_IS_NORMAL): New macros, 0 by default.
 	(INFINITY, NANS): Do not define with NO_INFINITIES_OR_NANS.
