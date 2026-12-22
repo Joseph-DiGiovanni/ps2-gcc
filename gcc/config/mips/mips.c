@@ -10009,3 +10009,253 @@ mips_add_gc_roots ()
   ggc_add_rtx_root (&embedded_pic_fnaddr_rtx, 1);
   ggc_add_rtx_root (&mips16_gp_pseudo_rtx, 1);
 }
+
+/* Built-in functions for the R5900's multimedia instructions.  */
+
+enum mips_builtin_kind
+{
+  B_VALUE,		/* operand 0 of the insn is the result */
+  B_VOID		/* all operands are arguments */
+};
+
+static const struct mips_builtin
+{
+  const char *name;
+  enum insn_code icode;
+  enum mips_builtin_kind kind;
+} mips_builtins[] =
+{
+  { "__builtin_mips5900_mfsa", CODE_FOR_mips5900_mfsa, B_VALUE },
+  { "__builtin_mips5900_mtsa", CODE_FOR_mips5900_mtsa, B_VOID },
+  { "__builtin_mips5900_mtsab", CODE_FOR_mips5900_mtsab, B_VOID },
+  { "__builtin_mips5900_mtsah", CODE_FOR_mips5900_mtsah, B_VOID },
+  { "__builtin_mips5900_pabsh", CODE_FOR_mips5900_pabsh, B_VALUE },
+  { "__builtin_mips5900_pabsw", CODE_FOR_mips5900_pabsw, B_VALUE },
+  { "__builtin_mips5900_paddb", CODE_FOR_mips5900_paddb, B_VALUE },
+  { "__builtin_mips5900_paddh", CODE_FOR_mips5900_paddh, B_VALUE },
+  { "__builtin_mips5900_paddsb", CODE_FOR_mips5900_paddsb, B_VALUE },
+  { "__builtin_mips5900_paddsh", CODE_FOR_mips5900_paddsh, B_VALUE },
+  { "__builtin_mips5900_paddsw", CODE_FOR_mips5900_paddsw, B_VALUE },
+  { "__builtin_mips5900_paddub", CODE_FOR_mips5900_paddub, B_VALUE },
+  { "__builtin_mips5900_padduh", CODE_FOR_mips5900_padduh, B_VALUE },
+  { "__builtin_mips5900_padduw", CODE_FOR_mips5900_padduw, B_VALUE },
+  { "__builtin_mips5900_paddw", CODE_FOR_mips5900_paddw, B_VALUE },
+  { "__builtin_mips5900_padsbh", CODE_FOR_mips5900_padsbh, B_VALUE },
+  { "__builtin_mips5900_pand", CODE_FOR_mips5900_pand, B_VALUE },
+  { "__builtin_mips5900_pceqb", CODE_FOR_mips5900_pceqb, B_VALUE },
+  { "__builtin_mips5900_pceqh", CODE_FOR_mips5900_pceqh, B_VALUE },
+  { "__builtin_mips5900_pceqw", CODE_FOR_mips5900_pceqw, B_VALUE },
+  { "__builtin_mips5900_pcgtb", CODE_FOR_mips5900_pcgtb, B_VALUE },
+  { "__builtin_mips5900_pcgth", CODE_FOR_mips5900_pcgth, B_VALUE },
+  { "__builtin_mips5900_pcgtw", CODE_FOR_mips5900_pcgtw, B_VALUE },
+  { "__builtin_mips5900_pcpyh", CODE_FOR_mips5900_pcpyh, B_VALUE },
+  { "__builtin_mips5900_pcpyld", CODE_FOR_mips5900_pcpyld, B_VALUE },
+  { "__builtin_mips5900_pcpyud", CODE_FOR_mips5900_pcpyud, B_VALUE },
+  { "__builtin_mips5900_pdivbw", CODE_FOR_mips5900_pdivbw, B_VOID },
+  { "__builtin_mips5900_pdivuw", CODE_FOR_mips5900_pdivuw, B_VALUE },
+  { "__builtin_mips5900_pdivw", CODE_FOR_mips5900_pdivw, B_VALUE },
+  { "__builtin_mips5900_pexch", CODE_FOR_mips5900_pexch, B_VALUE },
+  { "__builtin_mips5900_pexcw", CODE_FOR_mips5900_pexcw, B_VALUE },
+  { "__builtin_mips5900_pexeh", CODE_FOR_mips5900_pexeh, B_VALUE },
+  { "__builtin_mips5900_pexew", CODE_FOR_mips5900_pexew, B_VALUE },
+  { "__builtin_mips5900_pext5", CODE_FOR_mips5900_pext5, B_VALUE },
+  { "__builtin_mips5900_pextlb", CODE_FOR_mips5900_pextlb, B_VALUE },
+  { "__builtin_mips5900_pextlh", CODE_FOR_mips5900_pextlh, B_VALUE },
+  { "__builtin_mips5900_pextlw", CODE_FOR_mips5900_pextlw, B_VALUE },
+  { "__builtin_mips5900_pextub", CODE_FOR_mips5900_pextub, B_VALUE },
+  { "__builtin_mips5900_pextuh", CODE_FOR_mips5900_pextuh, B_VALUE },
+  { "__builtin_mips5900_pextuw", CODE_FOR_mips5900_pextuw, B_VALUE },
+  { "__builtin_mips5900_phmadh", CODE_FOR_mips5900_phmadh, B_VALUE },
+  { "__builtin_mips5900_phmsbh", CODE_FOR_mips5900_phmsbh, B_VALUE },
+  { "__builtin_mips5900_pinteh", CODE_FOR_mips5900_pinteh, B_VALUE },
+  { "__builtin_mips5900_pinth", CODE_FOR_mips5900_pinth, B_VALUE },
+  { "__builtin_mips5900_plzcw", CODE_FOR_mips5900_plzcw, B_VALUE },
+  { "__builtin_mips5900_pmaddh", CODE_FOR_mips5900_pmaddh, B_VALUE },
+  { "__builtin_mips5900_pmadduw", CODE_FOR_mips5900_pmadduw, B_VALUE },
+  { "__builtin_mips5900_pmaddw", CODE_FOR_mips5900_pmaddw, B_VALUE },
+  { "__builtin_mips5900_pmaxh", CODE_FOR_mips5900_pmaxh, B_VALUE },
+  { "__builtin_mips5900_pmaxw", CODE_FOR_mips5900_pmaxw, B_VALUE },
+  { "__builtin_mips5900_pmfhi", CODE_FOR_mips5900_pmfhi, B_VALUE },
+  { "__builtin_mips5900_pmfhl_lh", CODE_FOR_mips5900_pmfhl_lh, B_VALUE },
+  { "__builtin_mips5900_pmfhl_lw", CODE_FOR_mips5900_pmfhl_lw, B_VALUE },
+  { "__builtin_mips5900_pmfhl_sh", CODE_FOR_mips5900_pmfhl_sh, B_VALUE },
+  { "__builtin_mips5900_pmfhl_slw", CODE_FOR_mips5900_pmfhl_slw, B_VALUE },
+  { "__builtin_mips5900_pmfhl_uw", CODE_FOR_mips5900_pmfhl_uw, B_VALUE },
+  { "__builtin_mips5900_pmflo", CODE_FOR_mips5900_pmflo, B_VALUE },
+  { "__builtin_mips5900_pminh", CODE_FOR_mips5900_pminh, B_VALUE },
+  { "__builtin_mips5900_pminw", CODE_FOR_mips5900_pminw, B_VALUE },
+  { "__builtin_mips5900_pmsubh", CODE_FOR_mips5900_pmsubh, B_VALUE },
+  { "__builtin_mips5900_pmsubw", CODE_FOR_mips5900_pmsubw, B_VALUE },
+  { "__builtin_mips5900_pmthi", CODE_FOR_mips5900_pmthi, B_VOID },
+  { "__builtin_mips5900_pmthl_lw", CODE_FOR_mips5900_pmthl_lw, B_VOID },
+  { "__builtin_mips5900_pmtlo", CODE_FOR_mips5900_pmtlo, B_VOID },
+  { "__builtin_mips5900_pmulth", CODE_FOR_mips5900_pmulth, B_VALUE },
+  { "__builtin_mips5900_pmultuw", CODE_FOR_mips5900_pmultuw, B_VALUE },
+  { "__builtin_mips5900_pmultw", CODE_FOR_mips5900_pmultw, B_VALUE },
+  { "__builtin_mips5900_pnor", CODE_FOR_mips5900_pnor, B_VALUE },
+  { "__builtin_mips5900_por", CODE_FOR_mips5900_por, B_VALUE },
+  { "__builtin_mips5900_ppac5", CODE_FOR_mips5900_ppac5, B_VALUE },
+  { "__builtin_mips5900_ppacb", CODE_FOR_mips5900_ppacb, B_VALUE },
+  { "__builtin_mips5900_ppach", CODE_FOR_mips5900_ppach, B_VALUE },
+  { "__builtin_mips5900_ppacw", CODE_FOR_mips5900_ppacw, B_VALUE },
+  { "__builtin_mips5900_prevh", CODE_FOR_mips5900_prevh, B_VALUE },
+  { "__builtin_mips5900_prot3w", CODE_FOR_mips5900_prot3w, B_VALUE },
+  { "__builtin_mips5900_psllh", CODE_FOR_mips5900_psllh, B_VALUE },
+  { "__builtin_mips5900_psllvw", CODE_FOR_mips5900_psllvw, B_VALUE },
+  { "__builtin_mips5900_psllw", CODE_FOR_mips5900_psllw, B_VALUE },
+  { "__builtin_mips5900_psrah", CODE_FOR_mips5900_psrah, B_VALUE },
+  { "__builtin_mips5900_psravw", CODE_FOR_mips5900_psravw, B_VALUE },
+  { "__builtin_mips5900_psraw", CODE_FOR_mips5900_psraw, B_VALUE },
+  { "__builtin_mips5900_psrlh", CODE_FOR_mips5900_psrlh, B_VALUE },
+  { "__builtin_mips5900_psrlvw", CODE_FOR_mips5900_psrlvw, B_VALUE },
+  { "__builtin_mips5900_psrlw", CODE_FOR_mips5900_psrlw, B_VALUE },
+  { "__builtin_mips5900_psubb", CODE_FOR_mips5900_psubb, B_VALUE },
+  { "__builtin_mips5900_psubh", CODE_FOR_mips5900_psubh, B_VALUE },
+  { "__builtin_mips5900_psubsb", CODE_FOR_mips5900_psubsb, B_VALUE },
+  { "__builtin_mips5900_psubsh", CODE_FOR_mips5900_psubsh, B_VALUE },
+  { "__builtin_mips5900_psubsw", CODE_FOR_mips5900_psubsw, B_VALUE },
+  { "__builtin_mips5900_psubub", CODE_FOR_mips5900_psubub, B_VALUE },
+  { "__builtin_mips5900_psubuh", CODE_FOR_mips5900_psubuh, B_VALUE },
+  { "__builtin_mips5900_psubuw", CODE_FOR_mips5900_psubuw, B_VALUE },
+  { "__builtin_mips5900_psubw", CODE_FOR_mips5900_psubw, B_VALUE },
+  { "__builtin_mips5900_pxor", CODE_FOR_mips5900_pxor, B_VALUE },
+  { "__builtin_mips5900_qfsrv", CODE_FOR_mips5900_qfsrv, B_VALUE }
+};
+
+#define N_MIPS_BUILTINS \
+  ((int) (sizeof (mips_builtins) / sizeof (mips_builtins[0])))
+
+/* Return nonzero if the built-in functions A and B have the same type.  */
+
+static int
+mips_builtin_same_type_p (a, b)
+     const struct mips_builtin *a, *b;
+{
+  const struct insn_data *da = &insn_data[(int) a->icode];
+  const struct insn_data *db = &insn_data[(int) b->icode];
+  int n;
+
+  if (a->kind != b->kind || da->n_operands != db->n_operands)
+    return 0;
+  for (n = 0; n < da->n_operands; n++)
+    if (da->operand[n].mode != db->operand[n].mode)
+      return 0;
+  return 1;
+}
+
+/* Declare the built-in functions.  Their types are the modes of the
+   operands of their insns, but the result of a function with one argument
+   has the type of that.  */
+
+void
+mips_init_builtins ()
+{
+  tree types[N_MIPS_BUILTINS];
+  tree endlink, ti;
+  int i, j, n;
+
+  if (! TARGET_MIPS5900)
+    return;
+
+  endlink = tree_cons (NULL_TREE, void_type_node, NULL_TREE);
+  ti = make_signed_type (GET_MODE_BITSIZE (TImode));
+
+  for (i = 0; i < N_MIPS_BUILTINS; i++)
+    {
+      const struct mips_builtin *d = &mips_builtins[i];
+      const struct insn_data *data = &insn_data[(int) d->icode];
+      int first = d->kind == B_VALUE;
+
+      for (j = 0; j < i; j++)
+	if (mips_builtin_same_type_p (d, &mips_builtins[j]))
+	  break;
+
+      if (j < i)
+	types[i] = types[j];
+      else
+	{
+	  tree args = endlink;
+	  tree result = void_type_node;
+
+	  for (n = data->n_operands - 1; n >= 0; n--)
+	    {
+	      enum machine_mode mode = data->operand[n].mode;
+	      tree type = mode == TImode ? ti : type_for_mode (mode, 0);
+
+	      if (n >= first)
+		args = tree_cons (NULL_TREE, type, args);
+	      if (first && n == (data->n_operands == 2))
+		result = type;
+	    }
+	  types[i] = build_function_type (result, args);
+	}
+
+      builtin_function (d->name, types[i], i, BUILT_IN_MD, NULL_PTR);
+    }
+}
+
+/* Expand the call EXP of a built-in function, into TARGET if that is
+   convenient.  */
+
+rtx
+mips_expand_builtin (exp, target, subtarget, mode, ignore)
+     tree exp;
+     rtx target;
+     rtx subtarget ATTRIBUTE_UNUSED;
+     enum machine_mode mode ATTRIBUTE_UNUSED;
+     int ignore ATTRIBUTE_UNUSED;
+{
+  tree fndecl = TREE_OPERAND (TREE_OPERAND (exp, 0), 0);
+  tree args = TREE_OPERAND (exp, 1);
+  const struct mips_builtin *d = &mips_builtins[DECL_FUNCTION_CODE (fndecl)];
+  const struct insn_data *data = &insn_data[(int) d->icode];
+  int first = d->kind == B_VALUE;
+  int i;
+  rtx op[3];
+  rtx pat;
+
+  for (i = first; i < data->n_operands; i++, args = TREE_CHAIN (args))
+    op[i] = expand_expr (TREE_VALUE (args), NULL_RTX, VOIDmode, 0);
+
+  if (first)
+    {
+      if (target == 0
+	  || GET_MODE (target) != data->operand[0].mode
+	  || ! (*data->operand[0].predicate) (target, data->operand[0].mode))
+	target = gen_reg_rtx (data->operand[0].mode);
+      op[0] = target;
+    }
+  else
+    target = const0_rtx;
+
+  for (i = first; i < data->n_operands; i++)
+    if (! (*data->operand[i].predicate) (op[i], data->operand[i].mode))
+      {
+	if (data->operand[i].predicate == const_int_operand)
+	  {
+	    error ("second argument of '%s' must be an integer constant",
+		   d->name);
+	    return const0_rtx;
+	  }
+	op[i] = copy_to_mode_reg (data->operand[i].mode, op[i]);
+      }
+
+  switch (data->n_operands)
+    {
+    case 1:
+      pat = GEN_FCN (d->icode) (op[0]);
+      break;
+    case 2:
+      pat = GEN_FCN (d->icode) (op[0], op[1]);
+      break;
+    case 3:
+      pat = GEN_FCN (d->icode) (op[0], op[1], op[2]);
+      break;
+    default:
+      abort ();
+    }
+
+  if (pat)
+    emit_insn (pat);
+  return target;
+}

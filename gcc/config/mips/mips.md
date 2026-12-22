@@ -61,7 +61,7 @@
 ;; nop		no operation
 
 (define_attr "type"
-  "unknown,branch,jump,call,load,store,move,xfer,hilo,arith,darith,imul,idiv,icmp,fadd,fmul,fmadd,fdiv,fabs,fneg,fcmp,fcvt,fsqrt,multi,nop"
+  "unknown,branch,jump,call,load,store,move,xfer,hilo,arith,darith,imul,idiv,icmp,fadd,fmul,fmadd,fdiv,fabs,fneg,fcmp,fcvt,fsqrt,multi,nop,simd"
   (const_string "unknown"))
 
 ;; Main data type used by the insn
@@ -11300,3 +11300,1319 @@ ld\\t%2,%1-%S1(%2)\;daddu\\t%2,%2,$31\;j\\t%2"
   [(set_attr "type"	"arith")
    (set_attr "mode"	"DI")
    (set_attr "length"	"40")])
+
+;;
+;;  ....................
+;;
+;;	R5900 MULTIMEDIA INSTRUCTIONS
+;;
+;;  ....................
+;;
+;; The insns of the built-in functions.  HI and LO are not described as
+;; carrying values from one of these insns to another: those that set them
+;; clobber pseudos that go there.
+
+(define_insn "mips5900_pabsh"
+  [(set (match_operand:V8HI 0 "register_operand" "=d")
+	(unspec:V8HI [(match_operand:V8HI 1 "register_operand" "d")] 40))]
+  "TARGET_MIPS5900"
+  "pabsh\\t%0,%1"
+  [(set_attr "type"	"simd")
+   (set_attr "mode"	"TI")
+   (set_attr "length"	"1")])
+
+(define_insn "mips5900_pabsw"
+  [(set (match_operand:V4SI 0 "register_operand" "=d")
+	(unspec:V4SI [(match_operand:V4SI 1 "register_operand" "d")] 41))]
+  "TARGET_MIPS5900"
+  "pabsw\\t%0,%1"
+  [(set_attr "type"	"simd")
+   (set_attr "mode"	"TI")
+   (set_attr "length"	"1")])
+
+(define_insn "mips5900_paddb"
+  [(set (match_operand:V16QI 0 "register_operand" "=d")
+	(unspec:V16QI [(match_operand:V16QI 1 "register_operand" "d")
+		       (match_operand:V16QI 2 "register_operand" "d")] 42))]
+  "TARGET_MIPS5900"
+  "paddb\\t%0,%1,%2"
+  [(set_attr "type"	"simd")
+   (set_attr "mode"	"TI")
+   (set_attr "length"	"1")])
+
+(define_insn "mips5900_paddh"
+  [(set (match_operand:V8HI 0 "register_operand" "=d")
+	(unspec:V8HI [(match_operand:V8HI 1 "register_operand" "d")
+		      (match_operand:V8HI 2 "register_operand" "d")] 43))]
+  "TARGET_MIPS5900"
+  "paddh\\t%0,%1,%2"
+  [(set_attr "type"	"simd")
+   (set_attr "mode"	"TI")
+   (set_attr "length"	"1")])
+
+(define_insn "mips5900_paddsb"
+  [(set (match_operand:V16QI 0 "register_operand" "=d")
+	(unspec:V16QI [(match_operand:V16QI 1 "register_operand" "d")
+		       (match_operand:V16QI 2 "register_operand" "d")] 44))]
+  "TARGET_MIPS5900"
+  "paddsb\\t%0,%1,%2"
+  [(set_attr "type"	"simd")
+   (set_attr "mode"	"TI")
+   (set_attr "length"	"1")])
+
+(define_insn "mips5900_paddsh"
+  [(set (match_operand:V8HI 0 "register_operand" "=d")
+	(unspec:V8HI [(match_operand:V8HI 1 "register_operand" "d")
+		      (match_operand:V8HI 2 "register_operand" "d")] 45))]
+  "TARGET_MIPS5900"
+  "paddsh\\t%0,%1,%2"
+  [(set_attr "type"	"simd")
+   (set_attr "mode"	"TI")
+   (set_attr "length"	"1")])
+
+(define_insn "mips5900_paddsw"
+  [(set (match_operand:V4SI 0 "register_operand" "=d")
+	(unspec:V4SI [(match_operand:V4SI 1 "register_operand" "d")
+		      (match_operand:V4SI 2 "register_operand" "d")] 46))]
+  "TARGET_MIPS5900"
+  "paddsw\\t%0,%1,%2"
+  [(set_attr "type"	"simd")
+   (set_attr "mode"	"TI")
+   (set_attr "length"	"1")])
+
+(define_insn "mips5900_paddub"
+  [(set (match_operand:V16QI 0 "register_operand" "=d")
+	(unspec:V16QI [(match_operand:V16QI 1 "register_operand" "d")
+		       (match_operand:V16QI 2 "register_operand" "d")] 47))]
+  "TARGET_MIPS5900"
+  "paddub\\t%0,%1,%2"
+  [(set_attr "type"	"simd")
+   (set_attr "mode"	"TI")
+   (set_attr "length"	"1")])
+
+(define_insn "mips5900_padduh"
+  [(set (match_operand:V8HI 0 "register_operand" "=d")
+	(unspec:V8HI [(match_operand:V8HI 1 "register_operand" "d")
+		      (match_operand:V8HI 2 "register_operand" "d")] 48))]
+  "TARGET_MIPS5900"
+  "padduh\\t%0,%1,%2"
+  [(set_attr "type"	"simd")
+   (set_attr "mode"	"TI")
+   (set_attr "length"	"1")])
+
+(define_insn "mips5900_padduw"
+  [(set (match_operand:V4SI 0 "register_operand" "=d")
+	(unspec:V4SI [(match_operand:V4SI 1 "register_operand" "d")
+		      (match_operand:V4SI 2 "register_operand" "d")] 49))]
+  "TARGET_MIPS5900"
+  "padduw\\t%0,%1,%2"
+  [(set_attr "type"	"simd")
+   (set_attr "mode"	"TI")
+   (set_attr "length"	"1")])
+
+(define_insn "mips5900_paddw"
+  [(set (match_operand:V4SI 0 "register_operand" "=d")
+	(unspec:V4SI [(match_operand:V4SI 1 "register_operand" "d")
+		      (match_operand:V4SI 2 "register_operand" "d")] 50))]
+  "TARGET_MIPS5900"
+  "paddw\\t%0,%1,%2"
+  [(set_attr "type"	"simd")
+   (set_attr "mode"	"TI")
+   (set_attr "length"	"1")])
+
+(define_insn "mips5900_padsbh"
+  [(set (match_operand:V8HI 0 "register_operand" "=d")
+	(unspec:V8HI [(match_operand:V8HI 1 "register_operand" "d")
+		      (match_operand:V8HI 2 "register_operand" "d")] 51))]
+  "TARGET_MIPS5900"
+  "padsbh\\t%0,%1,%2"
+  [(set_attr "type"	"simd")
+   (set_attr "mode"	"TI")
+   (set_attr "length"	"1")])
+
+(define_insn "mips5900_pand"
+  [(set (match_operand:V2DI 0 "register_operand" "=d")
+	(unspec:V2DI [(match_operand:V2DI 1 "register_operand" "d")
+		      (match_operand:V2DI 2 "register_operand" "d")] 52))]
+  "TARGET_MIPS5900"
+  "pand\\t%0,%1,%2"
+  [(set_attr "type"	"simd")
+   (set_attr "mode"	"TI")
+   (set_attr "length"	"1")])
+
+(define_insn "mips5900_pceqb"
+  [(set (match_operand:V16QI 0 "register_operand" "=d")
+	(unspec:V16QI [(match_operand:V16QI 1 "register_operand" "d")
+		       (match_operand:V16QI 2 "register_operand" "d")] 53))]
+  "TARGET_MIPS5900"
+  "pceqb\\t%0,%1,%2"
+  [(set_attr "type"	"simd")
+   (set_attr "mode"	"TI")
+   (set_attr "length"	"1")])
+
+(define_insn "mips5900_pceqh"
+  [(set (match_operand:V8HI 0 "register_operand" "=d")
+	(unspec:V8HI [(match_operand:V8HI 1 "register_operand" "d")
+		      (match_operand:V8HI 2 "register_operand" "d")] 54))]
+  "TARGET_MIPS5900"
+  "pceqh\\t%0,%1,%2"
+  [(set_attr "type"	"simd")
+   (set_attr "mode"	"TI")
+   (set_attr "length"	"1")])
+
+(define_insn "mips5900_pceqw"
+  [(set (match_operand:V4SI 0 "register_operand" "=d")
+	(unspec:V4SI [(match_operand:V4SI 1 "register_operand" "d")
+		      (match_operand:V4SI 2 "register_operand" "d")] 55))]
+  "TARGET_MIPS5900"
+  "pceqw\\t%0,%1,%2"
+  [(set_attr "type"	"simd")
+   (set_attr "mode"	"TI")
+   (set_attr "length"	"1")])
+
+(define_insn "mips5900_pcgtb"
+  [(set (match_operand:V16QI 0 "register_operand" "=d")
+	(unspec:V16QI [(match_operand:V16QI 1 "register_operand" "d")
+		       (match_operand:V16QI 2 "register_operand" "d")] 56))]
+  "TARGET_MIPS5900"
+  "pcgtb\\t%0,%1,%2"
+  [(set_attr "type"	"simd")
+   (set_attr "mode"	"TI")
+   (set_attr "length"	"1")])
+
+(define_insn "mips5900_pcgth"
+  [(set (match_operand:V8HI 0 "register_operand" "=d")
+	(unspec:V8HI [(match_operand:V8HI 1 "register_operand" "d")
+		      (match_operand:V8HI 2 "register_operand" "d")] 57))]
+  "TARGET_MIPS5900"
+  "pcgth\\t%0,%1,%2"
+  [(set_attr "type"	"simd")
+   (set_attr "mode"	"TI")
+   (set_attr "length"	"1")])
+
+(define_insn "mips5900_pcgtw"
+  [(set (match_operand:V4SI 0 "register_operand" "=d")
+	(unspec:V4SI [(match_operand:V4SI 1 "register_operand" "d")
+		      (match_operand:V4SI 2 "register_operand" "d")] 58))]
+  "TARGET_MIPS5900"
+  "pcgtw\\t%0,%1,%2"
+  [(set_attr "type"	"simd")
+   (set_attr "mode"	"TI")
+   (set_attr "length"	"1")])
+
+(define_insn "mips5900_pcpyh"
+  [(set (match_operand:V8HI 0 "register_operand" "=d")
+	(unspec:V8HI [(match_operand:V8HI 1 "register_operand" "d")] 59))]
+  "TARGET_MIPS5900"
+  "pcpyh\\t%0,%1"
+  [(set_attr "type"	"simd")
+   (set_attr "mode"	"TI")
+   (set_attr "length"	"1")])
+
+(define_insn "mips5900_pcpyld"
+  [(set (match_operand:V2DI 0 "register_operand" "=d")
+	(unspec:V2DI [(match_operand:V2DI 1 "register_operand" "d")
+		      (match_operand:V2DI 2 "register_operand" "d")] 60))]
+  "TARGET_MIPS5900"
+  "pcpyld\\t%0,%1,%2"
+  [(set_attr "type"	"simd")
+   (set_attr "mode"	"TI")
+   (set_attr "length"	"1")])
+
+(define_insn "mips5900_pcpyud"
+  [(set (match_operand:V2DI 0 "register_operand" "=d")
+	(unspec:V2DI [(match_operand:V2DI 1 "register_operand" "d")
+		      (match_operand:V2DI 2 "register_operand" "d")] 61))]
+  "TARGET_MIPS5900"
+  "pcpyud\\t%0,%1,%2"
+  [(set_attr "type"	"simd")
+   (set_attr "mode"	"TI")
+   (set_attr "length"	"1")])
+
+(define_expand "mips5900_pdivbw"
+  [(match_operand:V4SI 0 "register_operand" "")
+   (match_operand:V8HI 1 "register_operand" "")]
+  "TARGET_MIPS5900"
+  "
+{
+  rtx hilo = gen_reg_rtx (V4SImode);
+  rtx hi = gen_reg_rtx (V4SImode);
+  rtx lo = gen_reg_rtx (V4SImode);
+
+  emit_insn (gen_mips5900_pdivbw_internal (hilo, operands[0], operands[1],
+					   lo, hi));
+  DONE;
+}")
+
+(define_insn "mips5900_pdivbw_internal"
+  [(set (match_operand:V4SI 0 "register_operand" "=a")
+	(unspec:V4SI [(match_operand:V4SI 1 "register_operand" "d")
+		      (match_operand:V8HI 2 "register_operand" "d")] 62))
+   (clobber (match_operand:V4SI 3 "register_operand" "=l"))
+   (clobber (match_operand:V4SI 4 "register_operand" "=h"))]
+  "TARGET_MIPS5900"
+  "pdivbw\\t%1,%2"
+  [(set_attr "type"	"simd")
+   (set_attr "mode"	"TI")
+   (set_attr "length"	"1")])
+
+(define_insn "mips5900_pexch"
+  [(set (match_operand:V8HI 0 "register_operand" "=d")
+	(unspec:V8HI [(match_operand:V8HI 1 "register_operand" "d")] 63))]
+  "TARGET_MIPS5900"
+  "pexch\\t%0,%1"
+  [(set_attr "type"	"simd")
+   (set_attr "mode"	"TI")
+   (set_attr "length"	"1")])
+
+(define_insn "mips5900_pexcw"
+  [(set (match_operand:V4SI 0 "register_operand" "=d")
+	(unspec:V4SI [(match_operand:V4SI 1 "register_operand" "d")] 64))]
+  "TARGET_MIPS5900"
+  "pexcw\\t%0,%1"
+  [(set_attr "type"	"simd")
+   (set_attr "mode"	"TI")
+   (set_attr "length"	"1")])
+
+(define_insn "mips5900_pexeh"
+  [(set (match_operand:V8HI 0 "register_operand" "=d")
+	(unspec:V8HI [(match_operand:V8HI 1 "register_operand" "d")] 65))]
+  "TARGET_MIPS5900"
+  "pexeh\\t%0,%1"
+  [(set_attr "type"	"simd")
+   (set_attr "mode"	"TI")
+   (set_attr "length"	"1")])
+
+(define_insn "mips5900_pexew"
+  [(set (match_operand:V4SI 0 "register_operand" "=d")
+	(unspec:V4SI [(match_operand:V4SI 1 "register_operand" "d")] 66))]
+  "TARGET_MIPS5900"
+  "pexew\\t%0,%1"
+  [(set_attr "type"	"simd")
+   (set_attr "mode"	"TI")
+   (set_attr "length"	"1")])
+
+(define_insn "mips5900_pext5"
+  [(set (match_operand:V4SI 0 "register_operand" "=d")
+	(unspec:V4SI [(match_operand:V8HI 1 "register_operand" "d")] 67))]
+  "TARGET_MIPS5900"
+  "pext5\\t%0,%1"
+  [(set_attr "type"	"simd")
+   (set_attr "mode"	"TI")
+   (set_attr "length"	"1")])
+
+(define_insn "mips5900_pextlb"
+  [(set (match_operand:V16QI 0 "register_operand" "=d")
+	(unspec:V16QI [(match_operand:V16QI 1 "register_operand" "d")
+		       (match_operand:V16QI 2 "register_operand" "d")] 68))]
+  "TARGET_MIPS5900"
+  "pextlb\\t%0,%1,%2"
+  [(set_attr "type"	"simd")
+   (set_attr "mode"	"TI")
+   (set_attr "length"	"1")])
+
+(define_insn "mips5900_pextlh"
+  [(set (match_operand:V8HI 0 "register_operand" "=d")
+	(unspec:V8HI [(match_operand:V8HI 1 "register_operand" "d")
+		      (match_operand:V8HI 2 "register_operand" "d")] 69))]
+  "TARGET_MIPS5900"
+  "pextlh\\t%0,%1,%2"
+  [(set_attr "type"	"simd")
+   (set_attr "mode"	"TI")
+   (set_attr "length"	"1")])
+
+(define_insn "mips5900_pextlw"
+  [(set (match_operand:V4SI 0 "register_operand" "=d")
+	(unspec:V4SI [(match_operand:V4SI 1 "register_operand" "d")
+		      (match_operand:V4SI 2 "register_operand" "d")] 70))]
+  "TARGET_MIPS5900"
+  "pextlw\\t%0,%1,%2"
+  [(set_attr "type"	"simd")
+   (set_attr "mode"	"TI")
+   (set_attr "length"	"1")])
+
+(define_insn "mips5900_pextub"
+  [(set (match_operand:V16QI 0 "register_operand" "=d")
+	(unspec:V16QI [(match_operand:V16QI 1 "register_operand" "d")
+		       (match_operand:V16QI 2 "register_operand" "d")] 71))]
+  "TARGET_MIPS5900"
+  "pextub\\t%0,%1,%2"
+  [(set_attr "type"	"simd")
+   (set_attr "mode"	"TI")
+   (set_attr "length"	"1")])
+
+(define_insn "mips5900_pextuh"
+  [(set (match_operand:V8HI 0 "register_operand" "=d")
+	(unspec:V8HI [(match_operand:V8HI 1 "register_operand" "d")
+		      (match_operand:V8HI 2 "register_operand" "d")] 72))]
+  "TARGET_MIPS5900"
+  "pextuh\\t%0,%1,%2"
+  [(set_attr "type"	"simd")
+   (set_attr "mode"	"TI")
+   (set_attr "length"	"1")])
+
+(define_insn "mips5900_pextuw"
+  [(set (match_operand:V4SI 0 "register_operand" "=d")
+	(unspec:V4SI [(match_operand:V4SI 1 "register_operand" "d")
+		      (match_operand:V4SI 2 "register_operand" "d")] 73))]
+  "TARGET_MIPS5900"
+  "pextuw\\t%0,%1,%2"
+  [(set_attr "type"	"simd")
+   (set_attr "mode"	"TI")
+   (set_attr "length"	"1")])
+
+(define_insn "mips5900_pinth"
+  [(set (match_operand:V8HI 0 "register_operand" "=d")
+	(unspec:V8HI [(match_operand:V8HI 1 "register_operand" "d")
+		      (match_operand:V8HI 2 "register_operand" "d")] 74))]
+  "TARGET_MIPS5900"
+  "pinth\\t%0,%1,%2"
+  [(set_attr "type"	"simd")
+   (set_attr "mode"	"TI")
+   (set_attr "length"	"1")])
+
+(define_insn "mips5900_pinteh"
+  [(set (match_operand:V8HI 0 "register_operand" "=d")
+	(unspec:V8HI [(match_operand:V8HI 1 "register_operand" "d")
+		      (match_operand:V8HI 2 "register_operand" "d")] 75))]
+  "TARGET_MIPS5900"
+  "pinteh\\t%0,%1,%2"
+  [(set_attr "type"	"simd")
+   (set_attr "mode"	"TI")
+   (set_attr "length"	"1")])
+
+(define_insn "mips5900_plzcw"
+  [(set (match_operand:V2SI 0 "register_operand" "=d")
+	(unspec:V2SI [(match_operand:V2SI 1 "register_operand" "d")] 76))]
+  "TARGET_MIPS5900"
+  "plzcw\\t%0,%1"
+  [(set_attr "type"	"simd")
+   (set_attr "mode"	"TI")
+   (set_attr "length"	"1")])
+
+(define_insn "mips5900_pmaxh"
+  [(set (match_operand:V8HI 0 "register_operand" "=d")
+	(unspec:V8HI [(match_operand:V8HI 1 "register_operand" "d")
+		      (match_operand:V8HI 2 "register_operand" "d")] 77))]
+  "TARGET_MIPS5900"
+  "pmaxh\\t%0,%1,%2"
+  [(set_attr "type"	"simd")
+   (set_attr "mode"	"TI")
+   (set_attr "length"	"1")])
+
+(define_insn "mips5900_pmaxw"
+  [(set (match_operand:V4SI 0 "register_operand" "=d")
+	(unspec:V4SI [(match_operand:V4SI 1 "register_operand" "d")
+		      (match_operand:V4SI 2 "register_operand" "d")] 78))]
+  "TARGET_MIPS5900"
+  "pmaxw\\t%0,%1,%2"
+  [(set_attr "type"	"simd")
+   (set_attr "mode"	"TI")
+   (set_attr "length"	"1")])
+
+(define_insn "mips5900_pminh"
+  [(set (match_operand:V8HI 0 "register_operand" "=d")
+	(unspec:V8HI [(match_operand:V8HI 1 "register_operand" "d")
+		      (match_operand:V8HI 2 "register_operand" "d")] 79))]
+  "TARGET_MIPS5900"
+  "pminh\\t%0,%1,%2"
+  [(set_attr "type"	"simd")
+   (set_attr "mode"	"TI")
+   (set_attr "length"	"1")])
+
+(define_insn "mips5900_pminw"
+  [(set (match_operand:V4SI 0 "register_operand" "=d")
+	(unspec:V4SI [(match_operand:V4SI 1 "register_operand" "d")
+		      (match_operand:V4SI 2 "register_operand" "d")] 80))]
+  "TARGET_MIPS5900"
+  "pminw\\t%0,%1,%2"
+  [(set_attr "type"	"simd")
+   (set_attr "mode"	"TI")
+   (set_attr "length"	"1")])
+
+(define_insn "mips5900_pnor"
+  [(set (match_operand:V2DI 0 "register_operand" "=d")
+	(unspec:V2DI [(match_operand:V2DI 1 "register_operand" "d")
+		      (match_operand:V2DI 2 "register_operand" "d")] 81))]
+  "TARGET_MIPS5900"
+  "pnor\\t%0,%1,%2"
+  [(set_attr "type"	"simd")
+   (set_attr "mode"	"TI")
+   (set_attr "length"	"1")])
+
+(define_insn "mips5900_por"
+  [(set (match_operand:V2DI 0 "register_operand" "=d")
+	(unspec:V2DI [(match_operand:V2DI 1 "register_operand" "d")
+		      (match_operand:V2DI 2 "register_operand" "d")] 82))]
+  "TARGET_MIPS5900"
+  "por\\t%0,%1,%2"
+  [(set_attr "type"	"simd")
+   (set_attr "mode"	"TI")
+   (set_attr "length"	"1")])
+
+(define_insn "mips5900_ppac5"
+  [(set (match_operand:V8HI 0 "register_operand" "=d")
+	(unspec:V8HI [(match_operand:V4SI 1 "register_operand" "d")] 83))]
+  "TARGET_MIPS5900"
+  "ppac5\\t%0,%1"
+  [(set_attr "type"	"simd")
+   (set_attr "mode"	"TI")
+   (set_attr "length"	"1")])
+
+(define_insn "mips5900_ppacb"
+  [(set (match_operand:V16QI 0 "register_operand" "=d")
+	(unspec:V16QI [(match_operand:V16QI 1 "register_operand" "d")
+		       (match_operand:V16QI 2 "register_operand" "d")] 84))]
+  "TARGET_MIPS5900"
+  "ppacb\\t%0,%1,%2"
+  [(set_attr "type"	"simd")
+   (set_attr "mode"	"TI")
+   (set_attr "length"	"1")])
+
+(define_insn "mips5900_ppach"
+  [(set (match_operand:V8HI 0 "register_operand" "=d")
+	(unspec:V8HI [(match_operand:V8HI 1 "register_operand" "d")
+		      (match_operand:V8HI 2 "register_operand" "d")] 85))]
+  "TARGET_MIPS5900"
+  "ppach\\t%0,%1,%2"
+  [(set_attr "type"	"simd")
+   (set_attr "mode"	"TI")
+   (set_attr "length"	"1")])
+
+(define_insn "mips5900_ppacw"
+  [(set (match_operand:V4SI 0 "register_operand" "=d")
+	(unspec:V4SI [(match_operand:V4SI 1 "register_operand" "d")
+		      (match_operand:V4SI 2 "register_operand" "d")] 86))]
+  "TARGET_MIPS5900"
+  "ppacw\\t%0,%1,%2"
+  [(set_attr "type"	"simd")
+   (set_attr "mode"	"TI")
+   (set_attr "length"	"1")])
+
+(define_insn "mips5900_prevh"
+  [(set (match_operand:V8HI 0 "register_operand" "=d")
+	(unspec:V8HI [(match_operand:V8HI 1 "register_operand" "d")] 87))]
+  "TARGET_MIPS5900"
+  "prevh\\t%0,%1"
+  [(set_attr "type"	"simd")
+   (set_attr "mode"	"TI")
+   (set_attr "length"	"1")])
+
+(define_insn "mips5900_prot3w"
+  [(set (match_operand:V4SI 0 "register_operand" "=d")
+	(unspec:V4SI [(match_operand:V4SI 1 "register_operand" "d")] 88))]
+  "TARGET_MIPS5900"
+  "prot3w\\t%0,%1"
+  [(set_attr "type"	"simd")
+   (set_attr "mode"	"TI")
+   (set_attr "length"	"1")])
+
+(define_expand "mips5900_psllh"
+  [(match_operand:V8HI 0 "register_operand" "")
+   (match_operand:V8HI 1 "register_operand" "")
+   (match_operand:SI 2 "const_int_operand" "")]
+  "TARGET_MIPS5900"
+  "
+{
+  operands[2] = GEN_INT (INTVAL (operands[2]) & 15);
+  emit_insn (gen_mips5900_psllh_internal (operands[0], operands[1],
+				       operands[2]));
+  DONE;
+}")
+
+(define_insn "mips5900_psllh_internal"
+  [(set (match_operand:V8HI 0 "register_operand" "=d")
+	(unspec:V8HI [(match_operand:V8HI 1 "register_operand" "d")
+		      (match_operand:SI 2 "const_int_operand" "n")] 89))]
+  "TARGET_MIPS5900"
+  "psllh\\t%0,%1,%2"
+  [(set_attr "type"	"simd")
+   (set_attr "mode"	"TI")
+   (set_attr "length"	"1")])
+
+(define_insn "mips5900_psllvw"
+  [(set (match_operand:V2DI 0 "register_operand" "=d")
+	(unspec:V2DI [(match_operand:V2DI 1 "register_operand" "d")
+		      (match_operand:V2DI 2 "register_operand" "d")] 90))]
+  "TARGET_MIPS5900"
+  "psllvw\\t%0,%1,%2"
+  [(set_attr "type"	"simd")
+   (set_attr "mode"	"TI")
+   (set_attr "length"	"1")])
+
+(define_expand "mips5900_psllw"
+  [(match_operand:V4SI 0 "register_operand" "")
+   (match_operand:V4SI 1 "register_operand" "")
+   (match_operand:SI 2 "const_int_operand" "")]
+  "TARGET_MIPS5900"
+  "
+{
+  operands[2] = GEN_INT (INTVAL (operands[2]) & 31);
+  emit_insn (gen_mips5900_psllw_internal (operands[0], operands[1],
+				       operands[2]));
+  DONE;
+}")
+
+(define_insn "mips5900_psllw_internal"
+  [(set (match_operand:V4SI 0 "register_operand" "=d")
+	(unspec:V4SI [(match_operand:V4SI 1 "register_operand" "d")
+		      (match_operand:SI 2 "const_int_operand" "n")] 91))]
+  "TARGET_MIPS5900"
+  "psllw\\t%0,%1,%2"
+  [(set_attr "type"	"simd")
+   (set_attr "mode"	"TI")
+   (set_attr "length"	"1")])
+
+(define_expand "mips5900_psrah"
+  [(match_operand:V8HI 0 "register_operand" "")
+   (match_operand:V8HI 1 "register_operand" "")
+   (match_operand:SI 2 "const_int_operand" "")]
+  "TARGET_MIPS5900"
+  "
+{
+  operands[2] = GEN_INT (INTVAL (operands[2]) & 15);
+  emit_insn (gen_mips5900_psrah_internal (operands[0], operands[1],
+				       operands[2]));
+  DONE;
+}")
+
+(define_insn "mips5900_psrah_internal"
+  [(set (match_operand:V8HI 0 "register_operand" "=d")
+	(unspec:V8HI [(match_operand:V8HI 1 "register_operand" "d")
+		      (match_operand:SI 2 "const_int_operand" "n")] 92))]
+  "TARGET_MIPS5900"
+  "psrah\\t%0,%1,%2"
+  [(set_attr "type"	"simd")
+   (set_attr "mode"	"TI")
+   (set_attr "length"	"1")])
+
+(define_insn "mips5900_psravw"
+  [(set (match_operand:V2DI 0 "register_operand" "=d")
+	(unspec:V2DI [(match_operand:V2DI 1 "register_operand" "d")
+		      (match_operand:V2DI 2 "register_operand" "d")] 93))]
+  "TARGET_MIPS5900"
+  "psravw\\t%0,%1,%2"
+  [(set_attr "type"	"simd")
+   (set_attr "mode"	"TI")
+   (set_attr "length"	"1")])
+
+(define_expand "mips5900_psraw"
+  [(match_operand:V4SI 0 "register_operand" "")
+   (match_operand:V4SI 1 "register_operand" "")
+   (match_operand:SI 2 "const_int_operand" "")]
+  "TARGET_MIPS5900"
+  "
+{
+  operands[2] = GEN_INT (INTVAL (operands[2]) & 31);
+  emit_insn (gen_mips5900_psraw_internal (operands[0], operands[1],
+				       operands[2]));
+  DONE;
+}")
+
+(define_insn "mips5900_psraw_internal"
+  [(set (match_operand:V4SI 0 "register_operand" "=d")
+	(unspec:V4SI [(match_operand:V4SI 1 "register_operand" "d")
+		      (match_operand:SI 2 "const_int_operand" "n")] 94))]
+  "TARGET_MIPS5900"
+  "psraw\\t%0,%1,%2"
+  [(set_attr "type"	"simd")
+   (set_attr "mode"	"TI")
+   (set_attr "length"	"1")])
+
+(define_expand "mips5900_psrlh"
+  [(match_operand:V8HI 0 "register_operand" "")
+   (match_operand:V8HI 1 "register_operand" "")
+   (match_operand:SI 2 "const_int_operand" "")]
+  "TARGET_MIPS5900"
+  "
+{
+  operands[2] = GEN_INT (INTVAL (operands[2]) & 15);
+  emit_insn (gen_mips5900_psrlh_internal (operands[0], operands[1],
+				       operands[2]));
+  DONE;
+}")
+
+(define_insn "mips5900_psrlh_internal"
+  [(set (match_operand:V8HI 0 "register_operand" "=d")
+	(unspec:V8HI [(match_operand:V8HI 1 "register_operand" "d")
+		      (match_operand:SI 2 "const_int_operand" "n")] 95))]
+  "TARGET_MIPS5900"
+  "psrlh\\t%0,%1,%2"
+  [(set_attr "type"	"simd")
+   (set_attr "mode"	"TI")
+   (set_attr "length"	"1")])
+
+(define_insn "mips5900_psrlvw"
+  [(set (match_operand:V2DI 0 "register_operand" "=d")
+	(unspec:V2DI [(match_operand:V2DI 1 "register_operand" "d")
+		      (match_operand:V2DI 2 "register_operand" "d")] 96))]
+  "TARGET_MIPS5900"
+  "psrlvw\\t%0,%1,%2"
+  [(set_attr "type"	"simd")
+   (set_attr "mode"	"TI")
+   (set_attr "length"	"1")])
+
+(define_expand "mips5900_psrlw"
+  [(match_operand:V4SI 0 "register_operand" "")
+   (match_operand:V4SI 1 "register_operand" "")
+   (match_operand:SI 2 "const_int_operand" "")]
+  "TARGET_MIPS5900"
+  "
+{
+  operands[2] = GEN_INT (INTVAL (operands[2]) & 31);
+  emit_insn (gen_mips5900_psrlw_internal (operands[0], operands[1],
+				       operands[2]));
+  DONE;
+}")
+
+(define_insn "mips5900_psrlw_internal"
+  [(set (match_operand:V4SI 0 "register_operand" "=d")
+	(unspec:V4SI [(match_operand:V4SI 1 "register_operand" "d")
+		      (match_operand:SI 2 "const_int_operand" "n")] 97))]
+  "TARGET_MIPS5900"
+  "psrlw\\t%0,%1,%2"
+  [(set_attr "type"	"simd")
+   (set_attr "mode"	"TI")
+   (set_attr "length"	"1")])
+
+(define_insn "mips5900_psubb"
+  [(set (match_operand:V16QI 0 "register_operand" "=d")
+	(unspec:V16QI [(match_operand:V16QI 1 "register_operand" "d")
+		       (match_operand:V16QI 2 "register_operand" "d")] 98))]
+  "TARGET_MIPS5900"
+  "psubb\\t%0,%1,%2"
+  [(set_attr "type"	"simd")
+   (set_attr "mode"	"TI")
+   (set_attr "length"	"1")])
+
+(define_insn "mips5900_psubh"
+  [(set (match_operand:V8HI 0 "register_operand" "=d")
+	(unspec:V8HI [(match_operand:V8HI 1 "register_operand" "d")
+		      (match_operand:V8HI 2 "register_operand" "d")] 99))]
+  "TARGET_MIPS5900"
+  "psubh\\t%0,%1,%2"
+  [(set_attr "type"	"simd")
+   (set_attr "mode"	"TI")
+   (set_attr "length"	"1")])
+
+(define_insn "mips5900_psubsb"
+  [(set (match_operand:V16QI 0 "register_operand" "=d")
+	(unspec:V16QI [(match_operand:V16QI 1 "register_operand" "d")
+		       (match_operand:V16QI 2 "register_operand" "d")] 100))]
+  "TARGET_MIPS5900"
+  "psubsb\\t%0,%1,%2"
+  [(set_attr "type"	"simd")
+   (set_attr "mode"	"TI")
+   (set_attr "length"	"1")])
+
+(define_insn "mips5900_psubsh"
+  [(set (match_operand:V8HI 0 "register_operand" "=d")
+	(unspec:V8HI [(match_operand:V8HI 1 "register_operand" "d")
+		      (match_operand:V8HI 2 "register_operand" "d")] 101))]
+  "TARGET_MIPS5900"
+  "psubsh\\t%0,%1,%2"
+  [(set_attr "type"	"simd")
+   (set_attr "mode"	"TI")
+   (set_attr "length"	"1")])
+
+(define_insn "mips5900_psubsw"
+  [(set (match_operand:V4SI 0 "register_operand" "=d")
+	(unspec:V4SI [(match_operand:V4SI 1 "register_operand" "d")
+		      (match_operand:V4SI 2 "register_operand" "d")] 102))]
+  "TARGET_MIPS5900"
+  "psubsw\\t%0,%1,%2"
+  [(set_attr "type"	"simd")
+   (set_attr "mode"	"TI")
+   (set_attr "length"	"1")])
+
+(define_insn "mips5900_psubub"
+  [(set (match_operand:V16QI 0 "register_operand" "=d")
+	(unspec:V16QI [(match_operand:V16QI 1 "register_operand" "d")
+		       (match_operand:V16QI 2 "register_operand" "d")] 103))]
+  "TARGET_MIPS5900"
+  "psubub\\t%0,%1,%2"
+  [(set_attr "type"	"simd")
+   (set_attr "mode"	"TI")
+   (set_attr "length"	"1")])
+
+(define_insn "mips5900_psubuh"
+  [(set (match_operand:V8HI 0 "register_operand" "=d")
+	(unspec:V8HI [(match_operand:V8HI 1 "register_operand" "d")
+		      (match_operand:V8HI 2 "register_operand" "d")] 104))]
+  "TARGET_MIPS5900"
+  "psubuh\\t%0,%1,%2"
+  [(set_attr "type"	"simd")
+   (set_attr "mode"	"TI")
+   (set_attr "length"	"1")])
+
+(define_insn "mips5900_psubuw"
+  [(set (match_operand:V4SI 0 "register_operand" "=d")
+	(unspec:V4SI [(match_operand:V4SI 1 "register_operand" "d")
+		      (match_operand:V4SI 2 "register_operand" "d")] 105))]
+  "TARGET_MIPS5900"
+  "psubuw\\t%0,%1,%2"
+  [(set_attr "type"	"simd")
+   (set_attr "mode"	"TI")
+   (set_attr "length"	"1")])
+
+(define_insn "mips5900_psubw"
+  [(set (match_operand:V4SI 0 "register_operand" "=d")
+	(unspec:V4SI [(match_operand:V4SI 1 "register_operand" "d")
+		      (match_operand:V4SI 2 "register_operand" "d")] 106))]
+  "TARGET_MIPS5900"
+  "psubw\\t%0,%1,%2"
+  [(set_attr "type"	"simd")
+   (set_attr "mode"	"TI")
+   (set_attr "length"	"1")])
+
+(define_insn "mips5900_pxor"
+  [(set (match_operand:V2DI 0 "register_operand" "=d")
+	(unspec:V2DI [(match_operand:V2DI 1 "register_operand" "d")
+		      (match_operand:V2DI 2 "register_operand" "d")] 107))]
+  "TARGET_MIPS5900"
+  "pxor\\t%0,%1,%2"
+  [(set_attr "type"	"simd")
+   (set_attr "mode"	"TI")
+   (set_attr "length"	"1")])
+
+(define_insn "mips5900_mtsa"
+  [(unspec_volatile [(match_operand:DI 0 "register_operand" "d")] 108)]
+  "TARGET_MIPS5900"
+  "mtsa\\t%0"
+  [(set_attr "type"	"simd")
+   (set_attr "mode"	"DI")
+   (set_attr "length"	"1")])
+
+(define_insn "mips5900_mfsa"
+  [(set (match_operand:DI 0 "register_operand" "=d")
+	(unspec:DI [(const_int 0)] 109))]
+  "TARGET_MIPS5900"
+  "mfsa\\t%0"
+  [(set_attr "type"	"simd")
+   (set_attr "mode"	"DI")
+   (set_attr "length"	"1")])
+
+(define_expand "mips5900_mtsab"
+  [(match_operand:SI 0 "register_operand" "")
+   (match_operand:SI 1 "const_int_operand" "")]
+  "TARGET_MIPS5900"
+  "
+{
+  operands[1] = GEN_INT (INTVAL (operands[1]) & 0xffff);
+  emit_insn (gen_mips5900_mtsab_internal (operands[0], operands[1]));
+  DONE;
+}")
+
+(define_insn "mips5900_mtsab_internal"
+  [(unspec_volatile [(match_operand:SI 0 "register_operand" "d")
+		     (match_operand:SI 1 "const_int_operand" "n")] 109)]
+  "TARGET_MIPS5900"
+  "mtsab\\t%0,%1"
+  [(set_attr "type"	"simd")
+   (set_attr "mode"	"DI")
+   (set_attr "length"	"1")])
+
+(define_expand "mips5900_mtsah"
+  [(match_operand:SI 0 "register_operand" "")
+   (match_operand:SI 1 "const_int_operand" "")]
+  "TARGET_MIPS5900"
+  "
+{
+  operands[1] = GEN_INT (INTVAL (operands[1]) & 0xffff);
+  emit_insn (gen_mips5900_mtsah_internal (operands[0], operands[1]));
+  DONE;
+}")
+
+(define_insn "mips5900_mtsah_internal"
+  [(unspec_volatile [(match_operand:SI 0 "register_operand" "d")
+		     (match_operand:SI 1 "const_int_operand" "n")] 110)]
+  "TARGET_MIPS5900"
+  "mtsah\\t%0,%1"
+  [(set_attr "type"	"simd")
+   (set_attr "mode"	"DI")
+   (set_attr "length"	"1")])
+
+(define_insn "mips5900_qfsrv"
+  [(set (match_operand:TI 0 "register_operand" "=d")
+	(unspec:TI [(match_operand:TI 1 "register_operand" "d")
+		    (match_operand:TI 2 "register_operand" "d")] 111))]
+  "TARGET_MIPS5900"
+  "qfsrv\\t%0,%1,%2"
+  [(set_attr "type"	"simd")
+   (set_attr "mode"	"TI")
+   (set_attr "length"	"1")])
+
+(define_insn "mips5900_pmfhi"
+  [(set (match_operand:V2DI 0 "register_operand" "=d")
+	(unspec:V2DI [(const_int 0)] 112))]
+  "TARGET_MIPS5900"
+  "pmfhi\\t%0"
+  [(set_attr "type"	"simd")
+   (set_attr "mode"	"TI")
+   (set_attr "length"	"1")])
+
+(define_insn "mips5900_pmflo"
+  [(set (match_operand:V2DI 0 "register_operand" "=d")
+	(unspec:V2DI [(const_int 0)] 113))]
+  "TARGET_MIPS5900"
+  "pmflo\\t%0"
+  [(set_attr "type"	"simd")
+   (set_attr "mode"	"TI")
+   (set_attr "length"	"1")])
+
+(define_insn "mips5900_pmfhl_lw"
+  [(set (match_operand:V4SI 0 "register_operand" "=d")
+	(unspec:V4SI [(const_int 0)] 114))]
+  "TARGET_MIPS5900"
+  "pmfhl.lw\\t%0"
+  [(set_attr "type"	"simd")
+   (set_attr "mode"	"TI")
+   (set_attr "length"	"1")])
+
+(define_insn "mips5900_pmfhl_uw"
+  [(set (match_operand:V4SI 0 "register_operand" "=d")
+	(unspec:V4SI [(const_int 0)] 115))]
+  "TARGET_MIPS5900"
+  "pmfhl.uw\\t%0"
+  [(set_attr "type"	"simd")
+   (set_attr "mode"	"TI")
+   (set_attr "length"	"1")])
+
+(define_insn "mips5900_pmfhl_slw"
+  [(set (match_operand:V2DI 0 "register_operand" "=d")
+	(unspec:V2DI [(const_int 0)] 116))]
+  "TARGET_MIPS5900"
+  "pmfhl.slw\\t%0"
+  [(set_attr "type"	"simd")
+   (set_attr "mode"	"TI")
+   (set_attr "length"	"1")])
+
+(define_insn "mips5900_pmfhl_lh"
+  [(set (match_operand:V8HI 0 "register_operand" "=d")
+	(unspec:V8HI [(const_int 0)] 117))]
+  "TARGET_MIPS5900"
+  "pmfhl.lh\\t%0"
+  [(set_attr "type"	"simd")
+   (set_attr "mode"	"TI")
+   (set_attr "length"	"1")])
+
+(define_insn "mips5900_pmfhl_sh"
+  [(set (match_operand:V8HI 0 "register_operand" "=d")
+	(unspec:V8HI [(const_int 0)] 118))]
+  "TARGET_MIPS5900"
+  "pmfhl.sh\\t%0"
+  [(set_attr "type"	"simd")
+   (set_attr "mode"	"TI")
+   (set_attr "length"	"1")])
+
+(define_expand "mips5900_pdivuw"
+  [(match_operand:V2DI 0 "register_operand" "")
+   (match_operand:V2DI 1 "register_operand" "")
+   (match_operand:V2DI 2 "register_operand" "")]
+  "TARGET_MIPS5900"
+  "
+{
+  rtx hi = gen_reg_rtx (V2DImode);
+  rtx lo = gen_reg_rtx (V2DImode);
+
+  emit_insn (gen_mips5900_pdivuw_internal (operands[0], operands[1],
+				       operands[2], lo, hi));
+  DONE;
+}")
+
+(define_insn "mips5900_pdivuw_internal"
+  [(set (match_operand:V2DI 0 "register_operand" "=a")
+	(unspec:V2DI [(match_operand:V2DI 1 "register_operand" "d")
+		      (match_operand:V2DI 2 "register_operand" "d")] 119))
+   (clobber (match_operand:V2DI 3 "register_operand" "=l"))
+   (clobber (match_operand:V2DI 4 "register_operand" "=h"))]
+  "TARGET_MIPS5900"
+  "pdivuw\\t%1,%2"
+  [(set_attr "type"	"simd")
+   (set_attr "mode"	"TI")
+   (set_attr "length"	"1")])
+
+(define_expand "mips5900_pdivw"
+  [(match_operand:V2DI 0 "register_operand" "")
+   (match_operand:V2DI 1 "register_operand" "")
+   (match_operand:V2DI 2 "register_operand" "")]
+  "TARGET_MIPS5900"
+  "
+{
+  rtx hi = gen_reg_rtx (V2DImode);
+  rtx lo = gen_reg_rtx (V2DImode);
+
+  emit_insn (gen_mips5900_pdivw_internal (operands[0], operands[1],
+				       operands[2], lo, hi));
+  DONE;
+}")
+
+(define_insn "mips5900_pdivw_internal"
+  [(set (match_operand:V2DI 0 "register_operand" "=a")
+	(unspec:V2DI [(match_operand:V2DI 1 "register_operand" "d")
+		      (match_operand:V2DI 2 "register_operand" "d")] 120))
+   (clobber (match_operand:V2DI 3 "register_operand" "=l"))
+   (clobber (match_operand:V2DI 4 "register_operand" "=h"))]
+  "TARGET_MIPS5900"
+  "pdivw\\t%1,%2"
+  [(set_attr "type"	"simd")
+   (set_attr "mode"	"TI")
+   (set_attr "length"	"1")])
+
+(define_expand "mips5900_phmadh"
+  [(match_operand:V4SI 0 "register_operand" "")
+   (match_operand:V8HI 1 "register_operand" "")
+   (match_operand:V8HI 2 "register_operand" "")]
+  "TARGET_MIPS5900"
+  "
+{
+  rtx hi = gen_reg_rtx (V4SImode);
+  rtx lo = gen_reg_rtx (V4SImode);
+  rtx accum = gen_reg_rtx (V4SImode);
+
+  emit_insn (gen_mips5900_phmadh_internal (operands[0], operands[1],
+				       operands[2], accum, lo, hi));
+  DONE;
+}")
+
+(define_insn "mips5900_phmadh_internal"
+  [(set (match_operand:V4SI 0 "register_operand" "=d")
+	(unspec:V4SI [(match_operand:V8HI 1 "register_operand" "d")
+		      (match_operand:V8HI 2 "register_operand" "d")] 121))
+   (clobber (match_operand:V4SI 3 "register_operand" "=a"))
+   (clobber (match_operand:V4SI 4 "register_operand" "=l"))
+   (clobber (match_operand:V4SI 5 "register_operand" "=h"))]
+  "TARGET_MIPS5900"
+  "phmadh\\t%0,%1,%2"
+  [(set_attr "type"	"simd")
+   (set_attr "mode"	"TI")
+   (set_attr "length"	"1")])
+
+(define_expand "mips5900_phmsbh"
+  [(match_operand:V4SI 0 "register_operand" "")
+   (match_operand:V8HI 1 "register_operand" "")
+   (match_operand:V8HI 2 "register_operand" "")]
+  "TARGET_MIPS5900"
+  "
+{
+  rtx hi = gen_reg_rtx (V4SImode);
+  rtx lo = gen_reg_rtx (V4SImode);
+  rtx accum = gen_reg_rtx (V4SImode);
+
+  emit_insn (gen_mips5900_phmsbh_internal (operands[0], operands[1],
+				       operands[2], accum, lo, hi));
+  DONE;
+}")
+
+(define_insn "mips5900_phmsbh_internal"
+  [(set (match_operand:V4SI 0 "register_operand" "=d")
+	(unspec:V4SI [(match_operand:V8HI 1 "register_operand" "d")
+		      (match_operand:V8HI 2 "register_operand" "d")] 122))
+   (clobber (match_operand:V4SI 3 "register_operand" "=a"))
+   (clobber (match_operand:V4SI 4 "register_operand" "=l"))
+   (clobber (match_operand:V4SI 5 "register_operand" "=h"))]
+  "TARGET_MIPS5900"
+  "phmsbh\\t%0,%1,%2"
+  [(set_attr "type"	"simd")
+   (set_attr "mode"	"TI")
+   (set_attr "length"	"1")])
+
+(define_expand "mips5900_pmaddh"
+  [(match_operand:V4SI 0 "register_operand" "")
+   (match_operand:V8HI 1 "register_operand" "")
+   (match_operand:V8HI 2 "register_operand" "")]
+  "TARGET_MIPS5900"
+  "
+{
+  rtx hi = gen_reg_rtx (V4SImode);
+  rtx lo = gen_reg_rtx (V4SImode);
+  rtx accum = gen_reg_rtx (V4SImode);
+
+  emit_insn (gen_mips5900_pmaddh_internal (operands[0], operands[1],
+				       operands[2], accum, lo, hi));
+  DONE;
+}")
+
+(define_insn "mips5900_pmaddh_internal"
+  [(set (match_operand:V4SI 0 "register_operand" "=d")
+	(unspec:V4SI [(match_operand:V8HI 1 "register_operand" "d")
+		      (match_operand:V8HI 2 "register_operand" "d")] 123))
+   (clobber (match_operand:V4SI 3 "register_operand" "=a"))
+   (clobber (match_operand:V4SI 4 "register_operand" "=l"))
+   (clobber (match_operand:V4SI 5 "register_operand" "=h"))]
+  "TARGET_MIPS5900"
+  "pmaddh\\t%0,%1,%2"
+  [(set_attr "type"	"simd")
+   (set_attr "mode"	"TI")
+   (set_attr "length"	"1")])
+
+(define_expand "mips5900_pmadduw"
+  [(match_operand:V2DI 0 "register_operand" "")
+   (match_operand:V4SI 1 "register_operand" "")
+   (match_operand:V4SI 2 "register_operand" "")]
+  "TARGET_MIPS5900"
+  "
+{
+  rtx hi = gen_reg_rtx (V2DImode);
+  rtx lo = gen_reg_rtx (V2DImode);
+  rtx accum = gen_reg_rtx (V2DImode);
+
+  emit_insn (gen_mips5900_pmadduw_internal (operands[0], operands[1],
+				       operands[2], accum, lo, hi));
+  DONE;
+}")
+
+(define_insn "mips5900_pmadduw_internal"
+  [(set (match_operand:V2DI 0 "register_operand" "=d")
+	(unspec:V2DI [(match_operand:V4SI 1 "register_operand" "d")
+		      (match_operand:V4SI 2 "register_operand" "d")] 124))
+   (clobber (match_operand:V2DI 3 "register_operand" "=a"))
+   (clobber (match_operand:V2DI 4 "register_operand" "=l"))
+   (clobber (match_operand:V2DI 5 "register_operand" "=h"))]
+  "TARGET_MIPS5900"
+  "pmadduw\\t%0,%1,%2"
+  [(set_attr "type"	"simd")
+   (set_attr "mode"	"TI")
+   (set_attr "length"	"1")])
+
+(define_expand "mips5900_pmaddw"
+  [(match_operand:V2DI 0 "register_operand" "")
+   (match_operand:V4SI 1 "register_operand" "")
+   (match_operand:V4SI 2 "register_operand" "")]
+  "TARGET_MIPS5900"
+  "
+{
+  rtx hi = gen_reg_rtx (V2DImode);
+  rtx lo = gen_reg_rtx (V2DImode);
+  rtx accum = gen_reg_rtx (V2DImode);
+
+  emit_insn (gen_mips5900_pmaddw_internal (operands[0], operands[1],
+				       operands[2], accum, lo, hi));
+  DONE;
+}")
+
+(define_insn "mips5900_pmaddw_internal"
+  [(set (match_operand:V2DI 0 "register_operand" "=d")
+	(unspec:V2DI [(match_operand:V4SI 1 "register_operand" "d")
+		      (match_operand:V4SI 2 "register_operand" "d")] 125))
+   (clobber (match_operand:V2DI 3 "register_operand" "=a"))
+   (clobber (match_operand:V2DI 4 "register_operand" "=l"))
+   (clobber (match_operand:V2DI 5 "register_operand" "=h"))]
+  "TARGET_MIPS5900"
+  "pmaddw\\t%0,%1,%2"
+  [(set_attr "type"	"simd")
+   (set_attr "mode"	"TI")
+   (set_attr "length"	"1")])
+
+(define_expand "mips5900_pmsubh"
+  [(match_operand:V4SI 0 "register_operand" "")
+   (match_operand:V8HI 1 "register_operand" "")
+   (match_operand:V8HI 2 "register_operand" "")]
+  "TARGET_MIPS5900"
+  "
+{
+  rtx hi = gen_reg_rtx (V4SImode);
+  rtx lo = gen_reg_rtx (V4SImode);
+  rtx accum = gen_reg_rtx (V4SImode);
+
+  emit_insn (gen_mips5900_pmsubh_internal (operands[0], operands[1],
+				       operands[2], accum, lo, hi));
+  DONE;
+}")
+
+(define_insn "mips5900_pmsubh_internal"
+  [(set (match_operand:V4SI 0 "register_operand" "=d")
+	(unspec:V4SI [(match_operand:V8HI 1 "register_operand" "d")
+		      (match_operand:V8HI 2 "register_operand" "d")] 126))
+   (clobber (match_operand:V4SI 3 "register_operand" "=a"))
+   (clobber (match_operand:V4SI 4 "register_operand" "=l"))
+   (clobber (match_operand:V4SI 5 "register_operand" "=h"))]
+  "TARGET_MIPS5900"
+  "pmsubh\\t%0,%1,%2"
+  [(set_attr "type"	"simd")
+   (set_attr "mode"	"TI")
+   (set_attr "length"	"1")])
+
+(define_expand "mips5900_pmsubw"
+  [(match_operand:V2DI 0 "register_operand" "")
+   (match_operand:V4SI 1 "register_operand" "")
+   (match_operand:V4SI 2 "register_operand" "")]
+  "TARGET_MIPS5900"
+  "
+{
+  rtx hi = gen_reg_rtx (V2DImode);
+  rtx lo = gen_reg_rtx (V2DImode);
+  rtx accum = gen_reg_rtx (V2DImode);
+
+  emit_insn (gen_mips5900_pmsubw_internal (operands[0], operands[1],
+				       operands[2], accum, lo, hi));
+  DONE;
+}")
+
+(define_insn "mips5900_pmsubw_internal"
+  [(set (match_operand:V2DI 0 "register_operand" "=d")
+	(unspec:V2DI [(match_operand:V4SI 1 "register_operand" "d")
+		      (match_operand:V4SI 2 "register_operand" "d")] 127))
+   (clobber (match_operand:V2DI 3 "register_operand" "=a"))
+   (clobber (match_operand:V2DI 4 "register_operand" "=l"))
+   (clobber (match_operand:V2DI 5 "register_operand" "=h"))]
+  "TARGET_MIPS5900"
+  "pmsubw\\t%0,%1,%2"
+  [(set_attr "type"	"simd")
+   (set_attr "mode"	"TI")
+   (set_attr "length"	"1")])
+
+(define_expand "mips5900_pmthi"
+  [(match_operand:V2DI 0 "register_operand" "")]
+  "TARGET_MIPS5900"
+  "
+{
+  rtx hi = gen_reg_rtx (V2DImode);
+  rtx accum = gen_reg_rtx (V2DImode);
+
+  emit_insn (gen_mips5900_pmthi_internal (operands[0], accum, hi));
+  DONE;
+}")
+
+(define_insn "mips5900_pmthi_internal"
+  [(unspec:V2DI [(match_operand:V2DI 0 "register_operand" "d")] 128)
+   (clobber (match_operand:V2DI 1 "register_operand" "=a"))
+   (clobber (match_operand:V2DI 2 "register_operand" "=h"))]
+  "TARGET_MIPS5900"
+  "pmthi\\t%0"
+  [(set_attr "type"	"simd")
+   (set_attr "mode"	"TI")
+   (set_attr "length"	"1")])
+
+(define_expand "mips5900_pmtlo"
+  [(match_operand:V2DI 0 "register_operand" "")]
+  "TARGET_MIPS5900"
+  "
+{
+  rtx lo = gen_reg_rtx (V2DImode);
+  rtx accum = gen_reg_rtx (V2DImode);
+
+  emit_insn (gen_mips5900_pmtlo_internal (operands[0], accum, lo));
+  DONE;
+}")
+
+(define_insn "mips5900_pmtlo_internal"
+  [(unspec:V2DI [(match_operand:V2DI 0 "register_operand" "d")] 129)
+   (clobber (match_operand:V2DI 1 "register_operand" "=a"))
+   (clobber (match_operand:V2DI 2 "register_operand" "=l"))]
+  "TARGET_MIPS5900"
+  "pmtlo\\t%0"
+  [(set_attr "type"	"simd")
+   (set_attr "mode"	"TI")
+   (set_attr "length"	"1")])
+
+(define_expand "mips5900_pmthl_lw"
+  [(match_operand:V4SI 0 "register_operand" "")]
+  "TARGET_MIPS5900"
+  "
+{
+  rtx lo = gen_reg_rtx (V4SImode);
+  rtx hi = gen_reg_rtx (V4SImode);
+  rtx accum = gen_reg_rtx (V4SImode);
+
+  emit_insn (gen_mips5900_pmthl_lw_internal (operands[0], accum, hi, lo));
+  DONE;
+}")
+
+(define_insn "mips5900_pmthl_lw_internal"
+  [(unspec:V4SI [(match_operand:V4SI 0 "register_operand" "d")] 130)
+   (clobber (match_operand:V4SI 1 "register_operand" "=a"))
+   (clobber (match_operand:V4SI 2 "register_operand" "=h"))
+   (clobber (match_operand:V4SI 3 "register_operand" "=l"))]
+  "TARGET_MIPS5900"
+  "pmthl.lw\\t%0"
+  [(set_attr "type"	"simd")
+   (set_attr "mode"	"TI")
+   (set_attr "length"	"1")])
+
+(define_expand "mips5900_pmulth"
+  [(match_operand:V4SI 0 "register_operand" "")
+   (match_operand:V8HI 1 "register_operand" "")
+   (match_operand:V8HI 2 "register_operand" "")]
+  "TARGET_MIPS5900"
+  "
+{
+  rtx hi = gen_reg_rtx (V4SImode);
+  rtx lo = gen_reg_rtx (V4SImode);
+  rtx accum = gen_reg_rtx (V4SImode);
+
+  emit_insn (gen_mips5900_pmulth_internal (operands[0], operands[1],
+				       operands[2], accum, lo, hi));
+  DONE;
+}")
+
+(define_insn "mips5900_pmulth_internal"
+  [(set (match_operand:V4SI 0 "register_operand" "=d")
+	(unspec:V4SI [(match_operand:V8HI 1 "register_operand" "d")
+		      (match_operand:V8HI 2 "register_operand" "d")] 131))
+   (clobber (match_operand:V4SI 3 "register_operand" "=a"))
+   (clobber (match_operand:V4SI 4 "register_operand" "=l"))
+   (clobber (match_operand:V4SI 5 "register_operand" "=h"))]
+  "TARGET_MIPS5900"
+  "pmulth\\t%0,%1,%2"
+  [(set_attr "type"	"simd")
+   (set_attr "mode"	"TI")
+   (set_attr "length"	"1")])
+
+(define_expand "mips5900_pmultuw"
+  [(match_operand:V2DI 0 "register_operand" "")
+   (match_operand:V4SI 1 "register_operand" "")
+   (match_operand:V4SI 2 "register_operand" "")]
+  "TARGET_MIPS5900"
+  "
+{
+  rtx hi = gen_reg_rtx (V2DImode);
+  rtx lo = gen_reg_rtx (V2DImode);
+  rtx accum = gen_reg_rtx (V2DImode);
+
+  emit_insn (gen_mips5900_pmultuw_internal (operands[0], operands[1],
+				       operands[2], accum, lo, hi));
+  DONE;
+}")
+
+(define_insn "mips5900_pmultuw_internal"
+  [(set (match_operand:V2DI 0 "register_operand" "=d")
+	(unspec:V2DI [(match_operand:V4SI 1 "register_operand" "d")
+		      (match_operand:V4SI 2 "register_operand" "d")] 132))
+   (clobber (match_operand:V2DI 3 "register_operand" "=a"))
+   (clobber (match_operand:V2DI 4 "register_operand" "=l"))
+   (clobber (match_operand:V2DI 5 "register_operand" "=h"))]
+  "TARGET_MIPS5900"
+  "pmultuw\\t%0,%1,%2"
+  [(set_attr "type"	"simd")
+   (set_attr "mode"	"TI")
+   (set_attr "length"	"1")])
+
+(define_expand "mips5900_pmultw"
+  [(match_operand:V2DI 0 "register_operand" "")
+   (match_operand:V4SI 1 "register_operand" "")
+   (match_operand:V4SI 2 "register_operand" "")]
+  "TARGET_MIPS5900"
+  "
+{
+  rtx hi = gen_reg_rtx (V2DImode);
+  rtx lo = gen_reg_rtx (V2DImode);
+  rtx accum = gen_reg_rtx (V2DImode);
+
+  emit_insn (gen_mips5900_pmultw_internal (operands[0], operands[1],
+				       operands[2], accum, lo, hi));
+  DONE;
+}")
+
+(define_insn "mips5900_pmultw_internal"
+  [(set (match_operand:V2DI 0 "register_operand" "=d")
+	(unspec:V2DI [(match_operand:V4SI 1 "register_operand" "d")
+		      (match_operand:V4SI 2 "register_operand" "d")] 133))
+   (clobber (match_operand:V2DI 3 "register_operand" "=a"))
+   (clobber (match_operand:V2DI 4 "register_operand" "=l"))
+   (clobber (match_operand:V2DI 5 "register_operand" "=h"))]
+  "TARGET_MIPS5900"
+  "pmultw\\t%0,%1,%2"
+  [(set_attr "type"	"simd")
+   (set_attr "mode"	"TI")
+   (set_attr "length"	"1")])

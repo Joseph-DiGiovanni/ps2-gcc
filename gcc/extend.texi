@@ -65,6 +65,7 @@ C++ Language}, for extensions that apply @emph{only} to C++.
 			 function.
 * Return Address::      Getting the return or frame address of a function.
 * Other Builtins::      Other built-in functions.
+* MIPS R5900 Built-in Functions::  Functions for the multimedia instructions.
 * Deprecated Features:: Things might disappear from g++.
 * Backwards Compatibility:: Compatibilities with earlier definitions of C++.
 @end menu
@@ -117,6 +118,7 @@ C++ Language}, for extensions that apply @emph{only} to C++.
 * Deprecated Features:: Things might disappear from g++.
 * Backwards Compatibility:: Compatibilities with earlier definitions of C++.
 * Other Builtins::      Other built-in functions.
+* MIPS R5900 Built-in Functions::  Functions for the multimedia instructions.
 @end menu
 @end ifclear
 
@@ -3304,6 +3306,126 @@ if (__builtin_expect (ptr != NULL, 1))
 @noindent
 when testing pointer or floating-point values.
 @end table
+
+@node MIPS R5900 Built-in Functions
+@section MIPS R5900 Built-in Functions
+@cindex MIPS R5900 built-in functions
+@cindex multimedia instructions, MIPS R5900
+
+These built-in functions are available in C for the MIPS R5900.  Their
+types are vectors of integers, which the @code{mode} attribute declares
+(@pxref{Variable Attributes}): the modes @code{V16QI}, @code{V8HI},
+@code{V4SI} and @code{V2DI} fill a 128-bit register, and @code{V2SI} its
+lower half.  Below, @code{v16qi} is a vector of mode @code{V16QI}, and
+likewise for the others, and @code{ti} is an integer of mode @code{TI}.
+
+Each function generates the instruction that is part of its name.  The
+arguments are in the order of the source operands of the instruction.
+
+The shift count of @code{psllh}, @code{psllw}, @code{psrah},
+@code{psraw}, @code{psrlh} and @code{psrlw}, and the second argument of
+@code{mtsab} and @code{mtsah}, must be a constant.  The results of a
+division are in the registers @code{HI} and @code{LO}; read them with
+@code{pmfhi}, @code{pmflo} or @code{pmfhl}, not as the value of the
+function.
+
+@smallexample
+v8hi __builtin_mips5900_pabsh (v8hi)
+v4si __builtin_mips5900_pabsw (v4si)
+v16qi __builtin_mips5900_paddb (v16qi, v16qi)
+v8hi __builtin_mips5900_paddh (v8hi, v8hi)
+v16qi __builtin_mips5900_paddsb (v16qi, v16qi)
+v8hi __builtin_mips5900_paddsh (v8hi, v8hi)
+v4si __builtin_mips5900_paddsw (v4si, v4si)
+v16qi __builtin_mips5900_paddub (v16qi, v16qi)
+v8hi __builtin_mips5900_padduh (v8hi, v8hi)
+v4si __builtin_mips5900_padduw (v4si, v4si)
+v4si __builtin_mips5900_paddw (v4si, v4si)
+v8hi __builtin_mips5900_padsbh (v8hi, v8hi)
+v2di __builtin_mips5900_pand (v2di, v2di)
+v16qi __builtin_mips5900_pceqb (v16qi, v16qi)
+v8hi __builtin_mips5900_pceqh (v8hi, v8hi)
+v4si __builtin_mips5900_pceqw (v4si, v4si)
+v16qi __builtin_mips5900_pcgtb (v16qi, v16qi)
+v8hi __builtin_mips5900_pcgth (v8hi, v8hi)
+v4si __builtin_mips5900_pcgtw (v4si, v4si)
+v8hi __builtin_mips5900_pcpyh (v8hi)
+v2di __builtin_mips5900_pcpyld (v2di, v2di)
+v2di __builtin_mips5900_pcpyud (v2di, v2di)
+void __builtin_mips5900_pdivbw (v4si, v8hi)
+v2di __builtin_mips5900_pdivuw (v2di, v2di)
+v2di __builtin_mips5900_pdivw (v2di, v2di)
+v8hi __builtin_mips5900_pexch (v8hi)
+v4si __builtin_mips5900_pexcw (v4si)
+v8hi __builtin_mips5900_pexeh (v8hi)
+v4si __builtin_mips5900_pexew (v4si)
+v8hi __builtin_mips5900_pext5 (v8hi)
+v16qi __builtin_mips5900_pextlb (v16qi, v16qi)
+v8hi __builtin_mips5900_pextlh (v8hi, v8hi)
+v4si __builtin_mips5900_pextlw (v4si, v4si)
+v16qi __builtin_mips5900_pextub (v16qi, v16qi)
+v8hi __builtin_mips5900_pextuh (v8hi, v8hi)
+v4si __builtin_mips5900_pextuw (v4si, v4si)
+v4si __builtin_mips5900_phmadh (v8hi, v8hi)
+v4si __builtin_mips5900_phmsbh (v8hi, v8hi)
+v8hi __builtin_mips5900_pinteh (v8hi, v8hi)
+v8hi __builtin_mips5900_pinth (v8hi, v8hi)
+v2si __builtin_mips5900_plzcw (v2si)
+v4si __builtin_mips5900_pmaddh (v8hi, v8hi)
+v2di __builtin_mips5900_pmadduw (v4si, v4si)
+v2di __builtin_mips5900_pmaddw (v4si, v4si)
+v8hi __builtin_mips5900_pmaxh (v8hi, v8hi)
+v4si __builtin_mips5900_pmaxw (v4si, v4si)
+v2di __builtin_mips5900_pmfhi (void)
+v8hi __builtin_mips5900_pmfhl_lh (void)
+v4si __builtin_mips5900_pmfhl_lw (void)
+v8hi __builtin_mips5900_pmfhl_sh (void)
+v2di __builtin_mips5900_pmfhl_slw (void)
+v4si __builtin_mips5900_pmfhl_uw (void)
+v2di __builtin_mips5900_pmflo (void)
+v8hi __builtin_mips5900_pminh (v8hi, v8hi)
+v4si __builtin_mips5900_pminw (v4si, v4si)
+v4si __builtin_mips5900_pmsubh (v8hi, v8hi)
+v2di __builtin_mips5900_pmsubw (v4si, v4si)
+void __builtin_mips5900_pmthi (v2di)
+void __builtin_mips5900_pmthl_lw (v4si)
+void __builtin_mips5900_pmtlo (v2di)
+v4si __builtin_mips5900_pmulth (v8hi, v8hi)
+v2di __builtin_mips5900_pmultuw (v4si, v4si)
+v2di __builtin_mips5900_pmultw (v4si, v4si)
+v2di __builtin_mips5900_pnor (v2di, v2di)
+v2di __builtin_mips5900_por (v2di, v2di)
+v4si __builtin_mips5900_ppac5 (v4si)
+v16qi __builtin_mips5900_ppacb (v16qi, v16qi)
+v8hi __builtin_mips5900_ppach (v8hi, v8hi)
+v4si __builtin_mips5900_ppacw (v4si, v4si)
+v8hi __builtin_mips5900_prevh (v8hi)
+v4si __builtin_mips5900_prot3w (v4si)
+v8hi __builtin_mips5900_psllh (v8hi)
+v2di __builtin_mips5900_psllvw (v2di, v2di)
+v4si __builtin_mips5900_psllw (v4si)
+v8hi __builtin_mips5900_psrah (v8hi)
+v2di __builtin_mips5900_psravw (v2di, v2di)
+v4si __builtin_mips5900_psraw (v4si)
+v8hi __builtin_mips5900_psrlh (v8hi)
+v2di __builtin_mips5900_psrlvw (v2di, v2di)
+v4si __builtin_mips5900_psrlw (v4si)
+v16qi __builtin_mips5900_psubb (v16qi, v16qi)
+v8hi __builtin_mips5900_psubh (v8hi, v8hi)
+v16qi __builtin_mips5900_psubsb (v16qi, v16qi)
+v8hi __builtin_mips5900_psubsh (v8hi, v8hi)
+v4si __builtin_mips5900_psubsw (v4si, v4si)
+v16qi __builtin_mips5900_psubub (v16qi, v16qi)
+v8hi __builtin_mips5900_psubuh (v8hi, v8hi)
+v4si __builtin_mips5900_psubuw (v4si, v4si)
+v4si __builtin_mips5900_psubw (v4si, v4si)
+v2di __builtin_mips5900_pxor (v2di, v2di)
+long __builtin_mips5900_mfsa (void)
+void __builtin_mips5900_mtsa (long)
+void __builtin_mips5900_mtsab (int, int)
+void __builtin_mips5900_mtsah (int, int)
+ti __builtin_mips5900_qfsrv (ti, ti)
+@end smallexample
 
 @node Deprecated Features
 @section Deprecated Features

@@ -158,6 +158,12 @@ extern int		m16_simm8_8 PARAMS ((rtx, enum machine_mode));
 extern int		m16_nsimm8_8 PARAMS ((rtx, enum machine_mode));
 extern int		m16_usym8_4 PARAMS ((rtx, enum machine_mode));
 extern int		m16_usym5_4 PARAMS ((rtx, enum machine_mode));
+#ifdef TREE_CODE
+extern rtx		mips_expand_builtin PARAMS ((tree, rtx, rtx,
+						     enum machine_mode, int));
+#endif /* TREE_CODE */
 #endif /* RTX_CODE */
+
+extern void		mips_init_builtins PARAMS ((void));
 
 #endif /* __MIPS_PROTOS_H__ */

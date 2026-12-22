@@ -4829,3 +4829,8 @@ do									\
       }									\
   }									\
 while (0)
+
+/* Built-in functions for the R5900.  */
+#define MD_INIT_BUILTINS  mips_init_builtins ()
+#define MD_EXPAND_BUILTIN(EXP, TARGET, SUBTARGET, MODE, IGNORE)		\
+  mips_expand_builtin ((EXP), (TARGET), (SUBTARGET), (MODE), (IGNORE))

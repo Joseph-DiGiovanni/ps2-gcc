@@ -1,5 +1,18 @@
 2026-12-22  Joseph DiGiovanni  <good.yard7176@jdigi.net>
 
+	* config/mips/mips.md (type): Add simd.
+	(mips5900_pabsh to mips5900_qfsrv): New patterns.
+	* config/mips/mips.c (enum mips_builtin_kind, struct mips_builtin)
+	(mips_builtins, N_MIPS_BUILTINS): New.
+	(mips_builtin_same_type_p, mips_init_builtins, mips_expand_builtin):
+	New functions.
+	* config/mips/mips.h (MD_INIT_BUILTINS, MD_EXPAND_BUILTIN): Define.
+	* config/mips/mips-protos.h (mips_init_builtins)
+	(mips_expand_builtin): Declare.
+	* extend.texi (MIPS R5900 Built-in Functions): New node.
+
+2026-12-22  Joseph DiGiovanni  <good.yard7176@jdigi.net>
+
 	* expr.c (move_conversion_p): New function.
 	(check_max_integer_computation_mode, expand_expr): Allow conversions
 	between integer and vector types.
