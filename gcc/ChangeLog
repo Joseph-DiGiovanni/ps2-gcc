@@ -1,5 +1,12 @@
 2026-12-21  Joseph DiGiovanni  <good.yard7176@jdigi.net>
 
+	* configure, config.in, cstamp-h.in: Generate with autoconf 2.13.
+	* c-parse.y, c-parse.c, c-parse.h, cexp.c, bi-parser.c,
+	bi-parser.h: Generate with bison 1.25.
+	* version.c: New file.
+
+2026-12-21  Joseph DiGiovanni  <good.yard7176@jdigi.net>
+
 	* obstack.h (obstack_ptr_grow, obstack_int_grow)
 	(obstack_ptr_grow_fast, obstack_int_grow_fast): Do not use a
 	cast as an lvalue.

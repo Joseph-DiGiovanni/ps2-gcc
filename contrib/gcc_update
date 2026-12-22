@@ -1,0 +1,48 @@
+#! /bin/sh
+#
+# Give the generated files of the tree their proper time stamps, so that
+# autoconf and bison are not required to build a tree that was checked
+# out from a version control system.  Run it from the top of the tree
+# before you configure:
+#
+#	contrib/gcc_update --touch
+
+# This function prints a list of the generated files, each followed by
+# the files it is generated from.  A generated file must come after
+# the files it is generated from when those are generated as well.
+files_and_dependencies () {
+    cat <<\EOF
+gcc/configure: gcc/configure.in gcc/aclocal.m4
+gcc/cstamp-h.in: gcc/configure.in gcc/acconfig.h
+gcc/config.in: gcc/cstamp-h.in
+gcc/c-parse.y: gcc/c-parse.in
+gcc/c-parse.c: gcc/c-parse.y
+gcc/c-parse.h: gcc/c-parse.c
+gcc/c-gperf.h: gcc/c-parse.gperf
+gcc/cexp.c: gcc/cexp.y
+gcc/bi-parser.c: gcc/bi-parser.y
+gcc/bi-parser.h: gcc/bi-parser.c
+gcc/cp/hash.h: gcc/cp/gxx.gperf
+EOF
+}
+
+if [ ! -f gcc/version.c ]; then
+    echo "This does not seem to be a GCC tree!" 1>&2
+    exit 1
+fi
+
+if [ x"$1" != x--touch ]; then
+    echo "Usage: contrib/gcc_update --touch" 1>&2
+    exit 1
+fi
+
+files_and_dependencies | while read target deps; do
+    target=`echo $target | sed -e 's/:$//'`
+    for dep in $deps; do
+	if test -n "`find $dep -newer $target -print`"; then
+	    echo "Touching $target..."
+	    touch $target
+	    break
+	fi
+    done
+done
