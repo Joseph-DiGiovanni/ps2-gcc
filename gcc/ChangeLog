@@ -1,5 +1,12 @@
 2026-12-22  Joseph DiGiovanni  <good.yard7176@jdigi.net>
 
+	* simplify-rtx.c (simplify_rtx): Don't pass VOIDmode to
+	simplify_relational_operation() unless both operands are VOIDmode.
+	(simplify_relational_operation): Clarify assertion check.
+	* cse.c (fold_rtx): Ditto.
+
+2026-12-22  Joseph DiGiovanni  <good.yard7176@jdigi.net>
+
 	Backport from the mainline (Jim Wilson, 2000-09-01):
 	* calls.c (emit_call_1): Add REG_NORETURN note to call if
 	ECF_NORETURN.
