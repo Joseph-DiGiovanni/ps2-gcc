@@ -4497,10 +4497,13 @@ mips_asm_file_start (stream)
      because in this way we can avoid creating an allocated section.  We
      do not want this section to take up any space in the running
      executable.  */
-  fprintf (stream, "\t.section .mdebug.eabi64\n");
+  if (write_symbols != DWARF2_DEBUG)
+    {
+      fprintf (stream, "\t.section .mdebug.eabi64\n");
 
-  /* Restore the default section.  */
-  fprintf (stream, "\t.previous\n");
+      /* Restore the default section.  */
+      fprintf (stream, "\t.previous\n");
+    }
 
   asm_out_text_file = stream;
 
@@ -5018,7 +5021,7 @@ mips_output_function_prologue (file, size)
      exactly matches the name used in ASM_DECLARE_FUNCTION_NAME.  */
   fnname = XSTR (XEXP (DECL_RTL (current_function_decl), 0), 0);
 
-  if (!flag_inhibit_size_directive)
+  if (!flag_inhibit_size_directive && write_symbols != DWARF2_DEBUG)
     {
       fputs ("\t.ent\t", file);
       assemble_name (file, fnname);
@@ -5028,7 +5031,7 @@ mips_output_function_prologue (file, size)
   assemble_name (file, fnname);
   fputs (":\n", file);
 
-  if (!flag_inhibit_size_directive)
+  if (!flag_inhibit_size_directive && write_symbols != DWARF2_DEBUG)
     {
       /* .frame FRAMEREG, FRAMESIZE, RETREG */
       fprintf (file,
@@ -5220,7 +5223,7 @@ mips_output_function_epilogue (file, size)
      exactly matches the name used in ASM_DECLARE_FUNCTION_NAME.  */
   fnname = XSTR (XEXP (DECL_RTL (current_function_decl), 0), 0);
 
-  if (!flag_inhibit_size_directive)
+  if (!flag_inhibit_size_directive && write_symbols != DWARF2_DEBUG)
     {
       fputs ("\t.end\t", file);
       assemble_name (file, fnname);

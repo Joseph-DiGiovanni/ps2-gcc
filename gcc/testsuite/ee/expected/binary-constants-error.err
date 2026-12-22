@@ -1,0 +1,6 @@
+binary-constants-error.c:2: numeric constant contains digits beyond the radix
+binary-constants-error.c:3: numeric constant contains digits beyond the radix
+binary-constants-error.c:4: invalid suffix on integer constant
+binary-constants-error.c:5: numeric constant with no digits
+binary-constants-error.c:6: invalid suffix on integer constant
+exit status 1
