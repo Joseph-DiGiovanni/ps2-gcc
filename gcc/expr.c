@@ -180,6 +180,9 @@ static void do_jump_by_parts_equality PARAMS ((tree, rtx, rtx));
 static void do_compare_and_jump	PARAMS ((tree, enum rtx_code, enum rtx_code,
 					 rtx, rtx));
 static rtx do_store_flag	PARAMS ((tree, rtx, enum machine_mode, int));
+#ifdef MAX_INTEGER_COMPUTATION_MODE
+static int move_conversion_p	PARAMS ((tree));
+#endif
 
 /* Record for each mode whether we can move a register directly to or
    from an object of that mode in memory.  If we can't, we won't try
@@ -5638,6 +5641,24 @@ var_rtx (exp)
 }
 
 #ifdef MAX_INTEGER_COMPUTATION_MODE
+/* Return nonzero if EXP is a conversion between integer and vector types,
+   which only moves and extends the value.  */
+
+static int
+move_conversion_p (exp)
+     tree exp;
+{
+  tree from, to;
+
+  if (TREE_CODE (exp) != NOP_EXPR && TREE_CODE (exp) != CONVERT_EXPR)
+    return 0;
+
+  to = TREE_TYPE (exp);
+  from = TREE_TYPE (TREE_OPERAND (exp, 0));
+  return ((INTEGRAL_TYPE_P (to) || TREE_CODE (to) == VECTOR_TYPE)
+	  && (INTEGRAL_TYPE_P (from) || TREE_CODE (from) == VECTOR_TYPE));
+}
+
 void
 check_max_integer_computation_mode (exp)
      tree exp;
@@ -5652,6 +5673,11 @@ check_max_integer_computation_mode (exp)
   /* We must allow conversions of constants to MAX_INTEGER_COMPUTATION_MODE.  */
   if (code == NOP_EXPR
       && TREE_CODE (TREE_OPERAND (exp, 0)) == INTEGER_CST)
+    return;
+
+  /* And conversions between integer and vector types, which only move and
+     extend the value.  */
+  if (move_conversion_p (exp))
     return;
 
   /* First check the type of the overall operation.   We need only look at
@@ -5858,6 +5884,7 @@ expand_expr (exp, target, tmode, modifier)
       && TREE_CODE (exp) != INDIRECT_REF
       && TREE_CODE (exp) != CALL_EXPR
       && TREE_CODE (exp) != VAR_DECL
+      && ! move_conversion_p (exp)
       && TREE_CODE (exp) != RTL_EXPR)
     {
       enum machine_mode mode = GET_MODE (target);
@@ -5876,6 +5903,7 @@ expand_expr (exp, target, tmode, modifier)
       && TREE_CODE (exp) != INDIRECT_REF
       && TREE_CODE (exp) != VAR_DECL
       && TREE_CODE (exp) != CALL_EXPR
+      && ! move_conversion_p (exp)
       && TREE_CODE (exp) != RTL_EXPR
       && GET_MODE_CLASS (tmode) == MODE_INT
       && tmode > MAX_INTEGER_COMPUTATION_MODE)

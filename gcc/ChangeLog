@@ -1,5 +1,12 @@
 2026-12-22  Joseph DiGiovanni  <good.yard7176@jdigi.net>
 
+	* expr.c (move_conversion_p): New function.
+	(check_max_integer_computation_mode, expand_expr): Allow conversions
+	between integer and vector types.
+	* config/mips/r5900.h (MAX_INTEGER_COMPUTATION_MODE): Define.
+
+2026-12-22  Joseph DiGiovanni  <good.yard7176@jdigi.net>
+
 	* tree.h (enum tree_index): Add TI_V16QI_TYPE, TI_V8HI_TYPE and
 	TI_V2DI_TYPE.
 	(V16QI_type_node, V8HI_type_node, V2DI_type_node): New.

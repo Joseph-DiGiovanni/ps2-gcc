@@ -52,6 +52,11 @@ Boston, MA 02111-1307, USA.  */
 
 #include "mips/abi64.h"
 
+/* Integer arithmetic is done in at most 64 bits: an operation on a
+   128-bit integer other than a move is an error (`unsupported wide
+   integer operation').  */
+#define MAX_INTEGER_COMPUTATION_MODE DImode
+
 /* The driver's specs: the EABI and single float macros for the
    preprocessor, size_t and ptrdiff_t of 32 bits, and the ABI for
    gas.  */
