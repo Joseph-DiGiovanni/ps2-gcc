@@ -1,5 +1,10 @@
 2026-12-22  Joseph DiGiovanni  <good.yard7176@jdigi.net>
 
+	* cppfiles.c (read_include_file): Set inc and nominal_fname of the
+	buffer before the first message.
+
+2026-12-22  Joseph DiGiovanni  <good.yard7176@jdigi.net>
+
 	* c-parse.in (stmt): Give an error for them.
 
 2026-12-22  Joseph DiGiovanni  <good.yard7176@jdigi.net>

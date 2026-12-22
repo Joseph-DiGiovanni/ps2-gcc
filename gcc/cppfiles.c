@@ -618,6 +618,10 @@ read_include_file (pfile, inc)
   
   inc->date = st.st_mtime;
 
+  /* A message about the file names it.  */
+  fp->inc = inc;
+  fp->nominal_fname = inc->name;
+
   /* If fd points to a plain file, we might be able to mmap it; we can
      definitely allocate the buffer all at once.  If fd is a pipe or
      terminal, we can't do either.  If fd is something weird, like a
@@ -674,8 +678,6 @@ read_include_file (pfile, inc)
     }
 
   /* These must be set before prescan.  */
-  fp->inc = inc;
-  fp->nominal_fname = inc->name;
   pfile->include_depth++;
   
   if (length == 0)
