@@ -1,5 +1,9 @@
 2026-12-22  Joseph DiGiovanni  <good.yard7176@jdigi.net>
 
+	* configure: Take the version of --with-driver-version.
+
+2026-12-22  Joseph DiGiovanni  <good.yard7176@jdigi.net>
+
 	* configure (--enable-win32-compat): Compile with
 	-malign-double, -mms-bitfields and -DGCC_OWN_OBSTACK.
 
