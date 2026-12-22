@@ -33,7 +33,7 @@ extern void		mips_asm_file_end PARAMS ((FILE *));
 extern void		mips_asm_file_start PARAMS ((FILE *));
 extern int		mips_can_use_return_insn PARAMS ((void));
 extern void		mips_declare_object PARAMS ((FILE *, const char *, const char *, const char *, int));
-extern void		mips_expand_epilogue PARAMS ((void));
+extern void		mips_expand_epilogue PARAMS ((int));
 extern void		mips_expand_prologue PARAMS ((void));
 #ifdef REAL_VALUE_TYPE
 extern void		mips_output_double PARAMS ((FILE *, REAL_VALUE_TYPE));

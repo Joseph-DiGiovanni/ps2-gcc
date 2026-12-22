@@ -1,5 +1,15 @@
 2026-12-22  Joseph DiGiovanni  <good.yard7176@jdigi.net>
 
+	* config/mips/mips.md (sibcall_epilogue, sibcall)
+	(sibcall_internal0, sibcall_internal1, sibcall_value)
+	(sibcall_value_internal0, sibcall_value_internal1): New patterns.
+	(epilogue): Pass 0 to mips_expand_epilogue.
+	* config/mips/mips.c (mips_expand_epilogue): New argument
+	SIBCALL_P.  Do not return if it is nonzero.
+	* config/mips/mips-protos.h (mips_expand_epilogue): Update.
+
+2026-12-22  Joseph DiGiovanni  <good.yard7176@jdigi.net>
+
 	* config/mips/r5900.h, config/mips/t-r5900: New files.
 	* configure.in (mips64r5900el-*-elf*): New target.
 	(--enable-checking): Default to none.
