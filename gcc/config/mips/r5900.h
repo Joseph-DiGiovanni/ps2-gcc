@@ -199,3 +199,8 @@ Boston, MA 02111-1307, USA.  */
 #define FLUSH_DENORMALS_TO_ZERO 1
 #define NO_INFINITIES_OR_NANS
 #define LARGEST_EXPONENT_IS_NORMAL(SIZE) ((SIZE) == 32)
+
+/* The R5900 issues two instructions a cycle: with -fschedule-insns,
+   fold turns long chains of one integer operation into balanced trees,
+   whose operations can issue together.  */
+#define FOLD_REGROUP_CHAINS 1
