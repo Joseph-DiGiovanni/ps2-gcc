@@ -1684,6 +1684,7 @@ duplicate_decls (newdecl, olddecl, different_binding_level)
 			    : "`%s' previously declared here"));
 	}
       else if (TREE_CODE (newdecl) == TYPE_DECL
+	       && pedantic
                && (DECL_IN_SYSTEM_HEADER (olddecl)
                    || DECL_IN_SYSTEM_HEADER (newdecl)))
 	{
@@ -2604,6 +2605,9 @@ redeclaration_error_message (newdecl, olddecl)
 	 code, because it doesn't have type qualifiers.  */
       if (flag_traditional
 	  && TYPE_MAIN_VARIANT (TREE_TYPE (olddecl)) == TREE_TYPE (newdecl))
+	return 0;
+      /* Without -pedantic, accept a typedef that repeats an earlier one.  */
+      if (! pedantic)
 	return 0;
       if (DECL_IN_SYSTEM_HEADER (olddecl) || DECL_IN_SYSTEM_HEADER (newdecl))
 	return 0;

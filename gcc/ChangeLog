@@ -1,5 +1,12 @@
 2026-12-22  Joseph DiGiovanni  <good.yard7176@jdigi.net>
 
+	* c-decl.c (redeclaration_error_message): Without -pedantic, accept
+	a typedef that repeats an earlier one of the same type.
+	(duplicate_decls): Warn about one in a system header only with
+	-pedantic.
+
+2026-12-22  Joseph DiGiovanni  <good.yard7176@jdigi.net>
+
 	* cpplex.c (_cpp_init_toklist): Clear the name buffer.
 	(output_token): Do nothing with no_output.
 
