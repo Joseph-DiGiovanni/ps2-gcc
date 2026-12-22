@@ -14406,7 +14406,11 @@ finish_function (flags)
   if (doing_semantic_analysis_p ())
     {
       if (current_binding_level->parm_flag != 1)
-	my_friendly_abort (122);
+	{
+	  fprintf (stderr, "bind level = %d\n",
+		   (int) current_binding_level->parm_flag);
+	  my_friendly_abort (122);
+	}
       poplevel (1, 0, 1);
     }
 

@@ -1,5 +1,12 @@
 2026-12-22  Joseph DiGiovanni  <good.yard7176@jdigi.net>
 
+	* cp-tree.h (abort): Define as my_friendly_abort (0).
+	* typeck2.c (friendly_abort): Do not call fancy_abort.
+	* decl.c (finish_function): Print the binding level if it is not
+	that of the parameters.
+
+2026-12-22  Joseph DiGiovanni  <good.yard7176@jdigi.net>
+
 	* Makefile.in (parse.c): Run ../reduce-on-error.sed on the parser.
 	Look for YYEMPTY in parse.h first.
 	* cp-tree.h (TYPE_PTRMEMFUNC_FN_TYPE): Make it an lvalue without a

@@ -4629,6 +4629,9 @@ extern void friendly_abort			PARAMS ((int, const char *,
 
 #define my_friendly_abort(N) \
   friendly_abort (N, __FILE__, __LINE__, __FUNCTION__)
+/* The front end's aborts are reported in the same way.  */
+#undef abort
+#define abort() my_friendly_abort (0)
 #define my_friendly_assert(EXP, N) (void) \
  (((EXP) == 0) ? (friendly_abort (N, __FILE__, __LINE__, __FUNCTION__), 0) : 0)
 

@@ -252,14 +252,14 @@ retry:
 void
 friendly_abort (where, file, line, func)
      int where;
-     const char *file;
-     int line;
-     const char *func;
+     const char *file ATTRIBUTE_UNUSED;
+     int line ATTRIBUTE_UNUSED;
+     const char *func ATTRIBUTE_UNUSED;
 {
   if (where > 0)
     error ("Internal error #%d.", where);
 
-  fancy_abort (file, line, func);
+  fatal ("Please submit a Problem Report to Red Hat with Clarify.");
 }
 
 
