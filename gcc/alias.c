@@ -418,6 +418,12 @@ get_alias_set (t)
 	    return 0;
 	}
 
+      /* If the alias set of a variable has already been determined, use
+	 it.  */
+      if (TREE_CODE (t) == VAR_DECL
+	  && DECL_RTL (t) != 0 && GET_CODE (DECL_RTL (t)) == MEM)
+	return MEM_ALIAS_SET (DECL_RTL (t));
+
       /* Give the language another chance to do something special.  */
       if (orig_t != t
 	  && (set = lang_get_alias_set (t)) != -1)
@@ -619,8 +625,8 @@ find_base_value (src)
 	return new_reg_base_value[REGNO (src)];
 
       /* If a pseudo has a known base value, return it.  Do not do this
-	 for hard regs since it can result in a circular dependency
-	 chain for registers which have values at function entry.
+	 for non-fixed hard regs since it can result in a circular
+	 dependency chain for registers which have values at function entry.
 
 	 The test above is not sufficient because the scheduler may move
 	 a copy out of an arg reg past the NOTE_INSN_FUNCTION_BEGIN.  */
