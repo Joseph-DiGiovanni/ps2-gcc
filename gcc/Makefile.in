@@ -344,6 +344,12 @@ LIBCONVERT =
 # Control whether header files are installed.
 INSTALL_HEADERS=install-headers
 
+# Control whether the info files are built and installed.
+INSTALL_INFO=install-info
+
+# Control whether a specs file is made for a cross compiler.
+SPECS=specs
+
 # Options for tar when copying trees.  So HPUX can override it.
 TAROUTOPTS = xpBf
 
@@ -726,7 +732,7 @@ all.internal: start.encap rest.encap
 # This is what to compile if making a cross-compiler.
 # Note that we can compile enquire using the cross-compiler just built,
 # although we can't run it on this machine.
-all.cross: native gcc-cross specs stmp-headers $(LIBGCC) $(STMP_FIXPROTO) \
+all.cross: native gcc-cross $(SPECS) stmp-headers $(LIBGCC) $(STMP_FIXPROTO) \
 	$(LIBGCC1_TEST) $(EXTRA_PARTS) lang.all.cross
 # This is what to compile if making gcc with a cross-compiler.
 all.build: native xgcc $(EXTRA_PARTS) lang.all.build
@@ -2151,7 +2157,7 @@ install: $(INSTALL_TARGET) ; @true
 # Install the driver last so that the window when things are
 # broken is small.
 install-normal: install-common $(INSTALL_HEADERS) $(INSTALL_LIBGCC) \
-    install-man install-info lang.install-normal install-driver
+    install-man $(INSTALL_INFO) lang.install-normal install-driver
 
 # Do nothing while making gcc with a cross-compiler. The person who
 # makes gcc for the target machine has to know how to put a complete

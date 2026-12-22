@@ -4595,6 +4595,16 @@ for machine in $build $host $target; do
 		tmake_file=mips/t-ecoff
 		broken_install=yes
 		;;
+	mipsel-scei-elfl*)		# PlayStation 2 I/O processor
+		tm_file="mips/elfl.h libgloss.h"
+		tmake_file=mips/t-iop
+		# The tool chain is GNU as and ld, unless told otherwise.
+		if [ x$with_gnu_as != xno ]
+		then
+			gas=yes
+		fi
+		gnu_ld=yes
+		;;
 	mipsel-*-elf*)
 		tm_file="mips/elfl.h libgloss.h"
 		tmake_file=mips/t-ecoff
@@ -5234,6 +5244,14 @@ for machine in $build $host $target; do
 		esac
 		;;
 
+	mipsel-scei-elfl*)
+		# Unlike the other ELF targets, do not split addresses by
+		# default, with GNU ld either.
+		if [ x$gas = xyes ]
+		then
+			target_cpu_default2=16
+		fi
+		;;
 	mips*-*-ecoff* | mips*-*-elf*)
 		if [ x$gas = xyes ]
 		then

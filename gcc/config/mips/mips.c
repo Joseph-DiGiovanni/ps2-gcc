@@ -238,8 +238,10 @@ rtx embedded_pic_fnaddr_rtx;
 /* List of all MIPS punctuation characters used by print_operand.  */
 char mips_print_operand_punct[256];
 
-/* Map GCC register number to debugger register number.  */
-int mips_dbx_regno[FIRST_PSEUDO_REGISTER];
+/* Map GCC register number to debugger register number.  The address of a
+   variable-sized object that is not used stays in a pseudo register, whose
+   number the debugging output looks up here too.  */
+int mips_dbx_regno[415];
 
 /* Buffer to use to enclose a load/store operation with %{ %} to
    turn on .set volatile.  */
@@ -3776,6 +3778,16 @@ override_options ()
   start = FP_DBX_FIRST - FP_REG_FIRST;
   for (i = FP_REG_FIRST; i <= FP_REG_LAST; i++)
     mips_dbx_regno[i] = i + start;
+
+  /* The debugger knows no pseudo registers.  Give those which the debugging
+     output can ask for something that depends only on the options.  */
+  i = FIRST_PSEUDO_REGISTER + 3;
+  bcopy (mips_print_operand_punct, (char *) &mips_dbx_regno[i],
+	 sizeof (mips_print_operand_punct));
+  i += sizeof (mips_print_operand_punct) / sizeof (int);
+  bcopy ((char *) &sfhigh, (char *) &mips_dbx_regno[i], sizeof (sfhigh));
+  i += sizeof (sfhigh) / sizeof (int) + 1;
+  mips_dbx_regno[i] = (int) mips_cpu;
 
   /* Set up array giving whether a given register can hold a given mode.
      At present, restrict ints from being in FP registers, because reload

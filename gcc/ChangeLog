@@ -1,5 +1,17 @@
 2026-12-21  Joseph DiGiovanni  <good.yard7176@jdigi.net>
 
+	* configure.in (mipsel-scei-elfl*): New target.  Do not split
+	addresses by default.
+	* configure: Regenerate.
+	* config/mips/t-iop: New file.
+	* Makefile.in (INSTALL_INFO, SPECS): New.
+	(all.cross, install-normal): Use them.
+	* config/mips/mips.c (mips_dbx_regno): Make room for pseudo
+	registers.
+	(override_options): Set the entries of those.
+
+2026-12-21  Joseph DiGiovanni  <good.yard7176@jdigi.net>
+
 	* configure.in: Build with -std=gnu89 -fcommon -fno-strict-aliasing
 	-fwrapv -w and -O1 -g -fno-inline when CFLAGS is not given and
 	CC is GCC 4 or later.

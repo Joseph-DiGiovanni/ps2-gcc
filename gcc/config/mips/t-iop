@@ -1,0 +1,17 @@
+# Only the C compiler is built and installed: the driver, cpp and cc1.
+# The run-time library, the headers and the documentation come with the
+# libraries for the I/O processor; no protoize or gcov.  The driver
+# knows C++ and Objective C, but no compiler for them is built.
+LANGUAGES = c
+LIBGCC1 =
+CROSS_LIBGCC1 =
+LIBGCC =
+INSTALL_LIBGCC =
+LIBGCC1_TEST =
+INSTALL_HEADERS =
+INSTALL_INFO =
+# The driver uses its built-in specs: no specs file.
+SPECS =
+
+# The driver is installed as iop-elf-gcc.
+program_transform_cross_name = -e s,^,iop-elf-,
