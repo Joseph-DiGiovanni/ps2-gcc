@@ -1,5 +1,11 @@
 2026-12-21  Joseph DiGiovanni  <good.yard7176@jdigi.net>
 
+	* obstack.h (obstack_ptr_grow, obstack_int_grow)
+	(obstack_ptr_grow_fast, obstack_int_grow_fast): Do not use a
+	cast as an lvalue.
+
+2026-12-21  Joseph DiGiovanni  <good.yard7176@jdigi.net>
+
 	* move-if-change: Restore.
 	* config/i386/xm-linux.h: New file.
 
