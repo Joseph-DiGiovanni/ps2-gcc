@@ -192,6 +192,7 @@ init_parse (filename)
 #endif
 #else /* !USE_CPPLIB */
   parse_in.show_column = 1;
+  parse_in.devstudio = flag_devstudio;
   if (! cpp_start_read (&parse_in, filename))
     abort ();
 

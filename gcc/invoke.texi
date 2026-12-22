@@ -967,6 +967,10 @@ two definitions were merged.
 This option is no longer useful on most targets, now that support has
 been added for putting variables into BSS without making them common.
 
+@item -fdevstudio
+Print error and warning messages as @samp{@var{file}(@var{line}) :}
+instead of @samp{@var{file}:@var{line}:}.
+
 @item -fdollars-in-identifiers
 Accept @samp{$} in identifiers.  You can also explicitly prohibit use of
 @samp{$} with the option @samp{-fno-dollars-in-identifiers}.  (GNU C allows

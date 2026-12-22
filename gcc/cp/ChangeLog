@@ -1,3 +1,7 @@
+2026-12-22  Joseph DiGiovanni  <good.yard7176@jdigi.net>
+
+	* typeck2.c (ack): Use FILE_AND_LINE_FORMAT.
+
 2026-12-21  Joseph DiGiovanni  <good.yard7176@jdigi.net>
 
 	* decl.c (grok_reference_init): Do not pass LOOKUP_ONLYCONVERTING.

@@ -473,6 +473,10 @@ extern int flag_live_range;
 extern int flag_live_range_gdb;
 extern int flag_live_range_scope;
 
+/* Nonzero means messages give their place as `FILE(LINE) : '.  */
+extern int flag_devstudio;
+#define FILE_AND_LINE_FORMAT (flag_devstudio ? "%s(%d) : " : "%s:%d: ")
+
 /* Emit code to check for stack overflow; also may cause large objects
    to be allocated dynamically.  */
 extern int flag_stack_check;

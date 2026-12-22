@@ -618,6 +618,11 @@ int flag_live_range;
 int flag_live_range_gdb = 1;
 int flag_live_range_scope;
 
+/* -fdevstudio: messages give the place as `FILE(LINE) : ' (cpplib's
+   `FILE(LINE):COL: '), as Microsoft's compilers do.  */
+
+int flag_devstudio;
+
 /* -offset-info FILE: the members of each named structure the C front end
    lays out, written to FILE as `.equ TAG_MEMBER,OFFSET'.  */
 
@@ -887,6 +892,8 @@ lang_independent_options f_options[] =
    "Perform a number of minor, expensive optimisations" },
   {"thread-jumps", &flag_thread_jumps, 1,
    "Perform jump threading optimisations"},
+  {"devstudio", &flag_devstudio, 1,
+   "Produce errors and warnings in devstudio format" },
   {"strength-reduce", &flag_strength_reduce, 1,
    "Perform strength reduction optimisations" },
   {"unroll-loops", &flag_unroll_loops, 1,
@@ -1721,7 +1728,7 @@ report_file_and_line (file, line, warn)
      int warn;
 {
   if (file)
-    fprintf (stderr, "%s:%d: ", file, line);
+    fprintf (stderr, FILE_AND_LINE_FORMAT, file, line);
   else
     fprintf (stderr, "%s: ", progname);
 
@@ -2288,7 +2295,7 @@ vsorry (msgid, ap)
 {
   sorrycount++;
   if (input_filename)
-    fprintf (stderr, "%s:%d: ", input_filename, lineno);
+    fprintf (stderr, FILE_AND_LINE_FORMAT, input_filename, lineno);
   else
     fprintf (stderr, "%s: ", progname);
   notice ("sorry, not implemented: ");

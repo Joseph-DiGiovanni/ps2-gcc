@@ -1,3 +1,7 @@
+2026-12-22  Joseph DiGiovanni  <good.yard7176@jdigi.net>
+
+	* ee/cygnus-options.c: Update.
+
 2026-12-21  Joseph DiGiovanni  <good.yard7176@jdigi.net>
 
 	* ee/asm-template.cc: Remove.
