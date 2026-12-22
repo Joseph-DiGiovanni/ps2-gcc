@@ -1,5 +1,9 @@
 2026-12-22  Joseph DiGiovanni  <good.yard7176@jdigi.net>
 
+	* expr.c (expand_expr): Return zero also if the type is erroneous.
+
+2026-12-22  Joseph DiGiovanni  <good.yard7176@jdigi.net>
+
 	* alias.c (get_alias_set): Return the alias set of the DECL_RTL of
 	a VAR_DECL that is a MEM.
 
