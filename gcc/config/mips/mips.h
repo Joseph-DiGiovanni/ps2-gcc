@@ -219,6 +219,9 @@ extern void		sbss_section PARAMS ((void));
 			   0x01000000	/* Store uninitialized
 					   consts in rodata */
 
+#define MASK_EE_DIV_BUG	   0x08000000	/* Pad div.s with nops for the
+					   R5900's pipeline */
+
 					/* Debug switches, not documented */
 #define MASK_DEBUG	0		/* unused */
 #define MASK_DEBUG_A	0		/* don't allow <label>($reg) addrs */
@@ -251,6 +254,10 @@ extern void		sbss_section PARAMS ((void));
 
 /* generate VR5400 insns */
 #define TARGET_MIPS5400         (target_flags & MASK_MIPS5400)
+
+/* Put two nops before each single-precision divide and square root
+   (div.s, sqrt.s, rsqrt.s) of the R5900, in a noreorder block.  */
+#define TARGET_FDIV_NOPS	(target_flags & MASK_EE_DIV_BUG)
 
 					/* Mips vs. GNU assembler */
 #define TARGET_GAS		(target_flags & MASK_GAS)
@@ -437,8 +444,13 @@ extern void		sbss_section PARAMS ((void));
      N_("Optimize for 4650")},						\
   {"3900",		  MASK_MIPS3900,				\
      N_("Optimize for 3900")},						\
-  {"5900",		  MASK_MIPS5900 | MASK_SINGLE_FLOAT,		\
+  {"5900",		  MASK_MIPS5900 | MASK_SINGLE_FLOAT		\
+			  | MASK_EE_DIV_BUG,				\
      N_("Optimize for 5900")},						\
+  {"handle-ee-div-pipeline-bug", MASK_EE_DIV_BUG,			\
+     N_("Put nops before single-precision divisions for the 5900")},	\
+  {"no-handle-ee-div-pipeline-bug", -MASK_EE_DIV_BUG,			\
+     N_("Don't put nops before single-precision divisions")},		\
   {"5400",		  MASK_MIPS5400,				\
      N_("Optimize for 5400")},						\
   {"check-zero-division",-MASK_NO_CHECK_ZERO_DIV,			\

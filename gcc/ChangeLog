@@ -1,5 +1,14 @@
 2026-12-22  Joseph DiGiovanni  <good.yard7176@jdigi.net>
 
+	* config/mips/mips.h (MASK_EE_DIV_BUG, TARGET_FDIV_NOPS): New.
+	(TARGET_SWITCHES): Add -m[no-]handle-ee-div-pipeline-bug, and set
+	it with -m5900.
+	* config/mips/r5900.h (TARGET_DEFAULT): Set MASK_EE_DIV_BUG.
+	* config/mips/mips.md (divsf3, sqrtsf2, rsqrt.s pattern): Put two
+	nops first with TARGET_FDIV_NOPS.
+
+2026-12-22  Joseph DiGiovanni  <good.yard7176@jdigi.net>
+
 	* config/mips/mips.h (PROCESSOR_R5400, MASK_MIPS5400)
 	(TARGET_MIPS5400): New.
 	(TARGET_SWITCHES): Add -m5400.
