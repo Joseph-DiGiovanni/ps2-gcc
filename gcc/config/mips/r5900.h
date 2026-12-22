@@ -172,3 +172,12 @@ Boston, MA 02111-1307, USA.  */
 /* Two instructions issue each cycle, as on the R5900, for every
    -mcpu.  */
 #define ISSUE_RATE 2
+
+/* The R5900's floating point unit truncates every result and has
+   neither infinities nor NaNs: the largest exponent is that of ordinary
+   numbers.  Constants are computed the same way in both precisions; the
+   numbers below half of the smallest normalized one are zero.  */
+#define ROUND_TOWARDS_ZERO 1
+#define FLUSH_DENORMALS_TO_ZERO 1
+#define NO_INFINITIES_OR_NANS
+#define LARGEST_EXPONENT_IS_NORMAL(SIZE) ((SIZE) == 32)

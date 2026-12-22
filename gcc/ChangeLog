@@ -1,5 +1,19 @@
 2026-12-22  Joseph DiGiovanni  <good.yard7176@jdigi.net>
 
+	* real.c (ROUND_TOWARDS_ZERO, FLUSH_DENORMALS_TO_ZERO)
+	(LARGEST_EXPONENT_IS_NORMAL): New macros, 0 by default.
+	(INFINITY, NANS): Do not define with NO_INFINITIES_OR_NANS.
+	(emdnorm): Flush denormals with FLUSH_DENORMALS_TO_ZERO.
+	(eadd1, ediv, emul, etoe113, etoe64, etoe53, etoe24, asctoeg)
+	(eldexp, etodec, etoibm, etoc4x, esqrt): Round according to
+	ROUND_TOWARDS_ZERO.
+	(toe24): Allow the largest exponent with
+	LARGEST_EXPONENT_IS_NORMAL.
+	* config/mips/r5900.h (ROUND_TOWARDS_ZERO, FLUSH_DENORMALS_TO_ZERO)
+	(NO_INFINITIES_OR_NANS, LARGEST_EXPONENT_IS_NORMAL): Define.
+
+2026-12-22  Joseph DiGiovanni  <good.yard7176@jdigi.net>
+
 	* toplev.c (rest_of_compilation): Call
 	MACHINE_DEPENDENT_LATE_REORG after dbr_schedule.
 	* config/mips/mips.h (MACHINE_DEPENDENT_LATE_REORG): Define.
