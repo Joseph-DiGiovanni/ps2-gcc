@@ -2323,12 +2323,15 @@ extern struct mips_frame_info current_frame_info;
    In mips16, for some instructions (eg lwu), we can't eliminate the
    frame pointer for the stack pointer.  These instructions are
    only generated in TARGET_64BIT mode.
-   */
+
+   Without mips16 the argument pointer is not eliminated by reload, but
+   by mips_expand_prologue.  */
 
 #define CAN_ELIMINATE(FROM, TO)						\
   (((FROM) == RETURN_ADDRESS_POINTER_REGNUM && (! leaf_function_p ()	\
    || (TO == GP_REG_FIRST + 31 && leaf_function_p)))   			\
   || ((FROM) != RETURN_ADDRESS_POINTER_REGNUM				\
+   && ((FROM) != ARG_POINTER_REGNUM || TARGET_MIPS16)			\
    && ((TO) == HARD_FRAME_POINTER_REGNUM 				\
    || ((TO) == STACK_POINTER_REGNUM && ! frame_pointer_needed		\
        && ! (TARGET_MIPS16 && TARGET_64BIT)                             \
@@ -2347,15 +2350,6 @@ extern struct mips_frame_info current_frame_info;
     (OFFSET) = - current_function_outgoing_args_size;			 \
   else if ((FROM) == FRAME_POINTER_REGNUM)				 \
     (OFFSET) = 0;							 \
-  else if (TARGET_MIPS16 && (FROM) == ARG_POINTER_REGNUM		 \
-	   && (TO) == HARD_FRAME_POINTER_REGNUM)			 \
-    (OFFSET) = (current_frame_info.total_size				 \
-		- current_function_outgoing_args_size			 \
-		- ((mips_abi != ABI_32 					 \
-		    && mips_abi != ABI_O64				 \
-		    && mips_abi != ABI_EABI)				 \
-		   ? current_function_pretend_args_size			 \
-		   : 0));						 \
   else if ((FROM) == ARG_POINTER_REGNUM)				 \
     (OFFSET) = (current_frame_info.total_size				 \
 		- ((mips_abi != ABI_32 					 \

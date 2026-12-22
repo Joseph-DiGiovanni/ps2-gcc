@@ -7290,6 +7290,64 @@ function_prologue (file, size)
     }
 }
 
+/* Replace the argument pointer in *LOC by BASE + OFFSET.  Return
+   nonzero if there was one.  */
+
+static int
+mips_replace_arg_pointer (loc, base, offset)
+     rtx *loc;
+     rtx base;
+     HOST_WIDE_INT offset;
+{
+  rtx x = *loc;
+  enum rtx_code code = GET_CODE (x);
+  const char *fmt;
+  int found = 0;
+  int i, j;
+
+  if (code == PLUS && XEXP (x, 0) == arg_pointer_rtx
+      && GET_CODE (XEXP (x, 1)) == CONST_INT)
+    {
+      offset += INTVAL (XEXP (x, 1));
+      x = arg_pointer_rtx;
+    }
+  if (x == arg_pointer_rtx)
+    {
+      *loc = gen_rtx_PLUS (Pmode, base, GEN_INT (offset));
+      return 1;
+    }
+
+  fmt = GET_RTX_FORMAT (code);
+  for (i = GET_RTX_LENGTH (code) - 1; i >= 0; i--)
+    if (fmt[i] == 'e')
+      found |= mips_replace_arg_pointer (&XEXP (x, i), base, offset);
+    else if (fmt[i] == 'E')
+      for (j = XVECLEN (x, i) - 1; j >= 0; j--)
+	found |= mips_replace_arg_pointer (&XVECEXP (x, i, j), base, offset);
+  return found;
+}
+
+/* The argument pointer stays in the insns during reload, which can use it
+   like any base register.  Replace it now that the size of the frame is
+   known.  */
+
+static void
+mips_eliminate_arg_pointer ()
+{
+  rtx base = frame_pointer_needed ? hard_frame_pointer_rtx : stack_pointer_rtx;
+  HOST_WIDE_INT offset;
+  rtx insn;
+
+  INITIAL_ELIMINATION_OFFSET (ARG_POINTER_REGNUM, REGNO (base), offset);
+  push_topmost_sequence ();
+  insn = get_insns ();
+  pop_topmost_sequence ();
+  for (; insn; insn = NEXT_INSN (insn))
+    if (INSN_P (insn)
+	&& mips_replace_arg_pointer (&PATTERN (insn), base, offset))
+      INSN_CODE (insn) = -1;
+}
+
 /* Expand the prologue into a bunch of separate insns.  */
 
 void
@@ -7310,6 +7368,9 @@ mips_expand_prologue ()
   rtx reg_18_save = NULL_RTX;
   int store_args_on_stack = (mips_abi == ABI_32 || mips_abi == ABI_O64)
                             && (! mips_entry || mips_can_use_return_insn ());
+
+  if (! TARGET_MIPS16)
+    mips_eliminate_arg_pointer ();
 
   /* Every prologue starts with a deleted note.  Being part of the
      prologue's insns, it also keeps reposition_prologue_and_epilogue_notes
