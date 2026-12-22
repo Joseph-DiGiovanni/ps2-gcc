@@ -616,7 +616,6 @@ static struct compiler default_compilers[] =
         %{traditional-cpp:-traditional}\
 	%{fleading-underscore} %{fno-leading-underscore}\
 	%{g*} %{W*} %{w} %{pedantic*} %{H} %{d*} %C %{D*} %{U*} %{i*} %Z\
-	%{fgenobscured*} %{fuseobscured*}\
         %i %{E:%W{o*}}%{M:%W{o*}}%{MM:%W{o*}}\n}\
       %{!E:%{!M:%{!MM:cc1 %i %1 -lang-c %{ansi:-std=c89}\
                   %{std*} %{nostdinc*} %{A*} %{I*} %I\

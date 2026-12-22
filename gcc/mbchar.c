@@ -250,7 +250,12 @@ local_mbtowc (pwc, s, n)
   if (s == NULL)
     return 0;  /* not state-dependent */
   if (pwc != NULL)
+#ifdef HOST_TEXT_IO
+    /* wchar_t has 16 bits on Win32.  */
+    *pwc = (unsigned short) *s;
+#else
     *pwc = *s;
+#endif
   return 1;
 #else
   /* This must be the "C" locale or unknown locale. */

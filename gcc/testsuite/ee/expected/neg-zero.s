@@ -7,13 +7,13 @@ __gnu_compiled_c:
 	.type	 nf,@object
 	.size	 nf,4
 nf:
-	.word	0x80000000		# -0 (float)
+	.word	0x80000000		# 0 (float)
 	.globl	nd
 	.align	3
 	.type	 nd,@object
 	.size	 nd,8
 nd:
-	.word	0x00000000		# -0
+	.word	0x00000000		# 0
 	.word	0x80000000
 	.globl	f2
 	.align	2
@@ -23,7 +23,7 @@ f2:
 	.word	0x3fc00000		# 1.5 (float)
 	.align	3
 $LC0:
-	.word	0x00000000		# -0
+	.word	0x00000000		# 0
 	.word	0x80000000
 	.text
 	.p2align 3
@@ -49,7 +49,7 @@ $L2:
 	.sdata
 	.align	2
 $LC1:
-	.word	0x80000000		# -0 (float)
+	.word	0x80000000		# 0 (float)
 	.text
 	.p2align 3
 	.globl	ff

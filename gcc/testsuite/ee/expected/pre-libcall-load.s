@@ -456,7 +456,7 @@ $L54:
 	.rdata
 	.align	3
 $LC0:
-	.word	0x00000000		# inf
+	.word	0x00000000		# 1.#INF
 	.word	0x7ff00000
 	.text
 	.p2align 3

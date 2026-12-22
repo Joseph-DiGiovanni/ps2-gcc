@@ -4,14 +4,14 @@
 # Usage: gcc/testsuite/ee/run.sh [--update] PREFIX
 #        make check-ee (in the gcc directory of the build)
 #
-# PREFIX is where `make install' put the compilers: build them for an
-# i686 Linux host from a build directory in the source tree, and install
-# them:
+# PREFIX is where `make install' put the compilers: build them as native
+# i686 Linux programs that behave as the Win32 ones, from a build
+# directory in the source tree, and install them:
 #
 #   contrib/gcc_update --touch
 #   mkdir build && cd build
 #   CC="gcc -m32" ../configure --host=i686-pc-linux-gnu --target=ee \
-#     --prefix=PREFIX
+#     --enable-win32-compat --prefix=PREFIX
 #   make && make install
 #
 # Every *.c and *.cc file of this directory is preprocessed with

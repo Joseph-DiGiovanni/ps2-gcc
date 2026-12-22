@@ -446,6 +446,12 @@ cpp_lex (pfile, skip_evaluation)
 	  if (toktab->token == ERROR)
 	    {
 	      char *buf = (char *) alloca (40);
+#if defined (HOST_TEXT_IO) && ! defined (_WIN32)
+	      /* cpp_error prints BUF as a format, and the Microsoft C library
+		 omits the `%' of an unknown conversion.  */
+	      if (*tok_start == '%')
+		tok_start++;
+#endif
 	      sprintf (buf, "`%s' not allowed in operand of `#if'", tok_start);
 	      cpp_error (pfile, buf);
 	    }

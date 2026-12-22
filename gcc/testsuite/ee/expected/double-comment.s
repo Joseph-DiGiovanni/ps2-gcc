@@ -8,7 +8,7 @@ __gnu_compiled_c:
 	.type	 big,@object
 	.size	 big,8
 big:
-	.word	0x00000000		# 18446744073709551616
+	.word	0x00000000		# 18446744073709552000
 	.word	0x43f00000
 	.globl	bigger
 	.align	3
@@ -22,12 +22,12 @@ bigger:
 	.type	 huge,@object
 	.size	 huge,8
 huge:
-	.word	0xd6e2ef50		# 1e+21
+	.word	0xd6e2ef50		# 1e+021
 	.word	0x444b1ae4
 	.rdata
 	.align	3
 $LC0:
-	.word	0x00000000		# 18446744073709551616
+	.word	0x00000000		# 18446744073709552000
 	.word	0x43f00000
 	.text
 	.p2align 3

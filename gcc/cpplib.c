@@ -26,6 +26,14 @@ Foundation, 59 Temple Place - Suite 330, Boston, MA 02111-1307, USA.  */
 #endif
 
 #include "cpplib.h"
+
+#if defined (HOST_TEXT_IO) && ! defined (DIR_SEPARATOR)
+#define DIR_SEPARATOR '\\'
+#endif
+#ifdef HOST_TEXT_IO
+#undef PATH_SEPARATOR
+#define PATH_SEPARATOR ';'
+#endif
 #include "cpphash.h"
 #include "output.h"
 #include "prefix.h"
@@ -4710,15 +4718,17 @@ cpp_start_read (pfile, fname)
   is_idchar['$'] = opts->dollars_in_ident;
   is_idstart['$'] = opts->dollars_in_ident;
   
-  /* Add dirs from CPATH after dirs from -I.  */
+  /* Add dirs from CPATH after dirs from -I, but not on Win32.  */
   /* There seems to be confusion about what CPATH should do,
      so for the moment it is not documented.  */
   /* Some people say that CPATH should replace the standard include dirs,
      but that seems pointless: it comes before them, so it overrides them
      anyway.  */
+#if ! (defined (_WIN32) || defined (HOST_TEXT_IO))
   GET_ENV_PATH_LIST (p, "CPATH");
   if (p != 0 && ! opts->no_standard_includes)
     path_include (pfile, p);
+#endif
 
   /* Do partial setup of input buffer for the sake of generating
      early #line directives (when -g is in effect).  */

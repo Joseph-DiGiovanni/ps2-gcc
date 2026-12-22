@@ -469,4 +469,38 @@ extern void abort ();
 /* Get libiberty declarations. */
 #include "libiberty.h"
 
+/* With --enable-win32-compat, files are read and written in text mode
+   as on a Win32 host, and floating-point values in comments and dumps
+   are printed in the format of the Microsoft C library; see
+   textmode.c.  */
+#if defined (HOST_TEXT_IO) && ! defined (TEXTMODE_C) && ! defined (GENERATOR_FILE)
+extern void text_format_g PARAMS ((char *, int, double));
+extern int text_open PARAMS ((const char *, int, ...));
+extern long text_read PARAMS ((int, void *, size_t));
+extern FILE *text_fopen PARAMS ((const char *, const char *));
+extern FILE *text_freopen PARAMS ((const char *, const char *, FILE *));
+#undef open
+#define open text_open
+#undef read
+#define read(FD, BUF, COUNT) text_read (FD, BUF, COUNT)
+#undef fopen
+#define fopen(NAME, MODE) text_fopen (NAME, MODE)
+#undef freopen
+#define freopen(NAME, MODE, STREAM) text_freopen (NAME, MODE, STREAM)
+/* The multibyte characters of the Win32 "C" locale are single bytes.  */
+/* atoi drops the high bits of a number too large for an int.  */
+extern int text_atoi PARAMS ((const char *));
+#undef atoi
+#define atoi(S) text_atoi (S)
+extern int text_mbtowc PARAMS ((wchar_t *, const char *, size_t));
+#undef MB_CUR_MAX
+#define MB_CUR_MAX 1
+#undef mbtowc
+#define mbtowc(PWC, S, N) text_mbtowc (PWC, S, N)
+/* perror writes ahead of what stderr holds.  */
+extern void text_perror PARAMS ((const char *));
+#undef perror
+#define perror(S) text_perror (S)
+#endif
+
 #endif /* __GCC_SYSTEM_H__ */

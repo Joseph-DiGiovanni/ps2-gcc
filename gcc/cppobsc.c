@@ -44,6 +44,9 @@ Foundation, 59 Temple Place - Suite 330, Boston, MA 02111-1307, USA.  */
 #include "cpplib.h"
 #include <utime.h>
 
+#if defined (HOST_TEXT_IO) && ! defined (DIR_SEPARATOR)
+#define DIR_SEPARATOR '\\'
+#endif
 #ifndef DIR_SEPARATOR
 #define DIR_SEPARATOR '/'
 #endif
@@ -251,6 +254,11 @@ create_header (pfile, filename, directory, suffix, kind, name, header)
 	{
 	  int e = errno;
 
+#ifdef HOST_TEXT_IO
+	  /* The message has the separator of Win32 before the last
+	     component.  */
+	  *rindex (*name, '/') = DIR_SEPARATOR;
+#endif
 	  /* -w does not suppress this.  */
 	  cpp_print_containing_files (pfile);
 	  cpp_file_line_for_message (pfile, CPP_BUFFER (pfile)->nominal_fname,

@@ -6,4 +6,6 @@ __gnu_compiled_c:
 
 	.comm	wide,4,4
 
+	.comm	wide_byte,4,4
+
 	.comm	four,4,4

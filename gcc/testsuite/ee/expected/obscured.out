@@ -91,15 +91,15 @@ int in_main = ((4) + (4));
 #define TWICE(x) ((x) + (x))
 int in_header;
    =   =      \n   #       1       "   m   a   i   n   .   c   "
-  \n   i   n   t       b   e   f   o   r   e   ;  \n   #       1
-       "   i   n   c   /   h   .   h   "       1  \n  \0  \v 005
-  \f  \0  \a 016  \0   0   9   9   9  \0  \n   #       2       "
-   m   a   i   n   .   c   "       2  \n  \n   i   n   t       i
-   n   _   m   a   i   n       =       T   W   I   C   E       (
-   4   )   ;  \n   e   x   i   t       s   t   a   t   u   s    
-   3   3  \n   U   n   k   n   o   w   n       o   b   s   c   u
-   r   e   d       h   e   a   d   e   r       v   e   r   s   i
-   o   n  \n
+  \r  \n   i   n   t       b   e   f   o   r   e   ;  \r  \n   #
+       1       "   i   n   c   /   h   .   h   "       1  \r  \n
+  \0  \v 005  \f  \0  \a 016  \0   0   9   9   9  \0  \r  \n   #
+       2       "   m   a   i   n   .   c   "       2  \r  \n  \r
+  \n   i   n   t       i   n   _   m   a   i   n       =       T
+   W   I   C   E       (   4   )   ;  \r  \n   e   x   i   t    
+   s   t   a   t   u   s       3   3  \n   U   n   k   n   o   w
+   n       o   b   s   c   u   r   e   d       h   e   a   d   e
+   r       v   e   r   s   i   o   n  \r  \n
 # 1 "main.c"
 # 1 "zero/h.h" 1
 int zero;

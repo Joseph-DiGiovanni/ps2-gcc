@@ -1,5 +1,37 @@
 2026-12-22  Joseph DiGiovanni  <good.yard7176@jdigi.net>
 
+	* textmode.c: New file.
+	* configure.in (--enable-win32-compat): New option.  Define
+	HOST_TEXT_IO.
+	* acconfig.h (HOST_TEXT_IO): Add.
+	* config.in, configure: Regenerate.
+	* system.h (text_open, text_read, text_fopen, text_freopen)
+	(text_format_g, text_mbtowc, text_perror): Declare.
+	(open, read, fopen, freopen, mbtowc, MB_CUR_MAX, perror): Use them
+	with HOST_TEXT_IO.
+	* Makefile.in (OBJS, HOST_RTL): Add textmode.o.
+	(HOST_CFLAGS): Define GENERATOR_FILE.
+	(textmode.o): New rule.
+	* config/mips/mips.c (mips_output_double, mips_output_float):
+	Format the comment with text_format_g with HOST_TEXT_IO.
+	* print-rtl.c (print_rtx): Likewise for floating constants.
+	* mbchar.c (local_mbtowc): Give characters of 16 bits with
+	HOST_TEXT_IO.
+	* cpplib.c, cppobsc.c (DIR_SEPARATOR): Define with HOST_TEXT_IO.
+	* cppobsc.c (create_header): Give the name with a backslash with
+	HOST_TEXT_IO.
+	* textmode.c (unopenable_p, text_atoi): New functions.
+	* system.h (atoi): Use text_atoi with HOST_TEXT_IO.
+	* cpplib.c (PATH_SEPARATOR): A semicolon with HOST_TEXT_IO.
+	(cpp_start_read): Do not look at CPATH then or on Win32.
+	* cppfiles.c (INO_T_EQ): Always false with HOST_TEXT_IO too.
+	(simplify_pathname): Also with HOST_TEXT_IO, turn backslashes into
+	slashes and allow for a drive letter.
+	* cppexp.c (cpp_lex): Give an operator that starts with a percent sign
+	without it with HOST_TEXT_IO.
+
+2026-12-22  Joseph DiGiovanni  <good.yard7176@jdigi.net>
+
 	* toplev.c (flag_default_single_float): New.
 	(f_options): Add default-single-float.
 	(documented_lang_options): Add -Wpromote-doubles.

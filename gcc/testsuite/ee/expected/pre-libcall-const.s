@@ -4,7 +4,7 @@ __gnu_compiled_c:
 	.rdata
 	.align	3
 $LC1:
-	.word	0xc2f8f359		# 1.0000000000000000251e-300
+	.word	0xc2f8f359		# 1e-300
 	.word	0x01a56e1f
 	.text
 	.p2align 3
