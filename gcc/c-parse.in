@@ -1767,6 +1767,7 @@ stmt_or_label:
 stmt:
 	  compstmt
 		{ stmt_count++; }
+        | iterator_stmt
 	| expr ';'
 		{ stmt_count++;
 		  emit_line_note ($<filename>-1, $<lineno>0);
@@ -1940,6 +1941,18 @@ stmt:
 		  emit_line_note ($<filename>-1, $<lineno>0);
 		  expand_computed_goto (convert (ptr_type_node, $3)); }
 	| ';'
+	;
+
+/* A loop over an iterator variable.  There are no iterator variables any
+   more, so it is always an error.  */
+iterator_stmt:
+	  FOR '(' primary ')'
+		{ if (TREE_CODE ($3) != VAR_DECL)
+		    error ("invalid `for (ITERATOR)' syntax");
+		  else
+		    error ("`%s' is not an iterator",
+			   IDENTIFIER_POINTER (DECL_NAME ($3))); }
+	  lineno_labeled_stmt
 	;
 
 /* Any kind of label, including jump labels and case labels.
