@@ -67,6 +67,7 @@ enum processor_type {
   PROCESSOR_R4600,
   PROCESSOR_R4650,
   PROCESSOR_R5000,
+  PROCESSOR_R5400,
   PROCESSOR_R8000,
   PROCESSOR_R5900
 };
@@ -213,6 +214,7 @@ extern void		sbss_section PARAMS ((void));
 #define MASK_CHECK_RANGE_DIV \
 			   0x00800000	/* divide result range checking */
 #define MASK_MIPS5900	   0x02000000	/* like -mips3 only 5900 */
+#define MASK_MIPS5400	   0x04000000	/* VR5400 multiply and rotate insns */
 #define MASK_UNINIT_CONST_IN_RODATA \
 			   0x01000000	/* Store uninitialized
 					   consts in rodata */
@@ -246,6 +248,9 @@ extern void		sbss_section PARAMS ((void));
 
 /* generate mips 5900 insns */
 #define TARGET_MIPS5900         (target_flags & MASK_MIPS5900)
+
+/* generate VR5400 insns */
+#define TARGET_MIPS5400         (target_flags & MASK_MIPS5400)
 
 					/* Mips vs. GNU assembler */
 #define TARGET_GAS		(target_flags & MASK_GAS)
@@ -434,6 +439,8 @@ extern void		sbss_section PARAMS ((void));
      N_("Optimize for 3900")},						\
   {"5900",		  MASK_MIPS5900 | MASK_SINGLE_FLOAT,		\
      N_("Optimize for 5900")},						\
+  {"5400",		  MASK_MIPS5400,				\
+     N_("Optimize for 5400")},						\
   {"check-zero-division",-MASK_NO_CHECK_ZERO_DIV,			\
      N_("Trap on integer divide by zero")},				\
   {"no-check-zero-division", MASK_NO_CHECK_ZERO_DIV,			\
@@ -786,7 +793,7 @@ while (0)
 /* GAS_ASM_SPEC is passed when using gas, rather than the MIPS
    assembler.  */
 
-#define GAS_ASM_SPEC "%{mcpu=*} %{m4650} %{mmad:-m4650} %{m3900} \
+#define GAS_ASM_SPEC "%{mcpu=*} %{m4650} %{mmad:-m4650} %{m3900} %{m5400} \
 %{m5900} %{v} %{mgp32} %{mgp64} %(abi_gas_asm_spec)"
 
 /* ABI_GAS_ASM_SPEC passes the ABI to gas.  */
