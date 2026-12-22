@@ -1513,6 +1513,18 @@ EOF
 esac
 
 
+# Multibyte characters are the default for the EE target.
+if test x$enable_c_mbchar = x
+then
+  case $target in
+    mips64r5900*-*)
+      cat >> confdefs.h <<\EOF
+#define MULTIBYTE_CHARS 1
+EOF
+;;
+  esac
+fi
+
 # Find some useful tools
 for ac_prog in mawk gawk nawk awk
 do

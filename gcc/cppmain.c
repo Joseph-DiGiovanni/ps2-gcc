@@ -24,6 +24,9 @@ Foundation, 59 Temple Place - Suite 330, Boston, MA 02111-1307, USA.
 #include "system.h"
 #include "cpplib.h"
 #include "intl.h"
+#ifdef MULTIBYTE_CHARS
+#include "mbchar.h"
+#endif
 
 const char *progname;
 
@@ -70,6 +73,10 @@ main (argc, argv)
 #endif
   (void) bindtextdomain (PACKAGE, localedir);
   (void) textdomain (PACKAGE);
+
+#ifdef MULTIBYTE_CHARS
+  literal_codeset = getenv ("LANG");
+#endif
 
   cpp_init ();
   cpp_reader_init (pfile);

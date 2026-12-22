@@ -37,13 +37,6 @@ Boston, MA 02111-1307, USA.  */
 #include "tm_p.h"
 #include "splay-tree.h"
 
-/* MULTIBYTE_CHARS support only works for native compilers.
-   ??? Ideally what we want is to model widechar support after
-   the current floating point support.  */
-#ifdef CROSS_COMPILE
-#undef MULTIBYTE_CHARS
-#endif
-
 #ifdef MULTIBYTE_CHARS
 #include "mbchar.h"
 #include <locale.h>
@@ -2363,6 +2356,9 @@ lex_string (str, len, wide)
 	  if (width < HOST_BITS_PER_INT
 	      && (unsigned) c >= ((unsigned)1 << width))
 	    pedwarn ("escape sequence out of range for character");
+#ifdef MULTIBYTE_CHARS
+	  char_len = 1;
+#endif
 	}
 	
       /* Add this single character into the buffer either as a wchar_t
@@ -2387,6 +2383,14 @@ lex_string (str, len, wide)
 	    }
 	  q += WCHAR_BYTES;
 	}
+#ifdef MULTIBYTE_CHARS
+      else if (char_len > 1)
+	{
+	  /* A narrow string keeps the bytes of a multibyte character.  */
+	  memcpy (q, p - char_len, char_len);
+	  q += char_len;
+	}
+#endif
       else
 	{
 	  *q++ = c;
@@ -2454,7 +2458,7 @@ lex_charconst (str, len, wide)
 	}
       else
 	{
-	  p += char_len;
+	  str += char_len;
 	  c = wc;
 	}
 #else

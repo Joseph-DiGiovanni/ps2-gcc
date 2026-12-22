@@ -384,6 +384,15 @@ fi
 
 AC_C_INLINE
 
+# Multibyte characters are the default for the EE target.
+if test x$enable_c_mbchar = x
+then
+  case $target in
+    mips64r5900*-*)
+      AC_DEFINE(MULTIBYTE_CHARS);;
+  esac
+fi
+
 # Find some useful tools
 AC_PROG_AWK
 AC_PROG_LEX

@@ -1,5 +1,19 @@
 2026-12-22  Joseph DiGiovanni  <good.yard7176@jdigi.net>
 
+	* configure.in: Default to --enable-c-mbchar for the EE target.
+	* configure: Regenerate.
+	* mbchar.c: Include config.h first.
+	* c-lex.c (MULTIBYTE_CHARS): Do not undefine it in a cross compiler.
+	(lex_string): Keep the bytes of a multibyte character in a narrow
+	string.
+	(lex_charconst): Advance the right pointer.
+	* cppmain.c (main): Set literal_codeset.
+	* cpplex.c (multibyte_lead_p, ends_in_escape): New functions.
+	(backslash_start): A backslash after a lead byte is none.
+	(parse_string): Use ends_in_escape.
+
+2026-12-22  Joseph DiGiovanni  <good.yard7176@jdigi.net>
+
 	* c-decl.c (redeclaration_error_message): Without -pedantic, accept
 	a typedef that repeats an earlier one of the same type.
 	(duplicate_decls): Warn about one in a system header only with

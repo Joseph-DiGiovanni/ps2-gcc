@@ -44,6 +44,9 @@ o Correct pastability test for CPP_NAME and CPP_NUMBER.
 #include "cpplib.h"
 #include "cpphash.h"
 #include "symcat.h"
+#ifdef MULTIBYTE_CHARS
+#include "mbchar.h"
+#endif
 
 static const cpp_token placemarker_token = {0, 0, CPP_PLACEMARKER, 0 UNION_INIT_ZERO};
 static const cpp_token eof_token = {0, 0, CPP_EOF, 0 UNION_INIT_ZERO};
@@ -104,6 +107,9 @@ static void output_line_command PARAMS ((cpp_reader *, cpp_printer *,
 static void process_directive	PARAMS ((cpp_reader *, const cpp_token *));
 static unsigned char *trigraph_replace PARAMS ((cpp_reader *, unsigned char *,
 						unsigned char *));
+#ifdef MULTIBYTE_CHARS
+static int multibyte_lead_p PARAMS ((unsigned int));
+#endif
 static const unsigned char *backslash_start PARAMS ((cpp_reader *,
 						     const unsigned char *));
 static int skip_block_comment PARAMS ((cpp_reader *));
@@ -113,6 +119,8 @@ static void skip_whitespace PARAMS ((cpp_reader *, int));
 static const U_CHAR *parse_name PARAMS ((cpp_reader *, cpp_token *,
 				   const U_CHAR *, const U_CHAR *));
 static void parse_number PARAMS ((cpp_reader *, cpp_toklist *, cpp_string *));
+static int ends_in_escape PARAMS ((const unsigned char *,
+				   const unsigned char *));
 static void parse_string PARAMS ((cpp_reader *, cpp_toklist *, cpp_token *,
 				  unsigned int));
 static int trigraph_ok PARAMS ((cpp_reader *, const unsigned char *));
@@ -785,15 +793,33 @@ trigraph_replace (pfile, src, limit)
   return dest;
 }
 
+#ifdef MULTIBYTE_CHARS
+/* Nonzero if C is not a character by itself but starts one of two
+   bytes.  */
+static int
+multibyte_lead_p (c)
+     unsigned int c;
+{
+  char ch = c;
+
+  return local_mblen (&ch, 1) == -1;
+}
+#endif
+
 /* If CUR is a backslash or the end of a trigraphed backslash, return
-   a pointer to its beginning, otherwise NULL.  We don't read beyond
-   the buffer start, because there is the start of the comment in the
+   a pointer to its beginning, otherwise NULL.  The second byte of a
+   multibyte character is not a backslash.  We don't read beyond the
+   buffer start, because there is the start of the comment in the
    buffer.  */
 static const unsigned char *
 backslash_start (pfile, cur)
      cpp_reader *pfile;
      const unsigned char *cur;
 {
+#ifdef MULTIBYTE_CHARS
+  if (cur[0] == '\\' && multibyte_lead_p (cur[-1]))
+    return 0;
+#endif
   if (cur[0] == '\\')
     return cur;
   if (cur[0] == '/' && cur[-1] == '?' && cur[-2] == '?'
@@ -1052,6 +1078,39 @@ parse_number (pfile, list, name)
   list->name_used = namebuf - list->namebuf;
 }
 
+/* Nonzero if the text from START to LIMIT ends in an odd number of
+   consecutive backslashes, so that it escapes the character that
+   follows.  */
+static int
+ends_in_escape (start, limit)
+     const unsigned char *start;
+     const unsigned char *limit;
+{
+  const unsigned char *p = limit;
+
+  while (p > start && p[-1] == '\\')
+    p--;
+
+#ifdef MULTIBYTE_CHARS
+  /* The first backslash can be the second byte of a character.  Only
+     reading the text from its start can tell.  */
+  if (p < limit)
+    {
+      const unsigned char *backslashes = p;
+
+      (void) local_mblen (NULL_PTR, 0);
+      for (p = start; p < backslashes; )
+	{
+	  int length = local_mblen (p, limit - p);
+
+	  p += length > 1 ? length : 1;
+	}
+    }
+#endif
+
+  return (limit - p) & 1;
+}
+
 /* Places a string terminated by an unescaped TERMINATOR into a
    cpp_string, which should be expandable and thus at the top of the
    list's stack.  Handles embedded trigraphs, if necessary, and
@@ -1144,15 +1203,7 @@ parse_string (pfile, list, token, terminator)
 	    }
 	  else
 	    {
-	      unsigned char *temp;
-
-	      /* An odd number of consecutive backslashes represents
-		 an escaped terminator.  */
-	      temp = namebuf - 1;
-	      while (temp >= name->text && *temp == '\\')
-		temp--;
-
-	      if ((namebuf - temp) & 1)
+	      if (! ends_in_escape (name->text, namebuf))
 		goto out;
 	      namebuf++;
 	    }
