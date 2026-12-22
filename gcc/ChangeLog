@@ -1,5 +1,15 @@
 2026-12-22  Joseph DiGiovanni  <good.yard7176@jdigi.net>
 
+	* dwarf2out.c (DWARF_FRAME_REG_SIZE): New macro.
+	(expand_builtin_init_dwarf_reg_sizes): Use it.
+	(dwarf2out_frame_debug_expr): Record the save of the upper half of
+	a register with DWARF_FRAME_HIGH_REGNUM.
+	* config/mips/r5900.h (DWARF_FRAME_HIGH_FIRST)
+	(DWARF_FRAME_REGISTERS, DWARF_FRAME_HIGH_REGNUM)
+	(DWARF_FRAME_REG_SIZE): Define.
+
+2026-12-22  Joseph DiGiovanni  <good.yard7176@jdigi.net>
+
 	* config/mips/mips.md (type): Add simd.
 	(mips5900_pabsh to mips5900_qfsrv): New patterns.
 	* config/mips/mips.c (enum mips_builtin_kind, struct mips_builtin)

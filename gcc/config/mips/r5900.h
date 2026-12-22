@@ -57,6 +57,19 @@ Boston, MA 02111-1307, USA.  */
    integer operation').  */
 #define MAX_INTEGER_COMPUTATION_MODE DImode
 
+/* In the unwind information a general register has a column for each half
+   of its 128 bits, as only some registers are saved whole: its own number
+   for the lower half and that number plus 90 for the upper one.  */
+#define DWARF_FRAME_HIGH_FIRST 90
+#define DWARF_FRAME_REGISTERS (DWARF_FRAME_HIGH_FIRST + 32)
+#define DWARF_FRAME_HIGH_REGNUM(REG, MODE)				\
+  (GP_REG_P (REG) && GET_MODE_SIZE (MODE) == 16				\
+   ? (int) (REG) + DWARF_FRAME_HIGH_FIRST : -1)
+#define DWARF_FRAME_REG_SIZE(I)						\
+  (GP_REG_P (I) || (I) >= DWARF_FRAME_HIGH_FIRST ? 8			\
+   : (I) >= FIRST_PSEUDO_REGISTER ? 0					\
+   : GET_MODE_SIZE (reg_raw_mode[I]))
+
 /* The driver's specs: the EABI and single float macros for the
    preprocessor, size_t and ptrdiff_t of 32 bits, and the ABI for
    gas.  */

@@ -572,6 +572,11 @@ static void def_cfa_1		 	PARAMS ((const char *, dw_cfa_location *));
 #endif
 #endif
 
+/* The size in bytes of what the unwind column of register I holds.  */
+#ifndef DWARF_FRAME_REG_SIZE
+#define DWARF_FRAME_REG_SIZE(I) GET_MODE_SIZE (reg_raw_mode[I])
+#endif
+
 /* The mapping from gcc register number to DWARF 2 CFA column number.  By
    default, we just provide columns for all registers.  */
 #ifndef DWARF_FRAME_REGNUM
@@ -625,7 +630,7 @@ expand_builtin_init_dwarf_reg_sizes (address)
   for (i = 0; i < DWARF_FRAME_REGISTERS; ++i)
     {
       int offset = DWARF_FRAME_REGNUM (i) * GET_MODE_SIZE (mode);
-      int size = GET_MODE_SIZE (reg_raw_mode[i]);
+      int size = DWARF_FRAME_REG_SIZE (i);
 
       if (offset < 0)
 	continue;
@@ -1476,6 +1481,12 @@ dwarf2out_frame_debug_expr (expr, label)
 
       def_cfa_1 (label, &cfa);
       dwarf2out_reg_save (label, REGNO (src), offset);
+#ifdef DWARF_FRAME_HIGH_REGNUM
+      /* A register with a column for each half of its value.  */
+      if (DWARF_FRAME_HIGH_REGNUM (REGNO (src), GET_MODE (src)) >= 0)
+	reg_save (label, DWARF_FRAME_HIGH_REGNUM (REGNO (src), GET_MODE (src)),
+		  -1, offset + GET_MODE_SIZE (GET_MODE (src)) / 2);
+#endif
       break;
 
     default:
