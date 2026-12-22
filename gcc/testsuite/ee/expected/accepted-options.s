@@ -3,8 +3,8 @@
 	.previous
 
  # -G value = 8, Arch = R5900, ISA = 3
- # GNU C version 3.2-ee-030926 (ee)
- #	compiled by GNU C version 3.2.
+ # GNU C version 3.2-ee-040921 (ee)
+ #	compiled by GNU C version 3.2.2 20030222 (Red Hat Linux 3.2.2-5).
  # options passed:  -lang-c -O2 -fdelay-postincrement -fgcse-libcall -frcsp
  # -Wlongjmp-clobbers -fverbose-asm
  # options enabled:  -fdefer-pop -fomit-frame-pointer

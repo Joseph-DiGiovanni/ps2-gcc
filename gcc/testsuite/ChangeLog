@@ -1,5 +1,10 @@
 2026-12-21  Joseph DiGiovanni  <good.yard7176@jdigi.net>
 
+	* ee/run.sh: Adjust to the version.
+	* ee/expected: Update.
+
+2026-12-21  Joseph DiGiovanni  <good.yard7176@jdigi.net>
+
 	* ee/operand-order.cc, ee/operand-order-2.cc, ee/operand-order-3.cc:
 	Remove.
 

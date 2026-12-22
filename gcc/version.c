@@ -1,4 +1,4 @@
 #include "ansidecl.h"
 #include "version.h"
 
-const char *const version_string = "3.2-ee-030926";
+const char *const version_string = "3.2-ee-040921";

@@ -536,7 +536,7 @@ extern int target_flags;
 
 /* The compiler named by -version and in the output of -fverbose-asm, so that
    it does not depend on the one that builds this compiler.  */
-#define BUILD_COMPILER_VERSION "3.2"
+#define BUILD_COMPILER_VERSION "3.2.2 20030222 (Red Hat Linux 3.2.2-5)"
 
 #define TARGET_VERSION \
   fprintf (stderr, " %s %s", MIPS_VERSION, MACHINE_TYPE)

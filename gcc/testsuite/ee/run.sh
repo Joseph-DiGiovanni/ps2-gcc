@@ -1,5 +1,5 @@
 #!/bin/sh
-# Regression tests of the ee compilers of 3.2-ee-030926.
+# Regression tests of the ee compilers of 3.2-ee-040921.
 #
 # Usage: gcc/testsuite/ee/run.sh [--update] PREFIX
 #        make check-ee (in the gcc directory of the build)
@@ -15,7 +15,7 @@
 #   make && make install
 #
 # Every *.c and *.cc file of this directory is compiled with the cc1 or
-# cc1plus of PREFIX/lib/gcc-lib/ee/3.2-ee-030926; the assembly
+# cc1plus of PREFIX/lib/gcc-lib/ee/3.2-ee-040921; the assembly
 # (NAME.s) and the messages (NAME.err, kept only when not empty) are
 # compared with the expected ones in the directory `expected' next to
 # this script.  A test whose first line is `/* FLAGS: ... */' or
@@ -38,7 +38,7 @@ if [ $# -ne 1 ]; then
 fi
 PREFIX=$(cd "$1" && pwd)
 TESTS=$(cd "$(dirname "$0")" && pwd)
-LIB=$PREFIX/lib/gcc-lib/ee/3.2-ee-030926
+LIB=$PREFIX/lib/gcc-lib/ee/3.2-ee-040921
 EXPECTED=$TESTS/expected
 WORK=$(mktemp -d)
 trap 'rm -rf "$WORK"' EXIT

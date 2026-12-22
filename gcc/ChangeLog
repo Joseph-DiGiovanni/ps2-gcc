@@ -1,5 +1,10 @@
 2026-12-21  Joseph DiGiovanni  <good.yard7176@jdigi.net>
 
+	* version.c: Set to 3.2-ee-040921.
+	* config/mips5900/mips5900.h (BUILD_COMPILER_VERSION): Change.
+
+2026-12-21  Joseph DiGiovanni  <good.yard7176@jdigi.net>
+
 	* config/mips5900/mips5900.c (mips_asm_file_start)
 	(mips_output_function_prologue, mips_output_function_epilogue): Write
 	no .mdebug section and no .ent, .frame, .mask, .fmask and .end

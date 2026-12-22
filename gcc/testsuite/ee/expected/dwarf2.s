@@ -636,8 +636,6 @@ $LC6:
 	.ascii	"second\000"
 $LC9:
 	.ascii	"handler\000"
-$LC17:
-	.ascii	"GNU C++ 3.2-ee-030926 -g\000"
 $LC0:
 	.ascii	"number\000"
 $LC19:
@@ -656,6 +654,8 @@ $LC5:
 	.ascii	"first\000"
 $LC2:
 	.ascii	"operator=\000"
+$LC17:
+	.ascii	"GNU C++ 3.2-ee-040921 -g\000"
 $LC4:
 	.ascii	"many\000"
 $LC3:

@@ -280,7 +280,7 @@ $Letext0:
 	.4byte	0x0
 	.4byte	0x0
 	.section	.debug_str,"MS",@progbits,1
+$LC2:
+	.ascii	"GNU C 3.2-ee-040921 -g\000"
 $LC0:
 	.ascii	"dwarf2-varargs.c\000"
-$LC2:
-	.ascii	"GNU C 3.2-ee-030926 -g\000"
