@@ -2490,9 +2490,11 @@ dbxout_parms (parms)
 	      current_sym_value = 0;
 	    else if (GET_CODE (XEXP (DECL_RTL (parms), 0)) == MEM)
 	      {
+		rtx slot = XEXP (XEXP (DECL_RTL (parms), 0), 0);
+
 		/* Remember the location on the stack the parm is moved to */
-	        aux_sym_value
-		  = INTVAL (XEXP (XEXP (XEXP (DECL_RTL (parms), 0), 0), 1));
+		if (GET_CODE (slot) == PLUS)
+		  aux_sym_value = INTVAL (XEXP (slot, 1));
 	        current_sym_value = 0;
 	      }
 	    else
