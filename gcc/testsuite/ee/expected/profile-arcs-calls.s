@@ -1546,6 +1546,7 @@ f:
 	addu	$sp,$sp,16
 	j	$31
 	.end	f
+	.size	f, .-f
 	.align	2
 	.ent	_GLOBAL__I_fGCOV
 _GLOBAL__I_fGCOV:
@@ -1565,6 +1566,7 @@ _GLOBAL__I_fGCOV:
 	addu	$sp,$sp,16
 	j	$31
 	.end	_GLOBAL__I_fGCOV
+	.size	_GLOBAL__I_fGCOV, .-_GLOBAL__I_fGCOV
 	.section	.ctors,"aw",@progbits
 	.align	2
 	.word	_GLOBAL__I_fGCOV

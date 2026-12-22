@@ -42,6 +42,7 @@ f1:
 	addu	$sp,$sp,16
 	j	$31
 	.end	f1
+	.size	f1, .-f1
 	.align	2
 	.globl	f2
 	.ent	f2
@@ -92,6 +93,7 @@ f2:
 	addu	$sp,$sp,48
 	j	$31
 	.end	f2
+	.size	f2, .-f2
 	.align	2
 	.globl	f3
 	.ent	f3
@@ -121,6 +123,7 @@ f3:
 	addu	$sp,$sp,32
 	j	$31
 	.end	f3
+	.size	f3, .-f3
 	.align	2
 	.globl	f4
 	.ent	f4
@@ -179,6 +182,7 @@ $L5:
 	addu	$sp,$sp,32
 	j	$31
 	.end	f4
+	.size	f4, .-f4
 	.align	2
 	.globl	f5
 	.ent	f5
@@ -200,3 +204,4 @@ f5:
 	addu	$sp,$sp,32
 	j	$31
 	.end	f5
+	.size	f5, .-f5

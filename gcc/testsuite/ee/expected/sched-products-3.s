@@ -52,3 +52,4 @@ f0:
 	.set	reorder
 
 	.end	f0
+	.size	f0, .-f0

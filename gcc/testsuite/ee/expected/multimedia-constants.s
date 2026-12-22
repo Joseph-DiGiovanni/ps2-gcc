@@ -19,6 +19,7 @@ zero1:
 	.set	reorder
 
 	.end	zero1
+	.size	zero1, .-zero1
 	.align	2
 	.p2align 3,,7
 	.globl	zero2
@@ -36,6 +37,7 @@ zero2:
 	.set	reorder
 
 	.end	zero2
+	.size	zero2, .-zero2
 	.align	2
 	.p2align 3,,7
 	.globl	zero_product
@@ -54,6 +56,7 @@ zero_product:
 	.set	reorder
 
 	.end	zero_product
+	.size	zero_product, .-zero_product
 	.align	2
 	.p2align 3,,7
 	.globl	small
@@ -73,6 +76,7 @@ small:
 	.set	reorder
 
 	.end	small
+	.size	small, .-small
 	.align	2
 	.p2align 3,,7
 	.globl	wide
@@ -92,6 +96,7 @@ wide:
 	.set	reorder
 
 	.end	wide
+	.size	wide, .-wide
 	.align	2
 	.p2align 3,,7
 	.globl	zero
@@ -108,6 +113,7 @@ zero:
 	.set	reorder
 
 	.end	zero
+	.size	zero, .-zero
 	.align	2
 	.p2align 3,,7
 	.globl	count
@@ -125,6 +131,7 @@ count:
 	.set	reorder
 
 	.end	count
+	.size	count, .-count
 	.align	2
 	.p2align 3,,7
 	.globl	count2
@@ -142,6 +149,7 @@ count2:
 	.set	reorder
 
 	.end	count2
+	.size	count2, .-count2
 	.align	2
 	.p2align 3,,7
 	.globl	count3
@@ -159,6 +167,7 @@ count3:
 	.set	reorder
 
 	.end	count3
+	.size	count3, .-count3
 	.align	2
 	.p2align 3,,7
 	.globl	shift_amount
@@ -169,6 +178,7 @@ shift_amount:
 	.fmask	0x00000000,0
 	j	$31
 	.end	shift_amount
+	.size	shift_amount, .-shift_amount
 	.align	2
 	.p2align 3,,7
 	.globl	shift_register
@@ -188,6 +198,7 @@ shift_register:
 	.set	reorder
 
 	.end	shift_register
+	.size	shift_register, .-shift_register
 	.align	2
 	.p2align 3,,7
 	.globl	known
@@ -211,3 +222,4 @@ known:
 	.set	reorder
 
 	.end	known
+	.size	known, .-known

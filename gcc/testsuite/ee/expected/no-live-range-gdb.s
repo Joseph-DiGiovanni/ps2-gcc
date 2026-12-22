@@ -348,6 +348,7 @@ $LBE9:
 	.set	reorder
 
 	.end	v1
+	.size	v1, .-v1
 	.stabs	"v1:F1",36,0,5,v1
 	.stabs	"a:P1",64,0,4,20
 	.stabs	"h:p24=*1",160,0,4,-96

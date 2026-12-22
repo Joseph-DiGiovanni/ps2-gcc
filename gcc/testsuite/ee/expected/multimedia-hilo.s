@@ -21,6 +21,7 @@ t_pmaddh:
 	.set	reorder
 
 	.end	t_pmaddh
+	.size	t_pmaddh, .-t_pmaddh
 	.align	2
 	.p2align 3,,7
 	.globl	t_pmadduw
@@ -40,6 +41,7 @@ t_pmadduw:
 	.set	reorder
 
 	.end	t_pmadduw
+	.size	t_pmadduw, .-t_pmadduw
 	.align	2
 	.p2align 3,,7
 	.globl	t_pmaddw
@@ -59,6 +61,7 @@ t_pmaddw:
 	.set	reorder
 
 	.end	t_pmaddw
+	.size	t_pmaddw, .-t_pmaddw
 	.align	2
 	.p2align 3,,7
 	.globl	t_pmfhi
@@ -77,6 +80,7 @@ t_pmfhi:
 	.set	reorder
 
 	.end	t_pmfhi
+	.size	t_pmfhi, .-t_pmfhi
 	.align	2
 	.p2align 3,,7
 	.globl	t_pmfhl_lh
@@ -95,6 +99,7 @@ t_pmfhl_lh:
 	.set	reorder
 
 	.end	t_pmfhl_lh
+	.size	t_pmfhl_lh, .-t_pmfhl_lh
 	.align	2
 	.p2align 3,,7
 	.globl	t_pmfhl_lw
@@ -113,6 +118,7 @@ t_pmfhl_lw:
 	.set	reorder
 
 	.end	t_pmfhl_lw
+	.size	t_pmfhl_lw, .-t_pmfhl_lw
 	.align	2
 	.p2align 3,,7
 	.globl	t_pmfhl_sh
@@ -131,6 +137,7 @@ t_pmfhl_sh:
 	.set	reorder
 
 	.end	t_pmfhl_sh
+	.size	t_pmfhl_sh, .-t_pmfhl_sh
 	.align	2
 	.p2align 3,,7
 	.globl	t_pmfhl_slw
@@ -149,6 +156,7 @@ t_pmfhl_slw:
 	.set	reorder
 
 	.end	t_pmfhl_slw
+	.size	t_pmfhl_slw, .-t_pmfhl_slw
 	.align	2
 	.p2align 3,,7
 	.globl	t_pmfhl_uw
@@ -167,6 +175,7 @@ t_pmfhl_uw:
 	.set	reorder
 
 	.end	t_pmfhl_uw
+	.size	t_pmfhl_uw, .-t_pmfhl_uw
 	.align	2
 	.p2align 3,,7
 	.globl	t_pmflo
@@ -185,6 +194,7 @@ t_pmflo:
 	.set	reorder
 
 	.end	t_pmflo
+	.size	t_pmflo, .-t_pmflo
 	.align	2
 	.p2align 3,,7
 	.globl	t_pmsubh
@@ -204,6 +214,7 @@ t_pmsubh:
 	.set	reorder
 
 	.end	t_pmsubh
+	.size	t_pmsubh, .-t_pmsubh
 	.align	2
 	.p2align 3,,7
 	.globl	t_pmsubw
@@ -223,6 +234,7 @@ t_pmsubw:
 	.set	reorder
 
 	.end	t_pmsubw
+	.size	t_pmsubw, .-t_pmsubw
 	.align	2
 	.p2align 3,,7
 	.globl	chain
@@ -242,6 +254,7 @@ chain:
 	.set	reorder
 
 	.end	chain
+	.size	chain, .-chain
 	.align	2
 	.p2align 3,,7
 	.globl	branch
@@ -266,3 +279,4 @@ $L16:
 	.set	reorder
 
 	.end	branch
+	.size	branch, .-branch

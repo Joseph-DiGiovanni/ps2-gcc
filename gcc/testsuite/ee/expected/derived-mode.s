@@ -27,6 +27,7 @@ $LCFI0:
 
 	.end	_Z2f1i1bS_
 $LFE1:
+	.size	_Z2f1i1bS_, .-_Z2f1i1bS_
 	.align	2
 	.p2align 3,,7
 	.globl	_Z2f21b
@@ -45,6 +46,7 @@ _Z2f21b:
 
 	.end	_Z2f21b
 $LFE2:
+	.size	_Z2f21b, .-_Z2f21b
 	.align	2
 	.p2align 3,,7
 	.globl	_Z2f31d
@@ -67,6 +69,7 @@ $LCFI1:
 
 	.end	_Z2f31d
 $LFE3:
+	.size	_Z2f31d, .-_Z2f31d
 	.align	2
 	.p2align 3,,7
 	.globl	_Z2f4P1d
@@ -87,6 +90,7 @@ _Z2f4P1d:
 
 	.end	_Z2f4P1d
 $LFE4:
+	.size	_Z2f4P1d, .-_Z2f4P1d
 	.align	2
 	.p2align 3,,7
 	.globl	_Z2f51f
@@ -105,3 +109,4 @@ _Z2f51f:
 
 	.end	_Z2f51f
 $LFE5:
+	.size	_Z2f51f, .-_Z2f51f

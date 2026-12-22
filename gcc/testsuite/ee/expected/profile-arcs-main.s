@@ -81,6 +81,7 @@ $L3:
 	.set	reorder
 
 	.end	main
+	.size	main, .-main
 	.align	2
 	.p2align 3,,7
 	.ent	_GLOBAL__I_mainGCOV
@@ -107,6 +108,7 @@ _GLOBAL__I_mainGCOV:
 	.set	reorder
 
 	.end	_GLOBAL__I_mainGCOV
+	.size	_GLOBAL__I_mainGCOV, .-_GLOBAL__I_mainGCOV
 	.section	.ctors,"aw",@progbits
 	.align	2
 	.word	_GLOBAL__I_mainGCOV

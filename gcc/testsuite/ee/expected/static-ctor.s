@@ -83,6 +83,7 @@ $L6:
 	.set	reorder
 
 	.end	_Z41__static_initialization_and_destruction_0ii
+	.size	_Z41__static_initialization_and_destruction_0ii, .-_Z41__static_initialization_and_destruction_0ii
 	.align	2
 	.p2align 3,,7
 	.ent	_GLOBAL__I_s
@@ -103,6 +104,7 @@ _GLOBAL__I_s:
 	.set	reorder
 
 	.end	_GLOBAL__I_s
+	.size	_GLOBAL__I_s, .-_GLOBAL__I_s
 	.section	.ctors,"aw",@progbits
 	.align	2
 	.word	_GLOBAL__I_s
@@ -127,6 +129,7 @@ _GLOBAL__D_s:
 	.set	reorder
 
 	.end	_GLOBAL__D_s
+	.size	_GLOBAL__D_s, .-_GLOBAL__D_s
 	.section	.dtors,"aw",@progbits
 	.align	2
 	.word	_GLOBAL__D_s

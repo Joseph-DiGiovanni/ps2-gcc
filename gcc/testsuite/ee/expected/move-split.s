@@ -20,3 +20,4 @@ f:
 $L19:
 	j	$31
 	.end	f
+	.size	f, .-f

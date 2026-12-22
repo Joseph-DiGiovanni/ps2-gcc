@@ -139,3 +139,4 @@ $L22:
 	.set	reorder
 
 	.end	f
+	.size	f, .-f

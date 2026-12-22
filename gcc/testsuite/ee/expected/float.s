@@ -29,6 +29,7 @@ dot:
 	.set	reorder
 
 	.end	dot
+	.size	dot, .-dot
 	.align	2
 	.p2align 3,,7
 	.globl	less
@@ -49,6 +50,7 @@ less:
 $L4:
 	j	$31
 	.end	less
+	.size	less, .-less
 	.align	2
 	.p2align 3,,7
 	.globl	toint
@@ -66,6 +68,7 @@ toint:
 	.set	reorder
 
 	.end	toint
+	.size	toint, .-toint
 	.align	2
 	.p2align 3,,7
 	.globl	touns
@@ -86,6 +89,7 @@ touns:
 	.set	reorder
 
 	.end	touns
+	.size	touns, .-touns
 	.align	2
 	.p2align 3,,7
 	.globl	tofloat
@@ -103,6 +107,7 @@ tofloat:
 	.set	reorder
 
 	.end	tofloat
+	.size	tofloat, .-tofloat
 	.sdata
 	.align	2
 $LC0:
@@ -126,6 +131,7 @@ ftenth:
 	.set	reorder
 
 	.end	ftenth
+	.size	ftenth, .-ftenth
 	.align	2
 	.p2align 3,,7
 	.globl	max
@@ -146,6 +152,7 @@ max:
 $L13:
 	j	$31
 	.end	max
+	.size	max, .-max
 	.align	2
 	.p2align 3,,7
 	.globl	quot
@@ -161,6 +168,7 @@ quot:
 	.set	reorder
 	j	$31
 	.end	quot
+	.size	quot, .-quot
 	.align	2
 	.p2align 3,,7
 	.globl	dadd
@@ -181,6 +189,7 @@ dadd:
 	.set	reorder
 
 	.end	dadd
+	.size	dadd, .-dadd
 	.align	2
 	.p2align 3,,7
 	.globl	zero
@@ -199,3 +208,4 @@ zero:
 	.set	reorder
 
 	.end	zero
+	.size	zero, .-zero

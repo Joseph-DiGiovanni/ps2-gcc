@@ -66,6 +66,7 @@ $LEHB2:
 $LEHE2:
 	.end	_Z1fi
 $LFE1:
+	.size	_Z1fi, .-_Z1fi
 	.section	.gcc_except_table,"aw",@progbits
 $LLSDA1:
 	.byte	0xff
@@ -141,6 +142,7 @@ $L10:
 
 	.end	_Z1ci
 $LFE2:
+	.size	_Z1ci, .-_Z1ci
 	.section	.gcc_except_table
 	.align	2
 $LLSDA2:

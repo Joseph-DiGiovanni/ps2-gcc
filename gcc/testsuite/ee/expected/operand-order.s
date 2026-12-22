@@ -45,6 +45,7 @@ $LCFI2:
 
 	.end	main
 $LFE1:
+	.size	main, .-main
 	.section	.gnu.linkonce.t._Z3fooIiEiT_,"ax",@progbits
 	.align	2
 	.p2align 3,,7
@@ -82,6 +83,7 @@ $LCFI5:
 
 	.end	_Z3fooIiEiT_
 $LFE2:
+	.size	_Z3fooIiEiT_, .-_Z3fooIiEiT_
 	.section	.gnu.linkonce.t._Z4condIiEiT_,"ax",@progbits
 	.align	2
 	.p2align 3,,7
@@ -120,6 +122,7 @@ $L4:
 
 	.end	_Z4condIiEiT_
 $LFE3:
+	.size	_Z4condIiEiT_, .-_Z4condIiEiT_
 	.section	.gnu.linkonce.t._Z3barILi8EEiv,"ax",@progbits
 	.align	2
 	.p2align 3,,7
@@ -139,6 +142,7 @@ _Z3barILi8EEiv:
 
 	.end	_Z3barILi8EEiv
 $LFE4:
+	.size	_Z3barILi8EEiv, .-_Z3barILi8EEiv
 	.section	.gnu.linkonce.t._Z3barILi15EEiv,"ax",@progbits
 	.align	2
 	.p2align 3,,7
@@ -158,6 +162,7 @@ _Z3barILi15EEiv:
 
 	.end	_Z3barILi15EEiv
 $LFE5:
+	.size	_Z3barILi15EEiv, .-_Z3barILi15EEiv
 	.section	.gnu.linkonce.t._Z3barILi5EEiv,"ax",@progbits
 	.align	2
 	.p2align 3,,7
@@ -177,6 +182,7 @@ _Z3barILi5EEiv:
 
 	.end	_Z3barILi5EEiv
 $LFE6:
+	.size	_Z3barILi5EEiv, .-_Z3barILi5EEiv
 	.section	.gnu.linkonce.t._Z3barILi6EEiv,"ax",@progbits
 	.align	2
 	.p2align 3,,7
@@ -196,6 +202,7 @@ _Z3barILi6EEiv:
 
 	.end	_Z3barILi6EEiv
 $LFE7:
+	.size	_Z3barILi6EEiv, .-_Z3barILi6EEiv
 	.section	.eh_frame,"aw",@progbits
 $Lframe1:
 	.4byte	$LECIE1-$LSCIE1

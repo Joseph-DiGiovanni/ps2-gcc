@@ -21,6 +21,7 @@ t_vabs:
 	.set	reorder
 
 	.end	t_vabs
+	.size	t_vabs, .-t_vabs
 	.align	2
 	.p2align 3,,7
 	.globl	t_vadd
@@ -41,6 +42,7 @@ t_vadd:
 	.set	reorder
 
 	.end	t_vadd
+	.size	t_vadd, .-t_vadd
 	.align	2
 	.p2align 3,,7
 	.globl	t_vaddbc
@@ -61,6 +63,7 @@ t_vaddbc:
 	.set	reorder
 
 	.end	t_vaddbc
+	.size	t_vaddbc, .-t_vaddbc
 	.align	2
 	.p2align 3,,7
 	.globl	t_vaddf
@@ -82,6 +85,7 @@ t_vaddf:
 	.set	reorder
 
 	.end	t_vaddf
+	.size	t_vaddf, .-t_vaddf
 	.align	2
 	.p2align 3,,7
 	.globl	t_vclip
@@ -100,6 +104,7 @@ t_vclip:
 	.set	reorder
 
 	.end	t_vclip
+	.size	t_vclip, .-t_vclip
 	.align	2
 	.p2align 3,,7
 	.globl	t_vdiv
@@ -122,6 +127,7 @@ t_vdiv:
 	.set	reorder
 
 	.end	t_vdiv
+	.size	t_vdiv, .-t_vdiv
 	.align	2
 	.p2align 3,,7
 	.globl	t_vftoi0
@@ -141,6 +147,7 @@ t_vftoi0:
 	.set	reorder
 
 	.end	t_vftoi0
+	.size	t_vftoi0, .-t_vftoi0
 	.align	2
 	.p2align 3,,7
 	.globl	t_vftoi4
@@ -160,6 +167,7 @@ t_vftoi4:
 	.set	reorder
 
 	.end	t_vftoi4
+	.size	t_vftoi4, .-t_vftoi4
 	.align	2
 	.p2align 3,,7
 	.globl	t_vftoi12
@@ -179,6 +187,7 @@ t_vftoi12:
 	.set	reorder
 
 	.end	t_vftoi12
+	.size	t_vftoi12, .-t_vftoi12
 	.align	2
 	.p2align 3,,7
 	.globl	t_vftoi15
@@ -198,6 +207,7 @@ t_vftoi15:
 	.set	reorder
 
 	.end	t_vftoi15
+	.size	t_vftoi15, .-t_vftoi15
 	.align	2
 	.p2align 3,,7
 	.globl	t_vitof0
@@ -217,6 +227,7 @@ t_vitof0:
 	.set	reorder
 
 	.end	t_vitof0
+	.size	t_vitof0, .-t_vitof0
 	.align	2
 	.p2align 3,,7
 	.globl	t_vitof4
@@ -236,6 +247,7 @@ t_vitof4:
 	.set	reorder
 
 	.end	t_vitof4
+	.size	t_vitof4, .-t_vitof4
 	.align	2
 	.p2align 3,,7
 	.globl	t_vitof12
@@ -255,6 +267,7 @@ t_vitof12:
 	.set	reorder
 
 	.end	t_vitof12
+	.size	t_vitof12, .-t_vitof12
 	.align	2
 	.p2align 3,,7
 	.globl	t_vitof15
@@ -274,6 +287,7 @@ t_vitof15:
 	.set	reorder
 
 	.end	t_vitof15
+	.size	t_vitof15, .-t_vitof15
 	.align	2
 	.p2align 3,,7
 	.globl	t_vmadd
@@ -296,6 +310,7 @@ t_vmadd:
 	.set	reorder
 
 	.end	t_vmadd
+	.size	t_vmadd, .-t_vmadd
 	.align	2
 	.p2align 3,,7
 	.globl	t_vmaddbc
@@ -318,6 +333,7 @@ t_vmaddbc:
 	.set	reorder
 
 	.end	t_vmaddbc
+	.size	t_vmaddbc, .-t_vmaddbc
 	.align	2
 	.p2align 3,,7
 	.globl	t_vmaddf
@@ -341,6 +357,7 @@ t_vmaddf:
 	.set	reorder
 
 	.end	t_vmaddf
+	.size	t_vmaddf, .-t_vmaddf
 	.align	2
 	.p2align 3,,7
 	.globl	t_vmax
@@ -361,6 +378,7 @@ t_vmax:
 	.set	reorder
 
 	.end	t_vmax
+	.size	t_vmax, .-t_vmax
 	.align	2
 	.p2align 3,,7
 	.globl	t_vmaxbc
@@ -381,6 +399,7 @@ t_vmaxbc:
 	.set	reorder
 
 	.end	t_vmaxbc
+	.size	t_vmaxbc, .-t_vmaxbc
 	.align	2
 	.p2align 3,,7
 	.globl	t_vmaxf
@@ -402,6 +421,7 @@ t_vmaxf:
 	.set	reorder
 
 	.end	t_vmaxf
+	.size	t_vmaxf, .-t_vmaxf
 	.align	2
 	.p2align 3,,7
 	.globl	t_vmini
@@ -422,6 +442,7 @@ t_vmini:
 	.set	reorder
 
 	.end	t_vmini
+	.size	t_vmini, .-t_vmini
 	.align	2
 	.p2align 3,,7
 	.globl	t_vminibc
@@ -442,6 +463,7 @@ t_vminibc:
 	.set	reorder
 
 	.end	t_vminibc
+	.size	t_vminibc, .-t_vminibc
 	.align	2
 	.p2align 3,,7
 	.globl	t_vminif
@@ -464,6 +486,7 @@ t_vminif:
 	.set	reorder
 
 	.end	t_vminif
+	.size	t_vminif, .-t_vminif
 	.align	2
 	.p2align 3,,7
 	.globl	t_vmove
@@ -483,6 +506,7 @@ t_vmove:
 	.set	reorder
 
 	.end	t_vmove
+	.size	t_vmove, .-t_vmove
 	.align	2
 	.p2align 3,,7
 	.globl	t_vmr32
@@ -502,6 +526,7 @@ t_vmr32:
 	.set	reorder
 
 	.end	t_vmr32
+	.size	t_vmr32, .-t_vmr32
 	.align	2
 	.p2align 3,,7
 	.globl	t_vmsub
@@ -524,6 +549,7 @@ t_vmsub:
 	.set	reorder
 
 	.end	t_vmsub
+	.size	t_vmsub, .-t_vmsub
 	.align	2
 	.p2align 3,,7
 	.globl	t_vmsubbc
@@ -546,6 +572,7 @@ t_vmsubbc:
 	.set	reorder
 
 	.end	t_vmsubbc
+	.size	t_vmsubbc, .-t_vmsubbc
 	.align	2
 	.p2align 3,,7
 	.globl	t_vmsubf
@@ -569,6 +596,7 @@ t_vmsubf:
 	.set	reorder
 
 	.end	t_vmsubf
+	.size	t_vmsubf, .-t_vmsubf
 	.align	2
 	.p2align 3,,7
 	.globl	t_vmul
@@ -589,6 +617,7 @@ t_vmul:
 	.set	reorder
 
 	.end	t_vmul
+	.size	t_vmul, .-t_vmul
 	.align	2
 	.p2align 3,,7
 	.globl	t_vmulbc
@@ -609,6 +638,7 @@ t_vmulbc:
 	.set	reorder
 
 	.end	t_vmulbc
+	.size	t_vmulbc, .-t_vmulbc
 	.align	2
 	.p2align 3,,7
 	.globl	t_vmulf
@@ -630,6 +660,7 @@ t_vmulf:
 	.set	reorder
 
 	.end	t_vmulf
+	.size	t_vmulf, .-t_vmulf
 	.align	2
 	.p2align 3,,7
 	.globl	t_vnop
@@ -641,6 +672,7 @@ t_vnop:
 	vnop
 	j	$31
 	.end	t_vnop
+	.size	t_vnop, .-t_vnop
 	.align	2
 	.p2align 3,,7
 	.globl	t_vopmula
@@ -661,6 +693,7 @@ t_vopmula:
 	.set	reorder
 
 	.end	t_vopmula
+	.size	t_vopmula, .-t_vopmula
 	.align	2
 	.p2align 3,,7
 	.globl	t_vopmsub
@@ -682,6 +715,7 @@ t_vopmsub:
 	.set	reorder
 
 	.end	t_vopmsub
+	.size	t_vopmsub, .-t_vopmsub
 	.align	2
 	.p2align 3,,7
 	.globl	t_vrinit
@@ -692,6 +726,7 @@ t_vrinit:
 	.fmask	0x00000000,0
 	j	$31
 	.end	t_vrinit
+	.size	t_vrinit, .-t_vrinit
 	.align	2
 	.p2align 3,,7
 	.globl	t_vrsqrt
@@ -714,6 +749,7 @@ t_vrsqrt:
 	.set	reorder
 
 	.end	t_vrsqrt
+	.size	t_vrsqrt, .-t_vrsqrt
 	.align	2
 	.p2align 3,,7
 	.globl	t_vsqrt
@@ -735,6 +771,7 @@ t_vsqrt:
 	.set	reorder
 
 	.end	t_vsqrt
+	.size	t_vsqrt, .-t_vsqrt
 	.align	2
 	.p2align 3,,7
 	.globl	t_vsub
@@ -755,6 +792,7 @@ t_vsub:
 	.set	reorder
 
 	.end	t_vsub
+	.size	t_vsub, .-t_vsub
 	.align	2
 	.p2align 3,,7
 	.globl	t_vsubbc
@@ -775,6 +813,7 @@ t_vsubbc:
 	.set	reorder
 
 	.end	t_vsubbc
+	.size	t_vsubbc, .-t_vsubbc
 	.align	2
 	.p2align 3,,7
 	.globl	t_vsubf
@@ -796,6 +835,7 @@ t_vsubf:
 	.set	reorder
 
 	.end	t_vsubf
+	.size	t_vsubf, .-t_vsubf
 	.align	2
 	.p2align 3,,7
 	.globl	t_vwaitq
@@ -819,6 +859,7 @@ t_vwaitq:
 	.set	reorder
 
 	.end	t_vwaitq
+	.size	t_vwaitq, .-t_vwaitq
 	.align	2
 	.p2align 3,,7
 	.globl	t_vgetf
@@ -838,6 +879,7 @@ t_vgetf:
 	.set	reorder
 
 	.end	t_vgetf
+	.size	t_vgetf, .-t_vgetf
 	.align	2
 	.p2align 3,,7
 	.globl	t_vpromotef
@@ -856,6 +898,7 @@ t_vpromotef:
 	.set	reorder
 
 	.end	t_vpromotef
+	.size	t_vpromotef, .-t_vpromotef
 	.align	2
 	.p2align 3,,7
 	.globl	t_vrget
@@ -876,6 +919,7 @@ t_vrget:
 	.set	reorder
 
 	.end	t_vrget
+	.size	t_vrget, .-t_vrget
 	.align	2
 	.p2align 3,,7
 	.globl	t_vrnext
@@ -896,3 +940,4 @@ t_vrnext:
 	.set	reorder
 
 	.end	t_vrnext
+	.size	t_vrnext, .-t_vrnext

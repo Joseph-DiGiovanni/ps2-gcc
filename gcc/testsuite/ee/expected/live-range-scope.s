@@ -24,6 +24,7 @@ $L2:
 	bltz	$15,$L2
 	j	$31
 	.end	one
+	.size	one, .-one
 	.align	2
 	.p2align 3,,7
 	.globl	reset
@@ -81,3 +82,4 @@ $L17:
 	bltz	$15,$L17
 	j	$31
 	.end	reset
+	.size	reset, .-reset

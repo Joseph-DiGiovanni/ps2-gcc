@@ -29,3 +29,4 @@ $L9:
 
 	b	$L10
 	.end	f
+	.size	f, .-f

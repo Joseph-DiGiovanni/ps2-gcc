@@ -83,3 +83,4 @@ f3:
 	.set	reorder
 
 	.end	f3
+	.size	f3, .-f3

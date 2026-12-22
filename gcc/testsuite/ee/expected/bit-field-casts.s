@@ -27,6 +27,7 @@ f1:
 	.set	reorder
 
 	.end	f1
+	.size	f1, .-f1
 	.align	2
 	.p2align 3,,7
 	.globl	f2
@@ -52,6 +53,7 @@ f2:
 	.set	reorder
 
 	.end	f2
+	.size	f2, .-f2
 	.align	2
 	.p2align 3,,7
 	.globl	f3
@@ -73,6 +75,7 @@ f3:
 	.set	reorder
 
 	.end	f3
+	.size	f3, .-f3
 	.align	2
 	.p2align 3,,7
 	.globl	f4
@@ -95,6 +98,7 @@ f4:
 	.set	reorder
 
 	.end	f4
+	.size	f4, .-f4
 	.align	2
 	.p2align 3,,7
 	.globl	f5
@@ -123,6 +127,7 @@ f5:
 	.set	reorder
 
 	.end	f5
+	.size	f5, .-f5
 	.align	2
 	.p2align 3,,7
 	.globl	f6
@@ -140,6 +145,7 @@ f6:
 	.set	reorder
 
 	.end	f6
+	.size	f6, .-f6
 	.sdata
 	.align	3
 $LC0:
@@ -172,6 +178,7 @@ f7:
 	.set	reorder
 
 	.end	f7
+	.size	f7, .-f7
 	.align	2
 	.p2align 3,,7
 	.globl	f8
@@ -204,6 +211,7 @@ $L10:
 	.set	reorder
 
 	.end	f8
+	.size	f8, .-f8
 	.align	2
 	.p2align 3,,7
 	.globl	f9
@@ -226,6 +234,7 @@ f9:
 	.set	reorder
 
 	.end	f9
+	.size	f9, .-f9
 	.align	2
 	.p2align 3,,7
 	.globl	f10
@@ -248,6 +257,7 @@ f10:
 	.set	reorder
 
 	.end	f10
+	.size	f10, .-f10
 	.align	2
 	.p2align 3,,7
 	.globl	f11
@@ -273,3 +283,4 @@ f11:
 	.set	reorder
 
 	.end	f11
+	.size	f11, .-f11

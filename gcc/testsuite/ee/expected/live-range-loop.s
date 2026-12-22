@@ -127,6 +127,7 @@ $L14:
 	.set	reorder
 
 	.end	f2
+	.size	f2, .-f2
 	.section	.sbss
 si:
 	.align	2

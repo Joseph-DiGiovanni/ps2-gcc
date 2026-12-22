@@ -26,6 +26,7 @@ $LCFI1:
 
 	.end	_Z1f1S
 $LFE1:
+	.size	_Z1f1S, .-_Z1f1S
 	.align	2
 	.p2align 3,,7
 	.globl	_Z1gv
@@ -50,6 +51,7 @@ $LCFI3:
 
 	.end	_Z1gv
 $LFE2:
+	.size	_Z1gv, .-_Z1gv
 	.section	.eh_frame,"aw",@progbits
 $Lframe1:
 	.4byte	$LECIE1-$LSCIE1

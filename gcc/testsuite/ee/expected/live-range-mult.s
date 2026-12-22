@@ -77,3 +77,4 @@ $L13:
 	.set	reorder
 
 	.end	f
+	.size	f, .-f

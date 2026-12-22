@@ -18,6 +18,7 @@ load:
 	.set	reorder
 
 	.end	load
+	.size	load, .-load
 	.align	2
 	.p2align 3,,7
 	.globl	copy
@@ -35,6 +36,7 @@ copy:
 	.set	reorder
 
 	.end	copy
+	.size	copy, .-copy
 	.align	2
 	.p2align 3,,7
 	.globl	fromint
@@ -55,6 +57,7 @@ fromint:
 	.set	reorder
 
 	.end	fromint
+	.size	fromint, .-fromint
 	.align	2
 	.p2align 3,,7
 	.globl	tolong
@@ -71,6 +74,7 @@ tolong:
 	.set	reorder
 
 	.end	tolong
+	.size	tolong, .-tolong
 	.align	2
 	.p2align 3,,7
 	.globl	keep
@@ -100,3 +104,4 @@ keep:
 	.set	reorder
 
 	.end	keep
+	.size	keep, .-keep

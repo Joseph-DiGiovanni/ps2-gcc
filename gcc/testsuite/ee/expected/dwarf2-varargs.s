@@ -57,6 +57,7 @@ $LBE2:
 
 	.end	f
 $LFE1:
+	.size	f, .-f
 	.section	.debug_frame,"",@progbits
 $Lframe0:
 	.4byte	$LECIE0-$LSCIE0

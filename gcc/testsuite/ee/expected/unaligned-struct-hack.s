@@ -28,6 +28,7 @@ f:
 	.set	reorder
 
 	.end	f
+	.size	f, .-f
 	.align	2
 	.p2align 3,,7
 	.globl	g
@@ -57,6 +58,7 @@ g:
 	.set	reorder
 
 	.end	g
+	.size	g, .-g
 	.align	2
 	.p2align 3,,7
 	.globl	h
@@ -78,6 +80,7 @@ h:
 	.set	reorder
 
 	.end	h
+	.size	h, .-h
 	.align	2
 	.p2align 3,,7
 	.globl	j
@@ -112,6 +115,7 @@ j:
 	.set	reorder
 
 	.end	j
+	.size	j, .-j
 	.align	2
 	.p2align 3,,7
 	.globl	k
@@ -140,6 +144,7 @@ k:
 	.set	reorder
 
 	.end	k
+	.size	k, .-k
 	.align	2
 	.p2align 3,,7
 	.globl	l
@@ -159,3 +164,4 @@ l:
 	.set	reorder
 
 	.end	l
+	.size	l, .-l

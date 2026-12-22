@@ -36,6 +36,7 @@ save:
 	.set	reorder
 
 	.end	save
+	.size	save, .-save
 	.align	2
 	.p2align 3,,7
 	.globl	two_zeros
@@ -88,6 +89,7 @@ $L8:
 	.set	reorder
 
 	.end	two_zeros
+	.size	two_zeros, .-two_zeros
 	.align	2
 	.p2align 3,,7
 	.globl	pressure
@@ -128,6 +130,7 @@ pressure:
 	.set	reorder
 
 	.end	pressure
+	.size	pressure, .-pressure
 	.align	2
 	.p2align 3,,7
 	.globl	pair
@@ -155,3 +158,4 @@ pair:
 	.set	reorder
 
 	.end	pair
+	.size	pair, .-pair

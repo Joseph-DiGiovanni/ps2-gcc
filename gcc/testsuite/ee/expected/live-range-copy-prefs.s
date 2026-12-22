@@ -98,6 +98,7 @@ $L11:
 	.set	reorder
 
 	.end	f1
+	.size	f1, .-f1
 
 	.comm	gu,4,4
 

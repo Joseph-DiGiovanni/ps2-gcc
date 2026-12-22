@@ -175,6 +175,7 @@ $L24:
 	.set	reorder
 
 	.end	f0
+	.size	f0, .-f0
 
 	.comm	ga,4,8
 

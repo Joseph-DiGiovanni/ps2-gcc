@@ -42,3 +42,4 @@ $L5:
 	#.set	novolatile
 	j	$31
 	.end	vsync
+	.size	vsync, .-vsync

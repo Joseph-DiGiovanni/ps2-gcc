@@ -58,6 +58,7 @@ $L8:
 	.set	reorder
 
 	.end	f1
+	.size	f1, .-f1
 	.align	2
 	.globl	f2
 	.ent	f2
@@ -114,6 +115,7 @@ $L17:
 	.set	reorder
 
 	.end	f2
+	.size	f2, .-f2
 	.align	2
 	.globl	f3
 	.ent	f3
@@ -166,6 +168,7 @@ $L26:
 	.set	reorder
 
 	.end	f3
+	.size	f3, .-f3
 	.align	2
 	.globl	f4
 	.ent	f4
@@ -218,6 +221,7 @@ $L35:
 	.set	reorder
 
 	.end	f4
+	.size	f4, .-f4
 	.align	2
 	.globl	f5
 	.ent	f5
@@ -280,6 +284,7 @@ $L44:
 	.set	reorder
 
 	.end	f5
+	.size	f5, .-f5
 	.align	2
 	.globl	f6
 	.ent	f6
@@ -342,6 +347,7 @@ $L53:
 	.set	reorder
 
 	.end	f6
+	.size	f6, .-f6
 	.align	2
 	.globl	f7
 	.ent	f7
@@ -398,6 +404,7 @@ $L62:
 	.set	reorder
 
 	.end	f7
+	.size	f7, .-f7
 	.align	2
 	.globl	f8
 	.ent	f8
@@ -456,6 +463,7 @@ $L71:
 	.set	reorder
 
 	.end	f8
+	.size	f8, .-f8
 	.align	2
 	.globl	f9
 	.ent	f9
@@ -518,6 +526,7 @@ $L80:
 	.set	reorder
 
 	.end	f9
+	.size	f9, .-f9
 	.align	2
 	.globl	g1
 	.ent	g1
@@ -577,6 +586,7 @@ $L89:
 	.set	reorder
 
 	.end	g1
+	.size	g1, .-g1
 	.align	2
 	.globl	g2
 	.ent	g2
@@ -634,6 +644,7 @@ $L98:
 	.set	reorder
 
 	.end	g2
+	.size	g2, .-g2
 	.align	2
 	.globl	g3
 	.ent	g3
@@ -690,6 +701,7 @@ $L107:
 	.set	reorder
 
 	.end	g3
+	.size	g3, .-g3
 	.align	2
 	.globl	g4
 	.ent	g4
@@ -749,6 +761,7 @@ $L116:
 	.set	reorder
 
 	.end	g4
+	.size	g4, .-g4
 	.align	2
 	.globl	g5
 	.ent	g5
@@ -804,6 +817,7 @@ $L125:
 	.set	reorder
 
 	.end	g5
+	.size	g5, .-g5
 	.align	2
 	.globl	g6
 	.ent	g6
@@ -856,6 +870,7 @@ $L134:
 	.set	reorder
 
 	.end	g6
+	.size	g6, .-g6
 	.align	2
 	.globl	g7
 	.ent	g7
@@ -908,6 +923,7 @@ $L143:
 	.set	reorder
 
 	.end	g7
+	.size	g7, .-g7
 	.align	2
 	.globl	g8
 	.ent	g8
@@ -961,6 +977,7 @@ $L152:
 	.set	reorder
 
 	.end	g8
+	.size	g8, .-g8
 	.align	2
 	.globl	g9
 	.ent	g9
@@ -1014,6 +1031,7 @@ $L161:
 	.set	reorder
 
 	.end	g9
+	.size	g9, .-g9
 	.align	2
 	.globl	h1
 	.ent	h1
@@ -1066,6 +1084,7 @@ $L170:
 	.set	reorder
 
 	.end	h1
+	.size	h1, .-h1
 	.align	2
 	.globl	h2
 	.ent	h2
@@ -1122,6 +1141,7 @@ $L179:
 	.set	reorder
 
 	.end	h2
+	.size	h2, .-h2
 	.align	2
 	.globl	h3
 	.ent	h3
@@ -1172,3 +1192,4 @@ $L188:
 	.set	reorder
 
 	.end	h3
+	.size	h3, .-h3

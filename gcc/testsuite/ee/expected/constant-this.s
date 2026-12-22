@@ -31,6 +31,7 @@ main:
 
 	.end	main
 $LFE1:
+	.size	main, .-main
 	.align	2
 	.p2align 3,,7
 $LFB2:
@@ -67,6 +68,7 @@ $L10:
 	j	$31
 	.end	_Z41__static_initialization_and_destruction_0ii
 $LFE2:
+	.size	_Z41__static_initialization_and_destruction_0ii, .-_Z41__static_initialization_and_destruction_0ii
 	.weak	_ZTV1D
 	.section	.gnu.linkonce.d._ZTV1D,"aw",@progbits
 	.align	3
@@ -97,6 +99,7 @@ _ZN1D1gEv:
 
 	.end	_ZN1D1gEv
 $LFE3:
+	.size	_ZN1D1gEv, .-_ZN1D1gEv
 	.weak	_ZTI1D
 	.section	.gnu.linkonce.d._ZTI1D,"aw",@progbits
 	.align	3
@@ -216,6 +219,7 @@ $LCFI1:
 
 	.end	_GLOBAL__I_d
 $LFE4:
+	.size	_GLOBAL__I_d, .-_GLOBAL__I_d
 	.section	.ctors,"aw",@progbits
 	.align	2
 	.word	_GLOBAL__I_d

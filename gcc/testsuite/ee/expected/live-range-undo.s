@@ -88,6 +88,7 @@ $L7:
 	.set	reorder
 
 	.end	f1
+	.size	f1, .-f1
 	.align	2
 	.globl	f2
 	.ent	f2
@@ -177,3 +178,4 @@ $L15:
 	.set	reorder
 
 	.end	f2
+	.size	f2, .-f2

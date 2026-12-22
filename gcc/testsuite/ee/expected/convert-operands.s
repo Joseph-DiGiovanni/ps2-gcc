@@ -22,6 +22,7 @@ f0:
 $L3:
 	j	$31
 	.end	f0
+	.size	f0, .-f0
 	.align	2
 	.p2align 3,,7
 	.globl	f1
@@ -48,6 +49,7 @@ $L5:
 	.set	reorder
 
 	.end	f1
+	.size	f1, .-f1
 	.align	2
 	.p2align 3,,7
 	.globl	f2
@@ -68,6 +70,7 @@ f2:
 $L8:
 	j	$31
 	.end	f2
+	.size	f2, .-f2
 	.align	2
 	.p2align 3,,7
 	.globl	f3
@@ -88,6 +91,7 @@ f3:
 $L11:
 	j	$31
 	.end	f3
+	.size	f3, .-f3
 	.align	2
 	.p2align 3,,7
 	.globl	f4
@@ -108,6 +112,7 @@ f4:
 $L14:
 	j	$31
 	.end	f4
+	.size	f4, .-f4
 	.align	2
 	.p2align 3,,7
 	.globl	f5
@@ -128,6 +133,7 @@ f5:
 $L17:
 	j	$31
 	.end	f5
+	.size	f5, .-f5
 	.align	2
 	.p2align 3,,7
 	.globl	f6
@@ -148,6 +154,7 @@ f6:
 $L20:
 	j	$31
 	.end	f6
+	.size	f6, .-f6
 	.align	2
 	.p2align 3,,7
 	.globl	f7
@@ -168,6 +175,7 @@ f7:
 $L23:
 	j	$31
 	.end	f7
+	.size	f7, .-f7
 	.align	2
 	.p2align 3,,7
 	.globl	f8
@@ -188,6 +196,7 @@ f8:
 $L27:
 	j	$31
 	.end	f8
+	.size	f8, .-f8
 	.align	2
 	.p2align 3,,7
 	.globl	f9
@@ -205,6 +214,7 @@ f9:
 	.set	reorder
 
 	.end	f9
+	.size	f9, .-f9
 	.align	2
 	.p2align 3,,7
 	.globl	f10
@@ -222,6 +232,7 @@ f10:
 	.set	reorder
 
 	.end	f10
+	.size	f10, .-f10
 	.align	2
 	.p2align 3,,7
 	.globl	f11
@@ -239,6 +250,7 @@ f11:
 	.set	reorder
 
 	.end	f11
+	.size	f11, .-f11
 	.align	2
 	.p2align 3,,7
 	.globl	f12
@@ -264,6 +276,7 @@ f12:
 $L40:
 	j	$31
 	.end	f12
+	.size	f12, .-f12
 	.align	2
 	.p2align 3,,7
 	.globl	f13
@@ -290,6 +303,7 @@ f13:
 $L44:
 	j	$31
 	.end	f13
+	.size	f13, .-f13
 	.align	2
 	.p2align 3,,7
 	.globl	f14
@@ -315,6 +329,7 @@ f14:
 $L48:
 	j	$31
 	.end	f14
+	.size	f14, .-f14
 	.align	2
 	.p2align 3,,7
 	.globl	f15
@@ -332,6 +347,7 @@ f15:
 	.set	reorder
 
 	.end	f15
+	.size	f15, .-f15
 	.align	2
 	.p2align 3,,7
 	.globl	f16
@@ -348,6 +364,7 @@ f16:
 	.set	reorder
 
 	.end	f16
+	.size	f16, .-f16
 	.align	2
 	.p2align 3,,7
 	.globl	f17
@@ -364,6 +381,7 @@ f17:
 	.set	reorder
 
 	.end	f17
+	.size	f17, .-f17
 	.align	2
 	.p2align 3,,7
 	.globl	f18
@@ -389,6 +407,7 @@ f18:
 $L57:
 	j	$31
 	.end	f18
+	.size	f18, .-f18
 	.align	2
 	.p2align 3,,7
 	.globl	f19
@@ -420,5 +439,6 @@ $L59:
 	.set	reorder
 
 	.end	f19
+	.size	f19, .-f19
 
 	.comm	gu,4,4

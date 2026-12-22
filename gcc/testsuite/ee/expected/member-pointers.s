@@ -61,6 +61,7 @@ $L2:
 
 	.end	_Z4callP1SP1A
 $LFE1:
+	.size	_Z4callP1SP1A, .-_Z4callP1SP1A
 	.align	2
 	.p2align 3,,7
 	.globl	_Z5call2P1SMS_FvPvE
@@ -121,6 +122,7 @@ $L5:
 
 	.end	_Z5call2P1SMS_FvPvE
 $LFE2:
+	.size	_Z5call2P1SMS_FvPvE, .-_Z5call2P1SMS_FvPvE
 	.globl	q
 	.sdata
 	.align	3
@@ -165,6 +167,7 @@ _Z4makev:
 
 	.end	_Z4makev
 $LFE3:
+	.size	_Z4makev, .-_Z4makev
 	.section	.eh_frame,"aw",@progbits
 $Lframe1:
 	.4byte	$LECIE1-$LSCIE1

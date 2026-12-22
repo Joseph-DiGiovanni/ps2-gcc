@@ -2414,6 +2414,20 @@ do {									\
 
 #define ASM_DECLARE_FUNCTION_NAME(STREAM,NAME,DECL)
 
+/* This is how to declare the size of a function.  */
+
+#define ASM_DECLARE_FUNCTION_SIZE(FILE, FNAME, DECL)			\
+do {									\
+    if (!flag_inhibit_size_directive)					\
+      {									\
+	fputs ("\t.size\t", FILE);					\
+	assemble_name (FILE, FNAME);					\
+	fputs (", .-", FILE);						\
+	assemble_name (FILE, FNAME);					\
+	putc ('\n', FILE);						\
+      }									\
+} while (0)
+
 /* This is how to output an internal numbered label where
    PREFIX is the class of label and NUM is the number within the class.  */
 

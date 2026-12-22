@@ -129,3 +129,4 @@ $L26:
 	.set	reorder
 
 	.end	f
+	.size	f, .-f

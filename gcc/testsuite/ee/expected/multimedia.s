@@ -19,6 +19,7 @@ t_pabsh:
 	.set	reorder
 
 	.end	t_pabsh
+	.size	t_pabsh, .-t_pabsh
 	.align	2
 	.p2align 3,,7
 	.globl	t_pabsw
@@ -36,6 +37,7 @@ t_pabsw:
 	.set	reorder
 
 	.end	t_pabsw
+	.size	t_pabsw, .-t_pabsw
 	.align	2
 	.p2align 3,,7
 	.globl	t_paddb
@@ -53,6 +55,7 @@ t_paddb:
 	.set	reorder
 
 	.end	t_paddb
+	.size	t_paddb, .-t_paddb
 	.align	2
 	.p2align 3,,7
 	.globl	t_paddh
@@ -70,6 +73,7 @@ t_paddh:
 	.set	reorder
 
 	.end	t_paddh
+	.size	t_paddh, .-t_paddh
 	.align	2
 	.p2align 3,,7
 	.globl	t_paddsb
@@ -87,6 +91,7 @@ t_paddsb:
 	.set	reorder
 
 	.end	t_paddsb
+	.size	t_paddsb, .-t_paddsb
 	.align	2
 	.p2align 3,,7
 	.globl	t_paddsh
@@ -104,6 +109,7 @@ t_paddsh:
 	.set	reorder
 
 	.end	t_paddsh
+	.size	t_paddsh, .-t_paddsh
 	.align	2
 	.p2align 3,,7
 	.globl	t_paddsw
@@ -121,6 +127,7 @@ t_paddsw:
 	.set	reorder
 
 	.end	t_paddsw
+	.size	t_paddsw, .-t_paddsw
 	.align	2
 	.p2align 3,,7
 	.globl	t_paddub
@@ -138,6 +145,7 @@ t_paddub:
 	.set	reorder
 
 	.end	t_paddub
+	.size	t_paddub, .-t_paddub
 	.align	2
 	.p2align 3,,7
 	.globl	t_padduh
@@ -155,6 +163,7 @@ t_padduh:
 	.set	reorder
 
 	.end	t_padduh
+	.size	t_padduh, .-t_padduh
 	.align	2
 	.p2align 3,,7
 	.globl	t_padduw
@@ -172,6 +181,7 @@ t_padduw:
 	.set	reorder
 
 	.end	t_padduw
+	.size	t_padduw, .-t_padduw
 	.align	2
 	.p2align 3,,7
 	.globl	t_paddw
@@ -189,6 +199,7 @@ t_paddw:
 	.set	reorder
 
 	.end	t_paddw
+	.size	t_paddw, .-t_paddw
 	.align	2
 	.p2align 3,,7
 	.globl	t_padsbh
@@ -206,6 +217,7 @@ t_padsbh:
 	.set	reorder
 
 	.end	t_padsbh
+	.size	t_padsbh, .-t_padsbh
 	.align	2
 	.p2align 3,,7
 	.globl	t_pand
@@ -223,6 +235,7 @@ t_pand:
 	.set	reorder
 
 	.end	t_pand
+	.size	t_pand, .-t_pand
 	.align	2
 	.p2align 3,,7
 	.globl	t_pceqb
@@ -240,6 +253,7 @@ t_pceqb:
 	.set	reorder
 
 	.end	t_pceqb
+	.size	t_pceqb, .-t_pceqb
 	.align	2
 	.p2align 3,,7
 	.globl	t_pceqh
@@ -257,6 +271,7 @@ t_pceqh:
 	.set	reorder
 
 	.end	t_pceqh
+	.size	t_pceqh, .-t_pceqh
 	.align	2
 	.p2align 3,,7
 	.globl	t_pceqw
@@ -274,6 +289,7 @@ t_pceqw:
 	.set	reorder
 
 	.end	t_pceqw
+	.size	t_pceqw, .-t_pceqw
 	.align	2
 	.p2align 3,,7
 	.globl	t_pcgtb
@@ -291,6 +307,7 @@ t_pcgtb:
 	.set	reorder
 
 	.end	t_pcgtb
+	.size	t_pcgtb, .-t_pcgtb
 	.align	2
 	.p2align 3,,7
 	.globl	t_pcgth
@@ -308,6 +325,7 @@ t_pcgth:
 	.set	reorder
 
 	.end	t_pcgth
+	.size	t_pcgth, .-t_pcgth
 	.align	2
 	.p2align 3,,7
 	.globl	t_pcgtw
@@ -325,6 +343,7 @@ t_pcgtw:
 	.set	reorder
 
 	.end	t_pcgtw
+	.size	t_pcgtw, .-t_pcgtw
 	.align	2
 	.p2align 3,,7
 	.globl	t_pcpyh
@@ -342,6 +361,7 @@ t_pcpyh:
 	.set	reorder
 
 	.end	t_pcpyh
+	.size	t_pcpyh, .-t_pcpyh
 	.align	2
 	.p2align 3,,7
 	.globl	t_pcpyld
@@ -359,6 +379,7 @@ t_pcpyld:
 	.set	reorder
 
 	.end	t_pcpyld
+	.size	t_pcpyld, .-t_pcpyld
 	.align	2
 	.p2align 3,,7
 	.globl	t_pcpyud
@@ -376,6 +397,7 @@ t_pcpyud:
 	.set	reorder
 
 	.end	t_pcpyud
+	.size	t_pcpyud, .-t_pcpyud
 	.align	2
 	.p2align 3,,7
 	.globl	t_pdivbw
@@ -386,6 +408,7 @@ t_pdivbw:
 	.fmask	0x00000000,0
 	j	$31
 	.end	t_pdivbw
+	.size	t_pdivbw, .-t_pdivbw
 	.align	2
 	.p2align 3,,7
 	.globl	t_pdivuw
@@ -396,6 +419,7 @@ t_pdivuw:
 	.fmask	0x00000000,0
 	j	$31
 	.end	t_pdivuw
+	.size	t_pdivuw, .-t_pdivuw
 	.align	2
 	.p2align 3,,7
 	.globl	t_pdivw
@@ -406,6 +430,7 @@ t_pdivw:
 	.fmask	0x00000000,0
 	j	$31
 	.end	t_pdivw
+	.size	t_pdivw, .-t_pdivw
 	.align	2
 	.p2align 3,,7
 	.globl	t_pexch
@@ -423,6 +448,7 @@ t_pexch:
 	.set	reorder
 
 	.end	t_pexch
+	.size	t_pexch, .-t_pexch
 	.align	2
 	.p2align 3,,7
 	.globl	t_pexcw
@@ -440,6 +466,7 @@ t_pexcw:
 	.set	reorder
 
 	.end	t_pexcw
+	.size	t_pexcw, .-t_pexcw
 	.align	2
 	.p2align 3,,7
 	.globl	t_pexeh
@@ -457,6 +484,7 @@ t_pexeh:
 	.set	reorder
 
 	.end	t_pexeh
+	.size	t_pexeh, .-t_pexeh
 	.align	2
 	.p2align 3,,7
 	.globl	t_pexew
@@ -474,6 +502,7 @@ t_pexew:
 	.set	reorder
 
 	.end	t_pexew
+	.size	t_pexew, .-t_pexew
 	.align	2
 	.p2align 3,,7
 	.globl	t_pext5
@@ -491,6 +520,7 @@ t_pext5:
 	.set	reorder
 
 	.end	t_pext5
+	.size	t_pext5, .-t_pext5
 	.align	2
 	.p2align 3,,7
 	.globl	t_pextlb
@@ -508,6 +538,7 @@ t_pextlb:
 	.set	reorder
 
 	.end	t_pextlb
+	.size	t_pextlb, .-t_pextlb
 	.align	2
 	.p2align 3,,7
 	.globl	t_pextlh
@@ -525,6 +556,7 @@ t_pextlh:
 	.set	reorder
 
 	.end	t_pextlh
+	.size	t_pextlh, .-t_pextlh
 	.align	2
 	.p2align 3,,7
 	.globl	t_pextlw
@@ -542,6 +574,7 @@ t_pextlw:
 	.set	reorder
 
 	.end	t_pextlw
+	.size	t_pextlw, .-t_pextlw
 	.align	2
 	.p2align 3,,7
 	.globl	t_pextub
@@ -559,6 +592,7 @@ t_pextub:
 	.set	reorder
 
 	.end	t_pextub
+	.size	t_pextub, .-t_pextub
 	.align	2
 	.p2align 3,,7
 	.globl	t_pextuh
@@ -576,6 +610,7 @@ t_pextuh:
 	.set	reorder
 
 	.end	t_pextuh
+	.size	t_pextuh, .-t_pextuh
 	.align	2
 	.p2align 3,,7
 	.globl	t_pextuw
@@ -593,6 +628,7 @@ t_pextuw:
 	.set	reorder
 
 	.end	t_pextuw
+	.size	t_pextuw, .-t_pextuw
 	.align	2
 	.p2align 3,,7
 	.globl	t_phmadh
@@ -610,6 +646,7 @@ t_phmadh:
 	.set	reorder
 
 	.end	t_phmadh
+	.size	t_phmadh, .-t_phmadh
 	.align	2
 	.p2align 3,,7
 	.globl	t_phmsbh
@@ -627,6 +664,7 @@ t_phmsbh:
 	.set	reorder
 
 	.end	t_phmsbh
+	.size	t_phmsbh, .-t_phmsbh
 	.align	2
 	.p2align 3,,7
 	.globl	t_pinteh
@@ -644,6 +682,7 @@ t_pinteh:
 	.set	reorder
 
 	.end	t_pinteh
+	.size	t_pinteh, .-t_pinteh
 	.align	2
 	.p2align 3,,7
 	.globl	t_pinth
@@ -661,6 +700,7 @@ t_pinth:
 	.set	reorder
 
 	.end	t_pinth
+	.size	t_pinth, .-t_pinth
 	.align	2
 	.p2align 3,,7
 	.globl	t_plzcw
@@ -678,6 +718,7 @@ t_plzcw:
 	.set	reorder
 
 	.end	t_plzcw
+	.size	t_plzcw, .-t_plzcw
 	.align	2
 	.p2align 3,,7
 	.globl	t_pmaxh
@@ -695,6 +736,7 @@ t_pmaxh:
 	.set	reorder
 
 	.end	t_pmaxh
+	.size	t_pmaxh, .-t_pmaxh
 	.align	2
 	.p2align 3,,7
 	.globl	t_pmaxw
@@ -712,6 +754,7 @@ t_pmaxw:
 	.set	reorder
 
 	.end	t_pmaxw
+	.size	t_pmaxw, .-t_pmaxw
 	.align	2
 	.p2align 3,,7
 	.globl	t_pminh
@@ -729,6 +772,7 @@ t_pminh:
 	.set	reorder
 
 	.end	t_pminh
+	.size	t_pminh, .-t_pminh
 	.align	2
 	.p2align 3,,7
 	.globl	t_pminw
@@ -746,6 +790,7 @@ t_pminw:
 	.set	reorder
 
 	.end	t_pminw
+	.size	t_pminw, .-t_pminw
 	.align	2
 	.p2align 3,,7
 	.globl	t_pmthi
@@ -756,6 +801,7 @@ t_pmthi:
 	.fmask	0x00000000,0
 	j	$31
 	.end	t_pmthi
+	.size	t_pmthi, .-t_pmthi
 	.align	2
 	.p2align 3,,7
 	.globl	t_pmthl_lw
@@ -766,6 +812,7 @@ t_pmthl_lw:
 	.fmask	0x00000000,0
 	j	$31
 	.end	t_pmthl_lw
+	.size	t_pmthl_lw, .-t_pmthl_lw
 	.align	2
 	.p2align 3,,7
 	.globl	t_pmtlo
@@ -776,6 +823,7 @@ t_pmtlo:
 	.fmask	0x00000000,0
 	j	$31
 	.end	t_pmtlo
+	.size	t_pmtlo, .-t_pmtlo
 	.align	2
 	.p2align 3,,7
 	.globl	t_pmulth
@@ -793,6 +841,7 @@ t_pmulth:
 	.set	reorder
 
 	.end	t_pmulth
+	.size	t_pmulth, .-t_pmulth
 	.align	2
 	.p2align 3,,7
 	.globl	t_pmultuw
@@ -810,6 +859,7 @@ t_pmultuw:
 	.set	reorder
 
 	.end	t_pmultuw
+	.size	t_pmultuw, .-t_pmultuw
 	.align	2
 	.p2align 3,,7
 	.globl	t_pmultw
@@ -827,6 +877,7 @@ t_pmultw:
 	.set	reorder
 
 	.end	t_pmultw
+	.size	t_pmultw, .-t_pmultw
 	.align	2
 	.p2align 3,,7
 	.globl	t_pnor
@@ -844,6 +895,7 @@ t_pnor:
 	.set	reorder
 
 	.end	t_pnor
+	.size	t_pnor, .-t_pnor
 	.align	2
 	.p2align 3,,7
 	.globl	t_por
@@ -861,6 +913,7 @@ t_por:
 	.set	reorder
 
 	.end	t_por
+	.size	t_por, .-t_por
 	.align	2
 	.p2align 3,,7
 	.globl	t_ppac5
@@ -878,6 +931,7 @@ t_ppac5:
 	.set	reorder
 
 	.end	t_ppac5
+	.size	t_ppac5, .-t_ppac5
 	.align	2
 	.p2align 3,,7
 	.globl	t_ppacb
@@ -895,6 +949,7 @@ t_ppacb:
 	.set	reorder
 
 	.end	t_ppacb
+	.size	t_ppacb, .-t_ppacb
 	.align	2
 	.p2align 3,,7
 	.globl	t_ppach
@@ -912,6 +967,7 @@ t_ppach:
 	.set	reorder
 
 	.end	t_ppach
+	.size	t_ppach, .-t_ppach
 	.align	2
 	.p2align 3,,7
 	.globl	t_ppacw
@@ -929,6 +985,7 @@ t_ppacw:
 	.set	reorder
 
 	.end	t_ppacw
+	.size	t_ppacw, .-t_ppacw
 	.align	2
 	.p2align 3,,7
 	.globl	t_prevh
@@ -946,6 +1003,7 @@ t_prevh:
 	.set	reorder
 
 	.end	t_prevh
+	.size	t_prevh, .-t_prevh
 	.align	2
 	.p2align 3,,7
 	.globl	t_prot3w
@@ -963,6 +1021,7 @@ t_prot3w:
 	.set	reorder
 
 	.end	t_prot3w
+	.size	t_prot3w, .-t_prot3w
 	.align	2
 	.p2align 3,,7
 	.globl	t_psllh
@@ -980,6 +1039,7 @@ t_psllh:
 	.set	reorder
 
 	.end	t_psllh
+	.size	t_psllh, .-t_psllh
 	.align	2
 	.p2align 3,,7
 	.globl	t_psllvw
@@ -997,6 +1057,7 @@ t_psllvw:
 	.set	reorder
 
 	.end	t_psllvw
+	.size	t_psllvw, .-t_psllvw
 	.align	2
 	.p2align 3,,7
 	.globl	t_psllw
@@ -1014,6 +1075,7 @@ t_psllw:
 	.set	reorder
 
 	.end	t_psllw
+	.size	t_psllw, .-t_psllw
 	.align	2
 	.p2align 3,,7
 	.globl	t_psrah
@@ -1031,6 +1093,7 @@ t_psrah:
 	.set	reorder
 
 	.end	t_psrah
+	.size	t_psrah, .-t_psrah
 	.align	2
 	.p2align 3,,7
 	.globl	t_psravw
@@ -1048,6 +1111,7 @@ t_psravw:
 	.set	reorder
 
 	.end	t_psravw
+	.size	t_psravw, .-t_psravw
 	.align	2
 	.p2align 3,,7
 	.globl	t_psraw
@@ -1065,6 +1129,7 @@ t_psraw:
 	.set	reorder
 
 	.end	t_psraw
+	.size	t_psraw, .-t_psraw
 	.align	2
 	.p2align 3,,7
 	.globl	t_psrlh
@@ -1082,6 +1147,7 @@ t_psrlh:
 	.set	reorder
 
 	.end	t_psrlh
+	.size	t_psrlh, .-t_psrlh
 	.align	2
 	.p2align 3,,7
 	.globl	t_psrlvw
@@ -1099,6 +1165,7 @@ t_psrlvw:
 	.set	reorder
 
 	.end	t_psrlvw
+	.size	t_psrlvw, .-t_psrlvw
 	.align	2
 	.p2align 3,,7
 	.globl	t_psrlw
@@ -1116,6 +1183,7 @@ t_psrlw:
 	.set	reorder
 
 	.end	t_psrlw
+	.size	t_psrlw, .-t_psrlw
 	.align	2
 	.p2align 3,,7
 	.globl	t_psubb
@@ -1133,6 +1201,7 @@ t_psubb:
 	.set	reorder
 
 	.end	t_psubb
+	.size	t_psubb, .-t_psubb
 	.align	2
 	.p2align 3,,7
 	.globl	t_psubh
@@ -1150,6 +1219,7 @@ t_psubh:
 	.set	reorder
 
 	.end	t_psubh
+	.size	t_psubh, .-t_psubh
 	.align	2
 	.p2align 3,,7
 	.globl	t_psubsb
@@ -1167,6 +1237,7 @@ t_psubsb:
 	.set	reorder
 
 	.end	t_psubsb
+	.size	t_psubsb, .-t_psubsb
 	.align	2
 	.p2align 3,,7
 	.globl	t_psubsh
@@ -1184,6 +1255,7 @@ t_psubsh:
 	.set	reorder
 
 	.end	t_psubsh
+	.size	t_psubsh, .-t_psubsh
 	.align	2
 	.p2align 3,,7
 	.globl	t_psubsw
@@ -1201,6 +1273,7 @@ t_psubsw:
 	.set	reorder
 
 	.end	t_psubsw
+	.size	t_psubsw, .-t_psubsw
 	.align	2
 	.p2align 3,,7
 	.globl	t_psubub
@@ -1218,6 +1291,7 @@ t_psubub:
 	.set	reorder
 
 	.end	t_psubub
+	.size	t_psubub, .-t_psubub
 	.align	2
 	.p2align 3,,7
 	.globl	t_psubuh
@@ -1235,6 +1309,7 @@ t_psubuh:
 	.set	reorder
 
 	.end	t_psubuh
+	.size	t_psubuh, .-t_psubuh
 	.align	2
 	.p2align 3,,7
 	.globl	t_psubuw
@@ -1252,6 +1327,7 @@ t_psubuw:
 	.set	reorder
 
 	.end	t_psubuw
+	.size	t_psubuw, .-t_psubuw
 	.align	2
 	.p2align 3,,7
 	.globl	t_psubw
@@ -1269,6 +1345,7 @@ t_psubw:
 	.set	reorder
 
 	.end	t_psubw
+	.size	t_psubw, .-t_psubw
 	.align	2
 	.p2align 3,,7
 	.globl	t_pxor
@@ -1286,6 +1363,7 @@ t_pxor:
 	.set	reorder
 
 	.end	t_pxor
+	.size	t_pxor, .-t_pxor
 	.align	2
 	.p2align 3,,7
 	.globl	t_mfsa
@@ -1302,6 +1380,7 @@ t_mfsa:
 	.set	reorder
 
 	.end	t_mfsa
+	.size	t_mfsa, .-t_mfsa
 	.align	2
 	.p2align 3,,7
 	.globl	t_mtsa
@@ -1312,6 +1391,7 @@ t_mtsa:
 	.fmask	0x00000000,0
 	j	$31
 	.end	t_mtsa
+	.size	t_mtsa, .-t_mtsa
 	.align	2
 	.p2align 3,,7
 	.globl	t_mtsab
@@ -1322,6 +1402,7 @@ t_mtsab:
 	.fmask	0x00000000,0
 	j	$31
 	.end	t_mtsab
+	.size	t_mtsab, .-t_mtsab
 	.align	2
 	.p2align 3,,7
 	.globl	t_mtsah
@@ -1332,6 +1413,7 @@ t_mtsah:
 	.fmask	0x00000000,0
 	j	$31
 	.end	t_mtsah
+	.size	t_mtsah, .-t_mtsah
 	.align	2
 	.p2align 3,,7
 	.globl	t_qfsrv
@@ -1349,3 +1431,4 @@ t_qfsrv:
 	.set	reorder
 
 	.end	t_qfsrv
+	.size	t_qfsrv, .-t_qfsrv

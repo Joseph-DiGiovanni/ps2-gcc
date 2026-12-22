@@ -66,3 +66,4 @@ h:
 	.set	reorder
 
 	.end	h
+	.size	h, .-h

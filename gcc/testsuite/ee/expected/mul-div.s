@@ -20,6 +20,7 @@ madd:
 	.set	reorder
 
 	.end	madd
+	.size	madd, .-madd
 	.align	2
 	.p2align 3,,7
 	.globl	wide
@@ -35,6 +36,7 @@ wide:
 	.set	at
 	j	$31
 	.end	wide
+	.size	wide, .-wide
 	.align	2
 	.p2align 3,,7
 	.globl	wmadd
@@ -51,6 +53,7 @@ wmadd:
 	.set	at
 	j	$31
 	.end	wmadd
+	.size	wmadd, .-wmadd
 	.align	2
 	.p2align 3,,7
 	.globl	uwide
@@ -66,6 +69,7 @@ uwide:
 	.set	at
 	j	$31
 	.end	uwide
+	.size	uwide, .-uwide
 	.align	2
 	.p2align 3,,7
 	.globl	high
@@ -88,6 +92,7 @@ high:
 	.set	reorder
 
 	.end	high
+	.size	high, .-high
 	.align	2
 	.p2align 3,,7
 	.globl	quot
@@ -110,6 +115,7 @@ quot:
 	.set	reorder
 
 	.end	quot
+	.size	quot, .-quot
 	.align	2
 	.p2align 3,,7
 	.globl	rem
@@ -132,6 +138,7 @@ rem:
 	.set	reorder
 
 	.end	rem
+	.size	rem, .-rem
 	.align	2
 	.p2align 3,,7
 	.globl	both
@@ -157,6 +164,7 @@ both:
 	.set	reorder
 
 	.end	both
+	.size	both, .-both
 	.align	2
 	.p2align 3,,7
 	.globl	tenth
@@ -180,6 +188,7 @@ tenth:
 	.set	reorder
 
 	.end	tenth
+	.size	tenth, .-tenth
 	.align	2
 	.p2align 3,,7
 	.globl	two
@@ -199,3 +208,4 @@ two:
 	.set	reorder
 
 	.end	two
+	.size	two, .-two

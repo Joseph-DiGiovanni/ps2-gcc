@@ -138,6 +138,7 @@ $L18:
 	.set	reorder
 
 	.end	f7
+	.size	f7, .-f7
 	.section	.sbss
 si:
 	.align	2

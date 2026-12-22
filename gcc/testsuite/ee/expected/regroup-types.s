@@ -21,6 +21,7 @@ a:
 	.set	reorder
 
 	.end	a
+	.size	a, .-a
 	.align	2
 	.p2align 3,,7
 	.globl	b
@@ -40,6 +41,7 @@ b:
 	.set	reorder
 
 	.end	b
+	.size	b, .-b
 	.align	2
 	.p2align 3,,7
 	.globl	c
@@ -59,6 +61,7 @@ c:
 	.set	reorder
 
 	.end	c
+	.size	c, .-c
 	.align	2
 	.p2align 3,,7
 	.globl	d
@@ -79,3 +82,4 @@ d:
 	.set	reorder
 
 	.end	d
+	.size	d, .-d

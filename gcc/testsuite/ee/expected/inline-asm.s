@@ -26,6 +26,7 @@ f:
 	.set	reorder
 
 	.end	f
+	.size	f, .-f
 	.align	2
 	.p2align 3,,7
 	.globl	m
@@ -39,3 +40,4 @@ m:
  #NO_APP
 	j	$31
 	.end	m
+	.size	m, .-m

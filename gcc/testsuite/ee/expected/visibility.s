@@ -29,6 +29,7 @@ f1:
 	.set	reorder
 
 	.end	f1
+	.size	f1, .-f1
 	.align	2
 	.p2align 3,,7
 	.globl	f2
@@ -54,6 +55,7 @@ f2:
 	.set	reorder
 
 	.end	f2
+	.size	f2, .-f2
 	.align	2
 	.p2align 3,,7
 	.globl	f4
@@ -73,6 +75,7 @@ f4:
 	.set	reorder
 
 	.end	f4
+	.size	f4, .-f4
 	.hidden	vj
 
 	.comm	vj,4,4

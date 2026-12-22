@@ -237,6 +237,7 @@ $L28:
 	.set	reorder
 
 	.end	f5
+	.size	f5, .-f5
 	.section	.sbss
 si:
 	.align	2

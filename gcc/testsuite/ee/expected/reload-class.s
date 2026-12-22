@@ -181,3 +181,4 @@ $L14:
 	.set	reorder
 
 	.end	f11
+	.size	f11, .-f11

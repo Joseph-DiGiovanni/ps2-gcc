@@ -255,6 +255,7 @@ $LBE8:
 	.set	reorder
 
 	.end	f
+	.size	f, .-f
 	.stabs	"f:F1",36,0,7,f
 	.stabs	"a:P1",64,0,6,22
 	.stabs	"b:P1",64,0,6,20

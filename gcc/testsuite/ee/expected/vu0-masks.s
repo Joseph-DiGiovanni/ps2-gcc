@@ -22,6 +22,7 @@ mask0:
 	.set	reorder
 
 	.end	mask0
+	.size	mask0, .-mask0
 	.align	2
 	.p2align 3,,7
 	.globl	mask1
@@ -42,6 +43,7 @@ mask1:
 	.set	reorder
 
 	.end	mask1
+	.size	mask1, .-mask1
 	.align	2
 	.p2align 3,,7
 	.globl	mask2
@@ -62,6 +64,7 @@ mask2:
 	.set	reorder
 
 	.end	mask2
+	.size	mask2, .-mask2
 	.align	2
 	.p2align 3,,7
 	.globl	mask3
@@ -82,6 +85,7 @@ mask3:
 	.set	reorder
 
 	.end	mask3
+	.size	mask3, .-mask3
 	.align	2
 	.p2align 3,,7
 	.globl	mask4
@@ -102,6 +106,7 @@ mask4:
 	.set	reorder
 
 	.end	mask4
+	.size	mask4, .-mask4
 	.align	2
 	.p2align 3,,7
 	.globl	mask5
@@ -122,6 +127,7 @@ mask5:
 	.set	reorder
 
 	.end	mask5
+	.size	mask5, .-mask5
 	.align	2
 	.p2align 3,,7
 	.globl	mask6
@@ -142,6 +148,7 @@ mask6:
 	.set	reorder
 
 	.end	mask6
+	.size	mask6, .-mask6
 	.align	2
 	.p2align 3,,7
 	.globl	mask7
@@ -162,6 +169,7 @@ mask7:
 	.set	reorder
 
 	.end	mask7
+	.size	mask7, .-mask7
 	.align	2
 	.p2align 3,,7
 	.globl	mask8
@@ -182,6 +190,7 @@ mask8:
 	.set	reorder
 
 	.end	mask8
+	.size	mask8, .-mask8
 	.align	2
 	.p2align 3,,7
 	.globl	mask9
@@ -202,6 +211,7 @@ mask9:
 	.set	reorder
 
 	.end	mask9
+	.size	mask9, .-mask9
 	.align	2
 	.p2align 3,,7
 	.globl	mask10
@@ -222,6 +232,7 @@ mask10:
 	.set	reorder
 
 	.end	mask10
+	.size	mask10, .-mask10
 	.align	2
 	.p2align 3,,7
 	.globl	mask11
@@ -242,6 +253,7 @@ mask11:
 	.set	reorder
 
 	.end	mask11
+	.size	mask11, .-mask11
 	.align	2
 	.p2align 3,,7
 	.globl	mask12
@@ -262,6 +274,7 @@ mask12:
 	.set	reorder
 
 	.end	mask12
+	.size	mask12, .-mask12
 	.align	2
 	.p2align 3,,7
 	.globl	mask13
@@ -282,6 +295,7 @@ mask13:
 	.set	reorder
 
 	.end	mask13
+	.size	mask13, .-mask13
 	.align	2
 	.p2align 3,,7
 	.globl	mask14
@@ -302,6 +316,7 @@ mask14:
 	.set	reorder
 
 	.end	mask14
+	.size	mask14, .-mask14
 	.align	2
 	.p2align 3,,7
 	.globl	mask15
@@ -321,6 +336,7 @@ mask15:
 	.set	reorder
 
 	.end	mask15
+	.size	mask15, .-mask15
 	.align	2
 	.p2align 3,,7
 	.globl	merge
@@ -356,6 +372,7 @@ merge:
 	.set	reorder
 
 	.end	merge
+	.size	merge, .-merge
 	.align	2
 	.p2align 3,,7
 	.globl	convert
@@ -375,6 +392,7 @@ convert:
 	.set	reorder
 
 	.end	convert
+	.size	convert, .-convert
 	.align	2
 	.p2align 3,,7
 	.globl	field
@@ -394,6 +412,7 @@ field:
 	.set	reorder
 
 	.end	field
+	.size	field, .-field
 	.align	2
 	.p2align 3,,7
 	.globl	scale
@@ -414,6 +433,7 @@ scale:
 	.set	reorder
 
 	.end	scale
+	.size	scale, .-scale
 	.align	2
 	.p2align 3,,7
 	.globl	add_zero
@@ -433,6 +453,7 @@ add_zero:
 	.set	reorder
 
 	.end	add_zero
+	.size	add_zero, .-add_zero
 	.align	2
 	.p2align 3,,7
 	.globl	add_one
@@ -454,6 +475,7 @@ add_one:
 	.set	reorder
 
 	.end	add_one
+	.size	add_one, .-add_one
 	.align	2
 	.p2align 3,,7
 	.globl	divide
@@ -474,6 +496,7 @@ divide:
 	.set	reorder
 
 	.end	divide
+	.size	divide, .-divide
 	.align	2
 	.p2align 3,,7
 	.globl	clamp
@@ -498,3 +521,4 @@ clamp:
 	.set	reorder
 
 	.end	clamp
+	.size	clamp, .-clamp

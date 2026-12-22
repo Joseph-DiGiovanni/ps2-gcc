@@ -27,6 +27,7 @@ transform:
 	.set	reorder
 
 	.end	transform
+	.size	transform, .-transform
 	.align	2
 	.p2align 3,,7
 	.globl	cross
@@ -47,6 +48,7 @@ cross:
 	.set	reorder
 
 	.end	cross
+	.size	cross, .-cross
 	.align	2
 	.p2align 3,,7
 	.globl	copy
@@ -72,6 +74,7 @@ copy:
 	.set	reorder
 
 	.end	copy
+	.size	copy, .-copy
 	.align	2
 	.p2align 3,,7
 	.globl	wait
@@ -103,6 +106,7 @@ wait:
 	.set	reorder
 
 	.end	wait
+	.size	wait, .-wait
 	.align	2
 	.p2align 3,,7
 	.globl	wait2
@@ -137,3 +141,4 @@ wait2:
 	.set	reorder
 
 	.end	wait2
+	.size	wait2, .-wait2

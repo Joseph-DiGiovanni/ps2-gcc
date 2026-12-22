@@ -20,6 +20,7 @@ s:
 	.set	reorder
 
 	.end	s
+	.size	s, .-s
 	.align	2
 	.p2align 3,,7
 	.globl	c
@@ -38,6 +39,7 @@ c:
 	.set	reorder
 
 	.end	c
+	.size	c, .-c
 	.align	2
 	.p2align 3,,7
 	.globl	u
@@ -55,6 +57,7 @@ u:
 	.set	reorder
 
 	.end	u
+	.size	u, .-u
 	.align	2
 	.p2align 3,,7
 	.globl	w
@@ -72,6 +75,7 @@ w:
 	.set	reorder
 
 	.end	w
+	.size	w, .-w
 	.align	2
 	.p2align 3,,7
 	.globl	z
@@ -90,6 +94,7 @@ z:
 	.set	reorder
 
 	.end	z
+	.size	z, .-z
 	.align	2
 	.p2align 3,,7
 	.globl	m
@@ -106,6 +111,7 @@ m:
 	.set	reorder
 
 	.end	m
+	.size	m, .-m
 	.align	2
 	.p2align 3,,7
 	.globl	same
@@ -128,6 +134,7 @@ same:
 	.set	reorder
 
 	.end	same
+	.size	same, .-same
 	.align	2
 	.p2align 3,,7
 	.globl	store
@@ -146,6 +153,7 @@ store:
 	.set	reorder
 
 	.end	store
+	.size	store, .-store
 	.align	2
 	.p2align 3,,7
 	.globl	inc
@@ -166,6 +174,7 @@ inc:
 	.set	reorder
 
 	.end	inc
+	.size	inc, .-inc
 	.align	2
 	.p2align 3,,7
 	.globl	trunc
@@ -187,6 +196,7 @@ trunc:
 	.set	reorder
 
 	.end	trunc
+	.size	trunc, .-trunc
 	.align	2
 	.p2align 3,,7
 	.globl	low
@@ -205,3 +215,4 @@ low:
 	.set	reorder
 
 	.end	low
+	.size	low, .-low

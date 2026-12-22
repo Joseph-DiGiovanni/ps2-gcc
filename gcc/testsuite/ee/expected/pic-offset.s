@@ -22,6 +22,7 @@ f0:
 	.set	reorder
 
 	.end	f0
+	.size	f0, .-f0
 	.align	2
 	.p2align 3,,7
 	.globl	f1
@@ -39,6 +40,7 @@ f1:
 	.set	reorder
 
 	.end	f1
+	.size	f1, .-f1
 	.align	2
 	.p2align 3,,7
 	.globl	f2
@@ -62,6 +64,7 @@ f2:
 	.set	reorder
 
 	.end	f2
+	.size	f2, .-f2
 	.align	2
 	.p2align 3,,7
 	.globl	f3
@@ -84,6 +87,7 @@ f3:
 	.set	reorder
 
 	.end	f3
+	.size	f3, .-f3
 	.section	.bss
 a:
 	.align	3

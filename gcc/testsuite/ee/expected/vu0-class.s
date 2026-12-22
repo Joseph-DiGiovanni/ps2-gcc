@@ -29,6 +29,7 @@ _ZNK3mat5applyEU8__vectorf:
 
 	.end	_ZNK3mat5applyEU8__vectorf
 $LFE1:
+	.size	_ZNK3mat5applyEU8__vectorf, .-_ZNK3mat5applyEU8__vectorf
 	.align	2
 	.p2align 3,,7
 	.globl	_Z3addP3vecf
@@ -53,6 +54,7 @@ _Z3addP3vecf:
 
 	.end	_Z3addP3vecf
 $LFE2:
+	.size	_Z3addP3vecf, .-_Z3addP3vecf
 	.align	2
 	.p2align 3,,7
 	.globl	_Z5firstRK3vecS1_
@@ -75,6 +77,7 @@ _Z5firstRK3vecS1_:
 
 	.end	_Z5firstRK3vecS1_
 $LFE3:
+	.size	_Z5firstRK3vecS1_, .-_Z5firstRK3vecS1_
 	.align	2
 	.p2align 3,,7
 	.globl	_Z6unpackU8__vectors
@@ -94,3 +97,4 @@ _Z6unpackU8__vectors:
 
 	.end	_Z6unpackU8__vectors
 $LFE4:
+	.size	_Z6unpackU8__vectors, .-_Z6unpackU8__vectors

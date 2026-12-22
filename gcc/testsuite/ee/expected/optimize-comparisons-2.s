@@ -23,6 +23,7 @@ f1:
 	.set	reorder
 
 	.end	f1
+	.size	f1, .-f1
 	.align	2
 	.p2align 3,,7
 	.globl	f2
@@ -44,6 +45,7 @@ f2:
 	.set	reorder
 
 	.end	f2
+	.size	f2, .-f2
 	.align	2
 	.p2align 3,,7
 	.globl	f3
@@ -63,6 +65,7 @@ f3:
 	.set	reorder
 
 	.end	f3
+	.size	f3, .-f3
 	.align	2
 	.p2align 3,,7
 	.globl	f4
@@ -84,6 +87,7 @@ f4:
 $L6:
 	j	$31
 	.end	f4
+	.size	f4, .-f4
 	.align	2
 	.p2align 3,,7
 	.globl	f5
@@ -105,6 +109,7 @@ f5:
 $L9:
 	j	$31
 	.end	f5
+	.size	f5, .-f5
 	.align	2
 	.p2align 3,,7
 	.globl	f6
@@ -126,6 +131,7 @@ f6:
 	.set	reorder
 
 	.end	f6
+	.size	f6, .-f6
 	.align	2
 	.p2align 3,,7
 	.globl	negative
@@ -144,6 +150,7 @@ negative:
 	.set	reorder
 
 	.end	negative
+	.size	negative, .-negative
 	.align	2
 	.p2align 3,,7
 	.globl	both_negative
@@ -162,6 +169,7 @@ both_negative:
 	.set	reorder
 
 	.end	both_negative
+	.size	both_negative, .-both_negative
 	.align	2
 	.p2align 3,,7
 	.globl	positive
@@ -184,6 +192,7 @@ positive:
 	.set	reorder
 
 	.end	positive
+	.size	positive, .-positive
 	.align	2
 	.p2align 3,,7
 	.globl	negative_bits
@@ -205,6 +214,7 @@ negative_bits:
 	.set	reorder
 
 	.end	negative_bits
+	.size	negative_bits, .-negative_bits
 	.align	2
 	.p2align 3,,7
 	.globl	chars
@@ -228,6 +238,7 @@ chars:
 	.set	reorder
 
 	.end	chars
+	.size	chars, .-chars
 	.align	2
 	.p2align 3,,7
 	.globl	other_chars
@@ -253,6 +264,7 @@ other_chars:
 	.set	reorder
 
 	.end	other_chars
+	.size	other_chars, .-other_chars
 	.align	2
 	.p2align 3,,7
 	.globl	shorts_and_bits
@@ -279,3 +291,4 @@ shorts_and_bits:
 	.set	reorder
 
 	.end	shorts_and_bits
+	.size	shorts_and_bits, .-shorts_and_bits

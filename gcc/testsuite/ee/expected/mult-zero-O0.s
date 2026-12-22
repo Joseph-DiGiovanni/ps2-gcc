@@ -34,6 +34,7 @@ $LCFI3:
 	j	$31
 	.end	_Z2f1i
 $LFE1:
+	.size	_Z2f1i, .-_Z2f1i
 	.align	2
 	.globl	_Z2f2i
 $LFB2:
@@ -66,6 +67,7 @@ $LCFI7:
 	j	$31
 	.end	_Z2f2i
 $LFE2:
+	.size	_Z2f2i, .-_Z2f2i
 	.section	.eh_frame,"aw",@progbits
 $Lframe1:
 	.4byte	$LECIE1-$LSCIE1

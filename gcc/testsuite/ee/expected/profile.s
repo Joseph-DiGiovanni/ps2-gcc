@@ -39,6 +39,7 @@ $LP1:
 	.set	reorder
 
 	.end	f1
+	.size	f1, .-f1
 	.align	2
 	.p2align 3,,7
 	.ent	f2
@@ -76,6 +77,7 @@ $LP2:
 	.set	reorder
 
 	.end	f2
+	.size	f2, .-f2
 	.align	2
 	.p2align 3,,7
 	.globl	f3
@@ -131,6 +133,7 @@ $LP3:
 	.set	reorder
 
 	.end	f3
+	.size	f3, .-f3
 	.align	2
 	.p2align 3,,7
 	.globl	f4
@@ -197,6 +200,7 @@ $L5:
 	.set	reorder
 
 	.end	f4
+	.size	f4, .-f4
 	.align	2
 	.p2align 3,,7
 	.globl	f5
@@ -237,6 +241,7 @@ $LP5:
 	.set	reorder
 
 	.end	f5
+	.size	f5, .-f5
 	.align	2
 	.p2align 3,,7
 	.globl	f6
@@ -266,6 +271,7 @@ f6:
 	.set	reorder
 
 	.end	f6
+	.size	f6, .-f6
 	.align	2
 	.p2align 3,,7
 	.ent	nested.0
@@ -313,6 +319,7 @@ $LP7:
 	.set	reorder
 
 	.end	nested.0
+	.size	nested.0, .-nested.0
 	.rdata
 	.align	2
 $LTRAMP0:
@@ -425,6 +432,7 @@ $LP8:
 	.set	reorder
 
 	.end	f7
+	.size	f7, .-f7
 	.align	2
 	.p2align 3,,7
 	.globl	main
@@ -450,5 +458,6 @@ $LP9:
 	.set	reorder
 
 	.end	main
+	.size	main, .-main
 
 	.comm	gs,36,8

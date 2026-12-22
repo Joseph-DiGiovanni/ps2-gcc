@@ -29,3 +29,4 @@ _Z1fv:
 	.set	reorder
 
 	.end	_Z1fv
+	.size	_Z1fv, .-_Z1fv

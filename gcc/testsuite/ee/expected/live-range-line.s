@@ -160,6 +160,7 @@ $L12:
 	.set	reorder
 
 	.end	f
+	.size	f, .-f
 	.stabs	"f:F1",36,0,6,f
 	.stabs	"n:P1",64,0,5,18
 	.stabs	"y:P1",64,0,5,5

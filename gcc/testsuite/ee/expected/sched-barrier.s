@@ -85,6 +85,7 @@ $L6:
 	.set	reorder
 
 	.end	f9
+	.size	f9, .-f9
 	.section	.sbss
 si:
 	.align	2

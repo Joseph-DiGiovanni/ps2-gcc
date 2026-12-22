@@ -45,3 +45,4 @@ $L8:
 	.set	reorder
 
 	.end	f
+	.size	f, .-f

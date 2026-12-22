@@ -38,6 +38,7 @@ $L8:
 	.set	reorder
 
 	.end	f0
+	.size	f0, .-f0
 	.align	2
 	.p2align 3,,7
 	.globl	f1
@@ -74,6 +75,7 @@ $L16:
 	.set	reorder
 
 	.end	f1
+	.size	f1, .-f1
 	.align	2
 	.p2align 3,,7
 	.globl	f2
@@ -110,6 +112,7 @@ $L24:
 	.set	reorder
 
 	.end	f2
+	.size	f2, .-f2
 	.align	2
 	.p2align 3,,7
 	.globl	f3
@@ -146,6 +149,7 @@ $L32:
 	.set	reorder
 
 	.end	f3
+	.size	f3, .-f3
 	.align	2
 	.p2align 3,,7
 	.globl	f4
@@ -182,6 +186,7 @@ $L40:
 	.set	reorder
 
 	.end	f4
+	.size	f4, .-f4
 	.align	2
 	.p2align 3,,7
 	.globl	f5
@@ -218,6 +223,7 @@ $L48:
 	.set	reorder
 
 	.end	f5
+	.size	f5, .-f5
 	.align	2
 	.p2align 3,,7
 	.globl	f6
@@ -254,6 +260,7 @@ $L56:
 	.set	reorder
 
 	.end	f6
+	.size	f6, .-f6
 	.align	2
 	.p2align 3,,7
 	.globl	f7
@@ -290,6 +297,7 @@ $L64:
 	.set	reorder
 
 	.end	f7
+	.size	f7, .-f7
 	.align	2
 	.p2align 3,,7
 	.globl	f8
@@ -326,6 +334,7 @@ $L72:
 	.set	reorder
 
 	.end	f8
+	.size	f8, .-f8
 	.align	2
 	.p2align 3,,7
 	.globl	f9
@@ -362,6 +371,7 @@ $L80:
 	.set	reorder
 
 	.end	f9
+	.size	f9, .-f9
 	.align	2
 	.p2align 3,,7
 	.globl	f10
@@ -404,6 +414,7 @@ $L87:
 	.set	reorder
 
 	.end	f10
+	.size	f10, .-f10
 	.align	2
 	.p2align 3,,7
 	.globl	f11
@@ -440,6 +451,7 @@ $L95:
 	.set	reorder
 
 	.end	f11
+	.size	f11, .-f11
 	.align	2
 	.p2align 3,,7
 	.globl	f12
@@ -476,6 +488,7 @@ $L103:
 	.set	reorder
 
 	.end	f12
+	.size	f12, .-f12
 	.align	2
 	.p2align 3,,7
 	.globl	f13
@@ -512,6 +525,7 @@ $L111:
 	.set	reorder
 
 	.end	f13
+	.size	f13, .-f13
 	.align	2
 	.p2align 3,,7
 	.globl	f14
@@ -548,6 +562,7 @@ $L119:
 	.set	reorder
 
 	.end	f14
+	.size	f14, .-f14
 	.align	2
 	.p2align 3,,7
 	.globl	f15
@@ -584,6 +599,7 @@ $L127:
 	.set	reorder
 
 	.end	f15
+	.size	f15, .-f15
 	.align	2
 	.p2align 3,,7
 	.globl	f16
@@ -620,6 +636,7 @@ $L135:
 	.set	reorder
 
 	.end	f16
+	.size	f16, .-f16
 	.align	2
 	.p2align 3,,7
 	.globl	f17
@@ -656,6 +673,7 @@ $L143:
 	.set	reorder
 
 	.end	f17
+	.size	f17, .-f17
 	.align	2
 	.p2align 3,,7
 	.globl	f18
@@ -692,6 +710,7 @@ $L151:
 	.set	reorder
 
 	.end	f18
+	.size	f18, .-f18
 	.align	2
 	.p2align 3,,7
 	.globl	f19
@@ -728,6 +747,7 @@ $L159:
 	.set	reorder
 
 	.end	f19
+	.size	f19, .-f19
 	.align	2
 	.p2align 3,,7
 	.globl	f20
@@ -764,6 +784,7 @@ $L167:
 	.set	reorder
 
 	.end	f20
+	.size	f20, .-f20
 	.align	2
 	.p2align 3,,7
 	.globl	f21
@@ -800,6 +821,7 @@ $L175:
 	.set	reorder
 
 	.end	f21
+	.size	f21, .-f21
 	.align	2
 	.p2align 3,,7
 	.globl	f22
@@ -830,6 +852,7 @@ $L184:
 	.set	reorder
 
 	.end	f22
+	.size	f22, .-f22
 	.align	2
 	.p2align 3,,7
 	.globl	f23
@@ -861,3 +884,4 @@ $L191:
 	.set	reorder
 
 	.end	f23
+	.size	f23, .-f23

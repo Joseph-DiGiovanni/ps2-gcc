@@ -39,6 +39,7 @@ f:
 	.set	reorder
 
 	.end	f
+	.size	f, .-f
 
 	.comm	a,4,4
 

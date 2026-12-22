@@ -54,6 +54,7 @@ $LBE2:
 	.set	reorder
 
 	.end	foo
+	.size	foo, .-foo
 	.stabs	"foo:F3",36,0,4,foo
 	.stabs	"x:3",128,0,5,-16
 	.stabn	192,0,0,$LBB2

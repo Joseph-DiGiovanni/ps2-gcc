@@ -18,6 +18,7 @@ to_integer:
 	.set	reorder
 
 	.end	to_integer
+	.size	to_integer, .-to_integer
 	.align	2
 	.p2align 3,,7
 	.globl	to_vector
@@ -34,6 +35,7 @@ to_vector:
 	.set	reorder
 
 	.end	to_vector
+	.size	to_vector, .-to_vector
 	.align	2
 	.p2align 3,,7
 	.globl	both
@@ -55,6 +57,7 @@ both:
 	.set	reorder
 
 	.end	both
+	.size	both, .-both
 	.align	2
 	.p2align 3,,7
 	.globl	copy
@@ -74,3 +77,4 @@ copy:
 	.set	reorder
 
 	.end	copy
+	.size	copy, .-copy

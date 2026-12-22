@@ -121,6 +121,7 @@ $L10:
 	.set	reorder
 
 	.end	f1
+	.size	f1, .-f1
 	.align	2
 	.globl	f2
 	.ent	f2
@@ -151,6 +152,7 @@ f2:
 	.set	reorder
 
 	.end	f2
+	.size	f2, .-f2
 	.align	2
 	.globl	f3
 	.ent	f3
@@ -340,6 +342,7 @@ $L15:
 	.set	reorder
 
 	.end	f3
+	.size	f3, .-f3
 	.align	2
 	.ent	_GLOBAL__I_f1GCOV
 _GLOBAL__I_f1GCOV:
@@ -365,6 +368,7 @@ _GLOBAL__I_f1GCOV:
 	.set	reorder
 
 	.end	_GLOBAL__I_f1GCOV
+	.size	_GLOBAL__I_f1GCOV, .-_GLOBAL__I_f1GCOV
 	.section	.ctors,"aw",@progbits
 	.align	2
 	.word	_GLOBAL__I_f1GCOV

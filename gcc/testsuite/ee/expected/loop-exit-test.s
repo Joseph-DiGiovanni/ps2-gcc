@@ -65,6 +65,7 @@ $L7:
 	.set	reorder
 
 	.end	f1
+	.size	f1, .-f1
 	.align	2
 	.p2align 3,,7
 	.globl	f2
@@ -122,6 +123,7 @@ $L12:
 	.set	reorder
 
 	.end	f2
+	.size	f2, .-f2
 	.align	2
 	.p2align 3,,7
 	.globl	f3
@@ -236,3 +238,4 @@ $L22:
 	.set	reorder
 
 	.end	f3
+	.size	f3, .-f3

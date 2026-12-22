@@ -18,3 +18,4 @@ f:
 	.set	reorder
 
 	.end	f
+	.size	f, .-f

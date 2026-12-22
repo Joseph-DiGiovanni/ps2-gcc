@@ -22,6 +22,7 @@ add:
 	.set	reorder
 
 	.end	add
+	.size	add, .-add
 	.align	2
 	.p2align 3,,7
 	.globl	cmp
@@ -45,3 +46,4 @@ cmp:
 	.set	reorder
 
 	.end	cmp
+	.size	cmp, .-cmp

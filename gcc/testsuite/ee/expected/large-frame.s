@@ -48,6 +48,7 @@ f:
 	.set	reorder
 
 	.end	f
+	.size	f, .-f
 	.align	2
 	.p2align 3,,7
 	.globl	near
@@ -78,6 +79,7 @@ near:
 	.set	reorder
 
 	.end	near
+	.size	near, .-near
 	.align	2
 	.p2align 3,,7
 	.globl	va
@@ -128,3 +130,4 @@ va:
 	.set	reorder
 
 	.end	va
+	.size	va, .-va

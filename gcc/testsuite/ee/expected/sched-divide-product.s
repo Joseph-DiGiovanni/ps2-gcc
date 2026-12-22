@@ -84,5 +84,6 @@ $L5:
 	.set	reorder
 
 	.end	f
+	.size	f, .-f
 
 	.comm	gp,4,4

@@ -437,6 +437,7 @@ $L51:
 	.set	reorder
 
 	.end	f1
+	.size	f1, .-f1
 	.section	.sbss
 si:
 	.align	3

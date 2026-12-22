@@ -42,6 +42,7 @@ f:
 	.set	reorder
 
 	.end	f
+	.size	f, .-f
 	.align	2
 	.p2align 3,,7
 	.globl	h
@@ -82,6 +83,7 @@ $L4:
 	.set	reorder
 
 	.end	h
+	.size	h, .-h
 	.align	2
 	.p2align 3,,7
 	.globl	s
@@ -104,3 +106,4 @@ s:
 	.set	reorder
 
 	.end	s
+	.size	s, .-s

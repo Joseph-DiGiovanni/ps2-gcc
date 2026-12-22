@@ -154,3 +154,4 @@ $L12:
 	.set	reorder
 
 	.end	f7
+	.size	f7, .-f7

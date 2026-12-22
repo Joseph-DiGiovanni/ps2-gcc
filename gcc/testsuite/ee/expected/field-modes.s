@@ -192,6 +192,7 @@ $L5:
 	.set	reorder
 
 	.end	f4
+	.size	f4, .-f4
 	.section	.sbss
 si:
 	.align	2

@@ -367,3 +367,4 @@ $L5:
 	.set	reorder
 
 	.end	f
+	.size	f, .-f

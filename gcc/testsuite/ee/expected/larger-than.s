@@ -211,3 +211,4 @@ $L2:
 	.set	reorder
 
 	.end	f
+	.size	f, .-f

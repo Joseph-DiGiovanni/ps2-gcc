@@ -17,6 +17,7 @@ s:
 	.set	reorder
 	j	$31
 	.end	s
+	.size	s, .-s
 	.sdata
 	.align	2
 $LC0:
@@ -40,6 +41,7 @@ r:
 	.set	reorder
 	j	$31
 	.end	r
+	.size	r, .-r
 	.align	2
 	.p2align 3,,7
 	.globl	m
@@ -56,6 +58,7 @@ m:
 	.set	reorder
 
 	.end	m
+	.size	m, .-m
 	.align	2
 	.p2align 3,,7
 	.globl	sum
@@ -74,3 +77,4 @@ sum:
 	.set	reorder
 
 	.end	sum
+	.size	sum, .-sum

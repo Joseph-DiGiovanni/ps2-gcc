@@ -34,6 +34,7 @@ f:
 	addu	$sp,$sp,64
 	j	$31
 	.end	f
+	.size	f, .-f
 	.align	2
 	.globl	alloca_frame
 	.ent	alloca_frame
@@ -62,6 +63,7 @@ alloca_frame:
 	addu	$sp,$sp,64
 	j	$31
 	.end	alloca_frame
+	.size	alloca_frame, .-alloca_frame
 	.align	2
 	.globl	saved
 	.ent	saved
@@ -86,3 +88,4 @@ saved:
 	addu	$sp,$sp,32
 	j	$31
 	.end	saved
+	.size	saved, .-saved

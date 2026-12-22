@@ -55,3 +55,4 @@ f:
 $L10:
 	b	$L10
 	.end	f
+	.size	f, .-f

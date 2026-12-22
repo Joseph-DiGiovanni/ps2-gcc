@@ -64,6 +64,7 @@ $LBE2:
 	j	$31
 	.end	_Z4manyiiiiiiiiidc
 $LFE1:
+	.size	_Z4manyiiiiiiiiidc, .-_Z4manyiiiiiiiiidc
 	.section	.debug_frame,"",@progbits
 $Lframe0:
 	.4byte	$LECIE0-$LSCIE0

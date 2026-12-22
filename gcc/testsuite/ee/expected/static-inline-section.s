@@ -48,6 +48,7 @@ $LCFI2:
 
 	.end	_Z1hv
 $LFE1:
+	.size	_Z1hv, .-_Z1hv
 	.weak	_ZZ1gIiEiT_E1n
 	.section	.gnu.linkonce.s._ZZ1gIiEiT_E1n,"aw",@progbits
 	.align	2
@@ -77,6 +78,7 @@ _Z1gIiEiT_:
 
 	.end	_Z1gIiEiT_
 $LFE2:
+	.size	_Z1gIiEiT_, .-_Z1gIiEiT_
 	.section	.eh_frame,"aw",@progbits
 $Lframe1:
 	.4byte	$LECIE1-$LSCIE1

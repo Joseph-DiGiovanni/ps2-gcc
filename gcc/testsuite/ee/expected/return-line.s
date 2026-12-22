@@ -63,6 +63,7 @@ $LBE2:
 	.set	reorder
 
 	.end	foo
+	.size	foo, .-foo
 	.stabs	"foo:F1",36,0,5,foo
 	.stabs	"p1:P8",64,0,4,4
 	.stabs	"p2:P24=*8",64,0,4,5

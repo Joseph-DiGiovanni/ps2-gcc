@@ -15,6 +15,7 @@ f0:
  #NO_APP
 	j	$31
 	.end	f0
+	.size	f0, .-f0
 	.align	2
 	.p2align 3,,7
 	.globl	f1
@@ -28,6 +29,7 @@ f1:
  #NO_APP
 	j	$31
 	.end	f1
+	.size	f1, .-f1
 	.align	2
 	.p2align 3,,7
 	.globl	f2
@@ -41,6 +43,7 @@ f2:
  #NO_APP
 	j	$31
 	.end	f2
+	.size	f2, .-f2
 	.align	2
 	.p2align 3,,7
 	.globl	f3
@@ -54,6 +57,7 @@ f3:
  #NO_APP
 	j	$31
 	.end	f3
+	.size	f3, .-f3
 	.align	2
 	.p2align 3,,7
 	.globl	f4
@@ -67,6 +71,7 @@ f4:
  #NO_APP
 	j	$31
 	.end	f4
+	.size	f4, .-f4
 	.align	2
 	.p2align 3,,7
 	.globl	f8
@@ -80,6 +85,7 @@ f8:
  #NO_APP
 	j	$31
 	.end	f8
+	.size	f8, .-f8
 	.align	2
 	.p2align 3,,7
 	.globl	f16
@@ -93,6 +99,7 @@ f16:
  #NO_APP
 	j	$31
 	.end	f16
+	.size	f16, .-f16
 	.align	2
 	.p2align 3,,7
 	.globl	f32
@@ -106,6 +113,7 @@ f32:
  #NO_APP
 	j	$31
 	.end	f32
+	.size	f32, .-f32
 	.align	2
 	.p2align 3,,7
 	.globl	f64
@@ -119,6 +127,7 @@ f64:
  #NO_APP
 	j	$31
 	.end	f64
+	.size	f64, .-f64
 	.align	2
 	.p2align 3,,7
 	.globl	f128
@@ -132,6 +141,7 @@ f128:
  #NO_APP
 	j	$31
 	.end	f128
+	.size	f128, .-f128
 	.align	2
 	.p2align 3,,7
 	.globl	f256
@@ -145,6 +155,7 @@ f256:
  #NO_APP
 	j	$31
 	.end	f256
+	.size	f256, .-f256
 	.align	2
 	.p2align 3,,7
 	.globl	f512
@@ -158,6 +169,7 @@ f512:
  #NO_APP
 	j	$31
 	.end	f512
+	.size	f512, .-f512
 	.align	2
 	.p2align 3,,7
 	.globl	f1024
@@ -171,6 +183,7 @@ f1024:
  #NO_APP
 	j	$31
 	.end	f1024
+	.size	f1024, .-f1024
 	.align	2
 	.p2align 3,,7
 	.globl	f2048
@@ -184,6 +197,7 @@ f2048:
  #NO_APP
 	j	$31
 	.end	f2048
+	.size	f2048, .-f2048
 	.align	2
 	.p2align 3,,7
 	.globl	all
@@ -197,6 +211,7 @@ all:
  #NO_APP
 	j	$31
 	.end	all
+	.size	all, .-all
 	.align	2
 	.p2align 3,,7
 	.globl	zero
@@ -210,6 +225,7 @@ zero:
  #NO_APP
 	j	$31
 	.end	zero
+	.size	zero, .-zero
 	.align	2
 	.p2align 3,,7
 	.globl	one
@@ -223,6 +239,7 @@ one:
  #NO_APP
 	j	$31
 	.end	one
+	.size	one, .-one
 	.align	2
 	.p2align 3,,7
 	.globl	none
@@ -236,6 +253,7 @@ none:
  #NO_APP
 	j	$31
 	.end	none
+	.size	none, .-none
 	.align	2
 	.p2align 3,,7
 	.globl	vector
@@ -257,3 +275,4 @@ vector:
 	.set	reorder
 
 	.end	vector
+	.size	vector, .-vector

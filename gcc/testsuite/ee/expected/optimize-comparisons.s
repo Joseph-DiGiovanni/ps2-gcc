@@ -22,6 +22,7 @@ and:
 	.set	reorder
 
 	.end	and
+	.size	and, .-and
 	.align	2
 	.p2align 3,,7
 	.globl	or
@@ -42,6 +43,7 @@ or:
 	.set	reorder
 
 	.end	or
+	.size	or, .-or
 	.align	2
 	.p2align 3,,7
 	.globl	three
@@ -64,6 +66,7 @@ three:
 	.set	reorder
 
 	.end	three
+	.size	three, .-three
 	.align	2
 	.p2align 3,,7
 	.globl	regs
@@ -84,6 +87,7 @@ regs:
 	.set	reorder
 
 	.end	regs
+	.size	regs, .-regs
 	.align	2
 	.p2align 3,,7
 	.globl	longs
@@ -106,6 +110,7 @@ longs:
 	.set	reorder
 
 	.end	longs
+	.size	longs, .-longs
 	.align	2
 	.p2align 3,,7
 	.globl	mixed
@@ -127,6 +132,7 @@ mixed:
 $L8:
 	j	$31
 	.end	mixed
+	.size	mixed, .-mixed
 	.align	2
 	.p2align 3,,7
 	.globl	less
@@ -148,3 +154,4 @@ less:
 $L11:
 	j	$31
 	.end	less
+	.size	less, .-less

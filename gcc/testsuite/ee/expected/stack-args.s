@@ -34,6 +34,7 @@ f:
 	.set	reorder
 
 	.end	f
+	.size	f, .-f
 	.align	2
 	.p2align 3,,7
 	.globl	addr
@@ -61,6 +62,7 @@ addr:
 	.set	reorder
 
 	.end	addr
+	.size	addr, .-addr
 	.align	2
 	.p2align 3,,7
 	.globl	ret
@@ -89,6 +91,7 @@ ret:
 	.set	reorder
 
 	.end	ret
+	.size	ret, .-ret
 	.align	2
 	.p2align 3,,7
 	.globl	va
@@ -137,3 +140,4 @@ va:
 	.set	reorder
 
 	.end	va
+	.size	va, .-va

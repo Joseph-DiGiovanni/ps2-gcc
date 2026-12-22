@@ -146,3 +146,4 @@ $L15:
 	.set	reorder
 
 	.end	f8
+	.size	f8, .-f8

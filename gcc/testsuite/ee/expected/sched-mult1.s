@@ -30,6 +30,7 @@ f:
 	.set	reorder
 
 	.end	f
+	.size	f, .-f
 	.align	2
 	.p2align 3,,7
 	.globl	g
@@ -47,5 +48,6 @@ g:
 	.set	at
 	j	$31
 	.end	g
+	.size	g, .-g
 
 	.comm	t,448,8

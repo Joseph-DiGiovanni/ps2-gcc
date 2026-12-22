@@ -41,6 +41,7 @@ $LCFI4:
 	j	$31
 	.end	_ZN4userIiE2f1Ev
 $LFE1:
+	.size	_ZN4userIiE2f1Ev, .-_ZN4userIiE2f1Ev
 	.section	.gnu.linkonce.t._ZN4userIiE2f2Ev,"ax",@progbits
 	.align	2
 	.weak	_ZN4userIiE2f2Ev
@@ -83,6 +84,7 @@ $LCFI9:
 	j	$31
 	.end	_ZN4userIiE2f2Ev
 $LFE2:
+	.size	_ZN4userIiE2f2Ev, .-_ZN4userIiE2f2Ev
 	.section	.gnu.linkonce.t._ZN4userIiE2f3Ev,"ax",@progbits
 	.align	2
 	.weak	_ZN4userIiE2f3Ev
@@ -123,6 +125,7 @@ $LCFI14:
 	j	$31
 	.end	_ZN4userIiE2f3Ev
 $LFE3:
+	.size	_ZN4userIiE2f3Ev, .-_ZN4userIiE2f3Ev
 	.section	.gnu.linkonce.t._ZN4userIiE2f4Ev,"ax",@progbits
 	.align	2
 	.weak	_ZN4userIiE2f4Ev
@@ -162,6 +165,7 @@ $LCFI19:
 	j	$31
 	.end	_ZN4userIiE2f4Ev
 $LFE4:
+	.size	_ZN4userIiE2f4Ev, .-_ZN4userIiE2f4Ev
 	.section	.gnu.linkonce.t._ZN5itemsIiEclEv,"ax",@progbits
 	.align	2
 	.weak	_ZN5itemsIiEclEv
@@ -192,6 +196,7 @@ $LCFI23:
 	j	$31
 	.end	_ZN5itemsIiEclEv
 $LFE5:
+	.size	_ZN5itemsIiEclEv, .-_ZN5itemsIiEclEv
 	.section	.gnu.linkonce.t._ZN5valueIiEclEv,"ax",@progbits
 	.align	2
 	.weak	_ZN5valueIiEclEv
@@ -217,6 +222,7 @@ $LCFI26:
 	j	$31
 	.end	_ZN5valueIiEclEv
 $LFE6:
+	.size	_ZN5valueIiEclEv, .-_ZN5valueIiEclEv
 	.section	.gnu.linkonce.t._ZN4itemIiEaSE3any,"ax",@progbits
 	.align	2
 	.weak	_ZN4itemIiEaSE3any
@@ -240,6 +246,7 @@ $LCFI29:
 	j	$31
 	.end	_ZN4itemIiEaSE3any
 $LFE7:
+	.size	_ZN4itemIiEaSE3any, .-_ZN4itemIiEaSE3any
 	.section	.gnu.linkonce.t._ZN5itemsIsEclEv,"ax",@progbits
 	.align	2
 	.weak	_ZN5itemsIsEclEv
@@ -270,6 +277,7 @@ $LCFI33:
 	j	$31
 	.end	_ZN5itemsIsEclEv
 $LFE8:
+	.size	_ZN5itemsIsEclEv, .-_ZN5itemsIsEclEv
 	.section	.gnu.linkonce.t._ZN5indexIsEclEv,"ax",@progbits
 	.align	2
 	.weak	_ZN5indexIsEclEv
@@ -294,6 +302,7 @@ $LCFI36:
 	j	$31
 	.end	_ZN5indexIsEclEv
 $LFE9:
+	.size	_ZN5indexIsEclEv, .-_ZN5indexIsEclEv
 	.section	.gnu.linkonce.t._ZN4itemIsEixEi,"ax",@progbits
 	.align	2
 	.weak	_ZN4itemIsEixEi
@@ -319,6 +328,7 @@ $LCFI39:
 	j	$31
 	.end	_ZN4itemIsEixEi
 $LFE10:
+	.size	_ZN4itemIsEixEi, .-_ZN4itemIsEixEi
 	.section	.gnu.linkonce.t._ZN5itemsIcEclEv,"ax",@progbits
 	.align	2
 	.weak	_ZN5itemsIcEclEv
@@ -349,6 +359,7 @@ $LCFI43:
 	j	$31
 	.end	_ZN5itemsIcEclEv
 $LFE11:
+	.size	_ZN5itemsIcEclEv, .-_ZN5itemsIcEclEv
 	.section	.gnu.linkonce.t._ZN5indexIcEclEv,"ax",@progbits
 	.align	2
 	.weak	_ZN5indexIcEclEv
@@ -373,6 +384,7 @@ $LCFI46:
 	j	$31
 	.end	_ZN5indexIcEclEv
 $LFE12:
+	.size	_ZN5indexIcEclEv, .-_ZN5indexIcEclEv
 	.section	.gnu.linkonce.t._ZN4itemIcE1hEi,"ax",@progbits
 	.align	2
 	.weak	_ZN4itemIcE1hEi
@@ -396,6 +408,7 @@ $LCFI49:
 	j	$31
 	.end	_ZN4itemIcE1hEi
 $LFE13:
+	.size	_ZN4itemIcE1hEi, .-_ZN4itemIcE1hEi
 	.section	.gnu.linkonce.t._ZN7pointerIlEclEv,"ax",@progbits
 	.align	2
 	.weak	_ZN7pointerIlEclEv
@@ -420,6 +433,7 @@ $LCFI52:
 	j	$31
 	.end	_ZN7pointerIlEclEv
 $LFE14:
+	.size	_ZN7pointerIlEclEv, .-_ZN7pointerIlEclEv
 	.section	.gnu.linkonce.t._ZN5indexIlEclEv,"ax",@progbits
 	.align	2
 	.weak	_ZN5indexIlEclEv
@@ -444,6 +458,7 @@ $LCFI55:
 	j	$31
 	.end	_ZN5indexIlEclEv
 $LFE15:
+	.size	_ZN5indexIlEclEv, .-_ZN5indexIlEclEv
 	.section	.gnu.linkonce.t._ZN4itemIlE1hEi,"ax",@progbits
 	.align	2
 	.weak	_ZN4itemIlE1hEi
@@ -467,6 +482,7 @@ $LCFI58:
 	j	$31
 	.end	_ZN4itemIlE1hEi
 $LFE16:
+	.size	_ZN4itemIlE1hEi, .-_ZN4itemIlE1hEi
 	.section	.gnu.linkonce.t._ZN4itemIiEC1Ev,"ax",@progbits
 	.align	2
 	.weak	_ZN4itemIiEC1Ev
@@ -489,6 +505,7 @@ $LCFI61:
 	j	$31
 	.end	_ZN4itemIiEC1Ev
 $LFE17:
+	.size	_ZN4itemIiEC1Ev, .-_ZN4itemIiEC1Ev
 	.section	.gnu.linkonce.t._ZN4itemIsEC1Ev,"ax",@progbits
 	.align	2
 	.weak	_ZN4itemIsEC1Ev
@@ -511,6 +528,7 @@ $LCFI64:
 	j	$31
 	.end	_ZN4itemIsEC1Ev
 $LFE18:
+	.size	_ZN4itemIsEC1Ev, .-_ZN4itemIsEC1Ev
 	.section	.gnu.linkonce.t._ZN4itemIcEC1Ev,"ax",@progbits
 	.align	2
 	.weak	_ZN4itemIcEC1Ev
@@ -533,6 +551,7 @@ $LCFI67:
 	j	$31
 	.end	_ZN4itemIcEC1Ev
 $LFE19:
+	.size	_ZN4itemIcEC1Ev, .-_ZN4itemIcEC1Ev
 	.section	.eh_frame,"aw",@progbits
 $Lframe1:
 	.4byte	$LECIE1-$LSCIE1
