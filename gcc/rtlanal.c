@@ -122,7 +122,7 @@ rtx_varies_p (x)
     case LO_SUM:
       /* The operand 0 of a LO_SUM is considered constant
 	 (in fact is it related specifically to operand 1).  */
-      return rtx_varies_p (XEXP (x, 1));
+      return rtx_varies_p (XEXP (x, 0)) || rtx_varies_p (XEXP (x, 1));
       
     default:
       break;

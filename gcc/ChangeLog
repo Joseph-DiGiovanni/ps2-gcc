@@ -1,5 +1,9 @@
 2026-12-22  Joseph DiGiovanni  <good.yard7176@jdigi.net>
 
+	* rtlanal.c (rtx_varies_p) <LO_SUM>: Look at both operands.
+
+2026-12-22  Joseph DiGiovanni  <good.yard7176@jdigi.net>
+
 	* varasm.c (immed_double_const): Always sign-extend a value
 	narrower than HOST_WIDE_INT from MODE.
 
