@@ -603,6 +603,9 @@ else
 	withoptions="--with-gcc-version-trigger=$gcc_version_trigger $withoptions"
     fi
 fi
+# GCC is installed under the version without its build letter
+# (2.9-ee-991111 for 2.9-ee-991111b).
+gcc_version=`echo "${gcc_version}" | sed -e 's/[a-z]*$//'`
 # A driver for the compilers of another GCC version is installed under
 # that version.
 case "${with_driver_version}" in

@@ -1,5 +1,5 @@
 #!/bin/sh
-# Regression tests of the ee compilers of 2.9-ee-991111.
+# Regression tests of the ee compilers of 2.9-ee-991111b.
 #
 # Usage: gcc/testsuite/ee/run.sh [--update] PREFIX
 #        make check-ee (in the gcc directory of the build)

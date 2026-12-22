@@ -1,5 +1,9 @@
 2026-12-22  Joseph DiGiovanni  <good.yard7176@jdigi.net>
 
+	* version.c: Bump to 2.9-ee-991111b, with the build /r4.
+
+2026-12-22  Joseph DiGiovanni  <good.yard7176@jdigi.net>
+
 	* configure.in: Use AC_EXEEXT.  Make --enable-win32-compat the
 	default on a Win32 host.
 	* configure: Regenerate.

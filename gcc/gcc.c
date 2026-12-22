@@ -4887,8 +4887,8 @@ main (argc, argv)
   while (p != argv[0] && p[-1] != '/' && p[-1] != DIR_SEPARATOR) --p;
   programname = p;
 
-  /* The driver's version is the version string with its build, if it
-     has one (version_build).  */
+  /* The driver's version is the version string with its build
+     (version_build).  */
   version_string = concat (version_string, version_build, NULL_PTR);
 
 #ifdef _WIN32
