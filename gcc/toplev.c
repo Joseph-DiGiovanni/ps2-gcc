@@ -812,6 +812,11 @@ int flag_gnu_linker = 1;
 
 int flag_delay_postincrement = 1;
 
+/* Nonzero means bit-fields are accessed in the narrowest mode that holds
+   them, which needs no more alignment than they have.  */
+
+int flag_unaligned_struct_hack = 0;
+
 /* -flive-range and -flive-range-gdb.  They are accepted, and enabled by
    -O2, but live ranges are not split.  */
 
@@ -1126,6 +1131,8 @@ lang_independent_options f_options[] =
    "Assume strict aliasing rules apply" },
   {"delay-postincrement", &flag_delay_postincrement, 1,
    "Do postincrements after the uses of the old value" },
+  {"unaligned-struct-hack", &flag_unaligned_struct_hack, 1,
+   "Assume structure fields may be unaligned" },
   {"align-loops", &align_loops, 0,
    "Align the start of loops" },
   {"align-jumps", &align_jumps, 0,

@@ -1789,7 +1789,7 @@ get_best_mode (bitsize, bitpos, align, largest_mode, volatilep)
       || (largest_mode != VOIDmode && unit > GET_MODE_BITSIZE (largest_mode)))
     return VOIDmode;
 
-  if (SLOW_BYTE_ACCESS && ! volatilep)
+  if (SLOW_BYTE_ACCESS && ! volatilep && ! flag_unaligned_struct_hack)
     {
       enum machine_mode wide_mode = VOIDmode, tmode;
 

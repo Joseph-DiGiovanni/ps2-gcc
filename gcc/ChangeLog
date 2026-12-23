@@ -1,5 +1,14 @@
 2026-12-22  Joseph DiGiovanni  <good.yard7176@jdigi.net>
 
+	* toplev.c (flag_unaligned_struct_hack): New.
+	(f_options): Add unaligned-struct-hack.
+	* flags.h (flag_unaligned_struct_hack): Declare.
+	* stor-layout.c (get_best_mode): Return the narrowest mode with
+	flag_unaligned_struct_hack.
+	* invoke.texi: Document -funaligned-struct-hack.
+
+2026-12-22  Joseph DiGiovanni  <good.yard7176@jdigi.net>
+
 	* tree.h (struct tree_block): Add the live range of the block.
 	* toplev.c (flag_live_range, flag_live_range_gdb): New.
 	(f_options): Add live-range and live-range-gdb.

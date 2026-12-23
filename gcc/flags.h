@@ -499,6 +499,11 @@ extern int flag_regmove;
 
 extern int flag_delay_postincrement;
 
+/* Nonzero means bit-fields are accessed in the narrowest mode that holds
+   them, which needs no more alignment than they have.  */
+
+extern int flag_unaligned_struct_hack;
+
 /* Instrument functions with calls at entry and exit, for profiling.  */
 extern int flag_instrument_function_entry_exit;
 

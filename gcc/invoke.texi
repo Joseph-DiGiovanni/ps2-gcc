@@ -7356,6 +7356,11 @@ a register in which function values may be returned.
 This flag does not have a negative form, because it specifies a
 three-way choice.
 
+
+@item -funaligned-struct-hack
+Access a bit-field in the narrowest mode that contains it, instead of the
+widest one that the alignment of the structure allows.
+
 @item -fpack-struct
 Pack all structure members together without holes.  Usually you would
 not want to use this option, since it makes the code suboptimal, and
