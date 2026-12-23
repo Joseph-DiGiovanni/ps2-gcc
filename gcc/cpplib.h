@@ -230,6 +230,10 @@ struct cpp_buffer
      to record control macros. */
   struct include_file *inc;
 
+  /* Nonzero if this file is an obscured header with a key that is not
+     known: it counts in the option `no_output' until it is popped.  */
+  char hidden;
+
   /* Value of if_stack at start of this file.
      Used to prohibit unmatched #endif (etc) in an include file.  */
   struct if_stack *if_stack;
@@ -273,6 +277,10 @@ struct cpp_options
 
   /* Characters between tab stops.  */
   unsigned int tabstop;
+
+  /* The arguments of -fgenobscured and -fuseobscured, or null.  */
+  struct obscured_option *gen_obscured;
+  struct obscured_option *use_obscured;
 
   /* Pending options - -D, -U, -A, -I, -ixxx. */
   struct cpp_pending *pending;
@@ -370,8 +378,10 @@ struct cpp_options
   unsigned char warnings_are_errors;
 
   /* Nonzero causes output not to be done, but directives such as
-     #define that have side effects are still obeyed.  */
-  unsigned char no_output;
+     #define that have side effects are still obeyed.  An obscured
+     header whose key is not known adds one while it is read; one that
+     cannot be read takes one away.  */
+  int no_output;
 
   /* Nonzero means we should look for header.gcc files that remap file
      names.  */

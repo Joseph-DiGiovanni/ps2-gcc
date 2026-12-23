@@ -245,6 +245,19 @@ extern void _cpp_cleanup_includes	PARAMS ((cpp_reader *));
 extern const char *_cpp_fake_include	PARAMS ((cpp_reader *, const char *));
 extern void _cpp_pop_file_buffer	PARAMS ((cpp_reader *, cpp_buffer *));
 
+/* In cppobsc.c */
+extern struct obscured_option *_cpp_parse_obscured_option
+					PARAMS ((const char *));
+extern char *_cpp_find_obscured		PARAMS ((cpp_reader *, const char *));
+extern void _cpp_write_obscured		PARAMS ((cpp_reader *, const char *,
+						 const unsigned char *,
+						 size_t));
+extern int _cpp_obscured_p		PARAMS ((const unsigned char *,
+						 size_t));
+extern unsigned char *_cpp_read_obscured PARAMS ((cpp_reader *, const char *,
+						  const unsigned char *,
+						  size_t *, int *));
+
 /* In cppexp.c */
 extern int _cpp_parse_expr		PARAMS ((cpp_reader *));
 

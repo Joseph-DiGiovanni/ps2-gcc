@@ -244,7 +244,7 @@ output_line_command (pfile, print, line)
 {
   cpp_buffer *ip = CPP_BUFFER (pfile);
 
-  if (line == 0)
+  if (line == 0 || CPP_OPTION (pfile, no_output))
     return;
 
   /* End the previous line of text.  */
@@ -1888,7 +1888,8 @@ output_token (pfile, fp, token, prev, white)
      int white;
 {
   /* Nothing is written with -M and -dM, not even the tokens of a macro
-     definition, a #pragma or an #error.  */
+     definition, a #pragma or an #error, nor is the text of an obscured
+     header whose key is not known.  */
   if (CPP_OPTION (pfile, no_output))
     return;
 

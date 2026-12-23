@@ -1034,6 +1034,8 @@ new_pending_directive (pend, text, handler)
   DEF_OPT("U",                        no_mac, OPT_U)                          \
   DEF_OPT("W",                        no_arg, OPT_W)  /* arg optional */      \
   DEF_OPT("d",                        no_arg, OPT_d)                          \
+  DEF_OPT("fgenobscured",             0,      OPT_fgenobscured)               \
+  DEF_OPT("fgenobscured=",            no_arg, OPT_fgenobscured_arg)           \
   DEF_OPT("fleading-underscore",      0,      OPT_fleading_underscore)        \
   DEF_OPT("fno-leading-underscore",   0,      OPT_fno_leading_underscore)     \
   DEF_OPT("fno-preprocessed",         0,      OPT_fno_preprocessed)           \
@@ -1041,6 +1043,8 @@ new_pending_directive (pend, text, handler)
   DEF_OPT("fpreprocessed",            0,      OPT_fpreprocessed)              \
   DEF_OPT("fshow-column",             0,      OPT_fshow_column)               \
   DEF_OPT("ftabstop=",                no_num, OPT_ftabstop)                   \
+  DEF_OPT("fuseobscured",             0,      OPT_fuseobscured)               \
+  DEF_OPT("fuseobscured=",            no_arg, OPT_fuseobscured_arg)           \
   DEF_OPT("g",                        no_arg, OPT_g)  /* arg optional */      \
   DEF_OPT("h",                        0,      OPT_h)                          \
   DEF_OPT("idirafter",                no_dir, OPT_idirafter)                  \
@@ -1252,6 +1256,16 @@ cpp_handle_option (pfile, argc, argv)
 	      if (*endptr == '\0' && tabstop >= 1 && tabstop <= 100)
 		CPP_OPTION (pfile, tabstop) = tabstop;
 	    }
+	  break;
+	case OPT_fgenobscured:
+	case OPT_fgenobscured_arg:
+	  CPP_OPTION (pfile, gen_obscured)
+	    = _cpp_parse_obscured_option (strchr (argv[i], '='));
+	  break;
+	case OPT_fuseobscured:
+	case OPT_fuseobscured_arg:
+	  CPP_OPTION (pfile, use_obscured)
+	    = _cpp_parse_obscured_option (strchr (argv[i], '='));
 	  break;
 	case OPT_w:
 	  CPP_OPTION (pfile, inhibit_warnings) = 1;
@@ -1773,5 +1787,7 @@ Switches:\n\
   -remap                    Remap file names when including files.\n\
   --version                 Display version information\n\
   -h or --help              Display this information\n\
+  -fgenobscured[=args]      Generate obscured versions of header files\n\
+  -fuseobscured[=args]      Search for obscured versions of header files\n\
 "), stdout);
 }

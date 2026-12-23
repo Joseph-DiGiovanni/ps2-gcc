@@ -138,6 +138,7 @@ open_include_file (pfile, filename)
   splay_tree_node nd;
   struct include_file *file = 0;
   int fd;
+  char *obscured;
 
   nd = splay_tree_lookup (pfile->all_include_files,
 			  (splay_tree_key) filename);
@@ -184,6 +185,11 @@ open_include_file (pfile, filename)
 
   if (filename[0] == '\0')
     fd = 0;
+  else if ((obscured = _cpp_find_obscured (pfile, filename)) != 0)
+    {
+      fd = open (obscured, O_RDONLY|O_NOCTTY|O_BINARY, 0666);
+      free (obscured);
+    }
   else
     fd = open (filename, O_RDONLY|O_NOCTTY|O_BINARY, 0666);
 
@@ -678,15 +684,55 @@ read_include_file (pfile, inc)
     }
 
   /* These must be set before prescan.  */
-  pfile->include_depth++;
-  
-  if (length == 0)
-    inc->cmacro = NEVER_REREAD;
-
   fp->rlimit = fp->buf + length;
   fp->cur = fp->buf;
   fp->lineno = 1;
   fp->line_base = fp->buf;
+
+  /* The headers, but not the main file, can be obscured.  */
+  if (CPP_PREV_BUFFER (fp))
+    {
+      if (! _cpp_obscured_p (fp->buf, length))
+	_cpp_write_obscured (pfile, inc->name, fp->buf, length);
+      else
+	{
+	  size_t header_length = length;
+	  int known;
+	  U_CHAR *header;
+
+	  header = _cpp_read_obscured (pfile, inc->name, fp->buf,
+				       &header_length, &known);
+	  if (header == 0)
+	    {
+	      CPP_OPTION (pfile, no_output)--;
+	      goto perror_fail;
+	    }
+
+	  if (! known)
+	    {
+	      CPP_OPTION (pfile, no_output)++;
+	      fp->hidden = 1;
+	    }
+	  close (fd);
+#ifdef HAVE_MMAP_FILE
+	  if (fp->mapped)
+	    munmap ((caddr_t) fp->buf, length);
+	  else
+#endif
+	    free ((PTR) fp->buf);
+
+	  length = header_length;
+	  fp->mapped = 0;
+	  fp->buf = header;
+	  fp->rlimit = fp->buf + length;
+	  fp->cur = fp->buf;
+	  fp->line_base = fp->buf;
+	}
+    }
+  pfile->include_depth++;
+
+  if (length == 0)
+    inc->cmacro = NEVER_REREAD;
 
   /* The ->actual_dir field is only used when ignore_srcdir is not in effect;
      see do_include */
@@ -799,6 +845,8 @@ _cpp_pop_file_buffer (pfile, buf)
       pfile->potential_control_macro = 0;
     }
   pfile->input_stack_listing_current = 0;
+  if (buf->hidden)
+    CPP_OPTION (pfile, no_output)--;
 
   /* Discard file buffer.  XXX Would be better to cache these instead
      of the file descriptors.  */

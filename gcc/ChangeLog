@@ -1,5 +1,26 @@
 2026-12-22  Joseph DiGiovanni  <good.yard7176@jdigi.net>
 
+	* cppobsc.c: New file.
+	* Makefile.in (LIBCPP_OBJS): Add cppobsc.o.
+	(cppobsc.o): New rule.
+	* cpplib.h (struct cpp_buffer): Add hidden.
+	(struct cpp_options): Add gen_obscured and use_obscured.  Make
+	no_output an int.
+	* cpphash.h (_cpp_parse_obscured_option, _cpp_find_obscured)
+	(_cpp_write_obscured, _cpp_obscured_p, _cpp_read_obscured): Declare.
+	* cppinit.c (COMMAND_LINE_OPTIONS, cpp_handle_option, print_help):
+	Add -fgenobscured and -fuseobscured.
+	* cppfiles.c (open_include_file): Open the obscured header instead
+	if there is one.
+	(read_include_file): Read and write obscured headers.  Count one that
+	is hidden in no_output.
+	(_cpp_pop_file_buffer): Uncount it.
+	* gcc.c (cpp_options): Pass -fgenobscured and -fuseobscured.
+	* cpplex.c (output_line_command): Write nothing with no_output.
+	* cpp.texi: Document -fgenobscured and -fuseobscured.
+
+2026-12-22  Joseph DiGiovanni  <good.yard7176@jdigi.net>
+
 	* invoke.texi: Document -fembedded-cxx.
 
 2026-12-22  Joseph DiGiovanni  <good.yard7176@jdigi.net>
