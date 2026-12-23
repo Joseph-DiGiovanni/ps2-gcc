@@ -523,7 +523,8 @@ build_cplus_array_type (elt_type, index_type)
   tree t;
   int type_quals = CP_TYPE_QUALS (elt_type);
 
-  elt_type = TYPE_MAIN_VARIANT (elt_type);
+  if (type_quals != TYPE_UNQUALIFIED)
+    elt_type = cp_build_qualified_type (elt_type, TYPE_UNQUALIFIED);
 
   t = build_cplus_array_type_1 (elt_type, index_type);
 
