@@ -70,6 +70,10 @@ Boston, MA 02111-1307, USA.  */
    : (I) >= FIRST_PSEUDO_REGISTER ? 0					\
    : GET_MODE_SIZE (reg_raw_mode[I]))
 
+/* The compiler named by -version and in the output of -fverbose-asm, so that
+   it does not depend on the one that builds this compiler.  */
+#define BUILD_COMPILER_VERSION "2.9-gnupro-99r1"
+
 /* The driver's specs: the EABI and single float macros for the
    preprocessor, size_t and ptrdiff_t of 32 bits, and the ABI for
    gas.  */

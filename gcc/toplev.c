@@ -4923,6 +4923,9 @@ print_version (file, indent)
 #ifndef __VERSION__
 #define __VERSION__ "[?]"
 #endif
+#ifndef BUILD_COMPILER_VERSION
+#define BUILD_COMPILER_VERSION __VERSION__
+#endif
   fnotice (file,
 #ifdef __GNUC__
 	   "%s%s%s version %s (%s) compiled by GNU C version %s.\n"
@@ -4930,7 +4933,7 @@ print_version (file, indent)
 	   "%s%s%s version %s (%s) compiled by CC.\n"
 #endif
 	   , indent, *indent != 0 ? " " : "",
-	   language_string, version_string, TARGET_NAME, __VERSION__);
+	   language_string, version_string, TARGET_NAME, BUILD_COMPILER_VERSION);
 }
 
 /* Print an option value and return the adjusted position in the line.
