@@ -273,6 +273,7 @@ enum dump_file_index
   DFI_ce,
   DFI_regmove,
   DFI_sched,
+  DFI_range,
   DFI_lreg,
   DFI_greg,
   DFI_flow2,
@@ -317,6 +318,7 @@ struct dump_file_info dump_file[DFI_MAX] =
   { "ce",	'C', 1, 0, 0 },
   { "regmove",	'N', 1, 0, 0 },
   { "sched",	'S', 1, 0, 0 },
+  { "range",	'K', 1, 0, 0 },		/* Reserved for live range splitting.  */
   { "lreg",	'l', 1, 0, 0 },
   { "greg",	'g', 1, 0, 0 },
   { "flow2",	'w', 1, 0, 0 },
@@ -810,6 +812,12 @@ int flag_gnu_linker = 1;
 
 int flag_delay_postincrement = 1;
 
+/* -flive-range and -flive-range-gdb.  They are accepted, and enabled by
+   -O2, but live ranges are not split.  */
+
+static int flag_live_range = 0;
+static int flag_live_range_gdb = 0;
+
 /* Enable SSA.  */
 int flag_ssa = 0;
 
@@ -1100,6 +1108,10 @@ lang_independent_options f_options[] =
    "Enables a register move optimisation"},
   {"optimize-register-move", &flag_regmove, 1,
    "Do the full regmove optimization pass"},
+  {"live-range", &flag_live_range, 1,
+   "Enable live range splitting" },
+  {"live-range-gdb", &flag_live_range_gdb, 1,
+   "Enable debug information for split live ranges" },
   {"pack-struct", &flag_pack_struct, 1,
    "Pack structure members together without holes" },
   {"stack-check", &flag_stack_check, 1,
@@ -4590,6 +4602,8 @@ main (argc, argv)
       flag_schedule_insns_after_reload = 1;
 #endif
       flag_regmove = 1;
+      flag_live_range = 1;
+      flag_live_range_gdb = 1;
       flag_strict_aliasing = 1;
       flag_delete_null_pointer_checks = 1;
     }

@@ -846,12 +846,16 @@ struct tree_block
 
   unsigned handler_block_flag : 1;
   unsigned abstract_flag : 1;
-  unsigned block_num : 30;
+  unsigned live_range_flag : 1;
+  unsigned live_range_var_flag : 1;
+  unsigned block_num : 28;
 
   union tree_node *vars;
   union tree_node *subblocks;
   union tree_node *supercontext;
   union tree_node *abstract_origin;
+  int live_range_start;
+  int live_range_end;
 };
 
 /* Define fields and accessors for nodes representing data types.  */

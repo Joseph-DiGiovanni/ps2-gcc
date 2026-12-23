@@ -1,5 +1,13 @@
 2026-12-22  Joseph DiGiovanni  <good.yard7176@jdigi.net>
 
+	* tree.h (struct tree_block): Add the live range of the block.
+	* toplev.c (flag_live_range, flag_live_range_gdb): New.
+	(f_options): Add live-range and live-range-gdb.
+	(main): Enable them with -O2.
+	(enum dump_file_index, dump_file): Add range.
+
+2026-12-22  Joseph DiGiovanni  <good.yard7176@jdigi.net>
+
 	* toplev.c (flag_delay_postincrement): New.
 	(f_options): Add delay-postincrement.
 	* flags.h (flag_delay_postincrement): Declare.
