@@ -2538,6 +2538,11 @@ function calls and pops them all at once.
 Combine tests of several pairs of integers for equality into one test
 with bitwise operations, instead of a branch for each pair.
 
+@item -frcsp
+Optimize jumps and compute the flow graph and the life information again
+before the first instruction scheduling pass.  The name stands for
+resource-constrained software pipelining, which is not done.
+
 @item -fforce-mem
 Force memory operands to be copied into registers before doing
 arithmetic on them.  This produces better code by making all memory

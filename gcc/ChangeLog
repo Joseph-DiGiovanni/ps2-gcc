@@ -1,5 +1,13 @@
 2026-12-22  Joseph DiGiovanni  <good.yard7176@jdigi.net>
 
+	* toplev.c (flag_rcsp): New.
+	(f_options): Add rcsp.
+	(rest_of_compilation): Optimize jumps and compute the flow graph and
+	life information again before sched with flag_rcsp.
+	* invoke.texi: Document -frcsp.
+
+2026-12-22  Joseph DiGiovanni  <good.yard7176@jdigi.net>
+
 	* rtl.h (MEM_UNALIGNED_P): New.
 	* expr.c (PACK_STRUCT_POINTERS_UNALIGNED): New, default 0.
 	(emit_block_move): Use byte alignment for a MEM_UNALIGNED_P MEM.

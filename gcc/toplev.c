@@ -827,6 +827,11 @@ int flag_optimize_comparisons = 0;
 
 int flag_unaligned_pointers = 0;
 
+/* Nonzero means build the flow graph and the life information anew
+   before the first scheduling pass (-frcsp).  */
+
+static int flag_rcsp = 0;
+
 /* -flive-range and -flive-range-gdb.  They are accepted, and enabled by
    -O2, but live ranges are not split.  */
 
@@ -1147,6 +1152,8 @@ lang_independent_options f_options[] =
    "Make some comparison operations sequence optimizations" },
   {"unaligned-pointers", &flag_unaligned_pointers, 1,
    "Assume all pointers might be unaligned" },
+  {"rcsp", &flag_rcsp, 1,
+   "Run resource-constrained software pipelining" },
   {"align-loops", &align_loops, 0,
    "Align the start of loops" },
   {"align-jumps", &align_jumps, 0,
@@ -3364,6 +3371,14 @@ rest_of_compilation (decl)
     {
       timevar_push (TV_SCHED);
       open_dump_file (DFI_sched, decl);
+      if (flag_rcsp)
+	{
+	  jump_optimize (insns, !JUMP_CROSS_JUMP,
+			 !JUMP_NOOP_MOVES, !JUMP_AFTER_REGSCAN);
+	  find_basic_blocks (insns, max_reg_num (), rtl_dump_file);
+	  cleanup_cfg (insns);
+	  life_analysis (insns, rtl_dump_file, PROP_FINAL);
+	}
 
       /* Do control and data sched analysis,
 	 and write some of the results to dump file.  */
