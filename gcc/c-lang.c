@@ -92,6 +92,7 @@ lang_init ()
   lang_printer = c_tree_printer;
 
   c_parse_init ();
+  read_printf_formats ();
 }
 
 void

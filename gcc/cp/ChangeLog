@@ -1,5 +1,9 @@
 2026-12-22  Joseph DiGiovanni  <good.yard7176@jdigi.net>
 
+	* decl2.c (lang_decode_option): Accept -fprintf-formats=.
+
+2026-12-22  Joseph DiGiovanni  <good.yard7176@jdigi.net>
+
 	* cp-tree.h (flag_embedded_cxx): Declare.
 	* decl2.c (flag_embedded_cxx): New.
 	(lang_decode_option): Take -fembedded-cxx and -fno-embedded-cxx.

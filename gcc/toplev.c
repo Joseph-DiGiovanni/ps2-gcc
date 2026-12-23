@@ -1230,6 +1230,8 @@ documented_lang_options[] =
   { "-fno-asm", "Do not recognise the 'asm' keyword" },
   { "-fbuiltin", "" },
   { "-fno-builtin", "Do not recognise any built in functions" },
+  { "-fprintf-formats=<file>",
+    "Extend the printf format validity checker" },
   { "-fhosted", "Assume normal C execution environment" },
   { "-fno-hosted", "" },
   { "-ffreestanding",

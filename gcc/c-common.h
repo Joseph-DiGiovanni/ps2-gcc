@@ -263,6 +263,11 @@ extern tree (*make_fname_decl)                  PARAMS ((tree, const char *, int
 
 extern void declare_function_name		PARAMS ((void));
 extern void decl_attributes			PARAMS ((tree, tree, tree));
+/* The name of a file of further printf conversions, or null.  */
+
+extern const char *printf_formats_file;
+
+extern void read_printf_formats			PARAMS ((void));
 extern void init_function_format_info		PARAMS ((void));
 extern void check_function_format		PARAMS ((tree, tree, tree));
 extern void c_apply_type_quals_to_decl		PARAMS ((int, tree));

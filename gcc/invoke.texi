@@ -1493,6 +1493,20 @@ Check calls to @code{printf} and @code{scanf}, etc., to make sure that
 the arguments supplied have types appropriate to the format string
 specified.
 
+@item -fprintf-formats=@var{file}
+Read further @code{printf} conversions from @var{file}, and warn about
+the lines that are not valid.  The conversions are not used yet:
+@samp{-Wformat} still reports them as unknown.  Only the C compiler reads
+the file.
+
+Each line describes a conversion: one or two characters, the number of
+pointers in the type of the argument (at most 9), eight types and the
+flags, with a semicolon after each.  A type is empty, @samp{struct} or a
+basic type such as @samp{unsigned int}, and may be followed by an
+asterisk; the first seven types must be all pointers or all not, and
+@samp{struct} must be a pointer.  Empty lines and lines that start with
+@samp{#} are ignored.
+
 @item -Wimplicit-int
 Warn when a declaration does not specify a type.
 

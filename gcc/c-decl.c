@@ -651,6 +651,8 @@ c_decode_option (argc, argv)
     flag_no_asm = 1;
   else if (!strcmp (p, "-fbuiltin"))
     flag_no_builtin = 0;
+  else if (!strncmp (p, "-fprintf-formats=", strlen ("-fprintf-formats=")))
+    printf_formats_file = p + strlen ("-fprintf-formats=");
   else if (!strcmp (p, "-fno-builtin"))
     flag_no_builtin = 1;
   else if (!strcmp (p, "-ansi"))

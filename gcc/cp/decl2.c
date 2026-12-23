@@ -655,6 +655,9 @@ lang_decode_option (argc, argv)
 	  flag_use_repository = 1;
 	  flag_implicit_templates = 0;
 	}
+      else if (!strncmp (p, "printf-formats=", strlen ("printf-formats=")))
+	/* Only the C compiler reads the file.  */
+	;
       else if (!strcmp (p, "embedded-cxx"))
 	{
 	  flag_embedded_cxx = 1;

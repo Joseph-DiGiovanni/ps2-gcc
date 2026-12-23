@@ -4359,3 +4359,250 @@ add_c_tree_codes ()
 	  c_tree_code_name,
 	  (LAST_C_TREE_CODE - (int)LAST_AND_UNUSED_TREE_CODE) * sizeof (char *));
 }
+
+/* The name of a file of further printf conversions, or null.  */
+
+const char *printf_formats_file;
+
+/* The number of entries in the table of printf conversions, and in the
+   list of those of a file.  */
+
+#define PRINTF_TABLE_SIZE	100
+
+/* The number of types on a line of a file of printf conversions.  */
+
+#define PRINTF_FORMATS_TYPES	8
+
+/* The names of the types in a file of printf conversions, sorted.  */
+
+static const char *const printf_formats_types[] =
+{
+  "char", "double", "float", "int", "long", "long double", "long int",
+  "long long", "long long int", "long long signed", "long long signed int",
+  "long long unsigned", "long long unsigned int", "long signed",
+  "long signed int", "long unsigned", "long unsigned int", "short",
+  "short int", "short signed", "short signed int", "short unsigned",
+  "short unsigned int", "signed", "signed char", "signed int",
+  "signed long", "signed long int", "signed long long",
+  "signed long long int", "signed short", "signed short int", "struct",
+  "unsigned", "unsigned char", "unsigned int", "unsigned long",
+  "unsigned long int", "unsigned long long", "unsigned long long int",
+  "unsigned short", "unsigned short int", "void"
+};
+
+#define N_PRINTF_FORMATS_TYPES \
+  (sizeof (printf_formats_types) / sizeof (printf_formats_types[0]))
+
+static int compare_type_names		PARAMS ((const void *, const void *));
+static void squeeze_printf_formats_line	PARAMS ((char *));
+static int parse_printf_formats_line	PARAMS ((const char *, int, int));
+
+static int
+compare_type_names (p1, p2)
+     const void *p1;
+     const void *p2;
+{
+  return strcmp (*(const char *const *) p1, *(const char *const *) p2);
+}
+
+/* Remove the white space at both ends of LINE and around its semicolons
+   and before its asterisks, and all but the last character of any other
+   white space.  */
+
+static void
+squeeze_printf_formats_line (line)
+     char *line;
+{
+  const char *from = line;
+  char *to = line;
+
+  while (*from)
+    {
+      if (ISSPACE (*from))
+	{
+	  while (ISSPACE (*from))
+	    from++;
+	  if (*from != 0 && *from != ';' && *from != '*'
+	      && to != line && to[-1] != ';')
+	    *to++ = from[-1];
+	}
+      else
+	*to++ = *from++;
+    }
+  *to = 0;
+}
+
+/* Parse LINE, which has the number LINE_NUM starting at zero, of the file
+   of -fprintf-formats.  Return 1 if it describes a conversion; warn and
+   return 0 otherwise.  COMPLETE is zero for a last line without a newline,
+   in which parse errors are not reported.  */
+
+static int
+parse_printf_formats_line (line, line_num, complete)
+     const char *line;
+     int line_num;
+     int complete;
+{
+  const char *p = line;
+  int column;
+  int pointer_count;
+  int types = 0, pointers = 0, structs = 0;
+  int valid = 1, struct_value = 0;
+  int i;
+
+  /* The conversion.  */
+  if (! ISGRAPH (*p))
+    {
+      column = 1;
+      goto parse_error;
+    }
+  p++;
+  if (! ISGRAPH (*p))
+    {
+      column = 2;
+      goto parse_error;
+    }
+  if (*p != ';')
+    p++;
+  if (*p != ';')
+    goto missing_semicolon;
+  p++;
+
+  /* The number of pointers in the type of the argument.  */
+  pointer_count = atoi (p);
+  if (pointer_count < 0 || pointer_count > 9)
+    {
+      warning ("-fprintf-formats file %s: line %d: pointer count of %d is out of range\nNear column %d in\n%s",
+	       printf_formats_file, line_num, pointer_count,
+	       (int) (p - line) + 1, line);
+      return 0;
+    }
+  while (ISDIGIT (*p))
+    p++;
+  if (*p != ';')
+    goto missing_semicolon;
+  p++;
+
+  /* The types.  */
+  for (i = 0; i < PRINTF_FORMATS_TYPES; i++)
+    {
+      size_t length = strcspn (p, "*;");
+
+      /* The last type may differ from the others.  */
+      if (i == PRINTF_FORMATS_TYPES - 1)
+	{
+	  if (pointers != 0 && pointers != types)
+	    {
+	      warning ("-fprintf-formats file %s: line %d: types must be all pointers or all not\nNear column %d in\n%s",
+		       printf_formats_file, line_num, (int) (p - line) + 1,
+		       line);
+	      valid = 0;
+	    }
+	  struct_value = structs != 0 && pointers == 0;
+	}
+
+      if (length != 0)
+	{
+	  char *name = (char *) alloca (length + 1);
+	  const char *const *type;
+
+	  memcpy (name, p, length);
+	  name[length] = 0;
+	  type = (const char *const *)
+	    bsearch (&name, printf_formats_types,
+		     N_PRINTF_FORMATS_TYPES,
+		     sizeof (printf_formats_types[0]), compare_type_names);
+	  if (type == NULL)
+	    warning ("-fprintf-formats file: unknown type (%s)", name);
+	  else
+	    {
+	      types++;
+	      if (! strcmp (*type, "struct"))
+		structs++;
+	    }
+	  p += length;
+	}
+      if (*p == '*')
+	{
+	  pointers++;
+	  p++;
+	}
+      if (*p != ';')
+	goto missing_semicolon;
+      p++;
+    }
+
+  /* The flags.  */
+  p += strcspn (p, ";");
+  if (*p != ';')
+    goto missing_semicolon;
+  p++;
+  if (*p != 0)
+    {
+      column = p - line + 1;
+      goto parse_error;
+    }
+
+  if (struct_value)
+    warning ("-fprintf-formats file %s line %d: struct requires pointer",
+	     printf_formats_file, line_num);
+
+  return valid;
+
+ missing_semicolon:
+  column = p - line + 2;
+ parse_error:
+  if (complete)
+    warning ("-fprintf-formats file %s: parse error at line %d\nNear column %d in\n%s",
+	     printf_formats_file, line_num + 1, column, line);
+  return 0;
+}
+
+/* Read the file of -fprintf-formats, if there is one, and warn about what is
+   not valid in it.  The format checker does not use the conversions
+   yet.  */
+
+void
+read_printf_formats ()
+{
+  char line[255];
+  FILE *file;
+  int line_num, conversions = 0;
+
+  if (printf_formats_file == NULL || *printf_formats_file == 0)
+    return;
+
+  if (pedantic)
+    pedwarn ("printf extension feature is not ANSI");
+
+  file = fopen (printf_formats_file, "r");
+  if (file == NULL)
+    {
+      warning ("unable to open -fprintf-formats file %s",
+	       printf_formats_file);
+      return;
+    }
+
+  for (line_num = 0; fgets (line, sizeof line, file) != NULL; line_num++)
+    {
+      squeeze_printf_formats_line (line);
+      if (*line == 0 || *line == '#')
+	continue;
+      if (conversions == PRINTF_TABLE_SIZE - 1)
+	{
+	  warning ("-fprintf-formats file %s is too large, truncating at line %d",
+		   printf_formats_file, line_num);
+	  break;
+	}
+      conversions += parse_printf_formats_line (line, line_num,
+						! feof (file));
+    }
+  if (ferror (file))
+    warning ("problem reading -fprintf-formats file %s", printf_formats_file);
+  fclose (file);
+
+  /* The table of printf conversions ends with an empty entry.  */
+  if (conversions + sizeof (print_char_table) / sizeof (print_char_table[0])
+      > PRINTF_TABLE_SIZE)
+    warning ("-fprintf-formats file overflows table, truncating");
+}

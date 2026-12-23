@@ -1,5 +1,17 @@
 2026-12-22  Joseph DiGiovanni  <good.yard7176@jdigi.net>
 
+	* c-common.h (printf_formats_file, read_printf_formats): Declare.
+	* c-common.c (printf_formats_file, printf_formats_types)
+	(PRINTF_TABLE_SIZE, PRINTF_FORMATS_TYPES, N_PRINTF_FORMATS_TYPES)
+	(compare_type_names, squeeze_printf_formats_line)
+	(parse_printf_formats_line, read_printf_formats): New.
+	* c-decl.c (c_decode_option): Handle -fprintf-formats=.
+	* c-lang.c (lang_init): Call read_printf_formats.
+	* toplev.c (documented_lang_options): Add -fprintf-formats=.
+	* invoke.texi: Document it.
+
+2026-12-22  Joseph DiGiovanni  <good.yard7176@jdigi.net>
+
 	* cppobsc.c: New file.
 	* Makefile.in (LIBCPP_OBJS): Add cppobsc.o.
 	(cppobsc.o): New rule.
