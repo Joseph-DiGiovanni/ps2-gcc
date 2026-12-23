@@ -504,6 +504,11 @@ extern int flag_delay_postincrement;
 
 extern int flag_unaligned_struct_hack;
 
+/* Nonzero means combine tests for equality of several pairs of operands
+   without branches.  */
+
+extern int flag_optimize_comparisons;
+
 /* Instrument functions with calls at entry and exit, for profiling.  */
 extern int flag_instrument_function_entry_exit;
 

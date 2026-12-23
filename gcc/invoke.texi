@@ -2534,6 +2534,10 @@ returns.  For machines which must pop arguments after a function call,
 the compiler normally lets arguments accumulate on the stack for several
 function calls and pops them all at once.
 
+@item -foptimize-comparisons
+Combine tests of several pairs of integers for equality into one test
+with bitwise operations, instead of a branch for each pair.
+
 @item -fforce-mem
 Force memory operands to be copied into registers before doing
 arithmetic on them.  This produces better code by making all memory

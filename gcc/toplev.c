@@ -817,6 +817,11 @@ int flag_delay_postincrement = 1;
 
 int flag_unaligned_struct_hack = 0;
 
+/* Nonzero means combine tests for equality of several pairs of operands
+   without branches.  */
+
+int flag_optimize_comparisons = 0;
+
 /* -flive-range and -flive-range-gdb.  They are accepted, and enabled by
    -O2, but live ranges are not split.  */
 
@@ -1133,6 +1138,8 @@ lang_independent_options f_options[] =
    "Do postincrements after the uses of the old value" },
   {"unaligned-struct-hack", &flag_unaligned_struct_hack, 1,
    "Assume structure fields may be unaligned" },
+  {"optimize-comparisons", &flag_optimize_comparisons, 1,
+   "Make some comparison operations sequence optimizations" },
   {"align-loops", &align_loops, 0,
    "Align the start of loops" },
   {"align-jumps", &align_jumps, 0,
