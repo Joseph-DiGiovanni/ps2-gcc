@@ -11047,6 +11047,9 @@ grokdeclarator (declarator, declspecs, decl_context, initialized, attrlist)
       explicitp = 0;
     }
 
+  if (flag_embedded_cxx && RIDBIT_SETP (RID_MUTABLE, specbits))
+    pedwarn ("Embedded C++ prohibits use of mutable");
+
   if (RIDBIT_SETP (RID_MUTABLE, specbits))
     {
       if (current_class_name == NULL_TREE || decl_context == PARM || friendp)
@@ -12965,6 +12968,9 @@ xref_basetypes (code_type_node, name, ref, binfo)
     complete_type (TREE_VALUE (base));
 
   SET_CLASSTYPE_MARKED (ref);
+  if (flag_embedded_cxx && len > 1 && ! CLASSTYPE_TEMPLATE_INSTANTIATION (ref))
+    pedwarn ("Embedded C++ prohibits multiple inheritance");
+
   BINFO_BASETYPES (TYPE_BINFO (ref)) = binfos = make_tree_vec (len);
 
   for (i = 0; binfo; binfo = TREE_CHAIN (binfo))

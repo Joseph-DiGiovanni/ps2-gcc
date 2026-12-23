@@ -388,6 +388,13 @@ int flag_default_inline = 1;
    run-time type information.  */
 int flag_rtti = 1;
 
+/* Nonzero means multiple inheritance and mutable, which Embedded C++
+   leaves out, are diagnosed.  -fembedded-cxx also turns off exceptions
+   and run-time type information, and turns on thunks in virtual function
+   tables.  */
+
+int flag_embedded_cxx;
+
 /* Nonzero if we wish to output cross-referencing information
    for the GNU class browser.  */
 extern int flag_gnu_xref;
@@ -648,6 +655,15 @@ lang_decode_option (argc, argv)
 	  flag_use_repository = 1;
 	  flag_implicit_templates = 0;
 	}
+      else if (!strcmp (p, "embedded-cxx"))
+	{
+	  flag_embedded_cxx = 1;
+	  flag_exceptions = 0;
+	  flag_rtti = 0;
+	  flag_vtable_thunks = 1;
+	}
+      else if (!strcmp (p, "no-embedded-cxx"))
+	flag_embedded_cxx = 0;
       else if (!strcmp (p, "external-templates"))
         {
           flag_external_templates = 1;

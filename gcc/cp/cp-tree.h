@@ -227,6 +227,11 @@ extern int flag_honor_std;
 
 extern int flag_rtti;
 
+/* Nonzero means multiple inheritance and mutable, which Embedded C++
+   leaves out, are diagnosed.  */
+
+extern int flag_embedded_cxx;
+
 /* Nonzero if we want to support huge (> 2^(sizeof(short)*8-1) bytes)
    objects.  */
 

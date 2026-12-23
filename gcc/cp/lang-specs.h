@@ -32,16 +32,19 @@ Boston, MA 02111-1307, USA.  */
 #if USE_CPPLIB
     "%{E|M|MM:cpp0 -lang-c++ %{!no-gcc:-D__GNUG__=%v1}\
        %{fnew-abi:-D__GXX_ABI_VERSION=100}\
+       %{fembedded-cxx:-D__EMBEDDED_CXX__}\
        %{ansi:-trigraphs -$ -D__STRICT_ANSI__} %(cpp_options)}\
      %{!E:%{!M:%{!MM:cc1plus -lang-c++ %{!no-gcc:-D__GNUG__=%v1}\
        %{fnew-abi:-D__GXX_ABI_VERSION=100}\
        %{ansi:-trigraphs -$ -D__STRICT_ANSI__}\
+       %{fembedded-cxx:-D__EMBEDDED_CXX__}\
        %(cpp_options) %(cc1_options) %{+e*}\
        %{!fsyntax-only:%{!S:-o %{|!pipe:%g.s} |\n\
      as %(asm_options) %{!pipe:%g.s} %A }}}}}"
 #else /* ! USE_CPPLIB */
     "cpp0 -lang-c++ %{!no-gcc:-D__GNUG__=%v1}\
        %{fnew-abi:-D__GXX_ABI_VERSION=100}\
+       %{fembedded-cxx:-D__EMBEDDED_CXX__}\
        %{ansi:-trigraphs -$ -D__STRICT_ANSI__} %(cpp_options)\
        %{!M:%{!MM:%{!E:%{!pipe:%g.ii} |\n\
      cc1plus -lang-c++ %{!pipe:%g.ii} %(cc1_options) %{+e*}\

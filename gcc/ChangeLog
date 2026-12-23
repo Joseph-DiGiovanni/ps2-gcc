@@ -1,5 +1,9 @@
 2026-12-22  Joseph DiGiovanni  <good.yard7176@jdigi.net>
 
+	* invoke.texi: Document -fembedded-cxx.
+
+2026-12-22  Joseph DiGiovanni  <good.yard7176@jdigi.net>
+
 	* toplev.c (flag_rcsp): New.
 	(f_options): Add rcsp.
 	(rest_of_compilation): Optimize jumps and compute the flow graph and

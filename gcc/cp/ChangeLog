@@ -1,5 +1,15 @@
 2026-12-22  Joseph DiGiovanni  <good.yard7176@jdigi.net>
 
+	* cp-tree.h (flag_embedded_cxx): Declare.
+	* decl2.c (flag_embedded_cxx): New.
+	(lang_decode_option): Take -fembedded-cxx and -fno-embedded-cxx.
+	* decl.c (grokdeclarator): Diagnose mutable.
+	(xref_basetypes): Diagnose multiple inheritance.
+	* lang-options.h: Add -fembedded-cxx and -fno-embedded-cxx.
+	* lang-specs.h: Define __EMBEDDED_CXX__ for -fembedded-cxx.
+
+2026-12-22  Joseph DiGiovanni  <good.yard7176@jdigi.net>
+
 	* tree.c (cp_build_qualified_type_real): Compare the names of the
 	variants of an array type.
 

@@ -1202,6 +1202,12 @@ Enable automatic template instantiation.  This option also implies
 @samp{-fno-implicit-templates}.  @xref{Template Instantiation}, for more
 information.
 
+@item -fembedded-cxx
+Diagnose multiple inheritance and @code{mutable}, which Embedded C++
+leaves out, turn off exception handling and run-time type information,
+and use thunks in virtual function tables.  @code{__EMBEDDED_CXX__} is
+defined.
+
 @item -fno-rtti
 Disable generation of information about every class with virtual
 functions for use by the C++ runtime type identification features
