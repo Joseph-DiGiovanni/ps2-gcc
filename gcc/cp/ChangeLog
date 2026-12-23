@@ -1,5 +1,10 @@
 2026-12-22  Joseph DiGiovanni  <good.yard7176@jdigi.net>
 
+	* tree.c (cp_build_qualified_type_real): Compare the names of the
+	variants of an array type.
+
+2026-12-22  Joseph DiGiovanni  <good.yard7176@jdigi.net>
+
 	* tree.c (build_cplus_array_type): Use cp_build_qualified_type to
 	make the element type unqualified, if the array is qualified.
 

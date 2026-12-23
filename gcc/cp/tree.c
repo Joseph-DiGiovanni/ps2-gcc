@@ -595,7 +595,8 @@ cp_build_qualified_type_real (type, type_quals, complain)
 
       /* See if we already have an identically qualified type.  */
       for (t = TYPE_MAIN_VARIANT (type); t; t = TYPE_NEXT_VARIANT (t))
-	if (CP_TYPE_QUALS (t) == type_quals)
+	if (CP_TYPE_QUALS (t) == type_quals
+	    && TYPE_NAME (t) == TYPE_NAME (type))
 	  break;
 
       /* If we didn't already have it, create it now.  */
