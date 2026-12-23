@@ -1,5 +1,10 @@
 2026-12-22  Joseph DiGiovanni  <good.yard7176@jdigi.net>
 
+	* cp-tree.h (FIELD_ERROR_REPORTED): New.
+	* init.c (resolve_offset_ref): Use it.
+
+2026-12-22  Joseph DiGiovanni  <good.yard7176@jdigi.net>
+
 	* decl.c (init_decl_processing): Record __int128_t and __uint128_t
 	as built-in types, and use them as the widest literal types.
 

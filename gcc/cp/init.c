@@ -1844,9 +1844,13 @@ resolve_offset_ref (exp)
      have been seen as static to be grok'd as non-static.  */
   if (TREE_CODE (member) == FIELD_DECL && current_class_ref == NULL_TREE)
     {
-      cp_error_at ("member `%D' is non-static but referenced as a static member",
-		   member);
-      error ("at this point in file");
+      if (! FIELD_ERROR_REPORTED (member))
+	{
+	  cp_error_at ("member `%D' is non-static but referenced as a static member",
+		       member);
+	  error ("at this point in file");
+	  FIELD_ERROR_REPORTED (member) = 1;
+	}
       return error_mark_node;
     }
 

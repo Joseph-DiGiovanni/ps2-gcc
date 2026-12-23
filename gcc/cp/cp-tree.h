@@ -2534,6 +2534,10 @@ extern int flag_new_for_scope;
    if we already emitted a warning about using it.  */
 #define DECL_ERROR_REPORTED(NODE) DECL_LANG_FLAG_0 (VAR_DECL_CHECK (NODE))
 
+/* Nonzero for a FIELD_DECL that has been reported as used without an
+   object.  Each member is reported once.  */
+#define FIELD_ERROR_REPORTED(NODE) DECL_LANG_FLAG_2 (FIELD_DECL_CHECK (NODE))
+
 /* Nonzero if NODE is a FUNCTION_DECL (for a function with global
    scope) declared in a local scope.  */
 #define DECL_LOCAL_FUNCTION_P(NODE) \
