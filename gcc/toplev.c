@@ -822,6 +822,11 @@ int flag_unaligned_struct_hack = 0;
 
 int flag_optimize_comparisons = 0;
 
+/* Nonzero means data reached through a pointer may be unaligned: load
+   and store it with the insns for unaligned data.  */
+
+int flag_unaligned_pointers = 0;
+
 /* -flive-range and -flive-range-gdb.  They are accepted, and enabled by
    -O2, but live ranges are not split.  */
 
@@ -1140,6 +1145,8 @@ lang_independent_options f_options[] =
    "Assume structure fields may be unaligned" },
   {"optimize-comparisons", &flag_optimize_comparisons, 1,
    "Make some comparison operations sequence optimizations" },
+  {"unaligned-pointers", &flag_unaligned_pointers, 1,
+   "Assume all pointers might be unaligned" },
   {"align-loops", &align_loops, 0,
    "Align the start of loops" },
   {"align-jumps", &align_jumps, 0,

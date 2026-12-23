@@ -1,5 +1,22 @@
 2026-12-22  Joseph DiGiovanni  <good.yard7176@jdigi.net>
 
+	* rtl.h (MEM_UNALIGNED_P): New.
+	* expr.c (PACK_STRUCT_POINTERS_UNALIGNED): New, default 0.
+	(emit_block_move): Use byte alignment for a MEM_UNALIGNED_P MEM.
+	(emit_move_insn_1): Move a MEM_UNALIGNED_P MEM as an unaligned bit
+	field.  Load into a pseudo for a hard register unless
+	UNALIGNED_LOAD_INTO_HARD_REG is defined.
+	(expand_expr, case INDIRECT_REF): Set MEM_UNALIGNED_P.
+	(expand_expr, case COMPONENT_REF): Keep it for EXPAND_SUM.
+	* flags.h (flag_unaligned_pointers): Declare.
+	* toplev.c (flag_unaligned_pointers): New.
+	(f_options): Add unaligned-pointers.
+	* config/mips/r5900.h (PACK_STRUCT_POINTERS_UNALIGNED)
+	(UNALIGNED_LOAD_INTO_HARD_REG): Define.
+	* invoke.texi: Document -funaligned-pointers.
+
+2026-12-22  Joseph DiGiovanni  <good.yard7176@jdigi.net>
+
 	* toplev.c (flag_optimize_comparisons): New.
 	(f_options): Add optimize-comparisons.
 	* flags.h (flag_optimize_comparisons): Declare.

@@ -205,5 +205,11 @@ Boston, MA 02111-1307, USA.  */
    whose operations can issue together.  */
 #define FOLD_REGROUP_CHAINS 1
 
+/* -fpack-struct makes what pointers point to unaligned too, and an
+   unaligned load into a hard register is given that register as the
+   target of extract_bit_field.  */
+#define PACK_STRUCT_POINTERS_UNALIGNED 1
+#define UNALIGNED_LOAD_INTO_HARD_REG
+
 /* Copy loop exit tests of up to 30 insns to the loop entry.  */
 #define LOOP_EXIT_TEST_MAX_INSNS 30

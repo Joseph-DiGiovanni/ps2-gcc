@@ -45,6 +45,12 @@ Boston, MA 02111-1307, USA.  */
 #include "intl.h"
 #include "tm_p.h"
 
+/* Nonzero if -fpack-struct makes what pointers point to unaligned, as
+   -funaligned-pointers does.  */
+#ifndef PACK_STRUCT_POINTERS_UNALIGNED
+#define PACK_STRUCT_POINTERS_UNALIGNED 0
+#endif
+
 #ifndef ACCUMULATE_OUTGOING_ARGS
 #define ACCUMULATE_OUTGOING_ARGS 0
 #endif
@@ -1635,6 +1641,9 @@ emit_block_move (x, y, size, align)
   if (size == 0)
     abort ();
 
+  if (MEM_UNALIGNED_P (x) || MEM_UNALIGNED_P (y))
+    align = BITS_PER_UNIT;
+
   if (GET_CODE (size) == CONST_INT && MOVE_BY_PIECES_P (INTVAL (size), align))
     move_by_pieces (x, y, INTVAL (size), align);
   else
@@ -2618,6 +2627,69 @@ emit_move_insn_1 (x, y)
 
   if (mode >= MAX_MACHINE_MODE)
     abort ();
+
+  /* A pointer may point anywhere under -funaligned-pointers: load and
+     store what it points to as an unaligned bit field, word by word if
+     it is wider than a word (gen_move_insn too: the load of `*p++' that
+     protect_from_queue emits).  */
+  if (reload_in_progress || reload_completed)
+    ;
+  else if (GET_MODE_SIZE (mode) > UNITS_PER_WORD
+	   && class != MODE_INT
+	   && ((GET_CODE (x) == MEM && MEM_UNALIGNED_P (x))
+	       || (GET_CODE (y) == MEM && MEM_UNALIGNED_P (y))))
+    {
+      rtx last_insn = 0;
+      rtx to = x;
+
+      /* A register pair (a complex value) is loaded through a pseudo,
+	 and so is a value moved from memory to memory.  */
+      if (GET_CODE (x) != REG
+	  && (GET_CODE (x) != MEM || GET_CODE (y) == MEM))
+	to = gen_reg_rtx (mode);
+      if (GET_CODE (to) != MEM)
+	emit_insn (gen_rtx_CLOBBER (VOIDmode, to));
+      for (i = 0; i < GET_MODE_SIZE (mode) / UNITS_PER_WORD; i++)
+	last_insn = emit_move_insn (operand_subword (to, i, 1, mode),
+				    operand_subword_force (y, i, mode));
+      if (to != x)
+	last_insn = emit_move_insn (x, to);
+      return last_insn;
+    }
+  /* A complex value of a word or less moves part by part, below.  */
+  else if (GET_MODE_SIZE (mode) > 1
+	   && class != MODE_COMPLEX_FLOAT && class != MODE_COMPLEX_INT)
+    {
+      if (GET_CODE (y) == MEM && MEM_UNALIGNED_P (y))
+	{
+	  rtx to = x, temp;
+
+	  /* From one such place to another through a register.  */
+	  if (GET_CODE (x) == MEM && MEM_UNALIGNED_P (x))
+	    to = gen_reg_rtx (mode);
+#ifndef UNALIGNED_LOAD_INTO_HARD_REG
+	  /* extract_bit_field works on a hard register through
+	     gen_lowpart, which may give it another register: load into a
+	     pseudo and move that.  */
+	  else if (GET_CODE (x) == REG && REGNO (x) < FIRST_PSEUDO_REGISTER)
+	    to = gen_reg_rtx (mode);
+#endif
+	  MEM_IN_STRUCT_P (y) = 1;
+	  temp = extract_bit_field (y, GET_MODE_BITSIZE (mode), 0, 0, to,
+				    mode, mode, BITS_PER_UNIT,
+				    GET_MODE_SIZE (mode));
+	  if (temp != x)
+	    return emit_move_insn (x, temp);
+	  return get_last_insn ();
+	}
+      if (GET_CODE (x) == MEM && MEM_UNALIGNED_P (x))
+	{
+	  MEM_IN_STRUCT_P (x) = 1;
+	  store_bit_field (x, GET_MODE_BITSIZE (mode), 0, mode, y,
+			   BITS_PER_UNIT, GET_MODE_SIZE (mode));
+	  return get_last_insn ();
+	}
+    }
 
   if (mov_optab->handlers[(int) mode].insn_code != CODE_FOR_nothing)
     return
@@ -6527,6 +6599,9 @@ expand_expr (exp, target, tmode, modifier)
 
 	temp = gen_rtx_MEM (mode, op0);
 	set_mem_attributes (temp, exp, 0);
+	MEM_UNALIGNED_P (temp) = (flag_unaligned_pointers
+				  || (flag_pack_struct
+				      && PACK_STRUCT_POINTERS_UNALIGNED));
 
 	/* It is incorrect to set RTX_UNCHANGING_P from TREE_READONLY
 	   here, because, in C and C++, the fact that a location is accessed
@@ -6942,8 +7017,13 @@ expand_expr (exp, target, tmode, modifier)
 	/* Get a reference to just this component.  */
 	if (modifier == EXPAND_CONST_ADDRESS
 	    || modifier == EXPAND_SUM || modifier == EXPAND_INITIALIZER)
-	  op0 = gen_rtx_MEM (mode1, plus_constant (XEXP (op0, 0),
-						   (bitpos / BITS_PER_UNIT)));
+	  {
+	    int unaligned = MEM_UNALIGNED_P (op0);
+
+	    op0 = gen_rtx_MEM (mode1, plus_constant (XEXP (op0, 0),
+						     (bitpos / BITS_PER_UNIT)));
+	    MEM_UNALIGNED_P (op0) = unaligned;
+	  }
 	else
 	  op0 = change_address (op0, mode1,
 				plus_constant (XEXP (op0, 0),

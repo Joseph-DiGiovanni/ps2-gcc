@@ -7360,6 +7360,11 @@ a register in which function values may be returned.
 This flag does not have a negative form, because it specifies a
 three-way choice.
 
+@item -funaligned-pointers
+Assume that any pointer may point to data that is not aligned for its
+type: load and store what it points to with the unaligned load and
+store instructions.  This does not apply to a member of a structure that
+a pointer points to.
 
 @item -funaligned-struct-hack
 Access a bit-field in the narrowest mode that contains it, instead of the

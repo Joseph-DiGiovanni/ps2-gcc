@@ -509,6 +509,10 @@ extern int flag_unaligned_struct_hack;
 
 extern int flag_optimize_comparisons;
 
+/* Nonzero means data reached through a pointer may be unaligned.  */
+
+extern int flag_unaligned_pointers;
+
 /* Instrument functions with calls at entry and exit, for profiling.  */
 extern int flag_instrument_function_entry_exit;
 

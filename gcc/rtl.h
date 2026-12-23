@@ -850,6 +850,13 @@ extern const char * const note_insn_name[NOTE_INSN_MAX - NOTE_INSN_BIAS];
    back-end makes no such assumptions.  */
 #define MEM_ALIAS_SET(RTX) XCWINT(RTX, 1, MEM)
 
+/* For a MEM rtx, 1 if it was made by dereferencing a pointer under
+   -funaligned-pointers: moves of it are done as unaligned bit field
+   accesses.  MEM_COPY_ATTRIBUTES does not copy it, so that a member of
+   what the pointer points to does not have it, unless the member is
+   itself used as an address.  Printed `/i' in RTL dumps.  */
+#define MEM_UNALIGNED_P(RTX) ((RTX)->integrated)
+
 /* Copy the attributes that apply to memory locations from RHS to LHS.  */
 #define MEM_COPY_ATTRIBUTES(LHS, RHS)			\
   (MEM_VOLATILE_P (LHS) = MEM_VOLATILE_P (RHS),		\
