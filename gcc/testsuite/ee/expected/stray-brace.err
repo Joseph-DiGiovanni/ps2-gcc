@@ -1,0 +1,3 @@
+stray-brace.cc:3: ISO C++ forbids declaration of `z' with no type
+stray-brace.cc:3: parse error before '}' token
+exit status 33

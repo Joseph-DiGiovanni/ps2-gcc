@@ -1,0 +1,4 @@
+embedded-cxx-error.cc:6: Embedded C++ prohibits multiple inheritance
+embedded-cxx-error.cc:6: Embedded C++ prohibits use of mutable
+embedded-cxx-error.cc:7: Embedded C++ prohibits multiple inheritance
+exit status 33

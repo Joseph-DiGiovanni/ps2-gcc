@@ -1,0 +1,15 @@
+In file included from main.c:1:
+dir:1:15: dir is a directory
+# 1 "main.c"
+# 2 "main.c" 2
+int after;
+exit status 33
+In file included from main.c:0:
+<command line>: dir is a directory
+In file included from main.c:1:
+dir:1:15: dir is a directory
+# 1 "main.c"
+# 1 "main.c" 2
+# 2 "main.c" 2
+int after;
+exit status 33

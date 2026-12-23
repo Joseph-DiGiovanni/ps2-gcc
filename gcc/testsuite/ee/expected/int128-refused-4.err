@@ -1,0 +1,4 @@
+int128-refused-4.c: In function `g':
+int128-refused-4.c:5: warning: cast from pointer to integer of different size
+int128-refused-4.c:5: unsupported wide integer operation
+exit status 33

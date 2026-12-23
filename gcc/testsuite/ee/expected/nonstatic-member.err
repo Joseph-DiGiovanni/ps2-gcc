@@ -1,0 +1,5 @@
+nonstatic-member.cc: In function `int f1 ()':
+nonstatic-member.cc:5: member `s::a' is non-static but referenced as a static 
+member
+nonstatic-member.cc:8: at this point in file
+exit status 33

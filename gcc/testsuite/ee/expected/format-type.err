@@ -1,0 +1,11 @@
+format-type.c: In function `f':
+format-type.c:3: warning: int format, different type arg (arg 2)
+format-type.c:3: warning: int format, long int arg (arg 2)
+format-type.c:3: warning: format argument is not a pointer (arg 3)
+format-type.c:3: warning: char format, double arg (arg 3)
+format-type.c:3: warning: int format, pointer arg (arg 4)
+format-type.c:3: warning: int format, pointer arg (arg 4)
+format-type.c:3: warning: unsigned int format, pointer arg (arg 5)
+format-type.c:3: warning: unsigned int format, pointer arg (arg 5)
+format-type.c:3: warning: int format, double arg (arg 6)
+format-type.c:3: warning: int format, double arg (arg 6)

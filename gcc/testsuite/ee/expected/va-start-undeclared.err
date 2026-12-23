@@ -1,0 +1,10 @@
+va-start-undeclared.c: In function `f1':
+va-start-undeclared.c:2: `p' undeclared (first use in this function)
+va-start-undeclared.c:2: (Each undeclared identifier is reported only once
+va-start-undeclared.c:2: for each function it appears in.)
+va-start-undeclared.c:2: first argument to `va_arg' not of type `va_list'
+va-start-undeclared.c: In function `f2':
+va-start-undeclared.c:3: incompatible type for argument 1 of `__builtin_stdarg_start'
+va-start-undeclared.c: In function `f3':
+va-start-undeclared.c:4: `b' undeclared (first use in this function)
+exit status 33

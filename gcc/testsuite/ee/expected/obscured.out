@@ -1,0 +1,130 @@
+== -fgenobscured
+# 1 "main.c"
+# 1 "inc/h.h" 1
+
+
+int in_header;
+# 2 "main.c" 2
+int in_main = ((4) + (4));
+ 00 0b 05 0c 00 07 0e 00 30 33 30 30 00 01 8d b0
+ de fa 2c 40 78 8e b2 93 03 22 5b 07 5b 7b 96 dc
+ e0 4d 6f 90 b8 de 10 f1 08 2d 5c 86 86 c4 2a 50
+ 76 9e c8 e4 c4 1d 45 5c 7b a2 aa 1f f5 11 3e 63
+ d8 ae ca fa 14 41 b6 8c b1 b7 3b 65 90 61 cf f9
+ 0f 3d 5f 80 a8 ce 00 ee e2
+== -fgenobscured=other:key=abc
+# 1 "main.c"
+# 1 "inc/h.h" 1
+
+
+int in_header;
+# 2 "main.c" 2
+int in_main = ((4) + (4));
+ 00 0b 05 0c 00 07 0e 00 30 33 30 30 00 5b e1 07
+ 2d ef 43 63 7e c4 c8 35 57 78 a0 c6 f8 d9 f0 15
+ 44 6e 6e ac 12 38 5e 86 b0 cc ac 05 2d 44 63 8a
+ 92 07 dd f9 26 4b c0 96 b2 e2 fc 29 9e 74 99 9f
+ 23 4d 78 49 b7 e1 f7 25 47 68 90 b6 e8 d6 ca
+== 
+# 1 "main.c"
+# 1 "inc/h.h" 1
+
+
+int in_changed_header;
+# 2 "main.c" 2
+int in_main = ((4) + (4));
+== -fuseobscured
+# 1 "main.c"
+# 1 "inc/h.h" 1
+
+
+int in_header;
+# 2 "main.c" 2
+int in_main = ((4) + (4));
+/* A header.  */
+#define TWICE(x) ((x) + (x))
+int in_header;
+== -fuseobscured=other
+# 1 "main.c"
+# 1 "inc/h.h" 1
+
+# 2 "main.c" 2
+int in_main = ((4) + (4));
+== -fuseobscured=other:key=x:key=abc
+# 1 "main.c"
+# 1 "inc/h.h" 1
+
+
+int in_header;
+# 2 "main.c" 2
+int in_main = ((4) + (4));
+== 
+# 1 "main.c"
+# 1 "inc/h.h" 1
+
+# 2 "main.c" 2
+int in_main = ((4) + (4));
+== -fuseobscured=other:key=abc
+# 1 "main.c"
+# 1 "inc/h.h" 1
+
+
+int in_header;
+# 2 "main.c" 2
+int in_main = ((4) + (4));
+== 
+In file included from main.c:1:
+short.h:1:1: unterminated comment
+short.h:1:2: warning: no newline at end of file
+# 1 "main.c"
+# 1 "short.h" 1
+# 2 "main.c" 2
+exit status 33
+== 
+In file included from main.c:1:
+old.h:1:17: Cannot decode obscured header version 0200
+old.h:1:17: old.h: No such file or directory
+# 1 "main.c"
+# 2 "main.c" 2
+exit status 33
+== 
+In file included from main.c:1:
+new.h:1:17: Unknown obscured header version
+new.h:1:17: new.h: No such file or directory
+# 1 "main.c"
+# 2 "main.c" 2
+exit status 33
+== -fgenobscured=obscured:key=k1
+# 1 "main.c"
+# 1 "h.h" 1
+int in_header;
+# 2 "main.c" 2
+== 
+In file included from main.c:4:
+old.h:4:17: Cannot decode obscured header version 0200
+old.h:4:17: old.h: No such file or directory
+In file included from main.c:6:
+<stdin>:6:15: h.h: Bad file descriptor
+# 1 "main.c"
+int before;
+# 1 "h.h" 1
+
+# 3 "main.c" 2
+int between;
+# 5 "main.c" 2
+
+exit status 33
+== -M -include old.h
+In file included from main.c:0:
+<command line>: Cannot decode obscured header version 0200
+<command line>: old.h: No such file or directory
+In file included from main.c:6:
+<stdin>:6:15: h.h: Bad file descriptor
+int before;
+
+int between;
+
+int after;
+
+int last;
+exit status 33

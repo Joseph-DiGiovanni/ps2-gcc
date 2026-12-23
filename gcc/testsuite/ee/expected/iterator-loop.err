@@ -1,0 +1,4 @@
+iterator-loop.c: In function `f':
+iterator-loop.c:3: `i' is not an iterator
+iterator-loop.c:3: invalid `for (ITERATOR)' syntax
+exit status 33

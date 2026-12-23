@@ -1,0 +1,3 @@
+int128-refused-1.c: In function `g':
+int128-refused-1.c:5: unsupported wide integer operation
+exit status 33

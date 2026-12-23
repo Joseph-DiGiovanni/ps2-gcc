@@ -1,0 +1,13 @@
+# Conversions
+
+W;0;int;signed char;short;long;long long;;;;-wp0;
+V;1;struct*;;;;;;;;;
+v ; 1 ; char * ;;;;;;;;
+W;10;int;;;;;;;;;
+W;0;foo;;;;;;;;;
+W;0;int*;int;;;;;;;;
+W;0;struct;;;;;;;;;
+WXY;0;int;;;;;;;;;
+W;0;int;
+W;0;int;;;;;;;;;x
+W;0;last;

@@ -1,0 +1,19 @@
+== C-SJIS
+main.c:4:5: warning: multi-character character constant
+# 1 "main.c"
+"表" "表\" /* 2 */ "
+
+x
+
+y
+== C
+main.c:2:2: warning: multi-line comment
+main.c:4:5: missing terminating ' character
+main.c:4:5: warning: multi-character character constant
+# 1 "main.c"
+"表" /* 1 */ "表\" /* 2 */ "
+
+
+
+y
+exit status 33
