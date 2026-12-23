@@ -1,5 +1,13 @@
 2026-12-22  Joseph DiGiovanni  <good.yard7176@jdigi.net>
 
+	* toplev.c (flag_delay_postincrement): New.
+	(f_options): Add delay-postincrement.
+	* flags.h (flag_delay_postincrement): Declare.
+	* expr.c (expand_increment): Queue only with
+	flag_delay_postincrement.
+
+2026-12-22  Joseph DiGiovanni  <good.yard7176@jdigi.net>
+
 	* configure.in: Default to --enable-c-mbchar for the EE target.
 	* configure: Regenerate.
 	* mbchar.c: Include config.h first.

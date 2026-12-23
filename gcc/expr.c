@@ -9091,7 +9091,9 @@ expand_increment (exp, post, ignore)
       op0 = stabilize (op0);
 #endif
 
-      icode = (int) this_optab->handlers[(int) mode].insn_code;
+      icode = (flag_delay_postincrement
+	       ? (int) this_optab->handlers[(int) mode].insn_code
+	       : (int) CODE_FOR_nothing);
       if (icode != (int) CODE_FOR_nothing
 	  /* Make sure that OP0 is valid for operands 0 and 1
 	     of the insn we want to queue.  */

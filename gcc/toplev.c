@@ -804,6 +804,12 @@ int flag_gnu_linker = 0;
 int flag_gnu_linker = 1;
 #endif
 
+/* Nonzero means that a postincrement of a register or memory operand is
+   queued to be done after the insns that use the old value, instead of
+   saving that value first.  */
+
+int flag_delay_postincrement = 1;
+
 /* Enable SSA.  */
 int flag_ssa = 0;
 
@@ -1106,6 +1112,8 @@ lang_independent_options f_options[] =
    "Assume arguments do not alias each other or globals" },
   {"strict-aliasing", &flag_strict_aliasing, 1,
    "Assume strict aliasing rules apply" },
+  {"delay-postincrement", &flag_delay_postincrement, 1,
+   "Do postincrements after the uses of the old value" },
   {"align-loops", &align_loops, 0,
    "Align the start of loops" },
   {"align-jumps", &align_jumps, 0,

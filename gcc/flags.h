@@ -494,6 +494,11 @@ extern int flag_stack_check;
 /* Do the full regmove optimization pass.  */
 extern int flag_regmove;
 
+/* Nonzero means that a postincrement is queued to be done after the insns
+   that use the old value.  */
+
+extern int flag_delay_postincrement;
+
 /* Instrument functions with calls at entry and exit, for profiling.  */
 extern int flag_instrument_function_entry_exit;
 
